@@ -12,15 +12,19 @@ A pattern is a **joint** choice at the primes with $r_p=u+2$. Encode it by the p
 ## How to verify the conic points
 
 For a fixed $d$ take $g=\gcd(d,D)$, $b=D/g$, $a=d/g$. The search in [conic_points.py](../../scripts/modular/conic_points.py) looks for an integral point of
+
 $$
- gX^2-bY^2-aZ^2=0
+gX^2-bY^2-aZ^2=0
 $$
+
 by first enforcing this congruence modulo $2gba$. It chooses a linear condition at each odd prime of $gb$ by a modular square root. At two, when all coefficients are odd require $X+Y+Z$ even. For example when $g$ is even require $Y\equiv Z$ and $X\equiv((a+b)/2)Z$ modulo two, giving divisibility by four. The other cases are permutations with the indicated coefficient signs. The code shortens a basis using the positive diagonal weights $(g,b,a)$, then tries a finite box of combinations. **No completeness assertion about this search is needed.** Failure to find a point interrupts the computation. Every actual certificate is checked by exact equality $x^2-Dy^2=dz^2$ for the triple $(x,y,z)=(gX,Y,Z)$ after sign choices.
 
 We replace a point with denominator divisible by a tested odd prime using the triple
+
 $$
- \big((c^2+d)x-2cdz,\ (c^2-d)y,\ (c^2+d)z-2cx\big),
+\big((c^2+d)x-2cdz,\ (c^2-d)y,\ (c^2+d)z-2cx\big),
 $$
+
 where $c$ is the product of the other odd primes through $n$ not dividing $z$. This scales $x^2-dz^2$ by $(c^2-d)^2$. After dividing out common factors and choosing signs, the code checks positivity, norm and the required unit conditions again. The second method changes the point using a norm-one factor $(c+\sqrt D)/(c-\sqrt D)$, with $c$ the primorial through $n$. The integer triples are certificates as inputs to the two tests. The point finder is shared and the sign systems do not rely on its search bound.
 
 ## How the two calculations differ
@@ -28,10 +32,12 @@ where $c$ is the product of the other odd primes through $n$ not dividing $z$. T
 For $\beta=(x+y\sqrt D)/z$ let $z_0$ be its denominator in the maximal order. The first implementation in [conic_affine.py](../../scripts/modular/conic_affine.py) uses parity of the primitive coordinates to find $z_0$. It computes the fourth-order character by powering $\beta/\bar\beta$ in the quadratic algebra, appends the affine constants to the row system of (3) and (8) and eliminates by highest pivot. At $p\mid D$ the denominator $z_0$ is a unit, since the norm has order 0 or 1 there. The second calculation uses a greatest common divisor in an integral basis for $z_0$, Euler powers on the norms, and column dependencies for the ramified system before testing candidates individually at the unramified primes. It uses a different representative, with its own denominators and affine constants.
 
 For the second calculation take $p\nmid z$ and choose a residue $v$ with $v^2=d$ at a tested unramified prime $p$. Write $h=\beta/v$ in the residue algebra. Then $h\bar h=1$ and $h^2=\beta/\bar\beta$. For $M_p=p-(D/p)$ divisible by four,
+
 $$
- L_p=h^{M_p/2}=
+L_p=h^{M_p/2}=
  \left(\frac{2+2x/(zv)}p\right)
 $$
+
 when the numerator is nonzero modulo $p$. Indeed $h=(1+h)/(1+\bar h)$ and the displayed numerator is the norm of $1+h$, giving this character by B5.12. A vanishing numerator means $h=-1$ by its characteristic polynomial and the absence of nilpotents. Use $+1$ then since $4\mid M_p$. Either sign of $v$ works. The code cross-checks the individual signs on both points, then compares the full pattern sets and checks the number of possible patterns from the dimension formula.
 
 ## Two useful failures of uniqueness

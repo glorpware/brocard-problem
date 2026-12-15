@@ -6,7 +6,7 @@ write $r_H$ for its free transitive set or its regular character.
 The Burnside ring allows formal differences of finite $H$-sets, and the
 complex representation ring allows virtual characters. Multiplication
 uses Cartesian or tensor product respectively. For matrices put
-$B_n(t)=((i+j)!)_{0\le i,j<n}+t e_0e_0^T$, where $e_0$ is the first
+$B_n(t)=((i+j)!) _ {0\le i,j<n}+t e_0e_0^T$, where $e_0$ is the first
 coordinate vector, and let $J$ have all entries one.
 Use $G_n(X)=\prod_{j=1}^n(X-j)+(-1)^n$ and $F_n(Y)=G_n(Y^2)$.
 

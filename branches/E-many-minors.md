@@ -29,9 +29,11 @@ a single valuation class and subtraction at fixed multiples,
 both sizes are $\gg Y/\log Y$. For any $I'\subset I$ with at
 least $|I|/2$ elements, [E3.117](E-rank-endpoint.md) at $x=y=1$
 bounds the rank against $J$ below by a fixed positive multiple of
+
 $$
- \sqrt Y\,(\log\log Y)^2/(\log Y)^3 .
+\sqrt Y\thinspace(\log\log Y)^2/(\log Y)^3 .
 $$
+
 Its ratio to $k$ tends to infinity. The estimate is uniform in
 $I'$, so for large $k$ the span of any fewer than $k$ rows
 contains fewer than half the row **indices**, including any
@@ -63,9 +65,11 @@ fraction of the allowed logarithmic size.
 prime $p\le Z$ the proportion of divisible terms is at most
 $1/p+1/N$, also when $p\mid M$. The mean number of such prime
 divisors is at most
+
 $$
- \sum_{2\le m\le Z}1/m+Z/N\le\sqrt L+o(1).
+\sum_{2\le m\le Z}1/m+Z/N\le\sqrt L+o(1).
 $$
+
 No term has more than $\sqrt L$ distinct prime factors above
 $Z$. The overall mean is less than $3\sqrt L$ eventually, giving
 the result by summation.

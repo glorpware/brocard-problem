@@ -13,588 +13,702 @@
 ## 1. Strongest conclusions and the remaining gap
 
 This manuscript does **not** prove that the only positive solutions of
-\[
+
+$$
 n!+1=m^2
-\]
-are \((4,5),(5,11),(7,71)\). It gives unconditional candidate proofs of a reduction to a single distinguished squareclass and an additional dyadic obstruction, identifies the exact kernel when the prime cutoff is removed, and reproduces and extends the requested finite experiment.
+$$
+
+are $(4,5),(5,11),(7,71)$. It gives unconditional candidate proofs of a reduction to a single distinguished squareclass and an additional dyadic obstruction, identifies the exact kernel when the prime cutoff is removed, and reproduces and extends the requested finite experiment.
 
 ### Continuation result — an additional dyadic row
 
-For every \(n\ge8\), define the binary row \(\rho_D\) in Section 13 and the refined kernel
-\[
+For every $n\ge8$, define the binary row $\rho_D$ in Section 13 and the refined kernel
+
+$$
 W_3^{(2)}=W_3\cap\ker\rho_D.
-\]
+$$
+
 The continuation proves, unconditionally as a candidate with a written proof,
-\[
+
+$$
 \boxed{F+1\text{ square and }F<f(W)
-\quad\Longrightarrow\quad\delta_D\in W_3^{(2)}\setminus\{1\}.}
-\]
-The row is forced by \(v_2(n!)\ge7\) and the norm-one unit descent. At \(736\), the original kernel has its recorded nonidentity survivor, but the dyadic row rejects it. A stronger, explicitly computable size bound \(B_*\ge W\), defined in Section 13, also permits replacing \(F<f(W)\) by \(F<f(B_*)\).
+\quad\Longrightarrow\quad\delta_D\in W_3^{(2)}\setminus\lbrace1\rbrace.}
+$$
+
+The row is forced by $v_2(n!)\ge7$ and the norm-one unit descent. At $736$, the original kernel has its recorded nonidentity survivor, but the dyadic row rejects it. A stronger, explicitly computable size bound $B_\ast\ge W$, defined in Section 13, also permits replacing $F<f(W)$ by $F<f(B_\ast)$.
 
 Two independent implementations now cross-check the original kernel through **32768**, comparing **65,163** nonidentity vector records. Within this tested range, the last nonidentity original kernel is at 736 and the last refined kernel is at 727. Two independent continued-fraction constructions exclude a Brown-height integral norm-one unit at 727. The extended one-ninth test passes, but neither an eventual rank theorem nor a classification is obtained. All continuation source and commands are included in Sections 13–14.
 
 ### PRO-01-L1 — A stronger reduction, and a weaker rank target
 
-Let \(n\ge4\), \(F=n!=Ds^2\), with \(D>1\) squarefree, and define \(S,W_1,P_3(n),W_3,W\) exactly as in Section 2. Put
-\[
+Let $n\ge4$, $F=n!=Ds^2$, with $D>1$ squarefree, and define $S,W_1,P_3(n),W_3,W$ exactly as in Section 2. Put
+
+$$
 f(X)=16X(X+1)(2X+1)^2.
-\]
-Let \(K=\mathbb Q(\sqrt D)\), let \(\mathcal O_K\) be its **maximal** order, and let
-\(C=\operatorname{Cl}^{+}(\mathcal O_K)\) be its narrow ideal class group.
-For a product \(d\) of primes in \(S\), write
-\[
+$$
+
+Let $K=\mathbb Q(\sqrt D)$, let $\mathcal O_K$ be its **maximal** order, and let
+$C=\operatorname{Cl}^{+}(\mathcal O_K)$ be its narrow ideal class group.
+For a product $d$ of primes in $S$, write
+
+$$
 \mathfrak a_d=\prod_{q\mid d}\mathfrak q_q,\qquad
 \alpha(d)=[\mathfrak a_d]\in C[2],
-\]
-where \(\mathfrak q_q\) is the unique prime ideal above the ramified prime \(q\).
-The map \(\alpha\) has a one-dimensional kernel. Denote its unique nonidentity squareclass by \(\delta_D\).
+$$
+
+where $\mathfrak q_q$ is the unique prime ideal above the ramified prime $q$.
+The map $\alpha$ has a one-dimensional kernel. Denote its unique nonidentity squareclass by $\delta_D$.
 
 Then
-\[
+
+$$
 \boxed{F+1\text{ square and }F<f(W)\quad\Longrightarrow\quad
        \delta_D\in W_3.}
-\]
+$$
+
 In particular, either of the following excludes a Brown index:
 
-* \(F<f(W)\) and \(W_3=\{1\}\);
-* \(F<f(W)\) and there is just **one** \(p\in P_3(n)\) with
-  \(\chi_p(\delta_D)=-1\).
+* $F<f(W)$ and $W_3=\lbrace1\rbrace$;
+* $F<f(W)$ and there is just **one** $p\in P_3(n)$ with
+  $\chi_p(\delta_D)=-1$.
 
-The supplied condition \(W^4>F\) suffices. So does the weaker, non-strict condition \(64W^4\ge F\), since \(f(W)>64W^4\).
+The supplied condition $W^4>F$ suffices. So does the weaker, non-strict condition $64W^4\ge F$, since $f(W)>64W^4$.
 The proof in Sections 3 and 4 reconstructs the reduction; it is not assumed from the brief.
 
-The class \(\delta_D\) is the ramified-ideal relation associated with a totally positive unit. It need not exhaust the nonidentity elements of \(W_1\). Consequently full rank on \(W_1\) is a stronger requirement than is necessary for this reduction.
+The class $\delta_D$ is the ramified-ideal relation associated with a totally positive unit. It need not exhaust the nonidentity elements of $W_1$. Consequently full rank on $W_1$ is a stronger requirement than is necessary for this reduction.
 
 ### PRO-01-L2 — The exact kernel with no prime cutoff
 
-For fixed squarefree \(D>1\), let \(W_\infty(D)\) impose the same ramified rows as \(W_1\), followed by every eligible odd prime, with no upper bound. Then
-\[
-W_\infty(D)=W_1(D)\cap\{1,2\}.
-\]
-The class \(2\) belongs to this intersection exactly when it is an allowed column and
-\[
+For fixed squarefree $D>1$, let $W_\infty(D)$ impose the same ramified rows as $W_1$, followed by every eligible odd prime, with no upper bound. Then
+
+$$
+W_\infty(D)=W_1(D)\cap\lbrace1,2\rbrace.
+$$
+
+The class $2$ belongs to this intersection exactly when it is an allowed column and
+
+$$
 \chi_q(2)=1\quad\text{for every odd }q\mid D.
-\]
+$$
 
 For factorial cores, this gives the complete statement
-\[
+
+$$
 \boxed{
 W_\infty(\operatorname{sf}(n!))=
 \begin{cases}
-\{1,2\},&n=2\text{ or }10,\\
-\{1\},&\text{every other positive integer }n.
+\lbrace1,2\rbrace,&n=2\text{ or }10,\\
+\lbrace1\rbrace,&\text{every other positive integer }n.
 \end{cases}}
-\]
-The proof includes an effective exclusion of the blind class \(2\) for **every \(n\ge11\)**.
+$$
 
-For each fixed factorial index \(n\ge11\), every nonidentity \(d\in W_1\) is rejected by asymptotically one half of the eligible primes as the *prime-height cutoff* tends to infinity. More strongly, the eligible rows become equidistributed on the entire dual of \(W_1\). These assertions do not bound a rejecting prime by \(n\).
+The proof includes an effective exclusion of the blind class $2$ for **every $n\ge11$**.
 
-There is an infinite counterfamily to an unrestricted-\(D\) version: for every prime \(q\equiv7\pmod8\), both \(D=q\) and \(D=2q\) have a permanent survivor \(d=2\). These are not asserted to occur infinitely often as factorial squarefree cores.
+For each fixed factorial index $n\ge11$, every nonidentity $d\in W_1$ is rejected by asymptotically one half of the eligible primes as the *prime-height cutoff* tends to infinity. More strongly, the eligible rows become equidistributed on the entire dual of $W_1$. These assertions do not bound a rejecting prime by $n$.
+
+There is an infinite counterfamily to an unrestricted $D$ version: for every prime $q\equiv7\pmod8$, both $D=q$ and $D=2q$ have a permanent survivor $d=2$. These are not asserted to occur infinitely often as factorial squarefree cores.
 
 ### PRO-01-L3 — The size premise is eventually automatic
 
 Using Sander’s published exponential-sum theorem only in two fixed power bands,
-\[
+
+$$
 \liminf_{n\to\infty}\frac{\log W}{\log(n!)}\ge\frac9{32}>\frac14.
-\]
-Thus \(W^4>n!\) for all sufficiently large \(n\), unconditionally. Section 6 supplies the deduction and its analytic input. **No numerical onset is obtained.** The stronger asymptotic already recorded in the pinned repository is discussed separately.
+$$
+
+Thus $W^4>n!$ for all sufficiently large $n$, unconditionally. Section 6 supplies the deduction and its analytic input. **No numerical onset is obtained.** The stronger asymptotic already recorded in the pinned repository is discussed separately.
 
 ### Initial finite result and subsequent extension
 
 The initial cross-check below was subsequently extended through 32768 in Section 13; its original record hashes are preserved.
 
-Independent square-table/row-elimination and Euler-power/column-reduction implementations agree on all eligible-prime sets and all nonidentity \(W_1\) products, together with every rejecting-prime list, for \(1\le n\le16384\). They compare 32,635 nonidentity vector records, including empty test sets.
+Independent square-table/row-elimination and Euler-power/column-reduction implementations agree on all eligible-prime sets and all nonidentity $W_1$ products, together with every rejecting-prime list, for $1\le n\le16384$. They compare 32,635 nonidentity vector records, including empty test sets.
 
-In this interval the last nonidentity \(W_3\) occurs at \(n=736\). On \(737\le n\le16384\), every nonidentity \(d\in W_1\) fails at least one ninth of the eligible tests. Equality occurs at exactly \(876,926,1543\). Further exploratory computation and the complete reproduction record appear in Section 9.
+In this interval the last nonidentity $W_3$ occurs at $n=736$. On $737\le n\le16384$, every nonidentity $d\in W_1$ fails at least one ninth of the eligible tests. Equality occurs at exactly $876,926,1543$. Further exploratory computation and the complete reproduction record appear in Section 9.
 
-**First unresolved step.** No proof here gives a rejecting prime \(p\le n\), either for every nonidentity \(d\in W_1\) or merely for \(\delta_D\), for all sufficiently large factorial indices. Therefore neither unconditional finiteness nor the exact classification follows from this manuscript.
+**First unresolved step.** No proof here gives a rejecting prime $p\le n$, either for every nonidentity $d\in W_1$ or merely for $\delta_D$, for all sufficiently large factorial indices. Therefore neither unconditional finiteness nor the exact classification follows from this manuscript.
 
 ## 2. Definitions and the binary matrix
 
-For a positive integer \(a\), \(\operatorname{sf}(a)\) is its positive squarefree part:
-\(a=\operatorname{sf}(a)b^2\) for an integer \(b>0\). Put \(F=n!\), \(D=\operatorname{sf}(F)\).
-The column set \(S\) contains all primes dividing \(D\), with an additional \(2\) when
-\(D\equiv3\pmod4\). Its binary vector space is represented by squarefree products of subsets of \(S\). Its group operation is
-\[
+For a positive integer $a$, $\operatorname{sf}(a)$ is its positive squarefree part:
+$a=\operatorname{sf}(a)b^2$ for an integer $b>0$. Put $F=n!$, $D=\operatorname{sf}(F)$.
+The column set $S$ contains all primes dividing $D$, with an additional $2$ when
+$D\equiv3\pmod4$. Its binary vector space is represented by squarefree products of subsets of $S$. Its group operation is
+
+$$
 d_1\star d_2=\operatorname{sf}(d_1d_2);
-\]
+$$
+
 ordinary integer multiplication without removing squares is not the vector-space operation.
 
-For an odd prime \(p\), \(\chi_p\) denotes the Legendre symbol. The ramified rows are
-\[
+For an odd prime $p$, $\chi_p$ denotes the Legendre symbol. The ramified rows are
+
+$$
 \begin{cases}
 \chi_p(d)=1,&p\mid D,\ p\nmid d,\\
 \chi_p(-(D/p)(d/p))=1,&p\mid D,\ p\mid d.
 \end{cases}
 \tag{2.1}
-\]
-All divisions in this formula are ordinary integer quotients. The products satisfying them form \(W_1\).
+$$
+
+All divisions in this formula are ordinary integer quotients. The products satisfying them form $W_1$.
 
 Define
-\[
-P_3(n)=\{p\le n:p\text{ odd prime},\ p\nmid D,\quad
-                       8\mid p-\chi_p(D)\}.
+
+$$
+P_3(n)=\lbrace p\le n:p\text{ odd prime},\ p\nmid D,\quad
+                       8\mid p-\chi_p(D)\rbrace.
 \tag{2.2}
-\]
-The group \(W_3\) consists of the \(d\in W_1\) with \(\chi_p(d)=1\) for every \(p\in P_3(n)\).
+$$
+
+The group $W_3$ consists of the $d\in W_1$ with $\chi_p(d)=1$ for every $p\in P_3(n)$.
 Empty test sets impose no conditions; a rejection fraction with zero denominator is left undefined.
 Finally,
-\[
-W=\prod_{\substack{p\mid D\\p>2}}p^{v_p(F)}.
+
+$$
+W=\prod_{\substack{p\mid D\cr p>2}}p^{v_p(F)}.
 \tag{2.3}
-\]
+$$
+
 This retains the **whole** odd-valuation prime-power block, not just its squarefree prime.
 
-Here is the exact linearization used by the experiments. For any integer \(x\) with \(p\nmid x\), let \(\lambda_p(x)\in\mathbb F_2\) be \(0\) or \(1\) according as \(x\) is a residue or nonresidue modulo \(p\); this applies in particular to each prime column \(q\ne p\). For the row indexed by \(p\mid D\), the off-diagonal entry in column \(q\) is \(\lambda_p(q)\), and its entry in column \(p\) is
-\[
+Here is the exact linearization used by the experiments. For any integer $x$ with $p\nmid x$, let $\lambda_p(x)\in\mathbb F_2$ be $0$ or $1$ according as $x$ is a residue or nonresidue modulo $p$; this applies in particular to each prime column $q\ne p$. For the row indexed by $p\mid D$, the off-diagonal entry in column $q$ is $\lambda_p(q)$, and its entry in column $p$ is
+
+$$
 \lambda_p(-D/p).
 \tag{2.4}
-\]
-When the \(p\)-coordinate is zero, this is the first condition in (2.1); when it is one, multiplication of characters gives the second. Thus (2.1) is genuinely homogeneous binary linear algebra, and the identity always passes. For \(p\in P_3(n)\) the row is simply \((\lambda_p(q))_{q\in S}\).
+$$
 
-The source convention of assigning zero to a diagonal character-table entry is only a storage convention; the actual ramified diagonal is replaced using (2.4). Evaluating a Legendre symbol at zero as if it were \(+1\) would not be a valid derivation.
+When the $p$-coordinate is zero, this is the first condition in (2.1); when it is one, multiplication of characters gives the second. Thus (2.1) is genuinely homogeneous binary linear algebra, and the identity always passes. For $p\in P_3(n)$ the row is simply $(\lambda_p(q)) _ {q\in S}$.
+
+The source convention of assigning zero to a diagonal character-table entry is only a storage convention; the actual ramified diagonal is replaced using (2.4). Evaluating a Legendre symbol at zero as if it were $+1$ would not be a valid derivation.
 
 ## 3. Elementary proof of the supplied reduction
 
 This section needs no class-group theorem. It works in the order
-\[
-R=\mathbb Z[\sqrt D],\qquad \operatorname{disc}(R)=4D.
-\]
-For \(D\equiv1\pmod4\), it has conductor \(2\) in \(\mathcal O_K\); otherwise it is maximal.
-Write
-\[
-U_R^+=\{\beta\in R^\times:N_{K/\mathbb Q}(\beta)=1,\quad
-                   \beta>0,\ \bar\beta>0\}.
-\]
-Squaring always means squaring in this totally positive, norm-one group.
-A norm-\(-1\) square root does not count. For example,
-\(3+2\sqrt2=(1+\sqrt2)^2\) is a square in the full unit group, but its square root has norm \(-1\).
 
-If \(D=1\), \(F=s^2\) and \(s^2+1\) lies strictly between consecutive squares, so there is no solution. We may assume \(D>1\).
+$$
+R=\mathbb Z[\sqrt D],\qquad \operatorname{disc}(R)=4D.
+$$
+
+For $D\equiv1\pmod4$, it has conductor $2$ in $\mathcal O_K$; otherwise it is maximal.
+Write
+
+$$
+U_R^+=\lbrace\beta\in R^\times:N_{K/\mathbb Q}(\beta)=1,\quad
+                   \beta>0,\ \bar\beta>0\rbrace.
+$$
+
+Squaring always means squaring in this totally positive, norm-one group.
+A norm $-1$ square root does not count. For example,
+$3+2\sqrt2=(1+\sqrt2)^2$ is a square in the full unit group, but its square root has norm $-1$.
+
+If $D=1$, $F=s^2$ and $s^2+1$ lies strictly between consecutive squares, so there is no solution. We may assume $D>1$.
 
 ### PRO-01-L4 — The squareclass of an integral norm-one unit
 
 Let
-\[
+
+$$
 \beta=u+v\sqrt D>1,\quad u,v>0,\quad u^2-Dv^2=1,
 \qquad 2(u+1)=da^2,\quad d\text{ squarefree}.
 \tag{3.1}
-\]
-Then \(d\) is supported on \(S\), belongs to \(W_1\), and
-\[
+$$
+
+Then $d$ is supported on $S$, belongs to $W_1$, and
+
+$$
 d=1\quad\Longleftrightarrow\quad\beta\in(U_R^+)^2.
 \tag{3.2}
-\]
+$$
 
 **Support.** The identity
-\[
+
+$$
 (u-1)(u+1)=Dv^2,\qquad \gcd(u-1,u+1)\mid2
 \tag{3.3}
-\]
-shows that every odd prime outside \(D\) has even valuation in \(u+1\).
-If \(D\) is odd and \(u\) is odd, either \(v_2(u+1)=1\), or
-\(1+v_2(u+1)=2v_2(v)\); in both cases \(v_2(2(u+1))\) is even.
-If \(D\) is odd and \(u\) is even, then \(v\) is odd and the Pell equation modulo \(4\) forces \(D\equiv3\pmod4\). This is precisely when the extra \(2\) column is needed. If \(D\) is even it already supplies that column.
+$$
 
-**Ramified tests.** Fix odd \(p\mid D\). If \(u\equiv1\pmod p\), then \(p\nmid da\) and (3.1) gives \(da^2\equiv4\), so \(\chi_p(d)=1\).
-If \(u\equiv-1\pmod p\), put \(h=v_p(v)\).
-Then \(v_p(u+1)=1+2h\), \(p\mid d\), and \(v_p(a)=h\).
-Divide \(da^2(u-1)=2Dv^2\) by \(p^{2h+1}\) and reduce modulo \(p\):
-\[
+shows that every odd prime outside $D$ has even valuation in $u+1$.
+If $D$ is odd and $u$ is odd, either $v_2(u+1)=1$, or
+$1+v_2(u+1)=2v_2(v)$; in both cases $v_2(2(u+1))$ is even.
+If $D$ is odd and $u$ is even, then $v$ is odd and the Pell equation modulo $4$ forces $D\equiv3\pmod4$. This is precisely when the extra $2$ column is needed. If $D$ is even it already supplies that column.
+
+**Ramified tests.** Fix odd $p\mid D$. If $u\equiv1\pmod p$, then $p\nmid da$ and (3.1) gives $da^2\equiv4$, so $\chi_p(d)=1$.
+If $u\equiv-1\pmod p$, put $h=v_p(v)$.
+Then $v_p(u+1)=1+2h$, $p\mid d$, and $v_p(a)=h$.
+Divide $da^2(u-1)=2Dv^2$ by $p^{2h+1}$ and reduce modulo $p$:
+
+$$
 -(d/p)(a/p^h)^2=(D/p)(v/p^h)^2\pmod p.
-\]
-Both parenthesized quotients are nonzero modulo \(p\); this gives exactly the second condition in (2.1).
+$$
 
-**Squares.** If \(\beta=(x+y\sqrt D)^2\) with a root in \(U_R^+\), then
-\(u=2x^2-1\) and \(2(u+1)=4x^2\).
-Conversely, if \(d=1\), write \(u+1=2x^2\).
-Equation (3.3) gives \(Dv^2=4x^2(x^2-1)\).
-Squarefreeness of \(D\) forces \(v\) even; with \(v=2t\),
-\[
+Both parenthesized quotients are nonzero modulo $p$; this gives exactly the second condition in (2.1).
+
+**Squares.** If $\beta=(x+y\sqrt D)^2$ with a root in $U_R^+$, then
+$u=2x^2-1$ and $2(u+1)=4x^2$.
+Conversely, if $d=1$, write $u+1=2x^2$.
+Equation (3.3) gives $Dv^2=4x^2(x^2-1)$.
+Squarefreeness of $D$ forces $v$ even; with $v=2t$,
+
+$$
 Dt^2=x^2(x^2-1).
-\]
-For \(q^b\Vert x\), the right side has valuation \(2b\). Since \(v_q(D)\in\{0,1\}\), this forces \(v_q(t)\ge b\). Hence \(x\mid t\).
-Set \(y=t/x\); then \(x^2-Dy^2=1\) and
-\((x+y\sqrt D)^2=\beta\). The root is totally positive. This proves (3.2).
+$$
+
+For $q^b\Vert x$, the right side has valuation $2b$. Since $v_q(D)\in\lbrace0,1\rbrace$, this forces $v_q(t)\ge b$. Hence $x\mid t$.
+Set $y=t/x$; then $x^2-Dy^2=1$ and
+$(x+y\sqrt D)^2=\beta$. The root is totally positive. This proves (3.2).
 
 ### PRO-01-L5 — The finite-torus character, including its exceptional case
 
-For odd \(p\nmid D\), the group
-\[
+For odd $p\nmid D$, the group
+
+$$
 T_p=\ker\big((R/pR)^\times\xrightarrow{N}\mathbb F_p^\times\big)
-\]
+$$
+
 is cyclic of order
-\[
+
+$$
 N_p=p-\chi_p(D).
 \tag{3.4}
-\]
-Indeed \(R/pR\) is either \(\mathbb F_p\times\mathbb F_p\) or \(\mathbb F_{p^2}\); the corresponding norm-one group has order \(p-1\) or \(p+1\).
+$$
 
-In the following torus formulas an overbar denotes reduction modulo \(p\), rather than field conjugation. For (3.1),
-\[
+Indeed $R/pR$ is either $\mathbb F_p\times\mathbb F_p$ or $\mathbb F_{p^2}$; the corresponding norm-one group has order $p-1$ or $p+1$.
+
+In the following torus formulas an overbar denotes reduction modulo $p$, rather than field conjugation. For (3.1),
+
+$$
 \boxed{\chi_p(d)=1\quad\Longleftrightarrow\quad\bar\beta\in T_p^2.}
 \tag{3.5}
-\]
-If \(u\not\equiv-1\pmod p\), then \(a\not\equiv0\), and a norm-one square root exists exactly when
-\(x^2=(u+1)/2\) has a solution. Given nonzero \(x\), set \(y=v/(2x)\); direct substitution proves both its norm and its square. Since \(2(u+1)=da^2\) with \(a\not\equiv0\), the characters \(\chi_p(2(u+1))\) and \(\chi_p(d)\) agree, and the square-root criterion is that this common value be \(+1\).
+$$
 
-If \(u\equiv-1\pmod p\), then \(v\equiv0\) and \(\bar\beta=-1\).
-Put \(h=v_p(v)\). Now \(v_p(u+1)=2h\), \(v_p(a)=h\), and division of the same integer identity by \(p^{2h}\) gives
-\[
+If $u\not\equiv-1\pmod p$, then $a\not\equiv0$, and a norm-one square root exists exactly when
+$x^2=(u+1)/2$ has a solution. Given nonzero $x$, set $y=v/(2x)$; direct substitution proves both its norm and its square. Since $2(u+1)=da^2$ with $a\not\equiv0$, the characters $\chi_p(2(u+1))$ and $\chi_p(d)$ agree, and the square-root criterion is that this common value be $+1$.
+
+If $u\equiv-1\pmod p$, then $v\equiv0$ and $\bar\beta=-1$.
+Put $h=v_p(v)$. Now $v_p(u+1)=2h$, $v_p(a)=h$, and division of the same integer identity by $p^{2h}$ gives
+
+$$
 -d(a/p^h)^2=D(v/p^h)^2\pmod p.
-\]
-Thus \(\chi_p(d)=\chi_p(-D)\). In a cyclic group of order \(N_p\), \(-1\) is a square exactly when \(4\mid N_p\); for odd \(p\), this is exactly \(\chi_p(-D)=1\). This proves (3.5) also in the exceptional case. Direct substitution into \(\chi_p(2(u+1))\) would instead give zero and lose the argument.
+$$
+
+Thus $\chi_p(d)=\chi_p(-D)$. In a cyclic group of order $N_p$, $-1$ is a square exactly when $4\mid N_p$; for odd $p$, this is exactly $\chi_p(-D)=1$. This proves (3.5) also in the exceptional case. Direct substitution into $\chi_p(2(u+1))$ would instead give zero and lose the argument.
 
 ### Fourth powers and the exact size obstruction
 
-Suppose a Brown unit is a fourth power in \(U_R^+\):
-\[
+Suppose a Brown unit is a fourth power in $U_R^+$:
+
+$$
 \alpha=m+s\sqrt D=(a+b\sqrt D)^4,\qquad a^2-Db^2=1.
-\]
-Set \(A=Db^2=a^2-1\). Expansion gives
-\[
+$$
+
+Set $A=Db^2=a^2-1$. Expansion gives
+
+$$
 s=4ab(2a^2-1),\qquad F=Ds^2=16A(A+1)(2A+1)^2=f(A).
 \tag{3.6}
-\]
-For every odd \(p\mid D\), \(a^2\equiv1\pmod p\); neither \(a\) nor \(2a^2-1\) is divisible by \(p\). Hence
-\(v_p(F)=v_p(A)\), and \(W\mid A\).
-As \(f\) is increasing on positive integers,
-\[
+$$
+
+For every odd $p\mid D$, $a^2\equiv1\pmod p$; neither $a$ nor $2a^2-1$ is divisible by $p$. Hence
+$v_p(F)=v_p(A)$, and $W\mid A$.
+As $f$ is increasing on positive integers,
+
+$$
 F=f(A)\ge f(W)>64W^4.
 \tag{3.7}
-\]
+$$
 
-Assume now \(F<f(W)\) and \(F+1=m^2\).
-If \(\alpha\) is not a square in \(U_R^+\), put \(\beta=\alpha\), \(r=1\).
-Otherwise take its positive norm-one integral square root \(\beta\), and put \(r=2\).
+Assume now $F<f(W)$ and $F+1=m^2$.
+If $\alpha$ is not a square in $U_R^+$, put $\beta=\alpha$, $r=1$.
+Otherwise take its positive norm-one integral square root $\beta$, and put $r=2$.
 Equation (3.7) excludes a fourth power, so in either case
-\[
-\alpha=\beta^r,\quad r\in\{1,2\},\quad
-d=d(\beta)\in W_1\setminus\{1\}.
-\]
-For \(p\in P_3(n)\), \(v_p(F)\) is positive and even, so \(p\mid s\).
-Thus \(\bar\alpha\in\{1,-1\}\subset T_p\), and \(8\mid N_p\).
-If \(\chi_p(d)=-1\), (3.5) writes \(\bar\beta=g^j\) with \(j\) odd and \(g\) a generator.
+
+$$
+\alpha=\beta^r,\quad r\in\lbrace1,2\rbrace,\quad
+d=d(\beta)\in W_1\setminus\lbrace1\rbrace.
+$$
+
+For $p\in P_3(n)$, $v_p(F)$ is positive and even, so $p\mid s$.
+Thus $\bar\alpha\in\lbrace1,-1\rbrace\subset T_p$, and $8\mid N_p$.
+If $\chi_p(d)=-1$, (3.5) writes $\bar\beta=g^j$ with $j$ odd and $g$ a generator.
 Then
-\[
+
+$$
 N_p\mid 2jr,
-\]
-which is impossible because \(8\mid N_p\) while \(r\in\{1,2\}\).
-Therefore \(d\in W_3\setminus\{1\}\).
+$$
+
+which is impossible because $8\mid N_p$ while $r\in\lbrace1,2\rbrace$.
+Therefore $d\in W_3\setminus\lbrace1\rbrace$.
 This proves the full-rank version of PRO-01-L1, including empty test sets.
 
 The construction preserves the three required controls:
 
-| \(n\) | \(D,s,m\) | Chosen \(\beta\) | \(d(\beta)\) |
+| $n$ | $D,s,m$ | Chosen $\beta$ | $d(\beta)$ |
 |---:|---|---|---:|
-| 4 | \(6,2,5\) | \(5+2\sqrt6\) | 3 |
-| 5 | \(30,2,11\) | \(11+2\sqrt{30}\) | 6 |
-| 7 | \(35,12,71\) | \(6+\sqrt{35}\), whose square is \(71+12\sqrt{35}\) | 14 |
+| 4 | $6,2,5$ | $5+2\sqrt6$ | 3 |
+| 5 | $30,2,11$ | $11+2\sqrt{30}$ | 6 |
+| 7 | $35,12,71$ | $6+\sqrt{35}$, whose square is $71+12\sqrt{35}$ | 14 |
 
-At \(7\), \(\operatorname{sf}((m+1)/2)=\operatorname{sf}(36)=1\).
-That upper Brown-factor squareclass is different from the descended unit class \(14\).
+At $7$, $\operatorname{sf}((m+1)/2)=\operatorname{sf}(36)=1$.
+That upper Brown-factor squareclass is different from the descended unit class $14$.
 
 ## 4. Exact real narrow class-group interpretation
 
 This section identifies the order, infinity condition, and group maps explicitly. It does not import the imaginary-group quotient suggested in repository claim B5.11.
 
-The fundamental discriminant of \(K=\mathbb Q(\sqrt D)\) is
-\[
+The fundamental discriminant of $K=\mathbb Q(\sqrt D)$ is
+
+$$
 \Delta_K=
-\begin{cases}D,&D\equiv1\pmod4,\\4D,&D\not\equiv1\pmod4.\end{cases}
-\]
-Thus \(S\) is exactly the set of its finite ramified primes, including \(2\) in the required case.
-Let \(C=\operatorname{Cl}^+(\mathcal O_K)\): fractional ideals modulo principal ideals generated by an element of positive norm. In a real quadratic field, such a generator can be made totally positive by multiplication by \(-1\). Positive norm cannot be dropped from this definition.
+\begin{cases}D,&D\equiv1\pmod4,\cr4D,&D\not\equiv1\pmod4.\end{cases}
+$$
+
+Thus $S$ is exactly the set of its finite ramified primes, including $2$ in the required case.
+Let $C=\operatorname{Cl}^+(\mathcal O_K)$: fractional ideals modulo principal ideals generated by an element of positive norm. In a real quadratic field, such a generator can be made totally positive by multiplication by $-1$. Positive norm cannot be dropped from this definition.
 
 ### The ramified rows are a rational norm condition
 
-For allowed \(d\), the odd local Hilbert symbols \((d,D)_p\) are
-\[
-(d,D)_p=
+For allowed $d$, the odd local Hilbert symbols $(d,D) _ p$ are
+
+$$
+(d,D) _ p=
 \begin{cases}
 \chi_p(d),&p\mid D,\ p\nmid d,\\
 \chi_p(-(D/p)(d/p)),&p\mid D,\ p\mid d.
 \end{cases}
 \tag{4.1}
-\]
-At every other odd prime they are \(1\), since both valuations are zero.
-The real symbol is \(1\), since \(d,D>0\).
-The Hilbert product formula then forces the \(2\)-adic symbol to be \(1\) whenever the displayed odd symbols are \(1\).
-The local-global theorem for the conic \(x^2-Dy^2-dz^2=0\) gives
-\[
-W_1=\{d\text{ supported on }S:d=N_{K/\mathbb Q}(\gamma)
-                              \text{ for some }\gamma\in K^\times\}.
+$$
+
+At every other odd prime they are $1$, since both valuations are zero.
+The real symbol is $1$, since $d,D>0$.
+The Hilbert product formula then forces the $2$-adic symbol to be $1$ whenever the displayed odd symbols are $1$.
+The local-global theorem for the conic $x^2-Dy^2-dz^2=0$ gives
+
+$$
+W_1=\lbrace d\text{ supported on }S:d=N_{K/\mathbb Q}(\gamma)
+                              \text{ for some }\gamma\in K^\times\rbrace.
 \tag{4.2}
-\]
-A nonzero rational point has \(z\ne0\), because \(D\) is nonsquare, so the conic statement really does give a norm of \(d\), rather than merely an isotropic form. These are standard Hilbert-symbol and Hasse–Minkowski results; see [Su13, Lemma 10.2, Theorems 10.7 and 10.11, and Theorem 11.12].
+$$
+
+A nonzero rational point has $z\ne0$, because $D$ is nonsquare, so the conic statement really does give a norm of $d$, rather than merely an isotropic form. These are standard Hilbert-symbol and Hasse–Minkowski results; see [Su13, Lemma 10.2, Theorems 10.7 and 10.11, and Theorem 11.12].
 
 The exact class-group form is
-\[
+
+$$
 \boxed{W_1=\alpha^{-1}(C[2]\cap2C).}
 \tag{4.3}
-\]
-Here is a direct ideal proof. If \(N(\gamma)=d\), unique ideal factorization gives
-\((\gamma)=\mathfrak a_d\mathfrak b/\bar{\mathfrak b}\):
-ramified valuations are exactly those of \(\mathfrak a_d\), inert valuations vanish, and split valuations occur in opposite pairs.
-Since \(\gamma\) has positive norm and
-\([\bar{\mathfrak b}]=-[\mathfrak b]\),
-\([\mathfrak a_d]=-2[\mathfrak b]\) in \(C\).
-Conversely, if \([\mathfrak a_d]=2[\mathfrak b]\), then
-\(\mathfrak a_d=\mathfrak b^2(\gamma)\) for a positive-norm \(\gamma\);
+$$
+
+Here is a direct ideal proof. If $N(\gamma)=d$, unique ideal factorization gives
+$(\gamma)=\mathfrak a_d\mathfrak b/\bar{\mathfrak b}$:
+ramified valuations are exactly those of $\mathfrak a_d$, inert valuations vanish, and split valuations occur in opposite pairs.
+Since $\gamma$ has positive norm and
+$[\bar{\mathfrak b}]=-[\mathfrak b]$,
+$[\mathfrak a_d]=-2[\mathfrak b]$ in $C$.
+Conversely, if $[\mathfrak a_d]=2[\mathfrak b]$, then
+$\mathfrak a_d=\mathfrak b^2(\gamma)$ for a positive-norm $\gamma$;
 taking norms gives
-\(d=N(\mathfrak b)^2N(\gamma)=N(N(\mathfrak b)\gamma)\).
+$d=N(\mathfrak b)^2N(\gamma)=N(N(\mathfrak b)\gamma)$.
 Fractional ideals cause no difficulty: their norms are positive rational numbers.
 
 Gauss’s ambiguous-class theorem gives a surjection
-\[
+
+$$
 \alpha:\mathbb F_2^S\longrightarrow C[2]
-\]
+$$
+
 with a one-dimensional kernel; a precise modern reference is [St22, Theorem 2.1, pp. 629–630, and equation (12), p. 631]. Consequently
-\[
+
+$$
 \dim_{\mathbb F_2}W_1=1+\dim_{\mathbb F_2}(C[2]\cap2C)
                     =1+r_4(C).
 \tag{4.4}
-\]
-The relevant quotient for the Rédei map is \(C/2C\), with map
-\(C[2]\to C/2C\); see [St22, equations (12)–(15), p. 631].
-This also supplies a computational invariant: \(W_1\) is never zero-dimensional for a nonsquare \(D>1\).
+$$
+
+The relevant quotient for the Rédei map is $C/2C$, with map
+$C[2]\to C/2C$; see [St22, equations (12)–(15), p. 631].
+This also supplies a computational invariant: $W_1$ is never zero-dimensional for a nonsquare $D>1$.
 
 ### Why a Brown unit uses only the one-dimensional relation
 
-For the unit \(\beta\) of Section 3, write \(2(u+1)=dt^2\) and put
-\[
+For the unit $\beta$ of Section 3, write $2(u+1)=dt^2$ and put
+
+$$
 \gamma=\frac{\beta+1}{t}.
-\]
+$$
+
 Then
-\[
+
+$$
 \gamma^2=d\beta,\qquad N(\gamma)=d.
 \tag{4.5}
-\]
-Because \(\gamma^2\in\mathcal O_K\), the element \(\gamma\) is integral over \(\mathcal O_K\), hence belongs to \(\mathcal O_K\).
+$$
+
+Because $\gamma^2\in\mathcal O_K$, the element $\gamma$ is integral over $\mathcal O_K$, hence belongs to $\mathcal O_K$.
 Its ideal satisfies
-\[
+
+$$
 (\gamma)^2=(d).
-\]
-Since \(d\) is supported on the ramified primes, this forces
-\((\gamma)=\mathfrak a_d\).
-The norm is positive, so \(\alpha(d)=0\).
-The constructed \(d\ne1\) must therefore equal \(\delta_D\), proving the single-class version of PRO-01-L1.
+$$
 
-The elementary square-root argument was in \(R=\mathbb Z[\sqrt D]\); the ideals here are in the maximal order. These roles are compatible. When \(D\equiv1\pmod4\), a non-integral-coordinate element
-\((a+b\sqrt D)/2\in\mathcal O_K\), with \(a,b\) odd, has half-integral \(\sqrt D\)-coefficient \(ab/2\) in its square. It cannot square to an element of \(R\).
-Thus a norm-one square root of the integer-coordinate \(\beta\) cannot be introduced merely by passing to the maximal order.
+Since $d$ is supported on the ramified primes, this forces
+$(\gamma)=\mathfrak a_d$.
+The norm is positive, so $\alpha(d)=0$.
+The constructed $d\ne1$ must therefore equal $\delta_D$, proving the single-class version of PRO-01-L1.
 
-This identifies a concrete weaker target. It does not make \(\delta_D\) cheap to compute: identifying the principal ramified relation can contain the difficulty of a Pell-unit computation. When \(\dim W_1>1\), linear algebra on the ramified rows alone does not identify which line is \(\ker\alpha\).
+The elementary square-root argument was in $R=\mathbb Z[\sqrt D]$; the ideals here are in the maximal order. These roles are compatible. When $D\equiv1\pmod4$, a non-integral-coordinate element
+$(a+b\sqrt D)/2\in\mathcal O_K$, with $a,b$ odd, has half-integral $\sqrt D$-coefficient $ab/2$ in its square. It cannot square to an element of $R$.
+Thus a norm-one square root of the integer-coordinate $\beta$ cannot be introduced merely by passing to the maximal order.
+
+This identifies a concrete weaker target. It does not make $\delta_D$ cheap to compute: identifying the principal ramified relation can contain the difficulty of a Pell-unit computation. When $\dim W_1>1$, linear algebra on the ramified rows alone does not identify which line is $\ker\alpha$.
 
 ## 5. What unbounded eligible primes can and cannot detect
 
-For odd \(p\nmid D\),
-\[
+For odd $p\nmid D$,
+
+$$
 8\mid p-\chi_p(D)
 \quad\Longleftrightarrow\quad
 \chi_p(2)=1,\quad\chi_p(-D)=1.
 \tag{5.1}
-\]
+$$
+
 Indeed the left side allows exactly
-\((p\bmod8,\chi_p(D))=(1,1)\) or \((7,-1)\).
+$(p\bmod8,\chi_p(D))=(1,1)$ or $(7,-1)$.
 These are the primes splitting completely in
-\[
+
+$$
 L_0=\mathbb Q(\sqrt2,\sqrt{-D}).
-\]
-In particular every eligible prime accepts \(d=2\).
+$$
+
+In particular every eligible prime accepts $d=2$.
 
 ### Exact densities and row span
 
-All characters involved have conductor dividing \(M=8D\).
-The characters of \(2\) and \(-D\) are independent.
-For an allowed positive squarefree \(d\notin\{1,2\}\), the character of \(d\) is independent of them: a squareclass relation
-\(d=2^a(-D)^b\) forces \(b=0\) by sign, and then \(d\in\{1,2\}\), a contradiction.
+All characters involved have conductor dividing $M=8D$.
+The characters of $2$ and $-D$ are independent.
+For an allowed positive squarefree $d\notin\lbrace1,2\rbrace$, the character of $d$ is independent of them: a squareclass relation
+$d=2^a(-D)^b$ forces $b=0$ by sign, and then $d\in\lbrace1,2\rbrace$, a contradiction.
 
-Thus the sign map on \((\mathbb Z/M\mathbb Z)^\times\) has eight equal fibers.
-One quarter of the reduced residue classes satisfy the two eligibility signs; one eighth satisfy those signs and \(\chi_p(d)=-1\).
-The prime number theorem in fixed progressions gives, as \(X\to\infty\) with \(D,d\) fixed,
-\[
-\#\{p\le X:\ p\text{ eligible}\}\sim\tfrac14\operatorname{Li}(X),
-\]
-\[
-\#\{p\le X:\ p\text{ eligible},\ \chi_p(d)=-1\}
+Thus the sign map on $(\mathbb Z/M\mathbb Z)^\times$ has eight equal fibers.
+One quarter of the reduced residue classes satisfy the two eligibility signs; one eighth satisfy those signs and $\chi_p(d)=-1$.
+The prime number theorem in fixed progressions gives, as $X\to\infty$ with $D,d$ fixed,
+
+$$
+\operatorname{card}\lbrace p\le X:\ p\text{ eligible}\rbrace\sim\tfrac14\operatorname{Li}(X),
+$$
+
+$$
+\operatorname{card}\lbrace p\le X:\ p\text{ eligible},\ \chi_p(d)=-1\rbrace
        \sim\tfrac18\operatorname{Li}(X).
 \tag{5.2}
-\]
-For an explicit published PNT statement sufficient for this inference, see [BMOR18, Theorem 1.3, p. 431]. Summing its errors over the finitely many relevant residue classes is legitimate for fixed \(D\).
+$$
+
+For an explicit published PNT statement sufficient for this inference, see [BMOR18, Theorem 1.3, p. 431]. Summing its errors over the finitely many relevant residue classes is legitimate for fixed $D$.
 
 The same argument answers the dual-span formulation exactly with no height bound.
-Let \(r=\dim W_1\), and let
-\(t=\dim(W_1\cap\langle2\rangle)\in\{0,1\}\).
-The eligible rows are equidistributed among the \(2^{r-t}\) linear functionals on \(W_1\) that annihilate its possible class \(2\), with relative frequency \(2^{-(r-t)}\) each.
-Choose representatives of a basis of \(W_1/(W_1\cap\langle2\rangle)\) and add them to the two independent eligibility characters; the resulting sign map has rank \(r-t+2\), proving the assertion.
+Let $r=\dim W_1$, and let
+$t=\dim(W_1\cap\langle2\rangle)\in\lbrace0,1\rbrace$.
+The eligible rows are equidistributed among the $2^{r-t}$ linear functionals on $W_1$ that annihilate its possible class $2$, with relative frequency $2^{-(r-t)}$ each.
+Choose representatives of a basis of $W_1/(W_1\cap\langle2\rangle)$ and add them to the two independent eligibility characters; the resulting sign map has rank $r-t+2$, proving the assertion.
 Their span is exactly that annihilator.
 
-It follows that \(W_\infty=W_1\cap\{1,2\}\).
-For \(d=2\), condition (2.1) reduces to \(\chi_q(2)=1\) at each odd \(q\mid D\), proving the criterion in PRO-01-L2.
-For \(D=q\) or \(2q\), \(q\equiv7\pmod8\), the only ramified row forces the \(q\)-coordinate to zero while accepting \(2\). Hence \(W_1=W_\infty=\{1,2\}\).
-There are infinitely many such \(q\) by Dirichlet’s theorem.
+It follows that $W_\infty=W_1\cap\lbrace1,2\rbrace$.
+For $d=2$, condition (2.1) reduces to $\chi_q(2)=1$ at each odd $q\mid D$, proving the criterion in PRO-01-L2.
+For $D=q$ or $2q$, $q\equiv7\pmod8$, the only ramified row forces the $q$-coordinate to zero while accepting $2$. Hence $W_1=W_\infty=\lbrace1,2\rbrace$.
+There are infinitely many such $q$ by Dirichlet’s theorem.
 
-### Effective elimination of \(2\) for factorial cores
+### Effective elimination of $2$ for factorial cores
 
-For every integer \(n\ge11\), there is a prime \(q\in(n/2,n]\) with \(q\equiv3\) or \(5\pmod8\).
-For \(11\le n\le1023\), the finite prime chain
-\[
+For every integer $n\ge11$, there is a prime $q\in(n/2,n]$ with $q\equiv3$ or $5\pmod8$.
+For $11\le n\le1023$, the finite prime chain
+
+$$
 11,19,37,67,131,251,499,997
 \tag{5.3}
-\]
-proves this: each successive member is less than twice the preceding one, the listed residues are \(3\) or \(5\), and the last member exceeds \(1023/2\).
-Trial division up to \(31\) proves primality. Appendix code checks the certificate both by trial division and by a sieve.
+$$
 
-For \(1024\le n\le10^{10}\), Ramaré–Rumely’s Theorem 2 [RR96, p. 398], applied at \(n\) and \(n/2\), gives
-\[
+proves this: each successive member is less than twice the preceding one, the listed residues are $3$ or $5$, and the last member exceeds $1023/2$.
+Trial division up to $31$ proves primality. Appendix code checks the certificate both by trial division and by a sieve.
+
+For $1024\le n\le10^{10}$, Ramaré–Rumely’s Theorem 2 [RR96, p. 398], applied at $n$ and $n/2$, gives
+
+$$
 \theta(n;8,3)-\theta(n/2;8,3)
 \ge\frac n8-2.072(\sqrt n+\sqrt{n/2})
->\frac n8-\frac{1813}{500}\sqrt n>0.
+\gt\frac n8-\frac{1813}{500}\sqrt n>0.
 \tag{5.4}
-\]
-Here \(1+1/\sqrt2<7/4\) and \(\sqrt n\ge32\).
-For \(n\ge10^{10}\), their Theorem 1 on the same page allows
-\(\varepsilon=0.004560\) for modulus \(8\), and bounds the maximum error for all \(1\le y\le n\) by \(\varepsilon n/4\). Therefore the difference is at least
-\[
+$$
+
+Here $1+1/\sqrt2<7/4$ and $\sqrt n\ge32$.
+For $n\ge10^{10}$, their Theorem 1 on the same page allows
+$\varepsilon=0.004560$ for modulus $8$, and bounds the maximum error for all $1\le y\le n$ by $\varepsilon n/4$. Therefore the difference is at least
+
+$$
 \frac n8-\frac{\varepsilon n}{2}>0.
 \tag{5.5}
-\]
+$$
+
 These are unconditional published estimates. The finite zero verification used in that paper is not an assumption of GRH for all zeros.
 
-For the resulting \(q\), \(v_q(n!)=1\), since \(q>n/2\) and \(q^2>n\).
-Thus \(q\mid D\), while \(\chi_q(2)=-1\). The class \(2\) fails \(W_1\).
-For \(D=1\), define the empty-column group \(W_\infty(1)=\{1\}\). For \(1\le n\le10\), the squarefree cores are
-\[
-1,2,6,6,30,5,35,70,70,7.
-\]
-Inspection gives the two exceptions \(n=2,10\), completing PRO-01-L2.
+For the resulting $q$, $v_q(n!)=1$, since $q>n/2$ and $q^2>n$.
+Thus $q\mid D$, while $\chi_q(2)=-1$. The class $2$ fails $W_1$.
+For $D=1$, define the empty-column group $W_\infty(1)=\lbrace1\rbrace$. For $1\le n\le10$, the squarefree cores are
 
-This theorem has an effective onset of \(11\) for **removing the permanent blind class**, not for making the bounded kernel \(W_3\) trivial.
+$$
+1,2,6,6,30,5,35,70,70,7.
+$$
+
+Inspection gives the two exceptions $n=2,10$, completing PRO-01-L2.
+
+This theorem has an effective onset of $11$ for **removing the permanent blind class**, not for making the bounded kernel $W_3$ trivial.
 
 ### Why the cutoff cannot be discarded in the Brocard reduction
 
 The three actual Brown vectors are eventually rejected when larger primes are permitted:
 
-| \(n\) | \(d\) | First eligible rejecting prime |
+| $n$ | $d$ | First eligible rejecting prime |
 |---:|---:|---:|
 | 4 | 3 | 7 |
 | 5 | 6 | 17 |
 | 7 | 14 | 17 |
 
-Every entry exceeds \(n\). At such a prime one no longer knows \(p\mid s\), so the key step \(\bar\alpha\in\{\pm1\}\) in Section 3 is unavailable.
-Consequently replacing “\(p\le n\)” by “some prime” would reject true solutions and invalidate the reduction.
+Every entry exceeds $n$. At such a prime one no longer knows $p\mid s$, so the key step $\bar\alpha\in\lbrace\pm1\rbrace$ in Section 3 is unavailable.
+Consequently replacing “$p\le n$” by “some prime” would reject true solutions and invalidate the reduction.
 
 ## 6. Reconstructing eventual automaticity of the size condition
 
 Only a published fixed-dimensional exponential-sum input is required; ordinary abc, GRH, and announced conjectural results are not used.
 
-Sander [Sa92, Theorem 2, printed p. 13, with conventions on p. 2] proves the following bound. For fixed integer \(J\), \(1\le j=j_1<\cdots<j_r\le J\), coefficients with \(h_1\ge1\), \(H=\max|h_i|\), and \(2\le P\le x^{1/j}\),
-\[
+Sander [Sa92, Theorem 2, printed p. 13, with conventions on p. 2] proves the following bound. For fixed integer $J$, $1\le j=j_1<\cdots<j_r\le J$, coefficients with $h_1\ge1$, $H=\max|h_i|$, and $2\le P\le x^{1/j}$,
+
+$$
 \sum_{p\le P}e\left(x\sum_{i=1}^{r}h_i p^{-j_i}\right)
 \ll_J
 \left(P^{1-c\Lambda(P,xH)}
 +P^{(j+2)/2}x^{-1/2}+P^{5/6}H^2\right)(\log(xH))^{4J},
 \tag{6.1}
-\]
-where \(e(z)=e^{2\pi iz}\), \(\Lambda(P,xH)=(\log P/\log(xH))^2\), and \(c>0\).
-Only fixed integer frequencies and \(J\le2\) will be used.
+$$
 
-Fix \(1/(J+1)<a<b<1/J\), put \(x=n/2\), and restrict to primes \(n^a<p\le n^b\).
-For all sufficiently large \(n\), Legendre’s formula has exactly its first \(J\) terms, and
-\[
-v_p(n!)\equiv\sum_{j=1}^J\left\lfloor2\left\{\frac n{2p^j}\right\}\right\rfloor
+where $e(z)=e^{2\pi iz}$, $\Lambda(P,xH)=(\log P/\log(xH))^2$, and $c>0$.
+Only fixed integer frequencies and $J\le2$ will be used.
+
+Fix $1/(J+1)<a<b<1/J$, put $x=n/2$, and restrict to primes $n^a<p\le n^b$.
+For all sufficiently large $n$, Legendre’s formula has exactly its first $J$ terms, and
+
+$$
+v_p(n!)\equiv\sum_{j=1}^J\left\lfloor2\left\lbrace\frac n{2p^j}\right\rbrace\right\rfloor
                     \pmod2.
 \tag{6.2}
-\]
-The set where this parity is odd has volume \(1/2\) in the \(J\)-torus and boundary measure zero.
+$$
 
-For every fixed nonzero Fourier frequency, remove its zero coordinates and conjugate if necessary to make its first coefficient positive. In (6.1), at all cutoffs \(n^a\le P\le n^b\), the first term has a fixed power saving because \(\Lambda\) is bounded away from zero. The second term divided by \(P\) is at most a constant times \(n^{(bJ-1)/2}\), and the third also has a fixed power saving.
-Partial summation with weight \((\log p)/p\) therefore makes every nonconstant normalized Fourier coefficient tend to zero.
+The set where this parity is odd has volume $1/2$ in the $J$-torus and boundary measure zero.
+
+For every fixed nonzero Fourier frequency, remove its zero coordinates and conjugate if necessary to make its first coefficient positive. In (6.1), at all cutoffs $n^a\le P\le n^b$, the first term has a fixed power saving because $\Lambda$ is bounded away from zero. The second term divided by $P$ is at most a constant times $n^{(bJ-1)/2}$, and the third also has a fixed power saving.
+Partial summation with weight $(\log p)/p$ therefore makes every nonconstant normalized Fourier coefficient tend to zero.
 Approximation of the fixed half-torus indicator by finite trigonometric polynomials gives
-\[
-\sum_{\substack{n^a<p\le n^b\\v_p(n!)\ \mathrm{odd}}}
+
+$$
+\sum_{\substack{n^a<p\le n^b\cr v_p(n!)\ \mathrm{odd}}}
  \frac{\log p}{p}
 =\left(\frac{b-a}{2}+o(1)\right)\log n.
 \tag{6.3}
-\]
-The approximation is fixed before \(n\to\infty\). No growing-dimensional equidistribution is asserted.
+$$
 
-For every subset of primes up to \(n\), the global weight replacement error is \(O(n)\), because
-\[
+The approximation is fixed before $n\to\infty$. No growing-dimensional equidistribution is asserted.
+
+For every subset of primes up to $n$, the global weight replacement error is $O(n)$, because
+
+$$
 \left|v_p(n!)-\frac np\right|\le1+\frac n{p(p-1)}
-\]
+$$
+
 and
-\[
+
+$$
 \sum_{p\le n}\left|v_p(n!)-\frac np\right|\log p
 \le\theta(n)+n\sum_{k\ge2}\frac{\log k}{k(k-1)}=O(n).
 \tag{6.4}
-\]
+$$
+
 The elementary estimates
-\(\sum_{p\le y}(\log p)/p=\log y+O(1)\) and
-\(\log(n!)=n\log n+O(n)\) normalize (6.3).
+$\sum_{p\le y}(\log p)/p=\log y+O(1)$ and
+$\log(n!)=n\log n+O(n)$ normalize (6.3).
 Thus the odd-valuation blocks on each fixed band have relative mass
-\((b-a)/2+o(1)\).
+$(b-a)/2+o(1)$.
 
 Use just the two disjoint bands
-\[
+
+$$
 (n^{17/32},n^{31/32}],\qquad(n^{11/32},n^{15/32}].
 \tag{6.5}
-\]
-They lie strictly inside the \(J=1\) and \(J=2\) regimes respectively.
+$$
+
+They lie strictly inside the $J=1$ and $J=2$ regimes respectively.
 Their contributions give
-\[
+
+$$
 \liminf\frac{\log W}{\log F}
 \ge \frac{(31-17)+(15-11)}{64}=\frac9{32}.
 \tag{6.6}
-\]
-The omitted prime \(2\) costs at most \(n\log2=O(n)\).
+$$
+
+The omitted prime $2$ costs at most $n\log2=O(n)$.
 This proves PRO-01-L3. There is deliberately no numerical threshold.
 
 The pinned repository’s A11.3 gives the stronger full-mass asymptotic
-\(\log W=(1/2+o(1))\log F\); its complete proof in
+$\log W=(1/2+o(1))\log F$; its complete proof in
 [the pinned A11 block-mass note](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/docs/research/A11-block-mass.md)
 was read. The two-band proof above does not assume that repository claim, does not use a moving valuation modulus, and does not rely on Sander’s Theorem 3.
 
-**Access qualification.** The session obtained Sander’s Theorem 2 directly as indexed text from the primary scanned p. 13 and compared it with the repository’s transcription. Full-PDF openings and a direct view of that printed image were unavailable. One exponent in the indexed text has an apparent OCR \(i\) for \(j\); the bound above is the transcribed theorem used in the repository. The fixed-band consequence is proposed with this precise source-access limitation, rather than presented as a fresh audit of Sander’s proof.
+**Access qualification.** The session obtained Sander’s Theorem 2 directly as indexed text from the primary scanned p. 13 and compared it with the repository’s transcription. Full-PDF openings and a direct view of that printed image were unavailable. One exponent in the indexed text has an apparent OCR $i$ for $j$; the bound above is the transcribed theorem used in the repository. The fixed-band consequence is proposed with this precise source-access limitation, rather than presented as a fresh audit of Sander’s proof.
 
 ## 7. PRO-01-L6 — Quantitative rejecting-prime bounds and why they stop short
 
-For \(d\notin\{1,2\}\), Section 5 produces a reduced residue class modulo \(8D\) having signs
-\[
+For $d\notin\lbrace1,2\rbrace$, Section 5 produces a reduced residue class modulo $8D$ having signs
+
+$$
 \chi_p(2)=\chi_p(-D)=1,\qquad\chi_p(d)=-1.
-\]
-Xylouris [X11, Theorem 1.1, p. 66] supplies an effectively computable absolute \(C\) such that its least prime satisfies
-\[
+$$
+
+Xylouris [X11, Theorem 1.1, p. 66] supplies an effectively computable absolute $C$ such that its least prime satisfies
+
+$$
 p\le C(8D)^{5.18}.
 \tag{7.1}
-\]
-This is a convenient published bound, with no claim that its exponent is best. No numerical value of \(C\) is extracted here.
-For every factorial \(n\ge11\), it gives a uniform, unconditional height by which the extra rows span all of \(W_1^*\).
-The height is far larger than \(n\).
+$$
+
+This is a convenient published bound, with no claim that its exponent is best. No numerical value of $C$ is extracted here.
+For every factorial $n\ge11$, it gives a uniform, unconditional height by which the extra rows span all of $W_1^\ast$.
+The height is far larger than $n$.
 
 For comparison only, assume Dirichlet GRH, including the zeta function.
 For
-\[
+
+$$
 L=\mathbb Q(\sqrt2,\sqrt{-D},\sqrt d)
-\]
-the degree is \(8\), and its seven nontrivial quadratic characters have conductors dividing \(8D\).
+$$
+
+the degree is $8$, and its seven nontrivial quadratic characters have conductors dividing $8D$.
 The conductor-discriminant formula gives
-\(|\operatorname{disc}(L)|\le(8D)^7\).
+$|\operatorname{disc}(L)|\le(8D)^7$.
 Bach–Sorenson [BS96, Theorem 5.1, p. 1729] then gives the explicit sufficient bound
-\[
+
+$$
 p\le(4\log|\operatorname{disc}(L)|+2.5\cdot8+5)^2
  \le(28\log(8D)+25)^2.
 \tag{7.2}
-\]
+$$
+
 This is conditional. It uses no announced substitute for GRH.
 
-For factorial cores, \(\log D=\Theta(n)\): all primes in \((n/2,n]\) divide \(D\), and \(D\) divides the primorial through \(n\), so the prime number theorem gives matching linear lower and upper bounds.
-Hence (7.1) has exponential scale in \(n\), while (7.2) has quadratic scale.
+For factorial cores, $\log D=\Theta(n)$: all primes in $(n/2,n]$ divide $D$, and $D$ divides the primorial through $n$, so the prime number theorem gives matching linear lower and upper bounds.
+Hence (7.1) has exponential scale in $n$, while (7.2) has quadratic scale.
 Neither bound reaches the required linear cutoff.
 This is a limitation of these applications, not a proof that every possible use of GRH or character sums must fail.
 
-A least-quadratic-nonresidue theorem alone also does not specify the two extra splitting signs in (5.1). Replacing a prime witness by a composite nonresidue would not establish membership in \(P_3(n)\).
+A least-quadratic-nonresidue theorem alone also does not specify the two extra splitting signs in (5.1). Replacing a prime witness by a composite nonresidue would not establish membership in $P_3(n)$.
 
 ## 8. Comparison with existing work and failed approaches
 
@@ -612,45 +726,51 @@ The parent workspace instruction files requested by repository AGENTS.md were no
 | Closest item at the pinned base | Recorded scope/status | Relationship to this manuscript |
 |---|---|---|
 | B5.1, B5.7–B5.11 | Heuristic character-matrix and upper-factor/class-group claims | The present reduction is reconstructed for the brief’s exact kernel and for a descended unit class. It does not promote those records. |
-| B5.9 | One-method projected-kernel experiment, 475–4000 | This is a different projection. Its stated onset cannot be transferred to \(W_3\); \(736\) is a nonidentity survivor here. |
-| B5.11, source 183 | Heuristic; source marked unopened: Stevenhagen 2022, Section 4, Lemma 4.2 | That primary paper was opened in this session. Its precise real narrow maps support Section 4; they do not justify identifying the brief’s \(W_3\) with the proposed imaginary quotient. |
+| B5.9 | One-method projected-kernel experiment, 475–4000 | This is a different projection. Its stated onset cannot be transferred to $W_3$; $736$ is a nonidentity survivor here. |
+| B5.11, source 183 | Heuristic; source marked unopened: Stevenhagen 2022, Section 4, Lemma 4.2 | That primary paper was opened in this session. Its precise real narrow maps support Section 4; they do not justify identifying the brief’s $W_3$ with the proposed imaginary quotient. |
 | A11.3 | Derived; recorded independent AI review | Its fixed-profile mass proof was read. Section 6 needs only two fixed bands and gives its own deduction from the published analytic input. |
 | N4.67 | Derived, unconditional shortlist for polynomial-size field discriminants | A shortlist of fields in that discriminant range does not prove a rejecting prime for each factorial core. No transfer from an unconstrained-discriminant average is supplied. |
 | N4.68 | Derived with Dirichlet GRH explicit in its statement | A lower bound on discriminants of factorial norm fields does not establish the present bounded-prime assertion. |
-| P, P2.1, P4 | Conjecture; published search through \(10^9\); registered formal result through \(10^5\) | Those statuses were read, not rerun or re-audited here. The present finite work checks a kernel, not a new record search for Brown indices. |
+| P, P2.1, P4 | Conjecture; published search through $10^9$; registered formal result through $10^5$ | Those statuses were read, not rerun or re-audited here. The present finite work checks a kernel, not a new record search for Brown indices. |
 
 The repository’s standing abc and announced-result hypotheses are not used in the unconditional deductions or in the computations. The only conditional discussion is expressly labeled GRH in Section 7. Ordinary abc implies a finiteness statement in existing work; it neither supplies a numerical classification threshold by itself nor repairs the missing prime-height estimate here.
 
 ### An exact failure of the proposed imaginary-group identification
 
-At \(n=7\), \(D=35\), the ramified equations are
-\[
-x_5=0,\qquad x_2+x_5+x_7=0,
-\]
-and \(P_3(7)\) is empty. Hence \(W_1=W_3=\{1,14\}\).
+At $n=7$, $D=35$, the ramified equations are
 
-For the maximal imaginary order in \(\mathbb Q(\sqrt{-35})\), the reduced primitive forms of discriminant \(-35\) are
-\((1,1,9)\) and \((3,1,3)\), so its class group has order \(2\).
-For the order \(\mathbb Z[\sqrt{-35}]\), of conductor \(2\) and discriminant \(-140\), the reduced forms are
-\[
+$$
+x_5=0,\qquad x_2+x_5+x_7=0,
+$$
+
+and $P_3(7)$ is empty. Hence $W_1=W_3=\lbrace1,14\rbrace$.
+
+For the maximal imaginary order in $\mathbb Q(\sqrt{-35})$, the reduced primitive forms of discriminant $-35$ are
+$(1,1,9)$ and $(3,1,3)$, so its class group has order $2$.
+For the order $\mathbb Z[\sqrt{-35}]$, of conductor $2$ and discriminant $-140$, the reduced forms are
+
+$$
 (1,0,35),(3,-2,12),(3,2,12),(4,-2,9),(4,2,9),(5,0,7),
-\]
-so the class group has order \(6\).
-For either finite abelian group \(C_{\rm im}\),
-\[
+$$
+
+so the class group has order $6$.
+For either finite abelian group $C_{\rm im}$,
+
+$$
 C_{\rm im}/(2C_{\rm im}+C_{\rm im}[2]+S_n)=0
-\]
-for every subgroup \(S_n\), since its 2-primary subgroup has order \(2\).
-Neither quotient is literally \(W_3\).
+$$
+
+for every subgroup $S_n$, since its 2-primary subgroup has order $2$.
+Neither quotient is literally $W_3$.
 The complete two-enumeration check is included below.
 
-This is not a counterexample to B5.11 with its own upper-factor definition: at this Brown solution that upper squareclass is \(1\).
+This is not a counterexample to B5.11 with its own upper-factor definition: at this Brown solution that upper squareclass is $1$.
 It is a counterexample to transferring that quotient identification to the brief’s preserved unit vector without constructing the map.
 
 ### Published context
 
-Berndt and Galway [BG00] report computations through \(10^9\); their publisher/university abstract was inspected, while the full two-page paper was not accessible here.
-Bui, Pratt, and Zaharescu [BPZ23, Theorem 1.1, p. 2 of the arXiv version] give an unconditional \(O(X^{33/34})\) count of Brown indices up to \(X\).
+Berndt and Galway [BG00] report computations through $10^9$; their publisher/university abstract was inspected, while the full two-page paper was not accessible here.
+Bui, Pratt, and Zaharescu [BPZ23, Theorem 1.1, p. 2 of the arXiv version] give an unconditional $O(X^{33/34})$ count of Brown indices up to $X$.
 A counting bound permits an infinite sparse sequence, so it is not a finiteness or classification theorem.
 The pinned project contains stronger AI-generated counting claims; no independent audit of those is asserted here.
 
@@ -658,13 +778,13 @@ No priority claim is made for the unit squareclass, the norm interpretation, the
 
 ### Routes that did not close the problem
 
-1. **Unbounded prime splitting.** It completely identifies the permanent blind classes, but true Brown vectors themselves have rejecting primes above \(n\). It cannot replace the cutoff.
-2. **The universally invisible class \(2\).** It disproves a generic-\(D\) full-rank theorem, but is absent from factorial \(W_1\) for \(n\ge11\). It gives no infinite factorial counterfamily.
-3. **An imaginary class quotient.** The \(n=7\) control rules out the direct identification, even after changing to the conductor-2 order. The real narrow map gives the appropriate replacement.
-4. **Full rank as the necessary target.** The Brown class belongs to the single unit-relation line. Killing all of \(W_1\) is stronger than needed.
-5. **Fixed-\(D\) density or random-matrix intuition.** The limit \(X\to\infty\) holds with \(D\) fixed. In the target, \(D=\operatorname{sf}(n!)\) changes and \(X=n\). Exchanging these quantifiers is the unproved transfer.
-6. **A one-ninth universal fraction.** The extended computation did not establish it beyond a finite range. A limiting fraction \(1/2\) for fixed \(D\) supplies no uniform one-ninth estimate at \(X=n\).
-7. **Only the primes above \(\sqrt n\).** A naive mass calculation approaches the critical fraction \(1/4\); ordinary PNT without suitable uniformity does not justify summing shrinking parity bands. The two fixed-band argument in Section 6 uses a stated exponential-sum theorem to pass this barrier.
+1. **Unbounded prime splitting.** It completely identifies the permanent blind classes, but true Brown vectors themselves have rejecting primes above $n$. It cannot replace the cutoff.
+2. **The universally invisible class $2$.** It disproves a generic $D$ full-rank theorem, but is absent from factorial $W_1$ for $n\ge11$. It gives no infinite factorial counterfamily.
+3. **An imaginary class quotient.** The $n=7$ control rules out the direct identification, even after changing to the conductor-2 order. The real narrow map gives the appropriate replacement.
+4. **Full rank as the necessary target.** The Brown class belongs to the single unit-relation line. Killing all of $W_1$ is stronger than needed.
+5. **Fixed $D$ density or random-matrix intuition.** The limit $X\to\infty$ holds with $D$ fixed. In the target, $D=\operatorname{sf}(n!)$ changes and $X=n$. Exchanging these quantifiers is the unproved transfer.
+6. **A one-ninth universal fraction.** The extended computation did not establish it beyond a finite range. A limiting fraction $1/2$ for fixed $D$ supplies no uniform one-ninth estimate at $X=n$.
+7. **Only the primes above $\sqrt n$.** A naive mass calculation approaches the critical fraction $1/4$; ordinary PNT without suitable uniformity does not justify summing shrinking parity bands. The two fixed-band argument in Section 6 uses a stated exponential-sum theorem to pass this barrier.
 
 ## 9. Exact experiments and reproduction record
 
@@ -678,9 +798,9 @@ The scripts are embedded in full in Section 12. Save each code block under its i
 
 **Method B:** C++ Euler powers, prime-column character vectors, and column reduction carrying a lift of every dependence. The active support and character products are updated by a smallest-prime-factor sieve.
 
-Both enumerate the whole small \(W_1\) nullspace, convert each vector to its actual ascending prime support, and record its full rejecting-prime list. The comparison uses those products, not a choice of basis or just dimensions. An ascending prime list is an exact representation of the squarefree product; decimal products for the key certificates are also given below.
+Both enumerate the whole small $W_1$ nullspace, convert each vector to its actual ascending prime support, and record its full rejecting-prime list. The comparison uses those products, not a choice of basis or just dimensions. An ascending prime list is an exact representation of the squarefree product; decimal products for the key certificates are also given below.
 
-The programs share the mathematical specification, as they must, but do not share character evaluation or the nullspace algorithm. Literal enumeration of the quotient formula for \(n\le64\) is an additional negative-control check.
+The programs share the mathematical specification, as they must, but do not share character evaluation or the nullspace algorithm. Literal enumeration of the quotient formula for $n\le64$ is an additional negative-control check.
 
 The central commands actually run were:
 
@@ -714,26 +834,32 @@ The canonical Python JSONL hashes are:
 | 1–8192 | 227a8bd865eb52a37c0ec74fee5600c572d9771bf916934e9016293492297935 |
 | 8193–16384 | 16d4cf7e86fe57a5184667c189f28a7eb36006bd3db55517439ebce1482b891a |
 
-The maximum observed dimension of \(W_1\) is \(4\) in both ranges. The only indices with \(2\in W_1\) are \(2,10\), matching Section 5.
-The last empty \(P_3(n)\) is \(170\).
-The exact list of empty sets through \(16384\) is
-\[
+The maximum observed dimension of $W_1$ is $4$ in both ranges. The only indices with $2\in W_1$ are $2,10$, matching Section 5.
+The last empty $P_3(n)$ is $170$.
+The exact list of empty sets through $16384$ is
+
+$$
 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,21,22,23,24,25,26,27,
 31,32,37,38,40,46,54,57,58,59,61,62,70,85,94,113,156,170.
-\]
+$$
+
 No rejection fraction was assigned to these sets.
 
 ### 9.2 The survivor at 736
 
-Here \(\dim W_1=3\), \(W_3\) has dimension \(1\), and
-\[
-P_3(736)=\{73,113,151,271,281,311,337,359\}.
-\]
+Here $\dim W_1=3$, $W_3$ has dimension $1$, and
+
+$$
+P_3(736)=\lbrace73,113,151,271,281,311,337,359\rbrace.
+$$
+
 The unique nonidentity survivor is
-\[
+
+$$
 d=
 959302939077906635140705142013177552903498218752434155045507983162472123209867564570474275013284161173770840705262811131448123.
-\]
+$$
+
 Its exact prime support is:
 
 ```text
@@ -741,32 +867,36 @@ Its exact prime support is:
 ```
 
 Both methods accept this product in every ramified row and every displayed eligible row.
-A separate exact check finds the first eligible rejecting prime at \(839>736\), with
-\(D\bmod839=696\) and \(d\bmod839=302\).
+A separate exact check finds the first eligible rejecting prime at $839>736$, with
+$D\bmod839=696$ and $d\bmod839=302$.
 This is a finite failure of bounded detection, not a Brown solution.
 
 ### 9.3 The one-ninth fraction and attempts beyond the original sample
 
-On \(737\le n\le8192\), the exact minimum is \(1/9\); equality occurs at \(876,926,1543\).
-On \(8193\le n\le16384\), the minimum is \(25/81\), first attained at \(8606\).
+On $737\le n\le8192$, the exact minimum is $1/9$; equality occurs at $876,926,1543$.
+On $8193\le n\le16384$, the minimum is $25/81$, first attained at $8606$.
 Thus the requested inequality holds throughout the cross-checked extension.
 
-| \(n\) | Number of tests | Minimum number rejected | Rejecting primes for a minimizer |
+| $n$ | Number of tests | Minimum number rejected | Rejecting primes for a minimizer |
 |---:|---:|---:|---|
-| 876 | 9 | 1 | \(337\) |
-| 926 | 9 | 1 | \(337\) |
-| 1543 | 18 | 2 | \(367,383\) |
+| 876 | 9 | 1 | $337$ |
+| 926 | 9 | 1 | $337$ |
+| 1543 | 18 | 2 | $367,383$ |
 
-For \(876\), the complete test set is
-\[
-\{31,47,73,193,199,337,359,401,431\},
-\]
+For $876$, the complete test set is
+
+$$
+\lbrace31,47,73,193,199,337,359,401,431\rbrace,
+$$
+
 and a minimizing product is
-\[
+
+$$
 1098814518977854579489795335785047225057762962997232059074109157902057272437730940506335083737461659171833261110653736770882.
-\]
-Its support, as well as the minimizers at \(926\) and \(1543\), can be recovered exactly by the supplied summary script from the compared records.
-The denominator counts all eligible primes, including accepting rows that happen to be zero on \(W_1\).
+$$
+
+Its support, as well as the minimizers at $926$ and $1543$, can be recovered exactly by the supplied summary script from the compared records.
+The denominator counts all eligible primes, including accepting rows that happen to be zero on $W_1$.
 
 An exploratory Euler/column run was extended to 32768:
 
@@ -789,15 +919,15 @@ No counterexample to the fraction or to triviality was found. At the initial che
 
 ### 9.4 Negative controls and local algebra checks
 
-The direct quotient-control script independently enumerates every column subset for \(1\le n\le64\), applies the literal two-case condition (2.1), and compares all survivors and rejects with Method B.
-For the arbitrary squarefree control \(D=14\) at prime cutoff \(1000\), it gives \(W_1\setminus\{1\}=\{2\}\), with zero rejecting primes among 38 eligible tests.
-For \(D=35,n=7\), removing the extra \(2\) column incorrectly collapses \(W_1\) to the identity; retaining it gives the required product \(14\).
+The direct quotient-control script independently enumerates every column subset for $1\le n\le64$, applies the literal two-case condition (2.1), and compares all survivors and rejects with Method B.
+For the arbitrary squarefree control $D=14$ at prime cutoff $1000$, it gives $W_1\setminus\lbrace1\rbrace=\lbrace2\rbrace$, with zero rejecting primes among 38 eligible tests.
+For $D=35,n=7$, removing the extra $2$ column incorrectly collapses $W_1$ to the identity; retaining it gives the required product $14$.
 
 The prime-chain and first-rejecting-prime checks use both Euler powers and square tables for the reported Brown controls.
 The two independent reduced-form enumerations give the complete class-number controls in Section 8.
 
 The finite-torus audit compares Euler characters of the squarefree unit class against an exhaustive enumeration and squaring of norm-one pairs over each finite field.
-For squarefree \(2\le D\le200\), \(2\le u\le1000\), and odd primes \(p\le100\), it finds 86 positive Pell units and checks 1,942 square-character equivalences, including 36 exceptional \(u\equiv-1\pmod p\) cases.
+For squarefree $2\le D\le200$, $2\le u\le1000$, and odd primes $p\le100$, it finds 86 positive Pell units and checks 1,942 square-character equivalences, including 36 exceptional $u\equiv-1\pmod p$ cases.
 It also verifies the fourth-power identity and divisibility at all 86 units. All assertions pass.
 This finite test supports implementation and edge-case checking; the proof is Section 3, not extrapolation from these examples.
 
@@ -877,21 +1007,21 @@ The finite-torus audit output is:
 
 ## 10. Hostile self-review and strongest remaining objection
 
-**Could a column have been dropped at 2?** No. The support proof separates odd and even unit trace, the known \(n=7\) vector is retained, and the deliberate deletion control fails as expected.
+**Could a column have been dropped at 2?** No. The support proof separates odd and even unit trace, the known $n=7$ vector is retained, and the deliberate deletion control fails as expected.
 
-**Could a zero Legendre argument have been counted as acceptance?** The ramified row uses two ordinary quotients, and the \(u\equiv-1\) finite-torus case is proved after dividing its even valuation. The direct formula control and 36 exceptional finite-torus cases exercise these issues.
+**Could a zero Legendre argument have been counted as acceptance?** The ramified row uses two ordinary quotients, and the $u\equiv-1$ finite-torus case is proved after dividing its even valuation. The direct formula control and 36 exceptional finite-torus cases exercise these issues.
 
-**Is \(d=1\) equivalent to being a square in the wrong unit group?** The elementary statement is for totally positive norm-one units of the specified order. A norm-\(-1\) root is excluded, and the conductor-2 maximal-order issue is checked explicitly.
+**Is $d=1$ equivalent to being a square in the wrong unit group?** The elementary statement is for totally positive norm-one units of the specified order. A norm $-1$ root is excluded, and the conductor-2 maximal-order issue is checked explicitly.
 
 **Does a principal ideal mean a positive-norm principal ideal?** The map uses the real narrow class group. Omitting its infinity condition changes the relation. Equation (4.5) supplies a positive norm, so its principal ideal really vanishes in that group.
 
 **Is the finite result merely agreement of ranks?** No. Full prime sets, every squarefree product support, and every rejecting-prime list agree. This still does not make the finite range infinite.
 
-**Has a generic-discriminant average been transferred to the factorial sequence?** No such transfer is made. The fixed-\(D\) density theorem has its quantifiers stated explicitly.
+**Has a generic-discriminant average been transferred to the factorial sequence?** No such transfer is made. The fixed $D$ density theorem has its quantifiers stated explicitly.
 
-**Has an ineffective or unevaluated estimate supplied a numerical onset?** No. The onset \(11\) is derived from explicit published constants and a finite prime certificate. No onset is assigned to the size asymptotic or to bounded full rank.
+**Has an ineffective or unevaluated estimate supplied a numerical onset?** No. The onset $11$ is derived from explicit published constants and a finite prime certificate. No onset is assigned to the size asymptotic or to bounded full rank.
 
-**What is the strongest objection left?** The argument has not reached the required prime scale. Even complete knowledge of the class group and the asymptotic rejecting density leaves open whether the one relevant character is rejected by a prime at most \(n\). A proof that begins with “for each fixed \(D\), eventually in \(X\)” and then substitutes \(D=\operatorname{sf}(n!)\), \(X=n\), contains exactly this gap.
+**What is the strongest objection left?** The argument has not reached the required prime scale. Even complete knowledge of the class group and the asymptotic rejecting density leaves open whether the one relevant character is rejected by a prime at most $n$. A proof that begins with “for each fixed $D$, eventually in $X$” and then substitutes $D=\operatorname{sf}(n!)$, $X=n$, contains exactly this gap.
 
 The elementary reduction and the real narrow interpretation received independent AI hostile reviews with no substantive gap found. The primary analytic inputs were not re-proved, and no human referee or proof-assistant verification is represented by this review status.
 
@@ -901,18 +1031,17 @@ The elementary reduction and the real narrow interpretation received independent
 
 The smallest sufficient prime-detection target now has only one character:
 
-> **PRO-01-NEXT (unproved).** There is an effectively specified \(N\) such that, for every \(n\ge N\), with \(D=\operatorname{sf}(n!)\) and \(\delta_D\) the unique nonzero ramified-ideal relation in \(\operatorname{Cl}^+(\mathcal O_{\mathbb Q(\sqrt D)})\), there exists an odd prime \(p\le n\), \(p\nmid D\), satisfying
-> \[
-> \chi_p(2)=\chi_p(-D)=1,\qquad\chi_p(\delta_D)=-1.
-> \]
+> **PRO-01-NEXT (unproved).** There is an effectively specified $N$ such that, for every $n\ge N$, with $D=\operatorname{sf}(n!)$ and $\delta_D$ the unique nonzero ramified-ideal relation in $\operatorname{Cl}^+(\mathcal O_{\mathbb Q(\sqrt D)})$, there exists an odd prime $p\le n$, $p\nmid D$, satisfying
+>
+> $$\chi_p(2)=\chi_p(-D)=1,\qquad\chi_p(\delta_D)=-1.$$
 
-A weaker theorem could impose \(F<f(W)\) as an additional hypothesis and separately handle the exceptional size cases.
+A weaker theorem could impose $F<f(W)$ as an additional hypothesis and separately handle the exceptional size cases.
 An eventual theorem with an unspecified onset, combined with Section 6, would imply **finiteness**.
 An exact **classification** still needs effective coverage of all smaller and exceptional indices. The finite experiment does not identify the onset of an infinite theorem.
 
-A useful immediate computational refinement is to identify \(\delta_D\) at bounded-kernel survivors such as \(736\), then ask whether the survivor is the unit relation or only a different element of \(W_1\).
+A useful immediate computational refinement is to identify $\delta_D$ at bounded-kernel survivors such as $736$, then ask whether the survivor is the unit relation or only a different element of $W_1$.
 Computing an entire large fundamental unit should not be assumed inexpensive.
-No such global identification at \(736\) was completed. The continuation in Section 13 instead finds a dyadic obstruction to its Brown-derived class and a bounded-height unit certificate; these do not identify \(\delta_D\).
+No such global identification at $736$ was completed. The continuation in Section 13 instead finds a dyadic obstruction to its Brown-derived class and a bounded-height unit certificate; these do not identify $\delta_D$.
 
 ### Provenance and delivery
 
@@ -939,7 +1068,7 @@ The manuscript makes no claim of formal verification.
 
 ## References
 
-[BG00] Bruce C. Berndt and William F. Galway (2000), “On the Brocard–Ramanujan Diophantine equation \(n!+1=m^2\),” *The Ramanujan Journal* **4**, 41–42. [DOI: 10.1023/A:1009873805276](https://doi.org/10.1023/A:1009873805276). Publisher/university abstract inspected; full paper unavailable in this session. Its computational report is comparison evidence, not a premise of the new deductions.
+[BG00] Bruce C. Berndt and William F. Galway (2000), “On the Brocard–Ramanujan Diophantine equation $n!+1=m^2$,” *The Ramanujan Journal* **4**, 41–42. [DOI: 10.1023/A:1009873805276](https://doi.org/10.1023/A:1009873805276). Publisher/university abstract inspected; full paper unavailable in this session. Its computational report is comparison evidence, not a premise of the new deductions.
 
 [BPZ23] Hung M. Bui, Kyle Pratt, and Alexandru Zaharescu (2023), “Power savings for counting solutions to polynomial-factorial equations,” *Advances in Mathematics* **422**, 109021. [DOI: 10.1016/j.aim.2023.109021](https://doi.org/10.1016/j.aim.2023.109021); [arXiv:2204.08423](https://arxiv.org/abs/2204.08423). Theorem 1.1, p. 2 of the inspected arXiv version. Used only for context.
 
@@ -951,7 +1080,7 @@ The manuscript makes no claim of formal verification.
 
 [Sa92] J. W. Sander (1992), “Prime power divisors of binomial coefficients,” *Journal für die reine und angewandte Mathematik* **430**, 1–20. [DOI: 10.1515/crll.1992.430.1](https://doi.org/10.1515/crll.1992.430.1); [primary scanned theorem page](https://www.digizeitschriften.de/download/pdf/243919689_0430/log4.pdf#page=14). Theorem 2, printed p. 13; conventions on p. 2. Indexed primary theorem text inspected; full scan/image access limitation stated in Section 6. The proof of the external theorem is not independently audited here.
 
-[X11] Triantafyllos Xylouris (2011), “On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions,” *Acta Arithmetica* **150**, 65–91. [DOI: 10.4064/aa150-1-4](https://doi.org/10.4064/aa150-1-4). Publisher primary PDF inspected, Theorem 1.1, p. 66. Supplies the effective \(5.18\) exponent used here, without a best-known claim.
+[X11] Triantafyllos Xylouris (2011), “On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions,” *Acta Arithmetica* **150**, 65–91. [DOI: 10.4064/aa150-1-4](https://doi.org/10.4064/aa150-1-4). Publisher primary PDF inspected, Theorem 1.1, p. 66. Supplies the effective $5.18$ exponent used here, without a best-known claim.
 
 [BS96] Eric Bach and Jonathan Sorenson (1996), “Explicit bounds for primes in residue classes,” *Mathematics of Computation* **65**(216), 1717–1735. [DOI: 10.1090/S0025-5718-96-00763-6](https://doi.org/10.1090/S0025-5718-96-00763-6). Theorem 5.1, p. 1729, and the conductor-discriminant formula in Section 2. Indexed text of the primary paper was inspected through author-uploaded and CiteSeerX copies; full publisher access was unavailable. The theorem is explicitly conditional on ERH/GRH.
 
@@ -1819,83 +1948,83 @@ The initial manuscript was committed and its branch read back at **c920ac2a4adaa
 ### 13.1. PRO-01-L7 — The additional dyadic row and its limits
 
 
-Let \(F=Ds^2\), with \(D>1\) squarefree and \(e=v_2(F)\ge7\). Suppose \(F+1=m^2\) and the size condition from Section 3 excludes fourth powers of the Brown unit. Thus
+Let $F=Ds^2$, with $D>1$ squarefree and $e=v_2(F)\ge7$. Suppose $F+1=m^2$ and the size condition from Section 3 excludes fourth powers of the Brown unit. Thus
 
-\[
+$$
 \alpha=m+s\sqrt D=\beta^r,\qquad
 \beta=u+v\sqrt D\in\mathbb Z[\sqrt D],\quad
-N(\beta)=1,\quad r\in\{1,2\},
-\]
+N(\beta)=1,\quad r\in\lbrace1,2\rbrace,
+$$
 
-where \(\beta\) is nonsquare in the totally positive norm-one unit group and
-\(d=\operatorname{sf}(2(u+1))\) is the nonidentity descended squareclass.
-For \(x\in\mathbb Q_2^\times\), let \([x]_2\) denote its squareclass. Then
+where $\beta$ is nonsquare in the totally positive norm-one unit group and
+$d=\operatorname{sf}(2(u+1))$ is the nonidentity descended squareclass.
+For $x\in\mathbb Q_2^\times$, let $[x] _ 2$ denote its squareclass. Then
 
-\[
-[d]_2\in H_D:=
+$$
+[d] _ 2\in H_D:=
 \begin{cases}
-\langle[2]_2\rangle,&D\equiv7\pmod8,\\
-\langle[-D]_2\rangle,&D\not\equiv7\pmod8.
+\langle[2] _ 2\rangle,&D\equiv7\pmod8,\\
+\langle[-D] _ 2\rangle,&D\not\equiv7\pmod8.
 \end{cases}
 \tag{13.1}
-\]
+$$
 
-Both groups have exactly two elements. The identity belongs to each. For factorials the threshold \(e\ge7\) holds exactly from \(n=8\) onward. The new row is not imposed below 8, preserving \(3,6,14\) at the three genuine Brown indices.
+Both groups have exactly two elements. The identity belongs to each. For factorials the threshold $e\ge7$ holds exactly from $n=8$ onward. The new row is not imposed below 8, preserving $3,6,14$ at the three genuine Brown indices.
 
 #### Elementary proof
 
-First suppose \(r=1\). Here \(v=s\), and \(u^2-1=Dv^2\) has 2-adic valuation \(e\ge7\). For \(r=2\), \(s=2uv\) and \(\gcd(u,v)=1\). If \(u\) is odd, \(v_2(Dv^2)=e-2\ge5\).
+First suppose $r=1$. Here $v=s$, and $u^2-1=Dv^2$ has 2-adic valuation $e\ge7$. For $r=2$, $s=2uv$ and $\gcd(u,v)=1$. If $u$ is odd, $v_2(Dv^2)=e-2\ge5$.
 
-In both cases with \(u\) odd, \(v_2(u^2-1)\ge5\). Since \(\gcd(u-1,u+1)=2\), one neighbor has valuation 1 and the other at least 4. Thus \(u\equiv\pm1\pmod{16}\).
+In both cases with $u$ odd, $v_2(u^2-1)\ge5$. Since $\gcd(u-1,u+1)=2$, one neighbor has valuation 1 and the other at least 4. Thus $u\equiv\pm1\pmod{16}$.
 
-If \(u\equiv1\pmod{16}\), then \((u+1)/2\equiv1\pmod8\), hence is a square in \(\mathbb Q_2\). Consequently
-\([2(u+1)]_2=[4(u+1)/2]_2=1\).
+If $u\equiv1\pmod{16}$, then $(u+1)/2\equiv1\pmod8$, hence is a square in $\mathbb Q_2$. Consequently
+$[2(u+1)] _ 2=[4(u+1)/2] _ 2=1$.
 
-If \(u\equiv-1\pmod{16}\), then \((u-1)/2\equiv-1\pmod8\), hence has squareclass \(-1\). The identity
+If $u\equiv-1\pmod{16}$, then $(u-1)/2\equiv-1\pmod8$, hence has squareclass $-1$. The identity
 
-\[
+$$
 2(u+1)=\frac{Dv^2}{(u-1)/2}
-\]
+$$
 
-gives \([2(u+1)]_2=[-D]_2\).
+gives $[2(u+1)] _ 2=[-D] _ 2$.
 
-The remaining case is \(r=2\) and \(u\) even. The norm equation forces \(v,D\) odd. Now \(e=2+2v_2(u)\) is even; \(e\ge7\) therefore forces \(e\ge8\) and \(8\mid u\). Hence \(d\) has squareclass 2. The norm equation also gives \(D\equiv7\pmod8\). In this case \(-D\) is already a dyadic square, so the complete allowed set is \(\{1,2\}=H_D\). This proves (13.1).
+The remaining case is $r=2$ and $u$ even. The norm equation forces $v,D$ odd. Now $e=2+2v_2(u)$ is even; $e\ge7$ therefore forces $e\ge8$ and $8\mid u$. Hence $d$ has squareclass 2. The norm equation also gives $D\equiv7\pmod8$. In this case $-D$ is already a dyadic square, so the complete allowed set is $\lbrace1,2\rbrace=H_D$. This proves (13.1).
 
-The threshold cannot be reduced uniformly to 6: \(\beta=9+4\sqrt5\), \(r=2\), gives \(F=25920\), \(e=6\), and \(d=5\notin H_5=\{1,3\}\). Another example is \(\beta=4+\sqrt{15}\), \(r=2\), \(F=960\), and \(d=10\notin H_{15}=\{1,2\}\). These disprove a lower-threshold local assertion; they are not factorial solutions.
+The threshold cannot be reduced uniformly to 6: $\beta=9+4\sqrt5$, $r=2$, gives $F=25920$, $e=6$, and $d=5\notin H_5=\lbrace1,3\rbrace$. Another example is $\beta=4+\sqrt{15}$, $r=2$, $F=960$, and $d=10\notin H_{15}=\lbrace1,2\rbrace$. These disprove a lower-threshold local assertion; they are not factorial solutions.
 
 #### Exact linear form on W1
 
-Write \(d=2^a u\) with u odd and a in{0,1}, and set
+Write $d=2^a u$ with u odd and a in{0,1}, and set
 
-\[
+$$
 b=\frac{u-1}{2}\bmod2,\qquad c=\frac{u^2-1}{8}\bmod2.
-\]
+$$
 
 These are additive squareclass coordinates; in particular b and c of a product are the XOR of their prime-column values. Let rho_D(d) be the following linear expression:
 
-| Type of \(D\) | \(\rho_D(d)\) | Allowed dyadic classes |
+| Type of $D$ | $\rho_D(d)$ | Allowed dyadic classes |
 |---|---|---|
-| \(D\equiv1\pmod8\) | \(c\) | \(\{1,7\}\) |
-| \(D\equiv3\pmod8\) | \(a\) | \(\{1,5\}\) |
-| \(D\equiv5\pmod8\) | \(b+c\) | \(\{1,3\}\) |
-| \(D\equiv7\pmod8\) | \(c\) | \(\{1,2\}\) |
-| \(D\equiv2\pmod{16}\) | \(a+b\) | \(\{1,14\}\) |
-| \(D\equiv6\pmod{16}\) | \(b\) | \(\{1,10\}\) |
-| \(D\equiv10\pmod{16}\) | \(a+b\) | \(\{1,6\}\) |
-| \(D\equiv14\pmod{16}\) | \(b\) | \(\{1,2\}\) |
+| $D\equiv1\pmod8$ | $c$ | $\lbrace1,7\rbrace$ |
+| $D\equiv3\pmod8$ | $a$ | $\lbrace1,5\rbrace$ |
+| $D\equiv5\pmod8$ | $b+c$ | $\lbrace1,3\rbrace$ |
+| $D\equiv7\pmod8$ | $c$ | $\lbrace1,2\rbrace$ |
+| $D\equiv2\pmod{16}$ | $a+b$ | $\lbrace1,14\rbrace$ |
+| $D\equiv6\pmod{16}$ | $b$ | $\lbrace1,10\rbrace$ |
+| $D\equiv10\pmod{16}$ | $a+b$ | $\lbrace1,6\rbrace$ |
+| $D\equiv14\pmod{16}$ | $b$ | $\lbrace1,2\rbrace$ |
 
 For every d in W1,
 
-\[
-\rho_D(d)=0\quad\Longleftrightarrow\quad[d]_2\in H_D.
+$$
+\rho_D(d)=0\quad\Longleftrightarrow\quad[d] _ 2\in H_D.
 \tag{13.2}
-\]
+$$
 
 Proof: W1 already implies the local norm condition (d,D)_2=1 by the product formula, as established in Section 4. Write D=2^A V, V odd, B=(V-1)/2 mod2, C=(V^2-1)/8 mod2. The dyadic Hilbert-symbol formula gives the equation
 
-\[
+$$
 bB+aC+Ac=0.
-\]
+$$
 
 For D=1 or5 modulo8, the prescribed column set contains no2, so a=0 automatically. Substitution of each of the eight local types yields the displayed table. For even D the row b+(B+1)a=0, together with the norm equation, gives coordinates (a,b,c)=a(1,B+1,C), precisely the line generated by -D. The odd cases follow by immediate substitution. No extra independent norm row is added: the new constraint is exactly one binary row on the existing W1.
 
@@ -1903,15 +2032,15 @@ Primary source: Andrew V. Sutherland, MIT 18.782, Lecture 10, October 8, 2013, T
 https://math.mit.edu/classes/18.782/2013fa/LectureNotes10.pdf
 The primary formula received an independent source check.
 
-Define \(W_3^{(2)}=W_3\cap\ker\rho_D\) for \(n\ge8\), and \(W_3^{(2)}=W_3\) for \(n<8\). Under any valid size bound excluding fourth powers, a Brown solution forces the nonidentity \(\delta_D\) into \(W_3^{(2)}\). Thus triviality of this refined kernel excludes a Brown index.
+Define $W_3^{(2)}=W_3\cap\ker\rho_D$ for $n\ge8$, and $W_3^{(2)}=W_3$ for $n<8$. Under any valid size bound excluding fourth powers, a Brown solution forces the nonidentity $\delta_D$ into $W_3^{(2)}$. Thus triviality of this refined kernel excludes a Brown index.
 
 #### The n=736 certificate
 
 For n=736, e=732 and D=1 modulo8. The old kernel's unique nonidentity survivor has d=3 modulo8, so (a,b,c)=(0,1,1) and rho_D(d)=1. The old eligible tests are exactly
 
-\[
+$$
 73,113,151,271,281,311,337,359.
-\]
+$$
 
 Independent Euler and square-table implementations accept the recorded d at every old row. The dyadic row rejects it. The exact size condition W^4>F also holds. This excludes736 by the refined mechanism without identifying delta_D or computing any fundamental unit. It does not show that the rejected d is not delta_D for the field: the new restriction follows from the Brown coefficient and size hypothesis, not from arbitrary Pell units.
 
@@ -1923,9 +2052,9 @@ Necessity is (13.1), whose proof works over Z_2. For sufficiency, let xi be the 
 
 If D=7 modulo8, these are the same class. To realize2, put
 
-\[
+$$
 z=(1-\xi)/2,\qquad z(z-1)=F/4.
-\]
+$$
 
 Here v_2(z)=e-2, and [z]_2=[-F/4]_2=[-D]_2=1: indeed z=(-F/4)/((xi+1)/2), and (xi+1)/2=1 modulo8. Therefore choose u in Z_2 with u^2=z. Since D is odd, e is even, and v_2(u)=(e-2)/2>=3. Set v=s/(2u), a 2-adic unit. Then u^2-Dv^2=z-F/(4z)=1 and beta^2=-xi+s sqrt(D), so its sqrt(D)-coefficient is exactly the fixed s. Finally [2(u+1)]_2=2.
 
@@ -1937,42 +2066,50 @@ Let p be odd with p not dividing D, and let T_k be the norm-one group in (Z/p^k 
 
 Elementary proof: lifting a norm-one pair (u,v) from modulus p^j to p^(j+1) gives corrections (u+p^j a,v+p^j b). The norm equation is one nonzero linear equation in a,b modulo p, since its gradient is (2u,-2Dv) and u^2-Dv^2=1 modulo p. It has exactly p solutions. Induction proves surjectivity and the kernel count.
 
-For every j>=1, the odd-order kernel is uniquely \(2^j\)-divisible. Consequently
+For every j>=1, the odd-order kernel is uniquely $2^j$-divisible. Consequently
 
-\[
+$$
 T_k/T_k^{2^j}\ \simeq\ T_1/T_1^{2^j}.
 \tag{13.3}
-\]
+$$
 
-Proof of injectivity: if reduction of x is y^(2^j), lift y to T_k; then x/y^(2^j) lies in the kernel and has a \(2^j\)-th root there. Surjectivity is immediate. Therefore ordinary prime powers p^k at a fixed odd unramified prime do not add new binary or higher 2-power residue characters to the torus quotient. This does not claim that explicit congruences involving the unknown beta or its coefficient add no information; it states exactly which proposed quotient-based refinement is unchanged.
+Proof of injectivity: if reduction of x is y^(2^j), lift y to T_k; then x/y^(2^j) lies in the kernel and has a $2^j$-th root there. Surjectivity is immediate. Therefore ordinary prime powers p^k at a fixed odd unramified prime do not add new binary or higher 2-power residue characters to the torus quotient. This does not claim that explicit congruences involving the unknown beta or its coefficient add no information; it states exactly which proposed quotient-based refinement is unchanged.
 
 
 ### 13.2. PRO-01-L8 — A stronger explicit size certificate
 
-Put \(e=v_2(F)\ge7\) and \(B_{\rm ev}=2^{e-4}W\). If \(D\not\equiv7\pmod8\), or if \(e\) is odd, define \(B_*=B_{\rm ev}\). Otherwise define
-\[
+Put $e=v_2(F)\ge7$ and $B_{\rm ev}=2^{e-4}W$. If $D\not\equiv7\pmod8$, or if $e$ is odd, define $B_\ast=B_{\rm ev}$. Otherwise define
+
+$$
 q=2^{e-1},\quad r\equiv(2^{e-4}-1)W^{-1}\pmod q,\quad1\le r<q,
-\qquad B_*=\min(B_{\rm ev},Wr).
+\qquad B_\ast=\min(B_{\rm ev},Wr).
 \tag{13.4}
-\]
-The inverse exists because \(W\) is odd, and \(r\) is odd and nonzero. Then \(B_*\ge W\), and a fourth-power Brown unit necessarily satisfies
-\[
-F\ge f(B_*).
+$$
+
+The inverse exists because $W$ is odd, and $r$ is odd and nonzero. Then $B_\ast\ge W$, and a fourth-power Brown unit necessarily satisfies
+
+$$
+F\ge f(B_\ast).
 \tag{13.5}
-\]
-Thus \(F<f(B_*)\) can replace \(F<f(W)\) in the descent and in both the single-class and dyadic criteria.
+$$
 
-**Proof.** Section 3 gives \(F=f(A)\), \(A=Db^2=a^2-1\), and \(W\mid A\). As \(2A+1\) is odd,
-\[
+Thus $F<f(B_\ast)$ can replace $F<f(W)$ in the descent and in both the single-class and dyadic criteria.
+
+**Proof.** Section 3 gives $F=f(A)$, $A=Db^2=a^2-1$, and $W\mid A$. As $2A+1$ is odd,
+
+$$
 e=4+v_2(A)+v_2(A+1).
-\]
-If \(A\) is even, \(2^{e-4}W\mid A\). If \(A\) is odd, \(A+1=a^2\), so \(e-4=2v_2(a)\). The assumption \(e\ge7\) forces \(4\mid a\), while \(D,b\) are odd; reducing \(Db^2=a^2-1\) modulo 8 forces \(D\equiv7\). Write \(a=2^{(e-4)/2}t\), with \(t\) odd. Since \(t^2\equiv1\pmod8\),
-\[
-A\equiv2^{e-4}-1\pmod{2^{e-1}}.
-\]
-Together with \(W\mid A\), this implies \(A\ge Wr\). In either possible branch \(A\ge B_*\); monotonicity of \(f\) proves (13.5). The CRT construction is only a necessary lower bound, with no existence assertion at that bound.
+$$
 
-Two exact implementations compare all 1,017 indices from 8 through 1024. One incrementally trial-factors integers and uses a modular inverse; the other uses a prime sieve, Legendre valuations, and bit-by-bit congruence lifting. They compare the actual \(D,W,e,B_*,F\), and evaluate \(f\) in factored versus expanded form. All former small failures are removed:
+If $A$ is even, $2^{e-4}W\mid A$. If $A$ is odd, $A+1=a^2$, so $e-4=2v_2(a)$. The assumption $e\ge7$ forces $4\mid a$, while $D,b$ are odd; reducing $Db^2=a^2-1$ modulo 8 forces $D\equiv7$. Write $a=2^{(e-4)/2}t$, with $t$ odd. Since $t^2\equiv1\pmod8$,
+
+$$
+A\equiv2^{e-4}-1\pmod{2^{e-1}}.
+$$
+
+Together with $W\mid A$, this implies $A\ge Wr$. In either possible branch $A\ge B_\ast$; monotonicity of $f$ proves (13.5). The CRT construction is only a necessary lower bound, with no existence assertion at that bound.
+
+Two exact implementations compare all 1,017 indices from 8 through 1024. One incrementally trial-factors integers and uses a modular inverse; the other uses a prime sieve, Legendre valuations, and bit-by-bit congruence lifting. They compare the actual $D,W,e,B_\ast,F$, and evaluate $f$ in factored versus expanded form. All former small failures are removed:
 
 ```text
 RANGE 8 1024 TWO_METHOD_RECORDS 1017 PASS
@@ -1982,33 +2119,37 @@ RESCUED_SIZE_CASES [10, 48, 49, 50, 54, 78, 112, 370]
 CANONICAL_RECORD_SHA256 c7905b705ef9ec6a734872126af42a5ee15cb790691fd2fcf2d418e4eb23ad9d
 ```
 
-Together with the original and extended checks of \(W^4>F\) on \(371\le n\le32768\), this verifies \(F<f(B_*)\) throughout \(8\le n\le32768\). It supplies no infinite numerical onset. The analytic result in Section 6 remains eventual and unevaluated.
+Together with the original and extended checks of $W^4>F$ on $371\le n\le32768$, this verifies $F<f(B_\ast)$ throughout $8\le n\le32768$. It supplies no infinite numerical onset. The analytic result in Section 6 remains eventual and unevaluated.
 
 ### 13.3. PRO-01-L10 — Bounded-unit certificates at 727 and 736
 
-Let \(M=\lfloor\sqrt F\rfloor+1\). If no integral norm-one unit \(u+v\sqrt D\) with \(u>1\), \(v>0\), and \(u\le M\) exists, then \(F+1\) is nonsquare, with no kernel or size premise. A hypothetical solution supplies such a pair \((m,s)\). The identity unit is excluded from this statement.
+Let $M=\lfloor\sqrt F\rfloor+1$. If no integral norm-one unit $u+v\sqrt D$ with $u>1$, $v>0$, and $u\le M$ exists, then $F+1$ is nonsquare, with no kernel or size premise. A hypothetical solution supplies such a pair $(m,s)$. The identity unit is excluded from this statement.
 
 Every norm-one pair is primitive and satisfies
-\[
+
+$$
 \left|\frac uv-\sqrt D\right|
 =\frac1{v^2(u/v+\sqrt D)}<\frac1{2v^2}.
-\]
-Legendre's criterion makes \(u/v\) a simple continued-fraction convergent. Enumerating through the first numerator exceeding \(M\) is therefore sufficient; these numerators increase strictly for \(\sqrt D>1\). The external criterion and Pell recurrences are [Bu26, Theorem 14.2, pp. 98–99] and [MS12, Theorem 2.1, p. 776], both inspected.
+$$
 
-| \(n\) | Decimal digits of \(D\) | Convergents with numerator at most \(M\) | Norm \(+1\) hits | Norm \(-1\) hits |
+Legendre's criterion makes $u/v$ a simple continued-fraction convergent. Enumerating through the first numerator exceeding $M$ is therefore sufficient; these numerators increase strictly for $\sqrt D>1$. The external criterion and Pell recurrences are [Bu26, Theorem 14.2, pp. 98–99] and [MS12, Theorem 2.1, p. 776], both inspected.
+
+| $n$ | Decimal digits of $D$ | Convergents with numerator at most $M$ | Norm $+1$ hits | Norm $-1$ hits |
 |---:|---:|---:|---:|---:|
 | 727 | 213 | 1512 | 0 | 0 |
 | 736 | 212 | 1512 | 0 | 0 |
 
-Method A uses integer quadratic complete-quotient recurrences. Method B encloses \(\sqrt D\) in a strict rational interval \((L/H,(L+1)/H)\), where \(H=2^{4\operatorname{bitlength}(M)+2\operatorname{bitlength}(D)+64}\) and \(L=\lfloor\sqrt{DH^2}\rfloor\), and applies rational Euclidean steps to both endpoints. Their common coefficients determine convergents by generic integer matrix multiplication. Every coefficient, numerator, denominator, and norm agrees, including the first numerator above the bound. The methods independently reconstruct \(F,D\) and use separate integer-square-root routines.
+Method A uses integer quadratic complete-quotient recurrences. Method B encloses $\sqrt D$ in a strict rational interval $(L/H,(L+1)/H)$, where $H=2^{4\operatorname{bitlength}(M)+2\operatorname{bitlength}(D)+64}$ and $L=\lfloor\sqrt{DH^2}\rfloor$, and applies rational Euclidean steps to both endpoints. Their common coefficients determine convergents by generic integer matrix multiplication. Every coefficient, numerator, denominator, and norm agrees, including the first numerator above the bound. The methods independently reconstruct $F,D$ and use separate integer-square-root routines.
 
-This closes 727, which survives the quadratic and dyadic kernel. It does not compute the fundamental unit or global \(\delta_D\), and is not a new exclusion record.
+This closes 727, which survives the quadratic and dyadic kernel. It does not compute the fundamental unit or global $\delta_D$, and is not a new exclusion record.
 
-A shorter check tied to the 736 class is included. Write \(D=dh\) for that recorded survivor. An integral unit of its class would satisfy
-\[
+A shorter check tied to the 736 class is included. Write $D=dh$ for that recorded survivor. An integral unit of its class would satisfy
+
+$$
 (u+1)/2=dx^2,\quad(u-1)/2=hy^2,\quad(hy)^2-Dx^2=-h.
-\]
-Here \(h=31013520012580539529481408428506463597237633253188459036703071213158811831024479333379\) and \(4h<d\), so \(2h<\sqrt D\). The approximation bound makes \(hy/x\) a convergent. For \(u\le M\), its denominator is at most \(\lfloor\sqrt{(M+1)/(2d)}\rfloor\). The 741 convergents in that range have no norm-\(h\) hit. The dyadic row is cheaper; this is a bounded-height fallback.
+$$
+
+Here $h=31013520012580539529481408428506463597237633253188459036703071213158811831024479333379$ and $4h<d$, so $2h<\sqrt D$. The approximation bound makes $hy/x$ a convergent. For $u\le M$, its denominator is at most $\lfloor\sqrt{(M+1)/(2d)}\rfloor$. The 741 convergents in that range have no norm $h$ hit. The dyadic row is cheaper; this is a bounded-height fallback.
 
 The executed command was:
 
@@ -2175,7 +2316,7 @@ are complete. No classification or infinite-rank claim follows. Combined with th
 
 ### 13.5. Independent dyadic controls and complete reproduction
 
-The full-product dyadic evaluator above is compared against an independent implementation using incremental trial-factor updates modulo 16 and XORs of prime-column coordinates. It checks the norm identity on all 16,255 old \(W_1\) records and every survivor's kept/rejected status. The two added-row evaluations share old Euler records; their independent underlying kernel verification is the separate square-table/row computation. This distinction is explicit.
+The full-product dyadic evaluator above is compared against an independent implementation using incremental trial-factor updates modulo 16 and XORs of prime-column coordinates. It checks the norm identity on all 16,255 old $W_1$ records and every survivor's kept/rejected status. The two added-row evaluations share old Euler records; their independent underlying kernel verification is the separate square-table/row computation. This distinction is explicit.
 
 ```bash
 python3 pro01_cont_local/local_row_checks.py > pro01_cont_local/local_row_checks.log
@@ -2217,17 +2358,17 @@ KILLED_INDICES [8, 9, 12, 13, 23, 24, 25, 27, 28, 30, 32, 33, 35, 36, 38, 39, 41
 RESULT_SHA256 1eb5222cc052896905f47a7a6fc2a9c688753e7bb7773caf85212831df4936c5
 ```
 
-For larger indices the already trivial \(W_3\) makes \(W_3^{(2)}\) trivial automatically. The refined last survivor is 727, so the refined kernel and size mechanism excludes \(728\le n\le32768\). Combining the full refined survivor list above 500 with the bounded-unit certificate at 727 gives a finite exclusion on \(513\le n\le32768\). These results validate mechanisms rather than establish new records for the original equation.
+For larger indices the already trivial $W_3$ makes $W_3^{(2)}$ trivial automatically. The refined last survivor is 727, so the refined kernel and size mechanism excludes $728\le n\le32768$. Combining the full refined survivor list above 500 with the bounded-unit certificate at 727 gives a finite exclusion on $513\le n\le32768$. These results validate mechanisms rather than establish new records for the original equation.
 
 ### 13.6. Hostile review and the revised next lemma
 
-The new row is not the redundant dyadic norm condition: it is a stronger constraint forced by high \(v_2(F)\) and the \(r\le2\) descent. The \(D\equiv7\) exception is necessary for the correct allowed subgroup. The valuation-6 negative controls prohibit dropping the threshold. In the sharpness statement the actual \(s\) is fixed but either local root \(m=\pm\xi\) is permitted; the class-2 construction specifically has \(\beta^2=-\xi+s\sqrt D\). It does not assert realization for an already prescribed root, global positivity, integral height, or correlations between primes. Independent hostile review checked this quantifier explicitly.
+The new row is not the redundant dyadic norm condition: it is a stronger constraint forced by high $v_2(F)$ and the $r\le2$ descent. The $D\equiv7$ exception is necessary for the correct allowed subgroup. The valuation-6 negative controls prohibit dropping the threshold. In the sharpness statement the actual $s$ is fixed but either local root $m=\pm\xi$ is permitted; the class-2 construction specifically has $\beta^2=-\xi+s\sqrt D$. It does not assert realization for an already prescribed root, global positivity, integral height, or correlations between primes. Independent hostile review checked this quantifier explicitly.
 
-The odd-prime-power theorem concerns the stated 2-power residue quotient and must not be generalized to all coefficient congruences. The continued-fraction certificates close individual finite cases but give no uniform lower bound on fundamental units along factorial cores. Neither \(\delta_{\operatorname{sf}(727!)}\) nor \(\delta_{\operatorname{sf}(736!)}\) was identified.
+The odd-prime-power theorem concerns the stated 2-power residue quotient and must not be generalized to all coefficient congruences. The continued-fraction certificates close individual finite cases but give no uniform lower bound on fundamental units along factorial cores. Neither $\delta_{\operatorname{sf}(727!)}$ nor $\delta_{\operatorname{sf}(736!)}$ was identified.
 
 The sufficient infinite target is now weaker than PRO-01-NEXT in Section 11:
 
-> **PRO-01-NEXT-2 (unproved).** For every sufficiently large factorial index, either \(\rho_D(\delta_D)=1\), or some \(p\in P_3(n)\) has \(\chi_p(\delta_D)=-1\).
+> **PRO-01-NEXT-2 (unproved).** For every sufficiently large factorial index, either $\rho_D(\delta_D)=1$, or some $p\in P_3(n)$ has $\chi_p(\delta_D)=-1$.
 
 Together with eventual automaticity of the size premise, an eventual theorem would imply finiteness. Classification additionally requires an effective threshold and coverage of the remaining indices. No exchange of the fixed-discriminant and growing-factorial quantifiers is made.
 

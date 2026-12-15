@@ -68,6 +68,6 @@ Here $B,T$ are fixed with $1/2\le B<1$ and $T>0$. Keep $\tau=1-B$. The gain $g$ 
 
 ### B5.48 A strip test approaching the square-root exponent
 
-**Plain statement:** At $B=1/2$ and $1/2\le T\le\log L$, B5.41 holds with $g=1/K(e^{-\pi T})$ for the [rational function $K$](../docs/research/2026-12-11-strip-bound.md). At heights $1/2,1,2$ this gives respectively $g>0.41349,0.49532,0.49999$. Taking $T=(\log L)/(8\pi)$ suffices for the conditional count $O(1+ZX^{-1/2}e^{C'R})$.
+**Plain statement:** At $B=1/2$ and $1/2\le T\le\log L$, B5.41 holds with $g=1/K(e^{-\pi T})$ for the [rational function](../docs/research/2026-12-11-strip-bound.md) $K$. At heights $1/2,1,2$ this gives respectively $g>0.41349,0.49532,0.49999$. Taking $T=(\log L)/(8\pi)$ suffices for the conditional count $O(1+ZX^{-1/2}e^{C'R})$.
 
 **Proof idea:** Prescribe step functions on the two boundaries of a vertical strip. Compare the harmonic extensions on the center line by pairing the two signs of the height. The choice of steps cancels the linear term in $e^{-\pi T}$ in the normalizing derivative. A separate Gaussian controls the inverse transform uniformly as $T$ grows. Apply the explicit formula as in B5.40 and use the three-sign contradiction. This does not give the individual pair test of B5.42.

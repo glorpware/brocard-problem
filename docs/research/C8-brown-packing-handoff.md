@@ -2,27 +2,27 @@
 
 ## Result and evidence status
 
-For every real \(X\ge1\), the independently AI-reviewed written proof establishes
+For every real $X\ge1$, the independently AI-reviewed written proof establishes
 
-\[
-B(X)=\#\{1\le n\le X:n!+1\text{ is a square}\}
+$$
+B(X)=\operatorname{card}\lbrace1\le n\le X:n!+1\text{ is a square}\rbrace
 \ll(1+\log X)^3
-\]
+$$
 
-unconditionally. Its explicit local form is: for integers \(N\ge64\) and
-\(0\le H\le N/(10\log(2N))\), the closed interval \([N,N+H]\) contains at most
-\(4\log N\) Brown indices. The [complete proof](../../branches/C-brown-index-count-r2.md)
-includes an explicit global polynomial in \(\lfloor\log_2 X\rfloor\).
+unconditionally. Its explicit local form is: for integers $N\ge64$ and
+$0\le H\le N/(10\log(2N))$, the closed interval $[N,N+H]$ contains at most
+$4\log N$ Brown indices. The [complete proof](../../branches/C-brown-index-count-r2.md)
+includes an explicit global polynomial in $\lfloor\log_2 X\rfloor$.
 No abc, GRH, announcement, finite-search extension, or unavailable checkpoint
 claim is an input.
 
 The separate [polynomial proof](../../branches/C-polynomial-factorial-count-r2.md)
-establishes the same order for every fixed integral polynomial \(P\) of
-degree at least two and fixed nonzero integral \(s\) in \(P(x)=s n!\),
-with integer \(x\). It includes repeated roots, nonmonic polynomials,
-exceptional primes, and either sign of \(x\) or \(s\).
-A fixed-denominator reduction extends it to fixed rational \(P,s\) and
-rational \(x\). All implicit constants depend on the fixed equation.
+establishes the same order for every fixed integral polynomial $P$ of
+degree at least two and fixed nonzero integral $s$ in $P(x)=s n!$,
+with integer $x$. It includes repeated roots, nonmonic polynomials,
+exceptional primes, and either sign of $x$ or $s$.
+A fixed-denominator reduction extends it to fixed rational $P,s$ and
+rational $x$. All implicit constants depend on the fixed equation.
 
 | Claim | Result | Evidence status |
 | --- | --- | --- |
@@ -117,25 +117,25 @@ The referees confirmed these final manuscript SHA-256 hashes:
 
 The strongest Brown objection concerned orienting roots while preserving
 the pair bound. The proof first chooses the actual signed representative
-\(x_i\in\{a_i,-a_i-1\}\) with the entire dyadic power dividing \(x_i\),
+$x_i\in\lbrace a_i,-a_i-1\rbrace$ with the entire dyadic power dividing $x_i$,
 then proves the difference estimate for those representatives. It never
 flips a previously estimated vector without rechecking the inner products.
-The bound \(|x_i|\le2\sqrt{i!/4}\) covers both signs. Distinct indices
+The bound $|x_i|\le2\sqrt{i!/4}$ covers both signs. Distinct indices
 have distinct roots, so the divisor-bearing difference is nonzero.
-The resulting error is exactly \(H\log(2N)+4\log2\).
+The resulting error is exactly $H\log(2N)+4\log2$.
 
 Different roots can give identical assignment rows in a wider window:
-indices 5 and 7 at core \(5!/4=30\) are an explicit example. The proof
+indices 5 and 7 at core $5!/4=30$ are an explicit example. The proof
 does not assume that encoding is injective. It also avoids the false
-dyadic assertion that the original square roots must be \(\pm1\) modulo
+dyadic assertion that the original square roots must be $\pm1$ modulo
 the entire factorial power of two. Empty families, singleton windows,
 closed endpoints, integer block lengths and final remainders were checked.
 
-For general polynomials, at most \(d\) roots modulo every prime power
-would be false: \(x^2\) has a growing number of roots. Discarding exceptional
-primes can lose linear-in-\(N\) factorial weight, the same scale as the
-needed gain. C7.1 retains actual integral \(p\)-adic roots with multiplicities
-and a fixed per-pair loss \(L_p\), whose weighted sum is fixed.
+For general polynomials, at most $d$ roots modulo every prime power
+would be false: $x^2$ has a growing number of roots. Discarding exceptional
+primes can lose linear-in $N$ factorial weight, the same scale as the
+needed gain. C7.1 retains actual integral $p$-adic roots with multiplicities
+and a fixed per-pair loss $L_p$, whose weighted sum is fixed.
 C7.2 groups at one good prime and compares the valuation and archimedean
 bounds of an integer Vandermonde product. A polynomial with one distinct
 root has zero gain and instead gets a separate Bertrand-prime valuation
@@ -146,17 +146,17 @@ contradiction.
 [Bui, Pratt and Zaharescu](https://doi.org/10.1016/j.aim.2023.109021),
 *Power savings for counting solutions to polynomial-factorial equations*,
 *Advances in Mathematics* 422 (2023), 109021, was checked in the primary
-journal manuscript and authors' arXiv version. For fixed integral \(P\)
-of degree at least two and fixed nonzero integral \(s\), Theorem 1.1
-gives \(O_{P,s}(N^{33/34})\) eligible indices in \([N,2N)\).
-Remark 1.4 gives exponent \(12\sqrt2-16+\varepsilon\). Squarefreeness
+journal manuscript and authors' arXiv version. For fixed integral $P$
+of degree at least two and fixed nonzero integral $s$, Theorem 1.1
+gives $O_{P,s}(N^{33/34})$ eligible indices in $[N,2N)$.
+Remark 1.4 gives exponent $12\sqrt2-16+\varepsilon$. Squarefreeness
 and irreducibility are not required. The Brown specialization is
-\(P(x)=x^2-1,s=1\).
+$P(x)=x^2-1,s=1$.
 
 [Gallagher, *A larger sieve*](https://matwbn.icm.edu.pl/ksiazki/aa/aa18/aa1819.pdf),
 *Acta Arithmetica* 18 (1971), 77–81, Theorem 1, already permits prime-power
-moduli with von Mangoldt weights. Summing them through \(p^{v_p(T)}\)
-gives \(v_p(T)\log p\). The Brown proof is a concrete weighted packing
+moduli with von Mangoldt weights. Summing them through $p^{v_p(T)}$
+gives $v_p(T)\log p$. The Brown proof is a concrete weighted packing
 form of this mechanism; prime-power weighting is not claimed as new.
 [Conrad, *Hensel's Lemma*, Theorem 4.1](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf)
 supplies the strict derivative criterion and exact displacement used in C7.1.
@@ -179,12 +179,12 @@ theorems or extend the Brown search range.
 
 | Diagnostic | Range and result |
 | --- | --- |
-| Complete assignments | Moduli 2–128, signed roots \(-64,\ldots,64\), distinct positive consecutive products: 26,786 pairs, no failures |
+| Complete assignments | Moduli 2–128, signed roots $-64,\ldots,64$, distinct positive consecutive products: 26,786 pairs, no failures |
 | Square-gcd residual | Positive roots 1–200, 651 integral ratios, all four signs: 2,604 pairs, no failures |
-| Integer margin reductions | \(64\le N\le100000\): 99,937 cases, no failures |
-| Congruence traps | \(x^2\) at \(p=2,3,5,7\), exponents 1–6: 24 cases; \(x^2-1\) at \(2^e\), \(3\le e\le12\): 10 cases |
-| Exceptional-prime local sample | \(P=(2x-1)^2(3x+1)\), \(-500\le x\le500\), primes 2,3,5,7: high-valuation counts 8,12,8,286 |
-| Synthetic packing | 66,024 subsets; 66 satisfy the strict packing premise; 9 equality examples for \(K=2,\ldots,10\); empty/singleton cases |
+| Integer margin reductions | $64\le N\le100000$: 99,937 cases, no failures |
+| Congruence traps | $x^2$ at $p=2,3,5,7$, exponents 1–6: 24 cases; $x^2-1$ at $2^e$, $3\le e\le12$: 10 cases |
+| Exceptional-prime local sample | $P=(2x-1)^2(3x+1)$, $-500\le x\le500$, primes 2,3,5,7: high-valuation counts 8,12,8,286 |
+| Synthetic packing | 66,024 subsets; 66 satisfy the strict packing premise; 9 equality examples for $K=2,\ldots,10$; empty/singleton cases |
 | Integer covers | Dyadic exponents 6–24: 19 full and 94 truncated covers; 2,063 and 2,156 block endpoint pairs |
 
 The producer uses direct root-product enumeration and factorization.
@@ -268,7 +268,7 @@ location and `src`; its final result and exclusions are recorded above.
 | C7.2 | C7.1 | Integer Vandermonde, height bound, weighted Cauchy–Schwarz, Bertrand |
 | C7.3 | C7.2 | Rational-root denominator bound and exact integral substitution |
 
-For \(K=1\), Brown packing reduces to \(w_2\le M\), compatible with one
+For $K=1$, Brown packing reduces to $w_2\le M$, compatible with one
 solution at any large scale. C8.4 constructs an infinite set of cubic
 logarithmic size satisfying all the scalar window estimates. Those
 inequalities alone cannot force finiteness or a smaller logarithmic exponent.
@@ -278,7 +278,7 @@ and an overlapping verified finite range, or a further global theorem
 forcing finitely many occupied windows. A Pell route must exclude the
 exact prescribed coefficient, beyond a large unit order or sparse family.
 None of these further implications is established here. The unavailable
-adjacent-pair checkpoint and the interval between \(10^9\) and \(10^{15}\)
+adjacent-pair checkpoint and the interval between $10^9$ and $10^{15}$
 have not been silently classified.
 
 ## Publication scope

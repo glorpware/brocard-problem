@@ -1,9 +1,11 @@
 # How many starts can give a square?
 
 **Precise connection.** Fix the length $k$, vary the positive integer start $a$ and ask when
+
 $$
- F(a)=1+a(a+1)\cdots(a+k-1)
+F(a)=1+a(a+1)\cdots(a+k-1)
 $$
+
 is a square. The factorial problem takes $a=1$. Below, a candidate is a start still to be tested. A solution is a start that works. The algorithms are proved to exist with polynomial bit complexity in the numerical value of $k$. They have not been implemented here. The counting results are unconditional, independently reviewed AI deductions with no Lean declaration.
 
 The case $k=4$ is essential. Every start then works. The point $(k,a)=(6,2)$ is a control inside the direct prefix.

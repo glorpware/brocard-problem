@@ -28,7 +28,7 @@ adds a divisibility restriction. None assumes abc.
 
 For each odd pair $1\le A<B\le9$ and each integer degree $0\le d\le6$,
 solve for $P_0,P_1,P_2$ with degrees at most $d$ and
-$\operatorname{ord}_0(P_0+P_1 f_A+P_2 f_B)\ge3d+2$. The odd indices
+$\operatorname{ord} _ 0(P_0+P_1 f_A+P_2 f_B)\ge3d+2$. The odd indices
 correspond to the even offsets $\beta_i=J_i+1$ in the quadratic
 specialization of [Bui–Pratt–Zaharescu, Lemma 3.3](https://arxiv.org/html/2204.08423v1#S3).
 All ten pairs and all seven degrees are included, without filtering

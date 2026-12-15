@@ -15,9 +15,11 @@ For a nonsquare integer $D>1$, set $a=\lfloor\sqrt D\rfloor$,
 $r=D-a^2$, $U=2\sqrt D$. Multiply the complete quotients in the least
 reduced cycle starting at $a+\sqrt D$ to obtain $\Lambda$. Write $\ell$
 for the ordinary period. A6.143 proposes
+
 $$
- \Lambda^2 < 2^{9000\ell+7} U^{(4429/4000)\ell+6}.
+\Lambda^2 < 2^{9000\ell+7} U^{(4429/4000)\ell+6}.
 $$
+
 The 9000 improves to 4 for $a\ge2^{10000}$. The four successive exponents
 of $U$ per step were $277/250$, $443/400$, $5537/5000$ and $4429/4000$.
 These are successive refinements of the same argument.
@@ -36,7 +38,7 @@ The central binomial factor gives $\log U\le(n\log 2)/2+O(\log n)$.
 Hence at fixed $h$ the proposed bound gives
 $\ell\ge(8000/(4429h\log 2)-o(1))\log n$.
 The uniform coefficient $4000/(4429\log 2)$ uses the eventual
-$h\in\{1,2\}$ from [A6.94](../ai/A6.94.md). A longer required period
+$h\in\lbrace1,2\rbrace$ from [A6.94](../ai/A6.94.md). A longer required period
 does not imply an exclusion. No conflicting upper bound is known here.
 
 ## Where the gain comes from

@@ -27,7 +27,7 @@ No blocking findings remained after the correction.
   declarations. Their dependencies are confined to propext,
   Classical.choice, and Quot.sound. No sorryAx occurs.
 
-The additional affine-modulo-$p^4$ check was part of the independent
+The additional affine-modulo $p^4$ check was part of the independent
 review. The committed computation script retains its two stated
 methods and the rational-coordinate crosscheck.
 

@@ -10,18 +10,18 @@ For a **prescribed** positive $p$, ordinary integer abc implies finitely many tr
 
 $$
 r_n(D)\ge\frac{(H/g)^{a-1/k}}{K_\varepsilon^a R_n},\qquad
-D\,s_n(D)\ge\frac{H^{2a-1}}{K_\varepsilon^{2a} R_n^2}. \tag{1}
+D\thinspace s_n(D)\ge\frac{H^{2a-1}}{K_\varepsilon^{2a} R_n^2}. \tag{1}
 $$
 
-In particular, for every $\eta>0$, eventually $D\,s_n(D)\ge F^{1-\eta}$ uniformly in $m,k$. If $D\le F^{1-\delta}$ with fixed $0<\delta<1$, the primes above $n$ occurring exactly once in the shift have product at least $F^{\delta-\eta}$ eventually.
+In particular, for every $\eta>0$, eventually $D\thinspace s_n(D)\ge F^{1-\eta}$ uniformly in $m,k$. If $D\le F^{1-\delta}$ with fixed $0<\delta<1$, the primes above $n$ occurring exactly once in the shift have product at least $F^{\delta-\eta}$ eventually.
 
 **Proof idea:** Divide the endpoints and their difference by $g$. The ordered positive abc triple has height $H/g$ and is pairwise coprime. Its small primes cost at most $R_n$ in total. Its primes above $n$ come from $m$ or $D$. Therefore
 
 $$
-(H/g)^a\le K_\varepsilon^a R_n\, r_n(m)r_n(D).
+(H/g)^a\le K_\varepsilon^a R_n\thinspace r_n(m)r_n(D).
 $$
 
-Since $g\mid F$, the part of $X/g$ above $n$ is a $k$th power. Thus $r_n(m)\le(X/g)^{1/k}$, proving the first inequality in (1). Also $r_n(D)^2\le(D/g)s_n(D)$ by comparing prime exponents. Squaring the first bound and multiplying by $g$ gives a numerator $g(H/g)^{2a-2/k}\ge H^{2a-1}$, since $k\ge2$, $g\ge1$, and $H/g\ge1$. Finally $R_n\le4^n$, whereas $\log F\sim n\log n$. Choose $a$ close to one before letting $n$ grow. The proof uses the ordinary integer abc inequality. [Luca, equation (4)](https://hrcak.srce.hr/file/7833#page=2)
+Since $g\mid F$, the part of $X/g$ above $n$ is a $k$-th power. Thus $r_n(m)\le(X/g)^{1/k}$, proving the first inequality in (1). Also $r_n(D)^2\le(D/g)s_n(D)$ by comparing prime exponents. Squaring the first bound and multiplying by $g$ gives a numerator $g(H/g)^{2a-2/k}\ge H^{2a-1}$, since $k\ge2$, $g\ge1$, and $H/g\ge1$. Finally $R_n\le4^n$, whereas $\log F\sim n\log n$. Choose $a$ close to one before letting $n$ grow. The proof uses the ordinary integer abc inequality. [Luca, equation (4)](https://hrcak.srce.hr/file/7833#page=2)
 
 ### J7.2 How small composite and powerful shifts can be
 
@@ -49,11 +49,11 @@ Restricting $p$ to composite integers gives the same asymptotic. Restricting $p$
 
 **Proof idea:** The uniform gap bound in J7.2 tends to infinity for either sign of $p$. For bounded $n$ and $m\ge2$, the integer $F+p\ge2$ bounds $k\le\log_2(F+p)$, and each $k$ determines at most one positive $m$. When $m=1$ the shifts $p=1-n!$ admit every exponent at that index. For $p=0$, $1!=1$ accounts for $n=1$; beyond it Bertrand's postulate gives a prime of valuation one in $n!$. [Factorial power exclusion, J1.2](J-generalized.md#j12-shift-zero)
 
-For the asymptotic, if a positive minimum $A(n)$ has $\log A(n)\sim\alpha n\log n$, evaluating at $n=\lfloor c\log X/\log\log X\rfloor$ gives $\log A(n)\sim\alpha c\log X$. Every $c<1/\alpha$ thus provides an admissible index eventually. For $c>1/\alpha$, the eventual lower bound $(\alpha-\eta)n\log n\le\log A(n)$ excludes all larger indices when $(\alpha-\eta)c>1$. Apply J7.2. For unrestricted positive shifts use the same lower bound and the available composite upper bound. The argument gives an asymptotic with an unspecified threshold. Luca's Proposition 1 gives fixed-$p$, fixed-$k$ finiteness upon substituting $P(x)=x^k-p$. [Luca, Proposition 1](https://hrcak.srce.hr/file/7833#page=2)
+For the asymptotic, if a positive minimum $A(n)$ has $\log A(n)\sim\alpha n\log n$, evaluating at $n=\lfloor c\log X/\log\log X\rfloor$ gives $\log A(n)\sim\alpha c\log X$. Every $c<1/\alpha$ thus provides an admissible index eventually. For $c>1/\alpha$, the eventual lower bound $(\alpha-\eta)n\log n\le\log A(n)$ excludes all larger indices when $(\alpha-\eta)c>1$. Apply J7.2. For unrestricted positive shifts use the same lower bound and the available composite upper bound. The argument gives an asymptotic with an unspecified threshold. Luca's Proposition 1 gives fixed $p$, fixed $k$ finiteness upon substituting $P(x)=x^k-p$. [Luca, Proposition 1](https://hrcak.srce.hr/file/7833#page=2)
 
 ### J7.4 The composition of shifts near the nearest powers
 
-**Plain statement:** Fix $k\ge2$. Take either the first $k$th power above $F$ or the first below it, and put $D=|m^k-F|$. Under abc,
+**Plain statement:** Fix $k\ge2$. Take either the first $k$-th power above $F$ or the first below it, and put $D=|m^k-F|$. Under abc,
 
 $$
 \frac{\log s_n(D)}{\log F}\longrightarrow 1-1/k,\qquad
@@ -71,7 +71,7 @@ $g^{1-a+1/k}\le F^{1-a+o(1)}$ for each fixed $a<1$ sufficiently close to one. Ta
 **Plain statement:** Assume ordinary abc. There is a single $N$ such that for all $n\ge N$, every $m\ge1$ and every $k\ge10$,
 
 $$
-\prod_{\substack{q\mid |m^k-n!|\\q>n}}q>\exp(n/1000).
+\prod_{\substack{q\mid |m^k-n!|\cr q>n}}q>\exp(n/1000).
 $$
 
 At least one prime factor of the shift exceeds $1.001n$ for all sufficiently large $n$. Both conclusions allow arbitrary shift size and either sign. More generally, along every sequence with $n\to\infty$ and $k\to\infty$, the largest prime factor of the shift divided by $n$ tends to infinity.
@@ -86,7 +86,7 @@ $$
 The second step uses $H'\ge T^{7/10}U^{3/10}$ and $3ak/10\ge1$.
 
 For $q\le n$ let $j=v_q(F)$ and $e=v_q(m)$. Its coefficient in $\log(T^{7/10}U_s^{3/10})$ is
-$[7(j-ke)_++3(ke-j)_+]/10$, where $x_+=\max(x,0)$. With $r=j\bmod k$ this is at least $w_k(j)=\min(7r,3(k-r))/10$, as the two multiples of $k$ nearest to $j$ minimize the one-sided costs. For fixed $j$, every prime in $(n/(j+1),n/j]$ has $v_q(F)=j$ once $n>(j+1)^2$. The prime number theorem gives their logarithmic mass $n/[j(j+1)]+o(n)$.
+$[7(j-ke) _ ++3(ke-j) _ +]/10$, where $x_+=\max(x,0)$. With $r=j\bmod k$ this is at least $w_k(j)=\min(7r,3(k-r))/10$, as the two multiples of $k$ nearest to $j$ minimize the one-sided costs. For fixed $j$, every prime in $(n/(j+1),n/j]$ has $v_q(F)=j$ once $n>(j+1)^2$. The prime number theorem gives their logarithmic mass $n/[j(j+1)]+o(n)$.
 
 | Exponents | Retained bands | Lower sum $S=\sum_j w(j)/(j(j+1))$ |
 |---|---|---|
@@ -120,7 +120,7 @@ $$
 
 Indeed Mertens' formula gives $\sum_{q\le z}\log(q)/q=\log z+O(1)$ for $z\ge2$, and $\max(2,Y)\le (1+1/(1-\lambda))n/\min(k,n)$. The floor errors cost $\theta(n)=O(n)$. If $Y\ge n$, the right-hand side can be made nonpositive by the same $O_\lambda(n)$ allowance. Bounded $k$ can be absorbed into $C_\eta n$ using $Q\ge1$. The largest-prime assertion follows from $\log Q\le\theta(P^+(|p|))$ and the prime number theorem. [Vaughan, Theorem 9.24, equation (9.7)](https://personal.science.psu.edu/rcv4/FACPRIM.pdf#page=154)
 
-For sharpness at prescribed $2\le k\le n$, write $F=h^kC$ with $h^k$ the largest $k$th-power divisor. At $q\le n/k$ the exponent in $C$ is less than $k$, contributing in total at most $k\theta(n/k)=O(n)$ to $\log C$. The other primes contribute at most $n\sum_{n/k<q\le n}\log q/(q-1)\le n\log k+O(n)$ by the same Mertens formula and convergence of $\sum_q\log q/[q(q-1)]$. Take $t=\lfloor C^{1/k}\rfloor+1$, $m=ht$. The shift $p=h^k(t^k-C)$ is positive, and every prime of $h$ is at most $n$. Thus $Q\le t^k\le 2^k C$ and $\log Q\le n\log k+O(n)$. Together with the lower bound this proves the claimed limit. Another positive example is $m=2$, $k=\lceil\log_2(n!)\rceil$ for $n\ge3$. Here $0<p<n!$ since $3\mid n!$, and $k\ge n$ eventually. The lower bound and $Q\le p$ give $\log Q\sim\log(n!)$.
+For sharpness at prescribed $2\le k\le n$, write $F=h^kC$ with $h^k$ the largest $k$-th-power divisor. At $q\le n/k$ the exponent in $C$ is less than $k$, contributing in total at most $k\theta(n/k)=O(n)$ to $\log C$. The other primes contribute at most $n\sum_{n/k<q\le n}\log q/(q-1)\le n\log k+O(n)$ by the same Mertens formula and convergence of $\sum_q\log q/[q(q-1)]$. Take $t=\lfloor C^{1/k}\rfloor+1$, $m=ht$. The shift $p=h^k(t^k-C)$ is positive, and every prime of $h$ is at most $n$. Thus $Q\le t^k\le 2^k C$ and $\log Q\le n\log k+O(n)$. Together with the lower bound this proves the claimed limit. Another positive example is $m=2$, $k=\lceil\log_2(n!)\rceil$ for $n\ge3$. Here $0<p<n!$ since $3\mid n!$, and $k\ge n$ eventually. The lower bound and $Q\le p$ give $\log Q\sim\log(n!)$.
 
 **Minimum on each side for a prescribed growing exponent.** Let $A_+(n,k)$ and $A_-(n,k)$ denote the minimum of $\log r_n(|m^k-F|)$ over positive integers $m$ with $m^k>F$ and $m^k<F$, respectively. Along every sequence with $n,k\to\infty$,
 
@@ -133,9 +133,9 @@ A_+(n,k)\sim
 \end{cases}
 $$
 
-For $k\le n$, the positive construction above attains the upper bound. For the negative side use $m=h\lfloor C^{1/k}\rfloor$. Its shift is strictly negative because $F$ is not a $k$th power, and its large-prime radical is at most $C$. For $k\ge n$ take $m=1$ on the negative side, giving $r_n(F-1)\le F$. The general lower bound proves the negative formula in both cases.
+For $k\le n$, the positive construction above attains the upper bound. For the negative side use $m=h\lfloor C^{1/k}\rfloor$. Its shift is strictly negative because $F$ is not a $k$-th power, and its large-prime radical is at most $C$. For $k\ge n$ take $m=1$ on the negative side, giving $r_n(F-1)\le F$. The general lower bound proves the negative formula in both cases.
 
-On the positive side with $k\ge n$, put $M=\lfloor F^{1/k}\rfloor+1$. Taking $m=M$ gives $A_+\le k\log M$. If $k/n$ stays bounded, $\log F<k\log M\le\log F+k\log2\sim\log F$, and the general lower bound suffices. If $k/n\to\infty$, then $g\le m^n$, since $v_q(F)\le n/(q-1)\le n\,v_q(m)$ at every prime dividing $m$. The first bound in (1) gives, for all $m\ge M$,
+On the positive side with $k\ge n$, put $M=\lfloor F^{1/k}\rfloor+1$. Taking $m=M$ gives $A_+\le k\log M$. If $k/n$ stays bounded, $\log F<k\log M\le\log F+k\log2\sim\log F$, and the general lower bound suffices. If $k/n\to\infty$, then $g\le m^n$, since $v_q(F)\le n/(q-1)\le n\thinspace v_q(m)$ at every prime dividing $m$. The first bound in (1) gives, for all $m\ge M$,
 
 $$
 \log r_n(m^k-F)\ge(a-1/k)(k-n)\log M-O_a(n).

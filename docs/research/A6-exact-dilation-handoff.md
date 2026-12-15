@@ -17,9 +17,9 @@ For `n>=5`, write `n!=Ds²`, and let
 order `Z[sqrt(n!)]`. Put `H(f)=h⁺(4Df²)`. For every positive integer `d`
 whose prime divisors are at most `n`,
 
-\[
+$$
 \boxed{H(sd)/H(s)=\gcd(d,B).}
-\]
+$$
 
 Thus, once the immediate tests `H(ps)=H(s)` pass for every prime `p<=n`,
 all later conductor tests using those same primes also pass. Going

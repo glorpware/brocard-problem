@@ -28,7 +28,7 @@ For the question in §19 see [E3.76–79](E-cross-residue-rank.md) and
 **Plain statement:** The $\phi$-Selmer group is trivial and the dual Selmer group is
 $V$, of dimension $s+2-\varepsilon$. Thus
 $\operatorname{rank}C(\mathbb Q)+\dim\operatorname{Sha}(C)[2]=s-\varepsilon$ and
-$\operatorname{Sel}_2(C)=V/\langle[N]\rangle$ up to the canonical identification.
+$\operatorname{Sel} _ 2(C)=V/\langle[N]\rangle$ up to the canonical identification.
 
 **Proof idea:** Use the even valuations and the real sign to eliminate the forward
 group. Local duality converts FS3 and FS5 to support and sign conditions for the
@@ -91,7 +91,7 @@ harmonic sum tends to $\log2$.
 
 **Plain statement:** The pairing on $V$ is the product over $p\mid b$ in (13.1),
 including two when $b$ is even. If its rank is $\rho$ and radical $W$, then
-$W\simeq\operatorname{Sel}_2(E)$, the four-to-two image for $C$ is
+$W\simeq\operatorname{Sel} _ 2(E)$, the four-to-two image for $C$ is
 $W/\langle[N]\rangle$, and
 $\dim\operatorname{Sha}(C)[2]-\dim\operatorname{Sha}(E)[2]=\rho$.
 

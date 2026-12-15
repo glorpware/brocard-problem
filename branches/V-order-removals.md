@@ -11,15 +11,15 @@ before choosing the multipliers.
 
 ### V1.28 Exactly which enlarged integer orders contain the square root
 
-**Plain statement:** Write $C=Df^2$ with $D$ squarefree. For a solution, if $(m+1)/2$ is nonsquare no $\mathbb Z[\sqrt{C/g^2}]$, $g\mid f$, contains a totally positive square root of the Brown unit. If $(m+1)/2=u^2$, precisely the multiples of $g_*=\prod_{p\mid u}p^{v_p(f)}$ do.
+**Plain statement:** Write $C=Df^2$ with $D$ squarefree. For a solution, if $(m+1)/2$ is nonsquare no $\mathbb Z[\sqrt{C/g^2}]$, $g\mid f$, contains a totally positive square root of the Brown unit. If $(m+1)/2=u^2$, precisely the multiples of $g_\ast=\prod_{p\mid u}p^{v_p(f)}$ do.
 
-**Proof idea:** A totally positive square root must have first coordinate $u$ since squaring gives $2u^2-1$. Its second coordinate in the order is $gk!/(2u)$, integral exactly when $\gcd(u,C/g^2)=1$ by the norm and $F=4u^2(u^2-1)$. Every prime of $u$ misses $D$, so one must delete its entire power from $f$. The fraction of orders containing the root is $\prod_{p\mid u}(1+v_p(f))^{-1}$. At seven one needs $g_*=2$.
+**Proof idea:** A totally positive square root must have first coordinate $u$ since squaring gives $2u^2-1$. Its second coordinate in the order is $gk!/(2u)$, integral exactly when $\gcd(u,C/g^2)=1$ by the norm and $F=4u^2(u^2-1)$. Every prime of $u$ misses $D$, so one must delete its entire power from $f$. The fraction of orders containing the root is $\prod_{p\mid u}(1+v_p(f))^{-1}$. At seven one needs $g_\ast=2$.
 
 **Lean:** [`Brocard.Orders.order_threshold`](../lean/Brocard/V/OrderThreshold.lean) The file also proves the support, divisor count and bound for the threshold.
 
 ### V1.29 How much support a change of generator must delete
 
-**Plain statement:** For $L=\log n$ at sufficiently large solutions with square upper factor one has $\sum_{p\mid g_*}v_p(F)\log p=(\log2-1/2+o(1))\log F$ and $\omega(g_*)\ge\sqrt n\exp(-C_0 L^{3/4})$ for an absolute $C_0$.
+**Plain statement:** For $L=\log n$ at sufficiently large solutions with square upper factor one has $\sum_{p\mid g_\ast}v_p(F)\log p=(\log2-1/2+o(1))\log F$ and $\omega(g_\ast)\ge\sqrt n\exp(-C_0 L^{3/4})$ for an absolute $C_0$.
 
 **Proof idea:** After the minimal deletion the support weight lies between $W_D$ and $4(u^2-1)$. Thus it retains only $O(nL^{3/4})$ logarithmic mass outside $D$. Compare with $W_C$ for the first formula. On $(\sqrt n e^{-JL^{3/4}},\sqrt n e^{-L^{3/4}}]$ both Legendre quotients are odd on a quarter of the mass asymptotically by Sander and partial summation. Take $J$ sufficiently large. Those primes miss $D$, so at least $nL^{3/4}$ mass there is deleted. Divide by the maximum weight of a block in that band.
 
@@ -27,7 +27,7 @@ before choosing the multipliers.
 
 **Plain statement:** For all sufficiently large Brown indices the fraction of $g\mid f$ giving nonprimitivity is at most $2^{-\sqrt n\exp(-C_0(\log n)^{3/4})}$. Removing fewer than $\sqrt n\exp(-C_0(\log n)^{3/4})$ support primes preserves primitivity.
 
-**Proof idea:** By A6.94 only exponents one and two in the maximal order remain in this range. A proper power in any intermediate group therefore means a square. Apply V1.28. Every prime of $g_*$ costs at least a factor two in the divisor count and must disappear entirely from the radicand. V1.29 gives the bound, refining the fixed-power form of V1.8 and PRO-03-L11.
+**Proof idea:** By A6.94 only exponents one and two in the maximal order remain in this range. A proper power in any intermediate group therefore means a square. Apply V1.28. Every prime of $g_\ast$ costs at least a factor two in the divisor count and must disappear entirely from the radicand. V1.29 gives the bound, refining the fixed-power form of V1.8 and PRO-03-L11.
 
 ### V1.31 Exact isometry of odd exponents at every factorial prime
 

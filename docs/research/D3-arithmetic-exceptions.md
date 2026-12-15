@@ -10,7 +10,7 @@ by $c_0,c_1,c_2$. Use $J_0=0$, $J_1=A$, $J_2=B$ and the notation
 $Q_J=\prod_{j=1}^J(1-jz)$, $f_J=Q_J^{-1/2}$ from D3.7. Define
 
 $$
-\mathcal N=8Q_B^2\,\frac{W(P_0,P_1f_A,P_2f_B)}{f_A f_B}.
+\mathcal N=8Q_B^2\thinspace\frac{W(P_0,P_1f_A,P_2f_B)}{f_A f_B}.
 $$
 
 This is a nonzero integer polynomial. Its degree and leading coefficient
@@ -22,7 +22,7 @@ C=\operatorname{lc}(\mathcal N)
 =-AB(B-A)(B!)^2c_0c_1c_2.
 $$
 
-If $m=\operatorname{ord}_0(P_0+P_1f_A+P_2f_B)\ge2$, the polynomial
+If $m=\operatorname{ord} _ 0(P_0+P_1f_A+P_2f_B)\ge2$, the polynomial
 $E=\mathcal N/z^{m-2}$ therefore has degree $3d+2B-1-m$ and leading
 coefficient $C$. In particular the degree in D3.8 is exactly $2B-3$ when
 the degree conditions here hold and $m=3d+2$. Neither exact component
@@ -61,7 +61,7 @@ unchanged.
 
 ## Divisibility of the exceptional denominators
 
-For each integer $n>B$ let $a_n=\operatorname{ord}_{1/n}\mathcal N$.
+For each integer $n>B$ let $a_n=\operatorname{ord} _ {1/n}\mathcal N$.
 Only finitely many are positive. Then
 
 $$

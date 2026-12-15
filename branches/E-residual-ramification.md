@@ -9,7 +9,7 @@ index take even signed $A$ with $A(A+1)=F/4$ and let
 $V_\ell=E_A[\ell]$ for $E_A:y^2=x(x-A)(x+1)$.
 Use actual representations and Artin conductors away from $\ell$
 throughout. Scalar twists mean continuous characters over
-$\overline{\mathbb F}_\ell$. The products and limiting estimates
+$\overline{\mathbb F} _ \ell$. The products and limiting estimates
 make sense at nonsolutions. No numerical onset follows from a limit.
 
 ### E3.37 The surviving inertia including two
@@ -50,7 +50,7 @@ make sense at nonsolutions. No numerical onset follows from a limit.
 
 ### E3.43 What abelian extensions can remove
 
-**Plain statement:** Over all finite abelian extensions and scalar twists the least rational prime support product is $B_\ell=\prod_{p\mid C_\ell,\ p\not\equiv1\bmod\ell}p$. Its fixed-$\ell$ logarithmic rate is $c_\ell(\ell-2)/(\ell-1)$ and the limiting minimum rate even for varying $\ell$ is $c_3/2$.
+**Plain statement:** Over all finite abelian extensions and scalar twists the least rational prime support product is $B_\ell=\prod_{p\mid C_\ell,\ p\not\equiv1\bmod\ell}p$. Its fixed $\ell$ logarithmic rate is $c_\ell(\ell-2)/(\ell-1)$ and the limiting minimum rate even for varying $\ell$ is $c_3/2$.
 
 **Proof idea:** The tame ramification index in a local abelian extension divides $p-1$. Cyclotomic fields attain the permitted removals simultaneously. Use the prime number theorem in fixed progressions on the same bands as E3.38. For $11\le\ell\le\sqrt n$ Brun–Titchmarsh bounds the additional loss and leaves a rate at least $28/55$. For larger $\ell$ a direct count suffices. Compare the three remaining fixed primes.
 
@@ -68,7 +68,7 @@ make sense at nonsolutions. No numerical onset follows from a limit.
 
 ### E3.46 Two distinct minima in the rational j fiber
 
-**Plain statement:** For every $n\ge8$ write $F+1=dr^2$ with $d$ squarefree and $r\equiv1\bmod4$. Split the prime-to-$\ell$ part of $d$ into $d_+,d_-$ by residues $\pm1\bmod4$. At $j=64(F+4)^3/F^2$ the least residual conductor among elliptic curves is $C_\ell(d_+d_-)^2$, versus $C_\ell d_+d_-^2$ for arbitrary scalar twists.
+**Plain statement:** For every $n\ge8$ write $F+1=dr^2$ with $d$ squarefree and $r\equiv1\bmod4$. Split the $\text{prime-to-}\ell$ part of $d$ into $d_+,d_-$ by residues $\pm1\bmod4$. At $j=64(F+4)^3/F^2$ the least residual conductor among elliptic curves is $C_\ell(d_+d_-)^2$, versus $C_\ell d_+d_-^2$ for arbitrary scalar twists.
 
 **Proof idea:** Use $B:y^2=x^3+drx^2+dFx/4$. The internal minimal discriminant valuations yield $C_\ell$. At each external prime of $d$ other than $\ell$, inertia has order four with inverse eigencharacters. A scalar can save one dimension only at $1\bmod4$, and products of quartic characters attain the savings. Fixing the cyclotomic determinant forces a quadratic or trivial twist and restores the elliptic minimum.
 

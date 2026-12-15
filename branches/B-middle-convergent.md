@@ -20,9 +20,11 @@ eligible column, even when $q_0=q_1=1$.
 
 **Plain statement:** Let $a/z$ be the last convergent of $\alpha$
 with $z^2<V$. Then $4N+1$ is square exactly when
+
 $$
- a>0,\qquad |Va^2-Uz^2|=az. \tag{1}
+a>0,\qquad |Va^2-Uz^2|=az. \tag{1}
 $$
+
 The same test works using the continued fraction of any positive
 $R$ with $|R-\alpha|<(\sqrt2-1)/V$.
 
@@ -48,9 +50,11 @@ columns identifies it even for a terminating expansion.
 $z=\gcd(D,V)$ and $q=\gcd(E,V)$. These are coprime and unequal
 as $V>1$. Label the neighbors so that $z<q$. Put $a=E/q$,
 $r=D/z$. Then $ar=U$, $z^2<V<q^2$ and
+
 $$
- E/V=a/z,\qquad D/V=r/q,\qquad aq-rz=\sigma=\pm1.
+E/V=a/z,\qquad D/V=r/q,\qquad aq-rz=\sigma=\pm1.
 $$
+
 Both fractions are reduced. Let $R$ lie strictly between them.
 Then $|a-Rz|<1/q$ and $a-Rz,r-Rq$ have opposite signs.
 Every integer column $(p,t)$ with $0<t<q$ can be written
@@ -103,29 +107,34 @@ The repeated denominator one needs a separate short estimate.
 **Proof.** Write the next complete quotient as $\theta=A+t$ with
 $A\ge1$ an integer, $0<t<1$. Then $w=Az+d$, $c=Aa+b$,
 $0\le d\le z<w$, $\sigma=ad-bz=\pm1$ and
+
 $$
- T=w+tz,\qquad a-\alpha z=\sigma/T .
+T=w+tz,\qquad a-\alpha z=\sigma/T .
 $$
+
 Put $q=(w+d)/2=V/z$, $r=(c+b)/2$, $E=aq$. Then
 $aq-rz=\sigma$, $q<w<T$ and $\sqrt N=E-\sigma q/T$.
 Subtracting $arV=E(E-\sigma)$ from $N$ gives
+
 $$
- V(U-ar)=\sigma E\frac{tz-d}{T}+\frac{q^2}{T^2}.
+V(U-ar)=\sigma E\frac{tz-d}{T}+\frac{q^2}{T^2}.
 $$
+
 Now $2|tz-d|<T$, since $tz<w$ and $2d\le w$.
 Also $2q<T^2$ as $w\ge2$. Thus
+
 $$
- 2|U-ar|\le\frac{2a|tz-d|}{zT}+\frac{2q}{zT^2}
+2|U-ar|\le\frac{2a|tz-d|}{zT}+\frac{2q}{zT^2}
  <\frac{a+1}{z}.
 $$
+
 Every column from index zero satisfies $0\le a\le z$ since
 $0<\alpha<1$ and the recurrence preserves these inequalities
 after the first digit. When $a<z$ this forces $2U=2ar$ by
 integrality.
 
 If $a=z$, reduction forces $a=z=1$ at index one, $b=0,d=1$.
-Here $w=2V-1$ and $\alpha=1-1/T$. Hence $V>U>V-2V/(2V-1)
-\ge V-2$, so $U=V-1=ar$ again. Finally
+Here $w=2V-1$ and $\alpha=1-1/T$. Hence $V>U>V-2V/(2V-1) \ge V-2$, so $U=V-1=ar$ again. Finally
 $2V=Az^2+2zd$ and $2U=Aa^2+2ab$. As $\gcd(a,z)=1$, $A$
 is even. Thus $q,r$ are integers and $(aq+rz)^2=4UV+1$.
 
@@ -134,10 +143,12 @@ is even. Thus $q,r$ are integers and $(aq+rz)^2=4UV+1$.
 **Plain statement:** For every $V>1$ dividing $N$ with $4N+1$
 square, write the columns as in B8.110, allowing any $U=N/V>0$.
 There is an integer $m\ge1$ with
+
 $$
- q=mz+d,\quad r=ma+b,\quad A=2m,\qquad
+q=mz+d,\quad r=ma+b,\quad A=2m,\qquad
  z(w+d)=2V,\quad a(c+b)=2U,
 $$
+
 where $q,r$ come from the neighbors in B8.109. In particular
 $z(w+d)=2V$ is an exact square test for $U<V$ and nonsquare $N$.
 
@@ -154,17 +165,21 @@ between twice that multiple and the following integer.
 
 **Proof.** Use B8.109 at $\alpha$. Then $a>0$, $E=aq$,
 $D=rz$ and $aq-rz=\sigma=\pm1$. Since
+
 $$
- a-\alpha z=(E-\sqrt N)/q
+a-\alpha z=(E-\sqrt N)/q
  =\frac{\sigma}{q+\sqrt N/a}
  =\frac{ad-bz}{z\theta+d},
 $$
+
 we have $ad-bz=\sigma$. Subtracting determinants gives
 $(r,q)=(b,d)+m(a,z)$ for some integer $m$, positive since
 $q>z\ge d$. Equating denominators gives
+
 $$
- \theta-2m=\frac d z+\frac{\sqrt N-E}{az}.
+\theta-2m=\frac d z+\frac{\sqrt N-E}{az}.
 $$
+
 The second term has magnitude strictly below $1/z$. At $d=0$
 the determinant is $-1$ and the correction is positive. At
 $d=z$ we are at index one with $z=d=1$ and determinant $+1$,
@@ -209,14 +224,18 @@ $z=w=1,d=0$ and violate $z(w+d)=2V$. Thus $w>z$,
 $0\le a\le z$, $0\le c<w$ by reduction. By substitution,
 $\alpha$ lies between $c/w$ and $(c+a)/(w+z)$, with endpoints
 allowed. Put $L=a(c+b)$ and consider the two triples
+
 $$
- (x,y,B)=(c,w,A),\quad (c+a,w+z,A+2).
+(x,y,B)=(c,w,A),\quad (c+a,w+z,A+2).
 $$
+
 In both cases $ay-zx=\sigma=\pm1$, $2V=z(2y-Bz)$ and
 $L=a(2x-Ba)$. Thus
+
 $$
- 2Vx^2-Ly^2=B-2\sigma x(y-Bz).
+2Vx^2-Ly^2=B-2\sigma x(y-Bz).
 $$
+
 At the first endpoint its magnitude is at most $A+2cd$.
 For $d=0$ this is at most $w<w^2$. For $d>0$ use
 $A\le w-d$, $2d\le w$ and $c\le w-1$ to get at most

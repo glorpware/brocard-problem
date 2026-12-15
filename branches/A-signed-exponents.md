@@ -3,7 +3,7 @@
 **Precise statements and proofs.** [Prime-block tests and residual
 checks](../docs/research/2026-12-12-mirror-capacity.md) and [uniform exponent
 bounds](../docs/research/2026-12-12-signed-exponents.md). For $n\ge2$ write $F=n!$,
-$e_p=v_p(F)$, $L=\log n$, $s\in\{1,-1\}$ and
+$e_p=v_p(F)$, $L=\log n$, $s\in\lbrace1,-1\rbrace$ and
 $W=\prod_{p\ge5,\ e_p\ {\rm odd}} p^{e_p}$. Put
 $E_s=\mathbb Q(\sqrt{F(F+s)})$ and
 $\xi_s=2F+s+2\sqrt{F(F+s)}=\varepsilon_s^{k_s}$, where
@@ -35,7 +35,7 @@ class groups. All logarithms are natural.
 
 **Plain statement:** For every $n\ge2$ and both signs, no prime $\ell\ge5$ divides $k_s$ and $9\nmid k_s$.
 
-**Proof idea:** The squared geometric sum in a putative $\ell$th power exceeds $F^{4/5}$ for $n\ge4$, yet it uses only the exceptional prime and primes $\pm1\bmod\ell$. For ninth powers the last cubic step gives a square exceeding $F^{2/3}$ supported at $\pm1\bmod9$ apart from at most two powers of three. Apply partial summation with nonnegative intercept and explicit progression bounds. Large moduli use Brun–Titchmarsh. §1 handles the short initial ranges with direct factorial and valuation inequalities.
+**Proof idea:** The squared geometric sum in a putative $\ell$-th power exceeds $F^{4/5}$ for $n\ge4$, yet it uses only the exceptional prime and primes $\pm1\bmod\ell$. For ninth powers the last cubic step gives a square exceeding $F^{2/3}$ supported at $\pm1\bmod9$ apart from at most two powers of three. Apply partial summation with nonnegative intercept and explicit progression bounds. Large moduli use Brun–Titchmarsh. §1 handles the short initial ranges with direct factorial and valuation inequalities.
 
 ### A6.114 A uniform bias for complete blocks splitting in the field of √2
 
@@ -51,7 +51,7 @@ class groups. All logarithms are natural.
 
 ### A6.116 The four possible maximal-order Brown exponents
 
-**Plain statement:** At a solution $m_0^2=F+1$ write $m_0+\sqrt F=\varepsilon_+^h$. Then $h\in\{1,2,3,6\}$. It is even exactly for $(m_0+1)/2$ square and divisible by three exactly for $h_+$ reducible.
+**Plain statement:** At a solution $m_0^2=F+1$ write $m_0+\sqrt F=\varepsilon_+^h$. Then $h\in\lbrace1,2,3,6\rbrace$. It is even exactly for $(m_0+1)/2$ square and divisible by three exactly for $h_+$ reducible.
 
 **Proof idea:** We have $k_+=2h$. A totally positive square root has trace squared $2(m_0+1)$, and the substitution $m_0=2a^2-1$ gives the converse. If $3\mid h$, then $2m_0=x(x^2-3)$ for the trace of the cube root. Removing the single factor two gives coprime factors greater than one, with all primes above $n$. An odd half-integral generator returns to integer coordinates precisely at multiples of three by squaring and cubing.
 

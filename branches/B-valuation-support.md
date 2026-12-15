@@ -108,9 +108,9 @@ limiting minimum.
 ### B8.84 Nine residue cells out of sixteen (JVR.9)
 
 **Plain statement:** For selector (S), $b=1/9$ and
-$c=C_*=\exp(\gamma-\pi/6-(\log2)/3+8/9)$, with Euler’s constant $\gamma$. The
-coefficient above $\lambda n^{1/9}$ in JVR.7 is $81(C_*-\lambda)/16$ for
-$0\le\lambda<C_*$.
+$c=C_\ast=\exp(\gamma-\pi/6-(\log2)/3+8/9)$, with Euler’s constant $\gamma$. The
+coefficient above $\lambda n^{1/9}$ in JVR.7 is $81(C_\ast-\lambda)/16$ for
+$0\le\lambda<C_\ast$.
 
 **Proof idea:** There are three prime classes and three valuation residues. Evaluate
 the omitted multiples of four in the harmonic sum using the digamma identities of

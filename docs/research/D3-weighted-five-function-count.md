@@ -16,10 +16,12 @@ See [the scoped review](D3-triple-cutoff-reviews.md).
 
 D3.11: degree-weighted integer box lemma and its five-function specialization.
 D3.12: a uniform prescribed five-index pattern bound and interval count
-\[
- \#\{Y<n\le Y+H:n!+1=m^2\text{ for some integer }m\}\ll H^{5/6}
+
+$$
+\operatorname{card}\lbrace Y<n\le Y+H:n!+1=m^2\text{ for some integer }m\rbrace\ll H^{5/6}
  \qquad(Y\ge0,\ H\ge1).
-\]
+$$
+
 D3.13: the same uniform interval bound for every fixed integer polynomial
 of degree at least two and fixed nonzero integer multiplier of n!.
 D3.14: multi-column reduced Wronskian and exceptional-denominator formula,
@@ -40,24 +42,30 @@ The comparison is only with the cited paper.
 ## 2. Integrality and a degree-weighted box (D3.11)
 
 Let r>=2 be an integer, 0=J_0<J_1<...<J_(t-1)=B, and
-\[
- Q_J(z)=\prod_{j=1}^J(1-jz),\qquad f_J(z)=Q_J(z)^{-1/r}.
-\]
+
+$$
+Q_J(z)=\prod_{j=1}^J(1-jz),\qquad f_J(z)=Q_J(z)^{-1/r}.
+$$
+
 All branches have constant term 1 at the origin. Put
 g_J(w)=f_J(r^2 w), and T=2r^2 B.
 
 The coefficient of w^k in (1-r^2 j w)^(-1/r) is
-\[
- j^k r^k\,\frac{\prod_{u=0}^{k-1}(1+ru)}{k!}.
-\]
+
+$$
+j^k r^k\thinspace\frac{\prod_{u=0}^{k-1}(1+ru)}{k!}.
+$$
+
 It is integral: for a prime p|r, v_p(r^k)>=k>=v_p(k!);
 for p not dividing r, among u=0,...,k-1 at least floor(k/p^a)
 satisfy 1+ru=0 mod p^a, for every a>=1. The empty product is 1.
 Convolving gives integer coefficients b_(J,v) of g_J. Since
 (1/r)_k/k!<=1, composition counting gives
-\[
- |b_{J,v}|\le (r^2B)^v {v+J-1\choose J-1}\le 2^B T^v
-\]
+
+$$
+|b_{J,v}|\le (r^2B)^v {v+J-1\choose J-1}\le 2^B T^v
+$$
+
 for J>=1; J=0 is the constant series and satisfies the same bound.
 
 Take d>=1, 1<=m<t(d+1), and write u=t(d+1), delta=u-m,
@@ -72,16 +80,20 @@ and the entire output takes at most C^m X^m T^(m(m-1)/2) values.
 No independence assumption on the rows is needed.
 
 If
-\[
- X^\delta > C^m T^{m(m-1)/2-t d(d+1)/2},                 \tag{1}
-\]
+
+$$
+X^\delta > C^m T^{m(m-1)/2-t d(d+1)/2},                 \tag{1}
+$$
+
 two distinct arrays collide. Their difference gives integer
 polynomials U_i, not all zero, whose coefficients satisfy
 |[w^k]U_i|<= X T^k and whose form has order at least m.
 Set
-\[
- P_i(z)=r^{2d}U_i(z/r^2),\quad R(z)=\sum_iP_i(z)f_{J_i}(z).
-\]
+
+$$
+P_i(z)=r^{2d}U_i(z/r^2),\quad R(z)=\sum_iP_i(z)f_{J_i}(z).
+$$
+
 The P_i are integral, with degrees <=d and coefficients bounded by
 r^(2d) X T^k. Both each P_i f_{J_i} and their sum have coefficient
 bounds H T^v with H=C r^(2d) X, by convolution. In particular
@@ -94,15 +106,19 @@ Siegel's lemma to a nonintegral matrix.
 Take t=5, m=3d, delta=2d+5, X=C^2 T^d. The exponents in the ratio
 of the input lower bound to the output upper bound are
 2 delta - m=d+10 and
-\[
- d\delta+\tfrac52 d(d+1)-\tfrac12 m(m-1)=9d.
-\]
+
+$$
+d\delta+\tfrac52 d(d+1)-\tfrac12 m(m-1)=9d.
+$$
+
 Thus (1) holds strictly. We obtain a nonzero polynomial vector with
-\[
- \operatorname{ord}_0 R\ge 3d,\qquad
- |[z^v](P_i f_{J_i})|,\ |[z^v]R|
+
+$$
+\operatorname{ord} _ 0 R\ge 3d,\qquad
+ |[z^v\rbrack(P_i f_{J_i})|,\ |[z^v]R|
  \le H T^v,\qquad H=r^{2d}C^3 T^d.                    \tag{2}
-\]
+$$
+
 This construction is not maximal order. It buys sufficient height
 control instead of insisting on the degree-independent exception
 budget of the earlier D3.8 theorem.
@@ -111,19 +127,23 @@ budget of the earlier D3.8 theorem.
 
 For fixed t and 2<q<t, choose m=floor(qd). The logarithm of the
 minimal X sufficient for (1) is bounded by
-\[
- \log X\le a_t(q)d\log T+O_{t,q}(d+B+\log(d+1)+\log T),
- \quad a_t(q)=\max\{0,(q^2-t)/(2(t-q))\}.
-\]
+
+$$
+\log X\le a_t(q)d\log T+O_{t,q}(d+B+\log(d+1)+\log T),
+ \quad a_t(q)=\max\lbrace0,(q^2-t)/(2(t-q))\rbrace.
+$$
+
 This follows by taking logarithms of (1), choosing an integer above
 the indicated real threshold (and >=1), and using m=qd+O(1).
 The error estimate is uniform for d>=1 with fixed t,q.
 For B<=N^theta and d proportional to N, the evaluation proof below
 can work if q(1-theta)-2>2a_t(q)theta. Optimizing yields
-\[
- \theta_{\rm height}(t)=\frac{(\sqrt{t-1}-1)^2}{t},
+
+$$
+\theta_{\rm height}(t)=\frac{(\sqrt{t-1}-1)^2}{t},
  \qquad q=1+\sqrt{t-1}.
-\]
+$$
+
 Indeed for q^2>=t, (q-2)/(q+2a)=(q-2)(t-q)/(t(q-1)),
 whose derivative vanishes at q-1=sqrt(t-1); for q^2<=t,
 the ratio is (q-2)/q and increases. For t=3 the saving is
@@ -151,9 +171,11 @@ Let W be the ordinary Wronskian of the active h_i. Analytic independence
 implies W is not identically zero (the quotient-and-derivative
 induction of D3.4, or echelonization of analytic jets).
 A simple polynomial certificate suffices for the counting proof:
-\[
- D(z)=r^S Q_B(z)^S\,W(z)/\prod_{i\in I} f_{J_i}(z).
-\]
+
+$$
+D(z)=r^S Q_B(z)^S\thinspace W(z)/\prod_{i\in I} f_{J_i}(z).
+$$
+
 The normalized logarithmic derivatives are sums of rational simple
 poles with denominator r Q_B. By induction the normalized kth
 derivative has denominator dividing r^k Q_B^k, with an integral
@@ -176,23 +198,29 @@ actually precludes a single active component, but no full-support
 claim is needed. It is important not to require all five P_i nonzero.
 
 Use Hasse derivatives and normalize by Q_B rather than a factorial:
-\[
- A_{i,k}(z)=Q_B(z)^k\frac{(P_i f_{J_i})^{(k)}(z)}
+
+$$
+A_{i,k}(z)=Q_B(z)^k\frac{(P_i f_{J_i})^{(k)}(z)}
                            {k! f_{J_i}(z)}.
-\]
+$$
+
 For each k, r^(2k) A_{i,k} is an integer polynomial of degree
 <=d+k(B-1). This follows by extracting the coefficient of u^k from
-\[
- P_i(z+u)\prod_{j<=J_i}
+
+$$
+P_i(z+u)\prod_{j<=J_i}
  \left(1-\frac{j u}{1-jz}\right)^{-1/r}.
-\]
+$$
+
 A term with P_i derivative order v contributes degree
 <=d-v+kB-(k-v)=d+k(B-1) after Q_B^k clearing; its denominators
 divide r^(2(k-v)), by the coefficient integrality proved in §2.
 For k<=K, therefore
-\[
- Z=r^{2K} n^{d+KB}
-\]
+
+$$
+Z=r^{2K} n^{d+KB}
+$$
+
 is a common positive integer denominator at z=1/n. Row scaling
 by nonzero Q_B(alpha)^k/k! and column scaling by nonzero f_i(alpha)
 preserve rank.
@@ -216,10 +244,12 @@ multiplier.
 
 Let N be large, N<=L<=2N, and restrict n to the half-open interval
 [L,L+N/100) intersected with [N,2N). Fix four positive distinct offsets
-\[
- 0<\beta_1<\beta_2<\beta_3<\beta_4\le N^{1/6},
+
+$$
+0<\beta_1<\beta_2<\beta_3<\beta_4\le N^{1/6},
  \qquad r\mid\beta_i.
-\]
+$$
+
 Take beta_0=0, J_0=0 and J_i=beta_i-1, B=J_4. Each pattern occurrence
 is an n for which s_0(n-beta_i)!=F(x_i), i=0,...,4, with x_i positive
 integers; write x=x_0. All n-beta_i are positive for large N.
@@ -231,36 +261,46 @@ is deliberately loose.
 
 For i>=1 put alpha=1/n and p_i=n^(beta_i/r)x_i, an integer; p_0=x.
 Then
-\[
- f_{J_i}(\alpha)^r=\frac{n^{\beta_i}}{n!/(n-\beta_i)!}.
-\]
+
+$$
+f_{J_i}(\alpha)^r=\frac{n^{\beta_i}}{n!/(n-\beta_i)!}.
+$$
+
 For Brocard (r=2, F(x)=x^2-1, s_0=1) the exact identity is
-\[
- p_i^2-x^2 f_{J_i}(\alpha)^2
+
+$$
+p_i^2-x^2 f_{J_i}(\alpha)^2
    =n^{\beta_i}(1-1/(n!/(n-\beta_i)!)).
-\]
+$$
+
 In particular |p_i-xf_{J_i}(alpha)|<=n^beta_i/x.
 For general normalized F=a x^r+O_F(x^(r-2)), large positive x_i
 satisfy x_i asymptotic to (s_0(n-beta_i)!/a)^(1/r), and
 uniformly for beta_i<=N^(1/6),
-\[
- \log x=(n/r)\log N+O_F(N),\qquad
+
+$$
+\log x=(n/r)\log N+O_F(N),\qquad
  x_i=x^{1+o(1)},\qquad n^{\beta_i}=x^{o(1)}.
-\]
+$$
+
 The middle relation follows by bounding the change of log factorial
 by beta_i log(2N)=o(N log N). Subtracting the two leading-power
 identities gives
-\[
- p_i^r-(x f_{J_i}(\alpha))^r
+
+$$
+p_i^r-(x f_{J_i}(\alpha))^r
    =O_F(n^{\beta_i}x_i^{r-2}+f_{J_i}(\alpha)^r x^{r-2})
    =x^{r-2+o(1)} O_F(1).
-\]
+$$
+
 All quantities are positive, f_{J_i}(alpha)>=1 and
 f_{J_i}(alpha)^r<=exp(O(B^2/N))=O(1), so division by
 the sum of r monomials in the difference of powers proves
-\[
- \max_i |p_i-x f_{J_i}(\alpha)|\le x^{-1+o(1)}.       \tag{3}
-\]
+
+$$
+\max_i |p_i-x f_{J_i}(\alpha)|\le x^{-1+o(1)}.       \tag{3}
+$$
+
 The o(1) is uniform over the chosen offsets and interval, with F,s_0 fixed.
 
 ### One weighted construction serves all occurrences
@@ -268,33 +308,41 @@ The o(1) is uniform over the chosen offsets and interval, with F,s_0 fixed.
 Set d=floor(4L/(5r)), and choose the five polynomials from (2).
 They depend on the offsets and L, not on the eventual occurrence n.
 Since B<=N^(1/6), T=2r^2 B and
-\[
- \log H\le \tfrac16 d\log N+O_{r}(N),                \tag{4}
-\]
+
+$$
+\log H\le \tfrac16 d\log N+O_{r}(N),                \tag{4}
+$$
+
 uniformly. Suppose the number h of occurrences exceeds 1000 B.
 By summing orders of D over the h distinct reciprocal points, some
 occurrence has a<= (5d+10B)/h. Set K=a+s-1. Thus
-\[
- KB \le (5d+10B)/1000+4B
+
+$$
+KB \le (5d+10B)/1000+4B
  \le 0.008 N/r+o(N) \le N/(100r)
-\]
+$$
+
 for sufficiently large N (r fixed). Also K<=KB as B>=1.
 The second inequality uses L<=2N and B=o(N). The rank assertion
 in §3 applies at this occurrence.
 
 Let alpha=1/n. On the complex disk |z-alpha|<=1/N, |z|<=2/N.
 The coefficient bounds (2) and 2T/N<1/2 give
-\[
- |P_i(z) f_{J_i}(z)|\le 2H,\qquad
+
+$$
+|P_i(z) f_{J_i}(z)|\le 2H,\qquad
  |R(z)|\le 2H(2T/N)^{3d}.
-\]
+$$
+
 Cauchy's coefficient estimate on that disk, and the inequalities
 0<Q_B(alpha)<=1 and f_i(alpha)>=1, give for k<=K
-\[
- |A_{i,k}(\alpha)|\le 2H N^k,\qquad
+
+$$
+|A_{i,k}(\alpha)|\le 2H N^k,\qquad
  \left|\sum_i A_{i,k}(\alpha) f_i(\alpha)\right|
  \le 2H N^k(2T/N)^{3d}.                            \tag{5}
-\]
+$$
+
 Here f_i abbreviates f_{J_i}. The functions are analytic on a
 neighborhood of the disk, since 2/N<1/B. Cauchy uses Hasse derivatives,
 so no k! growth is being dropped. No assumption K=o(N) is made;
@@ -302,33 +350,42 @@ the cost K log N is included below, including when B is fixed.
 
 The active vector (p_i) is nonzero (each p_i>0). Rank s implies some
 row k<=K has nonzero dot product with this vector. By §3
-\[
- 1\le \left|Z\sum_i A_{i,k}(\alpha)p_i\right|.
-\]
+
+$$
+1\le \left|Z\sum_i A_{i,k}(\alpha)p_i\right|.
+$$
+
 But (3) and (5) bound the right side by the sum of
-\[
- 10ZH N^K x^{-1+o(1)},\qquad
+
+$$
+10ZH N^K x^{-1+o(1)},\qquad
  2ZH N^K x(2T/N)^{3d}.
-\]
+$$
+
 Using (4), log Z<=(d+KB)log N+O_r(N), and
 log(2T/N)<=-(5/6)log N+O_r(1), the logarithms of these
 two bounds, divided by log N, are at most
-\[
- \tfrac76d+KB+K-n/r+o(N),\qquad
+
+$$
+\tfrac76d+KB+K-n/r+o(N),\qquad
  n/r-\tfrac43d+KB+K+o(N).                            \tag{6}
-\]
+$$
+
 All errors are uniform in the stated range; in particular
 KB=O(N), K=O(N), and Stirling's O(N) error divided by log N is o(N).
 Since KB+K<=N/(50r), d=4L/(5r)+O(1), and L<=n<L+N/100,
 the two leading quantities in (6) are bounded respectively by
-\[
- -L/(15r)+N/(50r)+o(N)
+
+$$
+-L/(15r)+N/(50r)+o(N)
  \le -7N/(150r)+o(N),
-\]
-\[
- -L/(15r)+3N/(100r)+o(N)
+$$
+
+$$
+-L/(15r)+3N/(100r)+o(N)
  \le -11N/(300r)+o(N).
-\]
+$$
+
 Both go to minus infinity linearly in N. Thus the original two
 positive upper bounds tend to zero uniformly, contradicting the
 nonzero integer. This proves the claimed pattern bound, including
@@ -354,10 +411,12 @@ only d is required to be an integer). §4 bounds each fixed pattern
 by 1000 B<=1000 M in each window. If M is too small to contain
 four distinct positive multiples of r there are simply no such
 patterns. Consequently
-\[
- \#\{\text{solution indices in I}\}
+
+$$
+\operatorname{card}\lbrace\text{solution indices in I}\rbrace
  \ll_r 1+H/M+M^5\ll_r H^{5/6}.
-\]
+$$
+
 The onset N_0 may depend on F,s_0 but is uniform in H and I.
 Bounded N are absorbed into the implied constant. Summing dyadically
 proves the global O(X^(5/6)) bound. For an arbitrary interval

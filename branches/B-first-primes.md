@@ -1,6 +1,6 @@
 # B3 · First obstructions at actual consecutive primes
 
-Write $P_j(n)$ for the $j$th prime strictly greater than $n$. An obstruction is a modulus at which $A_n=n!+1$ has no square root. A sign means the Legendre symbol of $A_n$ at an indicated prime. For $n\ge4$, all prime powers based at primes through $n$ pass. A positive sign at an odd exterior prime implies passage at all its powers by simple-root lifting. Thus if the first negative sign is in column $j$ and all earlier signs are positive, the least obstructing positive modulus is $P_j(n)$ by CRT.
+Write $P_j(n)$ for the $j$-th prime strictly greater than $n$. An obstruction is a modulus at which $A_n=n!+1$ has no square root. A sign means the Legendre symbol of $A_n$ at an indicated prime. For $n\ge4$, all prime powers based at primes through $n$ pass. A positive sign at an odd exterior prime implies passage at all its powers by simple-root lifting. Thus if the first negative sign is in column $j$ and all earlier signs are positive, the least obstructing positive modulus is $P_j(n)$ by CRT.
 
 ## Many exterior primes
 
@@ -18,7 +18,7 @@ Write $P_j(n)$ for the $j$th prime strictly greater than $n$. An obstruction is 
 
 ### B3.28 A long run with the same least obstructing modulus
 
-**Plain statement:** Put $V=\sqrt{\log\log X\,\log\log\log X}$. For all sufficiently large $X$, at least $X\exp(-(\log X)^{1/3})$ disjoint intervals in $[X,2X)$ each contain $\exp((1/16+o(1))V)$ consecutive indices with the identical least obstruction, their $K$th exterior prime with $K\gg V$ and distance below $(\log X)^{1/4}$. With $K\gg V/\log V$ one may instead prescribe individually which of the first $K$ primes first obstructs each row.
+**Plain statement:** Put $V=\sqrt{\log\log X\thinspace\log\log\log X}$. For all sufficiently large $X$, at least $X\exp(-(\log X)^{1/3})$ disjoint intervals in $[X,2X)$ each contain $\exp((1/16+o(1))V)$ consecutive indices with the identical least obstruction, their $K$-th exterior prime with $K\gg V$ and distance below $(\log X)^{1/4}$. With $K\gg V/\log V$ one may instead prescribe individually which of the first $K$ primes first obstructs each row.
 
 **Proof idea:** Find long intervals of increments without smooth numbers or repeated large prime factors. Prune candidate columns to make these prime factors usable across the whole family. Assign the needed character signs by reciprocity and CRT, with separate primes for column anchors. For a common obstruction only two column types need to be arranged. A probabilistic choice of assignments before applying B3.26 accommodates both the actual prime subset and the remaining exceptional signs. See [the growing construction](../docs/research/2026-12-11-long-runs.md).
 

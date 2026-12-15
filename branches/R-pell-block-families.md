@@ -3,10 +3,12 @@
 For every sufficiently large $n$ for which $n!+1$ is nonsquare, some whole prime-power blocks of $N=n!/4$ already force a factor too large for $a(a+1)=N$. Their product $T$ satisfies $\sqrt N<T\le 2^{2n}\sqrt N=N^{1/2+o(1)}$. One can exhibit an infinite family without testing the factorial successor. The units have short power-product certificates. A polynomial bound in $\log(n!)$ for the expanded integer coordinates remains open.
 
 Write $F=n!=DY^2$ with $D$ squarefree and $n\ge4$. A prime between $n/2$ and $n$, including the upper endpoint, occurs once, so $D>1$. For $p\mid N$ write $b_p=p^{v_p(N)}$, the entire power of $p$ in $N$. For a nonempty set $S$ of these primes use the integer Pell order with radicand
+
 $$
- d_S=Dc_S^2,\qquad
- c_S=2^{[2\in S]}\!\!\!\prod_{\substack{p\in S,\ p\text{ odd}\\p\nmid D}}p.
+d_S=Dc_S^2,\qquad
+ c_S=2^{[2\in S]}\negthinspace\negthinspace\negthinspace\prod_{\substack{p\in S,\ p\text{ odd}\cr p\nmid D}}p.
 $$
+
 Here $c_S\mid Y$. Read the sign of a first coordinate $x$ modulo 4 at 2 and modulo $p$ at odd $p$. A square would give a unit $2a+1+(Y/c_S)\sqrt{d_S}$. A plus sign puts the whole block in $a$, a minus in $a+1$. For **any** positive norm-one unit with at least one minus sign, R4.10 gives just two possibilities for a solution on $S$. Its signs are all plus or match the witness. If $U,V$ are the products of the plus and minus blocks, respectively, the assignment requires $U(U+1)\le N$ and $V(V-1)\le N$. [Two-residue theorem and capacity inequalities, R4.10–R4.11](R-pell-block-signs.md#r410-a-single-unit-determines-the-two-possible-residues)
 
 ### R4.14 The fundamental unit supplies a minus sign
@@ -25,7 +27,7 @@ Here $c_S\mid Y$. Read the sign of a first coordinate $x$ modulo 4 at 2 and modu
 
 Thus $T\le B_n^2\sqrt N$. Legendre's bound $v_p(n!)\le n/(p-1)$ and $p\le2^{p-1}$ give $B_n\le2^n$. Since $N\ge(n/2)^{n/2}/4$, this proves the exponent bound. For the stated cutoff, $\log_2 N\ge9n-2\ge8n$, giving $2^{2n}\sqrt N\le N^{3/4}$. The lower threshold is sharp in its exponent. At every factorial index $n\ge4$, $T\mid N$ and $N$ is nonsquare, so the all-plus pattern fails exactly when $T>N/T$, or $T>\sqrt N$. At a solution a product above $\sqrt N$ can still fit the upper side. For instance, $36$ fits at $n=7$ because $N/36=35$.
 
-The full order proves existence. For discovery, enumerate proper subsets with $T^4\le N^3$ and compute the fundamental unit of each selected order by continued fractions. Any positive witness there is a power of its generator. A nonidentity residue makes that exponent odd, so the generator has the same signs. Test the two assignments using only these primes. Computing $D$ still uses the factorial factorization. The search uses neither a square test on $F+1$ nor signs at omitted primes to verify an individual certificate. Once both assignments fail, $c_Sz\ne Y$ follows from the norm equation. If the coefficient must be kept away from $Y$ before checking any signs, take the odd power $j=2\,\mathrm{bitlength}(F)+1$. Its second coordinate is at least $2^{j-1}>F$, since multiplication by the original positive unit at least doubles that coordinate. All its signs are preserved.
+The full order proves existence. For discovery, enumerate proper subsets with $T^4\le N^3$ and compute the fundamental unit of each selected order by continued fractions. Any positive witness there is a power of its generator. A nonidentity residue makes that exponent odd, so the generator has the same signs. Test the two assignments using only these primes. Computing $D$ still uses the factorial factorization. The search uses neither a square test on $F+1$ nor signs at omitted primes to verify an individual certificate. Once both assignments fail, $c_Sz\ne Y$ follows from the norm equation. If the coefficient must be kept away from $Y$ before checking any signs, take the odd power $j=2\thinspace\mathrm{bitlength}(F)+1$. Its second coordinate is at least $2^{j-1}>F$, since multiplication by the original positive unit at least doubles that coordinate. All its signs are preserved.
 
 ### R4.16 Selecting a member of an infinite family
 
@@ -43,23 +45,27 @@ There is also a family whose indices can be written down before computing any un
 
 **Proof idea:** Lenstra's §6 theorem (a) gives the generator as a product of integer powers of elements $a_i+b_i\sqrt{d_S}$, of encoded length $O((\log d_S)^2)$. Since $c_S\mid Y$, $d_S\le F$. The algorithms in §5 check integrality, positivity, norm and residues from this encoding, including when exponents are negative. These checks and the ordinary integer block inequalities suffice to verify a certificate without checking minimality. One can compute a generator representation by §6, or find some short certifying representation by enumeration in increasing encoded length. The time to find one can exceed the time to verify it. [H. W. Lenstra Jr., “Solving the Pell equation,” *Algorithmic Number Theory*, MSRI Publications 44 (2008), §§4–6](https://doi.org/10.1017/9781139049801.002) · [Theorem and verification algorithms](https://library.slmath.org/books/Book44/files/01lenstra.pdf#page=11)
 
-For integer coordinates $x,z>0$ the generator satisfies $\epsilon_S/2<x\le\epsilon_S$ and $z\le x$. Every other positive unit is a power, and whenever a witness certifies, the generator certifies. More concretely, write $\eta^j=x_j+y_j\sqrt D$ in the base integer order, with $\eta$ its positive generator. Then $\log\epsilon_S=h_S\log\eta$, where $h_S$ is the first positive $j$ with $c_S\mid y_j$. Indeed this is exactly membership in the selected order. A bound on the written-out coordinates needs control of both the base regulator and this first-return exponent. The general upper bound $\log\epsilon_S<\sqrt{d_S}\,(\log(4d_S)+2)$ leaves that question open for these factorial radicands. [Lenstra, §4](https://library.slmath.org/books/Book44/files/01lenstra.pdf#page=7)
+For integer coordinates $x,z>0$ the generator satisfies $\epsilon_S/2<x\le\epsilon_S$ and $z\le x$. Every other positive unit is a power, and whenever a witness certifies, the generator certifies. More concretely, write $\eta^j=x_j+y_j\sqrt D$ in the base integer order, with $\eta$ its positive generator. Then $\log\epsilon_S=h_S\log\eta$, where $h_S$ is the first positive $j$ with $c_S\mid y_j$. Indeed this is exactly membership in the selected order. A bound on the written-out coordinates needs control of both the base regulator and this first-return exponent. The general upper bound $\log\epsilon_S<\sqrt{d_S}\thinspace(\log(4d_S)+2)$ leaves that question open for these factorial radicands. [Lenstra, §4](https://library.slmath.org/books/Book44/files/01lenstra.pdf#page=7)
 
 There is an unconditional upper bound for the expanded coordinates. Put $P_n=\prod_{p\le n}p$. Prime by prime, $d_S\le 2P_n^2$. The primes in $(2^{i-1},2^i]$ divide $\binom{2^i}{2^{i-1}}\le2^{2^i}$, hence $\log P_n=O(n)$ by summing to the next power of two. Lenstra's regulator bound then gives $\exp(O(n))$ bits for the generator, or $\exp(O(L/\log L))$ with $L=\log F$. This leaves a gap to the requested $L^{O(1)}$.
 
 ### R4.18 Exact checks at small indices
 
 For $4\le n\le18$, test all nonempty proper subsets with $T^4\le N^3$, using the generator of each selected order with no coordinate cutoff. The numbers of certifying subsets in increasing index order are
+
 $$
 0,\ 0,\ 0,\ 0,\ 2,\ 3,\ 2,\ 0,\ 0,\ 0,\ 3,\ 0,\ 4,\ 19,\ 4.
 $$
+
 One implementation gets the blocks by Legendre's formula and the generators by continued fractions in the selected orders. The other factors $N$ by division, finds the least scalar in the base order by direct search, and takes its first power in each selected order. It recovers the upper product by a gcd and compares the two products against exact integer factor bounds. The two programs agree on the sets and on every recorded coordinate and product. [Reproduction script](../scripts/arithmetic/pell_partial_families.py)
 
-For the first pair, $D=1430$ and $c_P=42$. The common full-order assignment at 15 has $E=448{,}448{,}000$, $O=729$, so the selector gives 16. In the smaller order for $S=\{2,7,13\}$, $c_S=14$ and
+For the first pair, $D=1430$ and $c_P=42$. The common full-order assignment at 15 has $E=448{,}448{,}000$, $O=729$, so the selector gives 16. In the smaller order for $S=\lbrace2,7,13\rbrace$, $c_S=14$ and
+
 $$
-  9{,}433{,}916{,}756{,}991+17{,}819{,}519{,}344\sqrt{280{,}280}
+9{,}433{,}916{,}756{,}991+17{,}819{,}519{,}344\sqrt{280{,}280}
   =(13{,}311+352\sqrt{1430})^3 .
 $$
+
 Its scalar is $-1$ at all three tested moduli $4,7,13$. In each of the two assignments all three blocks share a side, giving $T=2^{13}7^2\cdot13=5{,}218{,}304$ on one side. Even $T(T-1)>16!/4=5{,}230{,}697{,}472{,}000$, and $T^4\le(16!/4)^3$. At 15 no subset meets both the mass and capacity requirements. Here the base unit first enters the smaller order at exponent 3 and the full order at exponent 6. The latter is the square of the exhibited unit and has all-plus signs on these three primes. This certificate comes directly from the smaller order.
 
 **Open question.** Can one find an explicit infinite subfamily and certifying subsets for which $h_S\log\eta\le(\log F)^C$ for some fixed $C$? This would supply the requested bound for the actual integers $x,z$.

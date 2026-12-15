@@ -23,8 +23,12 @@ $U_p(n)=\prod_{j=1}^n j/p^{v_p(j)}$, regarded modulo $p$ when used in
 characters. Put $e=a_2$ and $B_2=2^e$. At a fixed lifting depth $k\ge1$,
 let $d_{p,k}=\gcd(2^k,p-1)$ and $F_k(n)$ be the independently free coordinates
 of N4.32, including optional dyadic rows truncated to $k$ bits. Set
-$$V_k(n)=\prod_{p\in F_k(n)}B_p,\qquad
- V_k(n;a,b)=\prod_{\substack{p\in F_k(n)\\n^a<p\le n^b}}B_p.$$
+
+$$
+V_k(n)=\prod_{p\in F_k(n)}B_p,\qquad
+ V_k(n;a,b)=\prod_{\substack{p\in F_k(n)\cr n^a<p\le n^b}}B_p.
+$$
+
 The notation $V_1$ agrees with the original N4.25 free product.
 Let $M_k(n;y)$ denote the product of **fixed** blocks at primes at most $y$,
 including the 2-block when $y\ge2$; $M_k(n;n)=H/V_k(n)$.
@@ -41,16 +45,20 @@ on indices, not a random model of factorial block assignments.
 ### N4.50 Exact free-column criterion and averaged mass at every fixed depth
 
 Plain statement: For any fixed $k\ge1$, the full zero-column set is
+
 $$
 p\in F_k(n)\iff p\text{ odd},\ p\le n,\ 2^k\mid a_p,\quad
       -U_p(n)/4\in(\mathbb F_p^\times)^{d_{p,k}}. \tag{50.1}
 $$
+
 For each fixed $0\le a<b\le1$ and the intervals $I$ above,
+
 $$
 \frac1N\sum_{n\in I}\frac{\log V_k(n;a,b)}{L_n}
       \longrightarrow (b-a)c_k,\qquad
-c_k=\frac{1+2\,4^{-k}}{3\,2^k}. \tag{50.2}
+c_k=\frac{1+2\thinspace4^{-k}}{3\thinspace2^k}. \tag{50.2}
 $$
+
 This first-moment assertion alone gives a positive lower density of
 indices satisfying $V_1^3\le H$: at least $1/4$. The stronger density-one
 conclusion is N4.51.
@@ -88,24 +96,28 @@ $d_{p,k}$; its principal term is $1/d_{p,k}$.
 
 Among any interval of consecutive complete $p$-blocks, with length
 $T\asymp N/p$, the residue $t+v_p(t!)$ modulo $2^k$ is uniform up to
-$O(T/p+1)$ in each residue count, because on each aligned length-$p$
+$O(T/p+1)$ in each residue count, because on each aligned length $p$
 interval of $t$ the factorial valuation $v_p(t!)$ is constant and $t$
 runs consecutively. Thus the number of blocks with valuation divisible
 by $2^k$ is $T/2^k+O(T/p+1)$. Two incomplete endpoint blocks cost at most
 $2p$ indices. Combining this with the factorial character estimate gives
+
 $$
 \frac1N\sum_{n\in I}\mathbf1_{p\in F_k(n)}
  =\frac{1}{2^k d_{p,k}}+
- O_k\!\left(p^{-1/8}(\log p)^{1/4}+p^{-1}+p/N\right) \tag{50.3}
+ O_k\negthinspace\left(p^{-1/8}(\log p)^{1/4}+p^{-1}+p/N\right) \tag{50.3}
 $$
+
 uniformly for $X^\delta\le p\le X^{1-\delta}$, for each fixed
 $0<\delta<1/2$ and $N\ge X^{1-\delta/2}$. These primes are all at most
 the index $n$. Formula (50.3) is not asserted for $p$ near $n$.
 
 Weight replacement holds uniformly over every subset of primes:
+
 $$
 \sum_{p\le n}\left|v_p(n!)-\frac np\right|\log p=O(n).
 $$
+
 Indeed, the summand without the log is bounded by
 $1+n/[p(p-1)]$, and $\theta(n)=O(n)$ and
 $\sum_p\log p/[p(p-1)]<\infty$. The difference of two powers at 2 is
@@ -116,18 +128,19 @@ Restrict to the inner range $X^\delta\le p\le X^{1-\delta}$;
 the two tails contribute at most $(2\delta+o(1))\log X$ in $w_p$.
 On the inner range all the errors in (50.3) tend to zero uniformly.
 The PNT in fixed prime progressions, by partial summation, gives for
-each fixed reduced class modulo $2^k$ the weight $(b-a)\log X/
-\varphi(2^k)+o(\log X)$ on a fixed power band. Let $\delta$ decrease
+each fixed reduced class modulo $2^k$ the weight $(b-a)\log X/ \varphi(2^k)+o(\log X)$ on a fixed power band. Let $\delta$ decrease
 after taking the limit.
 
 Among the odd residues modulo $2^k$, the exact valuation
 $v_2(p-1)=j$ for $1\le j<k$ has fraction $2^{-j}$, and the final
 class $p\equiv1\bmod2^k$ has fraction $2^{1-k}$. Therefore the mean
 of $1/d_{p,k}$ over these classes is
+
 $$
 \mu_k=\sum_{j=1}^{k-1}4^{-j}+2^{1-2k}
-     =\frac{1+2\,4^{-k}}3,\qquad c_k=2^{-k}\mu_k.
+     =\frac{1+2\thinspace4^{-k}}3,\qquad c_k=2^{-k}\mu_k.
 $$
+
 This proves (50.2) with the stated interval uniformity. Summing dyadic
 intervals (discard any fixed initial segment, then use a geometric
 partition) gives the global Cesàro limit $c_k$. At depth one, Markov's
@@ -153,10 +166,12 @@ of a finite histogram.
 ### N4.51 Density-one logarithmic free-block mass via two-prime correlations
 
 Plain statement: For every fixed $k\ge1$ and $0\le a<b\le1$,
+
 $$
 \frac{\log V_k(n;a,b)}{L_n}\longrightarrow(b-a)c_k
 \quad\text{in natural density}. \tag{51.1}
 $$
+
 More precisely, for any fixed tolerance the exceptional fraction is $o(1)$
 uniformly in the intervals $I$ of N4.50. This result uses the unconditional
 fixed-parameter valuation mass theorem B8.23. It is not a pointwise
@@ -170,19 +185,23 @@ can vary with $n$ without destroying the estimate.
 
 Write $h_0=2^k$, $d=d_{p,k}$, and choose a character $\chi_p$ of exact
 order $d$. For $p\le n$ let
+
 $$
 Z_p(n)=\mathbf1_{h_0\mid a_p(n)}
  \frac1d\sum_{j=1}^{d-1}\chi_p^j(-U_p(n)/4).
 $$
+
 Then the free indicator is $\mathbf1_{h_0\mid a_p}/d+Z_p$, with
 $Z_p$ real and $|Z_p|\le1$. Expand the divisibility indicator as the
 average of the $h_0$ additive exponent characters
 $\exp(2\pi i\ell a_p/h_0)$. Thus $Z_p$ is a linear combination of
 unit-modulus sequences of the form
+
 $$
 g_{p,j,\ell}(n)=\chi_p^j(-U_p(n)/4)
                \exp(2\pi i\ell a_p(n)/h_0),\quad 1\le j<d.
 $$
+
 The sum of absolute coefficients is at most 1; each multiplicative
 character here is nonprincipal. Constant phases such as $-1/4$ do not
 affect the autocorrelation.
@@ -193,10 +212,12 @@ and exponent phases, let $f(n)=g_p(n)g_q(n)$ (conjugated choices are
 allowed). For $1\le h<\min(p,q)$ put
 $P_h(T)=\prod_{i=1}^{h}(T+i)$. If no multiplier $n+i$ is divisible
 by $p$ or $q$, both valuations are unchanged and
+
 $$
- f(n+h)\overline{f(n)}
+f(n+h)\overline{f(n)}
        =\psi_p(P_h(n))\psi_q(P_h(n)), \tag{51.2}
 $$
+
 where $\psi_p,\psi_q$ are the respective nonprincipal multiplicative
 characters. The factors at indices that cross a prime multiple are
 not given by (51.2); extend characters to zero at zero, and pay the
@@ -207,10 +228,12 @@ The polynomial $P_h$ has $h$ distinct simple roots modulo each prime,
 so it is not a power of the order of either nonprincipal character.
 Use the mixed Weil bound in the proof of Theorem 1 of the source above:
 for every additive frequency $t$ modulo $p$,
+
 $$
 \left|\sum_{x\bmod p}\psi_p(P_h(x)) e^{2\pi i tx/p}\right|
        \ll h\sqrt p.
 $$
+
 The same holds for $q$. The bound includes frequency zero
 (the usual multiplicative estimate). It is uniform in the indicated
 degree, with $h<p,q$. By CRT the Fourier coefficients of the product
@@ -221,11 +244,13 @@ into whole periods and one remainder; the latter is bounded by Fourier
 completion, using the geometric-progression estimate
 $Q^{-1}\sum_{t\bmod Q}|\sum_{n\in J}e^{2\pi i tn/Q}|\ll1+\log Q$
 for $|J|<Q$. This proves
+
 $$
 \left|\frac1N\sum_{n\in I}f(n+h)\overline{f(n)}\right|
  \ll h^2\left(Q^{-1/2}+\frac{\sqrt Q\log(2Q)}N\right)
       +h\left(p^{-1}+q^{-1}+N^{-1}\right). \tag{51.3}
 $$
+
 The bound is uniform for shifted intervals too. It is important to
 complete the mixed sums: just using complete-period cancellation would
 require $pq\ll N$ and would stop near the square-root prime scale.
@@ -238,6 +263,7 @@ Average the shifted sums and apply Cauchy–Schwarz. The diagonal terms
 contribute $O(1/J)$ to the squared normalized sum and the off-diagonal
 terms are bounded by (51.3) for $1\le h<J$, after translating the
 interval. The shift error is $O((J/N)^2)$. Consequently
+
 $$
 \left|\frac1N\sum_{n\in I}f(n)\right|^2
        \ll_\delta X^{-\delta/8},
@@ -245,12 +271,14 @@ $$
 \left|\frac1N\sum_{n\in I}Z_p(n)Z_q(n)\right|
        \ll_{k,\delta} X^{-\delta/16}. \tag{51.4}
 $$
+
 In the second inequality expand the two character averages as above;
 the absolute coefficient mass is at most 1. This is a pair-correlation
 bound for **nonprincipal terms**, not for the valuation indicators alone.
 
 For any fixed subset of inner-band primes $\mathcal P$ independent of
 $n\in I$, expand the square to obtain
+
 $$
 \frac1N\sum_{n\in I}\left|
  \sum_{p\in\mathcal P}w_p Z_p(n)\right|^2
@@ -258,6 +286,7 @@ $$
        X^{-\delta/16}\left(\sum_{p\in\mathcal P}w_p\right)^2
  \ll_{k,\delta} X^{-\delta/16}(\log X)^2. \tag{51.5}
 $$
+
 For the diagonal, use $\max w_p\ll X^{-\delta}\log X$.
 This gives a power-saving exceptional fraction at any fixed normalized
 tolerance on this truncated band. It does not give a rate for the full
@@ -285,11 +314,13 @@ In particular no assertion about the distribution of matrix rank follows.
 
 Plain statement: Let $P_{k,r}(n)$ be the least prime cutoff for which
 $M_k(n;P)^r>V_k(n)$, for $r=1,2$ (use $+\infty$ when absent). Then
+
 $$
 \frac{\log P_{k,r}(n)}{\log n}
 \longrightarrow\frac{c_k}{r(1-c_k)}
 \quad\text{in natural density}. \tag{52.1}
 $$
+
 The same holds with the local interval convention of N4.51. At $r=2$
 this is N4.38's two-way threshold; at $r=1$ the residue of $u$ alone
 reconstructs the only possible $u$ in the complete free-factor range.
@@ -299,11 +330,13 @@ every particular fixed depth $k$.
 Proof idea: By B8.23 summed over a fixed set of residue classes (or
 the full factorial mass estimate) and N4.51, for every fixed
 $0<\alpha\le1$,
+
 $$
 \log M_k(n;n^\alpha)/L_n
        \longrightarrow (1-c_k)\alpha
        \quad\text{in density}.
 $$
+
 The 2-block contributes $O(n)=o(L_n)$.
 The normalized logarithm of $M_k^r/V_k$ tends to
 $r(1-c_k)\alpha-c_k$. For $\alpha$ strictly above or below the
@@ -336,13 +369,21 @@ Plain statement: For any signed core let $H=ABV$, $A,B,V$ pairwise
 coprime, $B$ even and $D=Au$, $E=Bv$, $uv=V$ unitary.
 Use the **full** fixed modulus $m=AB$. Suppose $H>V(V+1)$.
 Every congruence survivor $D-E\equiv s\pmod m$, $s=\pm1$, satisfies
-$$D-E=s\iff \min(D,E)>V. \tag{53.1}$$
+
+$$
+D-E=s\iff \min(D,E)>V. \tag{53.1}
+$$
+
 In particular at most one completion can survive this full modulus,
 and any survivor with both fixed sides $A,B>V$ is already an exact
 gap-one pair. No rank or probabilistic hypothesis is involved.
 
 Define the explicit arithmetic family
-$$\mathcal S=\{n\ge8:V_1(n)^3\le n!/4\}. \tag{53.2}$$
+
+$$
+\mathcal S=\lbrace n\ge8:V_1(n)^3\le n!/4\rbrace. \tag{53.2}
+$$
+
 Membership uses only prime valuations and the digit criterion (50.1),
 not a CRT outcome or the square test for Brocard. N4.50 proves it has
 lower density at least $1/4$, and N4.51 proves it has natural density
@@ -375,11 +416,14 @@ survivor $D=1$ cannot give the exact gap.
 
 For the specified negative allocation $B=2^e$, a full-modulus
 survivor would have $E=Bv\equiv1\pmod A$. For $n\ge256$,
-$$B^6\le2^{6(n-2)}<H.$$
+
+$$
+B^6\le2^{6(n-2)}<H.
+$$
+
 For an exact elementary base, split $256!$ into blocks
 $(2^j,2^{j+1}]$, $1\le j\le7$, plus 1 and 2. Their powers of two
-give $256!\ge2^{1538}$, hence $256!/4\ge2^{1536}>
-2^{6(256-2)}$. Induct by multiplying the factorial by $n+1>64$.
+give $256!\ge2^{1538}$, hence $256!/4\ge2^{1536}> 2^{6(256-2)}$. Induct by multiplying the factorial by $n+1>64$.
 Combining $B^6<H$ and $V^3\le H$ gives $(BV)^6<H^3$,
 so $(BV)^2<H$ and $A=H/(BV)>BV$. But $2\le Bv\le BV<A$,
 contradicting $Bv\equiv1\pmod A$. This is an actual factorial block
@@ -389,9 +433,11 @@ $e$ is odd.
 
 There is also a shorter-prefix corollary. Fix $1/3<\alpha\le1$.
 By N4.51–52, for a density-one set of indices,
-$
+
+$$
 M_1(n;n^\alpha)>2^{2e} V_1(n),
-$
+$$
+
 because the normalized logarithmic margin tends to
 $3\alpha/4-1/4>0$ and $2e\log2=o(L_n)$.
 In the positive empty core this prefix exceeds $V$, so its
@@ -411,7 +457,11 @@ of indices, both fixed side products of any Brown-compatible core
 must have normalized logarithmic mass between
 $1/2-c_k-o(1)$ and $1/2+o(1)$, with the errors interpreted in
 density. Furthermore, for every fixed
-$$0<\alpha<\frac{1/2-c_k}{1-c_k},$$
+
+$$
+0<\alpha<\frac{1/2-c_k}{1-c_k},
+$$
+
 the set of indices allowing a Brown-compatible core with either fixed
 side supported on at most $n^\alpha$ distinct primes has density zero.
 This conclusion is independent of the rank or number of cores.
@@ -424,10 +474,12 @@ counterparts for $B$ give the mass interval by N4.51.
 For the support claim fix $\gamma$ strictly between $\alpha$ and
 $(1/2-c_k)/(1-c_k)$. Any fixed side with at most $n^\alpha$ primes
 has mass at most
+
 $$
- \log M_k(n;n^\gamma)+
+\log M_k(n;n^\gamma)+
  O(n^{1+\alpha-\gamma}\log n).
 $$
+
 The first term includes all fixed primes below the cutoff; each
 remaining prime has $a_p\log p\le n\log n/(p-1)$ by Legendre.
 The error is $o(L_n)$; the prefix mass tends in density to
@@ -445,10 +497,12 @@ density zero, not a uniform assertion for varying $k,\alpha$.
 
 Plain statement: Define
 $\beta_d=\sum_{j\ge1}1/[dj(dj+1)]$ as in N4.33. For fixed $k\ge1$,
+
 $$
 \frac1N\sum_{n\in I}\frac{|F_k(n)|}{\pi(n)}
        \longrightarrow \beta_{2^k}\mu_k.
 $$
+
 Here $I\subset[X,2X]$ may have length $N\ge X^{7/8+\epsilon}$ for
 any fixed $\epsilon>0$. At depth one the mean is
 $(1-\log2)/2$. The global Cesàro limit is the same.
@@ -485,10 +539,10 @@ Plain statement: For all 7997 indices $4\le n\le8000$, all odd primes
 $p\le n$ (4,310,442 index-prime cells), and depths 1 through 4, two
 independent constructions agree on all 17,241,768 free-membership
 decisions. Both use the same mathematical characterization (50.1).
-Method A uses Legendre sums, base-$p$ digits and factorial residue
+Method A uses Legendre sums, base $p$ digits and factorial residue
 tables, then Euler power-residue tests. Method B accumulates each
 $p$-free unit and exponent by stripping the actual factorial
-multipliers, and enumerates all $d_{p,k}$th powers to mark the
+multipliers, and enumerates all $d_{p,k}$-th powers to mark the
 allowed units $-4x^{d_{p,k}}$ directly. Prime generation is cross-checked
 by sieve and trial division. The two-way minimal prefixes are
 independently checked by squared product and product of half blocks;
@@ -576,8 +630,7 @@ CRT and size comparisons use BigInt. The script throws on failed
 checks even outside debug mode. The report is self-describing by
 its schema in the script: each row is $[n,e,\mathrm{bits}(H),\ldots]$,
 each depth tuple is
-$[\mathrm{freeCount},\mathrm{bits}(V),P_2,P_1,
- \mathbf1_{V^3\le H},\mathbf1_{V^2<H},\mathbf1_{BV(BV+1)<H}]$.
+$[\mathrm{freeCount},\mathrm{bits}(V),P_2,P_1, \mathbf1_{V^3\le H},\mathbf1_{V^2<H},\mathbf1_{BV(BV+1)<H}]$.
 Zero prefix denotes absence; none is absent in this scan.
 A separate registry entry records the exact finite scope. No convergence
 rate or new unconditional exclusion range for Brocard is inferred.
@@ -607,7 +660,7 @@ Fourier completion, the B8.23 application and the passage to density.
 
 The next uniform obstruction would need to control the nonempty signed
 cores whose fixed products are both near the balanced interval of N4.54,
-especially the odd-$e$ negative affine core. A uniform estimate of the
+especially the odd $e$ negative affine core. A uniform estimate of the
 fixed-side mass distribution across those cores would address the gap
 that a rank estimate alone cannot. A second target is effective control
 of the full free mass at exceptional indices, where (51.1) gives no

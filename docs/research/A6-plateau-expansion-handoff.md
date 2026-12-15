@@ -52,9 +52,9 @@ The mirror field is recognized directly from `D`. Its squarefree negative
 radicand and fundamental discriminant are
 
 $$
-q=\begin{cases}-3D&3\nmid D,\\-D/3&3\mid D,\end{cases}
+q=\begin{cases}-3D&3\nmid D,\cr-D/3&3\mid D,\end{cases}
 \qquad
-\Delta^*=\begin{cases}q&q\equiv1\pmod4,\\4q&\text{otherwise}.
+\Delta^\ast=\begin{cases}q&q\equiv1\pmod4,\cr4q&\text{otherwise}.
 \end{cases}
 $$
 
@@ -87,7 +87,7 @@ the full maximal-order fundamental unit has norm minus one.
 Put `c=ceil(sqrt(D+1))` and define the integer Chebyshev cap
 
 $$
-K=\max\{j:T_j(c)^2\le n!+1\},\qquad
+K=\max\lbrace j:T_j(c)^2\le n!+1\rbrace,\qquad
 T_0=1,\quad T_1=c,\quad T_{j+2}=2cT_{j+1}-T_j.
 $$
 
@@ -148,7 +148,7 @@ $$
 Set
 
 $$
-R=\operatorname{lcm}_{p\in S}r_p,\qquad
+R=\operatorname{lcm} _ {p\in S}r_p,\qquad
 e_p=w_p-b_p+v_p(r_p).
 $$
 
@@ -187,7 +187,7 @@ solution. The earlier one-sided divisibility witness has a different scope.
 Let `H(f)=h+(4Df^2)` and `f=product(p^w_p)`. For any selected `p`,
 
 $$
-\frac{H(pf)}{H(f)}=p\frac{t_f}{t_{pf}}\in\{1,p\}.
+\frac{H(pf)}{H(f)}=p\frac{t_f}{t_{pf}}\in\lbrace1,p\rbrace.
 $$
 
 If the ratio is `p`, every positive unit at the target conductor already
@@ -205,7 +205,9 @@ independent enumeration at the mixed conductor.
 
 For any prime `p>=5` dividing `D`, the equality
 
-$$h^+(4Dp^2)=h^+(4D)$$
+$$
+h^+(4Dp^2)=h^+(4D)
+$$
 
 forces `r_p=p,b_p=1`. The subsequent tower stays constant and
 `t_(p^w)=p^w`. The first ramified binomial power has a unique term of

@@ -34,8 +34,7 @@ strict inequality is $p>n/2$, forcing $|t|=p$. Valuation zero is automatic.
 For $|t|\le2n$, $n\ge16$, the same dyadic inequality holds with $k+1$
 instead of $k$. For odd $p\le\sqrt{|c|+1}$, $r=1$ gives $E_p\ge2$.
 For $r=2$, $n\ge p^2/2$ implies $\lfloor n/p\rfloor\ge3$ when $p\ge7$;
-for $p=3,5$ use $n\ge16$. For $r\ge3$, $\lfloor n/p\rfloor\ge
-\lfloor p^{r-1}/2\rfloor>r$.
+for $p=3,5$ use $n\ge16$. For $r\ge3$, $\lfloor n/p\rfloor\ge \lfloor p^{r-1}/2\rfloor>r$.
 
 A finite witness when both raw radicands are nonsquares and the stability
 inequality holds is $p^{v+1}$ at odd $p$, where
@@ -85,8 +84,7 @@ $\Delta\le4ab$. It is a raw local witness by the splitting implication.
 If $p=c-1$, then $c$ is even (a nonspecial $c$ is at least 4) and $a=p$
 is prime. The prime 2 is ramified in $K$ since $ab\equiv3\bmod4$, and
 $p$ is ramified since its valuation in $ab$ is one. The algebraic integer
-$\alpha=a+\sqrt{ab}$ has norm $-2a$. Thus $(\alpha)=\mathfrak p_2
-\mathfrak p_p$ with each ideal of norm its indicated prime. The Artin
+$\alpha=a+\sqrt{ab}$ has norm $-2a$. Thus $(\alpha)=\mathfrak p_2 \mathfrak p_p$ with each ideal of norm its indicated prime. The Artin
 character is trivial on principal ideals and at $\mathfrak p_2$,
 contradicting nontriviality at $\mathfrak p_p$. Hence $p<c-1$.
 
@@ -214,20 +212,23 @@ Row SHA-256: 13fe762f3ba8efcf4fe976c7d297e5cedc94e88412182a7d88a77e88d30e7b7c.
 ### A10.78 Second-order Wilson identities and coupled sharp frontiers
 
 Plain statement: let $p\ge5$ be prime, $n=2p+r$, $0\le r<p$,
-$u=jp$, $j\in\{1,2\}$, and $c=u^2+\varepsilon$, $\varepsilon=\pm1$.
+$u=jp$, $j\in\lbrace1,2\rbrace$, and $c=u^2+\varepsilon$, $\varepsilon=\pm1$.
 Assume $\chi_p(2\varepsilon)=-1$. Write
 $W_p=((p-1)!+1)/p$ and $H_r=\sum_{i=1}^r i^{-1}\pmod p$.
 In the singular case $j^2-\varepsilon r!\equiv0\bmod p$,
 put
+
 $$
 K_{j,\varepsilon}=
 \frac{j^2-\varepsilon r!}{p}-2\varepsilon r!(H_r-W_p)\pmod p.
 $$
+
 If this is nonzero, the first failure is at $p^4$.
 If zero, higher-depth analysis is necessary, not automatic passage.
 For each prime $p\ge13$, $p\equiv5\bmod8$, at least one of
 $n=3p-1,3p-2$ has both special-shift frontiers exactly $p$.
 Consequently
+
 $$
 \liminf_{n\to\infty}\max(b_{-1}(n),b_{+1}(n))/n=1/3 .
 $$
@@ -236,9 +237,11 @@ Proof idea: remove $p$ and $2p$ from $n!$. The two complete unit
 blocks give $(p-1)!^2(1+pH_{p-1})\equiv1-2pW_p\bmod p^2$
 since $H_{p-1}=0$. The remaining block contributes
 $r!(1+2pH_r)$, giving
+
 $$
 n!/(2p^2)\equiv r!(1+2p(H_r-W_p))\pmod{p^2}.
 $$
+
 For the root $r_p\equiv1\bmod p$ of $n!+1$,
 $r_p-1\equiv n!/2\bmod p^4$ since $v_p(n!)=2$.
 The branch with zero residue modulo $p$ is
@@ -303,14 +306,18 @@ Edge SHA-256: 79b68d2999530fa8a7e0e2ec76de5a15e1d170e4580d25370735a0d50cbb43be.
 Plain statement: suppose $n\ge8$, $m^2=n!+1$ and
 $w^2=m+u^2+\varepsilon$, $u,w,m$ positive integers,
 $\varepsilon=\pm1$, $u^2+\varepsilon\ge2$. Put
+
 $$
 A=m+\varepsilon,\quad B=m-\varepsilon,\quad D=u^2+2\varepsilon .
 $$
+
 Define $E_p=v_p(n!)$ and
+
 $$
-M(n,D)=2^{E_2-1}\prod_{\substack{3\le p\le n\\p\ {\rm prime}\\
+M(n,D)=2^{E_2-1}\prod_{\substack{3\le p\le n\cr p\ {\rm prime}\\
 D\notin(\mathbb Z/p^{E_p}\mathbb Z)^2}}p^{E_p},\qquad N=n!/M.
 $$
+
 Then $M\mid A$, $B\mid N$, so $(M-\varepsilon)^2\le n!+1$
 and $(N+\varepsilon)^2\ge n!+1$. Violation of either bound
 excludes an actual configuration.
@@ -359,15 +366,20 @@ Row SHA-256: 47ff29395a13882c0364638c3013fe788b0a29f46abbe9f814526fcf651f3b39.
 Plain statement: in A10.80 let $d>1$ be the squarefree part of $D$,
 $\Delta=4d$ its fundamental discriminant, and $\chi$ the primitive
 quadratic character of $\Delta$. Let
+
 $$
-M_d(n)=\prod_{\substack{p\le n\\\chi(p)\ne1}}p^{v_p(n!)}.
+M_d(n)=\prod_{\substack{p\le n\cr\chi(p)\ne1}}p^{v_p(n!)}.
 $$
+
 Then an actual special-shift solution necessarily satisfies
+
 $$
 M_d(n)\mid2DA,\qquad
 2\log M_d(n)-\log(n!)\le2\log(2D)+\log((m+1)/(m-1)).
 $$
+
 For each fixed $d$ arising in this family, unconditionally
+
 $$
 \lim_{n\to\infty}\frac{2\log M_d(n)-\log(n!)}n
 =\Lambda_d
@@ -375,6 +387,7 @@ $$
  +2\sum_{\chi(p)=-1}\frac{\log p}{p^2-1}
  +\sum_{p\mid\Delta}\frac{\log p}{p-1}.
 $$
+
 If $\Lambda_d>0$, then for each fixed $\delta>0$ the condition
 $\log D\le(\Lambda_d/2-\delta)n$ excludes such configurations
 for sufficiently large $n$ with this fixed squareclass. In
@@ -399,13 +412,14 @@ Terms from $p^k$ for $k\ge2$ are dominated by the absolutely
 summable series $\sum_p\log p/[p(p-1)]$. For the first-power
 terms with $\chi$ use the fixed-modulus prime number theorem
 with a classical error (e.g. Siegel–Walfisz in A10.62):
-$\theta_\chi(x)=\sum_{p\le x}\chi(p)\log p
-=O_d(xe^{-a_d\sqrt{\log x}})$ for some $a_d>0$.
+$\theta_\chi(x)=\sum_{p\le x}\chi(p)\log p =O_d(xe^{-a_d\sqrt{\log x}})$ for some $a_d>0$.
 For $P\ge2$, the truncated normalized tail is
+
 $$
 n^{-1}\sum_{p>P}^{p\le n}\chi(p)\log p\lfloor n/p\rfloor
 =n^{-1}\sum_{j\le n/P}(\theta_\chi(n/j)-\theta_\chi(P)).
 $$
+
 Group $n/j$ into $[2^kP,2^{k+1}P)$; each group is bounded by
 a constant times $e^{-a_d\sqrt{\log(2^kP)}}$, and the
 subtracted term is bounded by $|\theta_\chi(P)|/P$.
@@ -443,10 +457,12 @@ and $L'(1,\chi)$. Both the character sum and first moment over
 a period vanish (pair $a,Q-a$). Taylor expansion of $1/x$
 and $-\log x/x$ at each subsequent period start therefore
 bounds their tails by
+
 $$
 t=\frac1{2(K-1)^2},\qquad
-t\,(\operatorname{bitlength}(2QK)+3),\quad K=32 .
+t\thinspace(\operatorname{bitlength}(2QK)+3),\quad K=32 .
 $$
+
 Indeed the second derivatives have magnitude bounded by
 $2/x^3$ and $(2\log x+3)/x^3$ respectively; summing Taylor
 remainders of size at most $Q^3/2$ times that bound and
@@ -497,10 +513,12 @@ the theorem's scaled error; the sum of the two errors
 bounds the difference. Discarding higher powers costs at
 most $\sqrt x\log x$, since each prime $p\le\sqrt x$
 contributes at most $\log x$. Using $\pi>3$ gives
+
 $$
-|\theta_\chi(x)|\le\sqrt x\,P(\log x),\qquad
+|\theta_\chi(x)|\le\sqrt x\thinspace P(\log x),\qquad
 P(t)=t^2/12+5t/2+22 .
 $$
+
 Here the constants are conservative: the discriminant term
 is at most $9(t/6+2)$ and the degree term is at most
 $2(t^2/24+2)$.
@@ -514,26 +532,32 @@ $j\le n/y$ as in A10.82 bounds the signed $\chi$-contribution
 by $3n P(t)/\sqrt y$ (use $\sum_{j\le J}j^{-1/2}\le2\sqrt J$).
 The omitted limit series tail
 $\sum_{p>y}\chi(p)\log p/(p-1)$ is bounded by partial summation:
+
 $$
 \frac{|\theta_\chi(y)|}{y-1}+
-\int_y^\infty\frac{|\theta_\chi(x)|}{(x-1)^2}\,dx .
+\int_y^\infty\frac{|\theta_\chi(x)|}{(x-1)^2}\thinspace dx .
 $$
+
 For $y\ge11$, bound the denominator factors by $1.1/y$
 and $1.25/x^2$. The integral of $x^{-3/2}P(\log x)$ equals
 $2y^{-1/2}[P(\log y)+2P'(\log y)+4P'']$.
 Combining these inequalities, bounding $\log y\le t$,
 gives the following conservative normalized error for the
 character terms:
+
 $$
 (7P(t)+6P'(t)+2+3t)n^{-1/3}.
 $$
+
 The ramified correction is bounded by $13(t+18)/n$:
 $\Delta<2^{13}$ has at most 13 prime factors, each
 $\log p\le9$. It follows that
+
 $$
 \left|\frac{2\log M_d(n)-\log(n!)}n-\Lambda_d\right|
 \le(7P(t)+6P'(t)+2+3t)n^{-1/3}+13(t+18)/n.
 $$
+
 At $n_0=2^{38}$, $t_0<27$, $n_0^{1/3}>6144$,
 and $7P(27)+6P'(27)+2+81=1176.75<1177$.
 The first term is less than $0.192$ and the second less
@@ -556,9 +580,11 @@ classification of special shifts from the tail alone.
 Plain statement: let $I$ be an interval of $N$ consecutive integer
 shifts, and let $\mathcal A$ contain those passing every prime
 test through $n$. Unconditionally, if $\lfloor\sqrt N\rfloor\le n$,
+
 $$
-|\mathcal A|\ll\sqrt N\,(\log(2N))^{2/3}.
+|\mathcal A|\ll\sqrt N\thinspace(\log(2N))^{2/3}.
 $$
+
 For intervals of length $O(n^2)$ this gives $O(n(\log n)^{2/3})$.
 This improves the logarithm in A10.70 but does not prove that
 every nonspecial shift is excluded.
@@ -579,10 +605,12 @@ functions applies: $g(p)$ is bounded, higher prime powers
 vanish, and $\sum_{p\le x}g(p)\log p\sim x/3$ by the PNT.
 Its product asymptotic with parameter $1/3$, followed by
 Mertens, gives
+
 $$
 G(Q)\sim\frac{Q(\log Q)^{-2/3}}{\Gamma(1/3)}
 \prod_p(1+g(p)/p)(1-1/p)^{1/3}.
 $$
+
 The product converges to a positive constant because
 $g(p)=1/3+O(1/p)$ and each factor is positive. Take
 $Q=\lfloor\sqrt N\rfloor$ (or $Q=n$ in intervals with

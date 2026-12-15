@@ -107,9 +107,9 @@ For every agreeing prime the difference is zero modulo the full baseline
 power. For every disagreeing prime it is `1` or `-1` modulo that prime.
 Consequently the stronger equality
 
-\[
+$$
 A_{ij}=\gcd(T,x_i-x_j)
-\]
+$$
 
 is valid. There is no omitted residual prime power and no loss at two.
 
@@ -117,9 +117,9 @@ The signed-height estimate uses `|x|<=sqrt(i!/4)+1`, which is valid for the
 negative root. The relaxed bound `|x|<=2 sqrt(i!/4)` is valid throughout the
 specified range. Thus
 
-\[
+$$
 |x_i-x_j|\le4\sqrt T\exp\bigl(H\log(2N)/2\bigr),
-\]
+$$
 
 and taking twice its logarithm gives the stated additive constant `4 log 2`.
 The factor of two in the agreement identity has been applied correctly.
@@ -137,9 +137,9 @@ Expanding the norm of the sum counts ordered off-diagonal pairs, hence gives
 exactly `KM+K(K-1)E`. The aligned coordinates contribute exactly `K^2W`
 to a portion of that norm. Rearrangement gives
 
-\[
+$$
 K(W-E)\le M-E
-\]
+$$
 
 after division by positive `K`. The hypothesis `E<W` gives the positive
 second denominator. The manuscript does not divide by an empty class.
@@ -164,9 +164,9 @@ For a fixed prime, the digit-sum form of Legendre's formula gives
 `v_p(N!)=N/(p-1)+O(log N)`. The division by four changes only the constant
 term at two. Thus the aligned weight after the two-class partition is
 
-\[
+$$
 W_N=cN+O(\log N),\qquad c=\log2+\tfrac12\log3.
-\]
+$$
 
 For fixed `0<alpha<c`, the denominator in each class is
 `(c-alpha)N+O(log N)>0` eventually. Adding two class bounds gives the
@@ -182,9 +182,9 @@ increment gives `2/[alpha(c-alpha)]+o(1)`. Telescope before dividing by
 successor endpoint differs from `X` by `O(X/log X)`, contributing only
 `O(log X)` to `F`. Finally
 
-\[
+$$
 \alpha(c-\alpha)\le c^2/4
-\]
+$$
 
 with equality at `alpha=c/2`, producing the stated constant. No bound
 uniform over varying choices of `alpha` is needed, since one fixed optimum
@@ -200,9 +200,9 @@ determinant is exactly `a^J`. Every evaluation column contains its claimed
 power of `M`. The Vandermonde determinant is nonzero for distinct integer
 arguments, even if some polynomial values vanish. Hence
 
-\[
-U=a^JD/M^J\in\mathbb Z\setminus\{0\}.
-\]
+$$
+U=a^JD/M^J\in\mathbb Z\setminus\lbrace0\rbrace.
+$$
 
 This is divisibility of integers. Primes dividing the content, leading
 coefficient, discriminants, or resultants remain included in `M`; no local
@@ -239,9 +239,9 @@ The corrected precision `ceil(3/2)=2` is exactly the one available.
 Each pair contributes `ceil(E/e)` to `v_p(D)`. The quotient already
 contains the denominator contribution `JE`, so only
 
-\[
+$$
 T\lceil E/e\rceil-JE
-\]
+$$
 
 is additional. It is nonnegative because `J<=T/r` and `e<r`. Its use as
 an absolute-value lower bound is justified by the nonzero integrality of
@@ -353,10 +353,10 @@ byte-for-byte identical; both have SHA-256
 The integer version of corrected (P2) used by the checker is, with
 `B=max x_i-min x_i`,
 
-\[
+$$
 p^{(r-e)(k-1)E}M^{e\max(k-r,0)}
 \le B^{re(k-1)}|a|^{e(k-1)}M^{e\max(r-k,0)}.
-\]
+$$
 
 It follows by multiplying the logarithmic inequality by `re(k-1)` and
 moving the possible negative power of `M` to the other side. This avoids

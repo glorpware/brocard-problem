@@ -12,16 +12,17 @@ These are AI-written deductions.
 
 ### E3.127 The next image and an orthogonal summand
 
-**Plain statement:** Write $W_D=\operatorname{Sel}_2(E_D)$ for
+**Plain statement:** Write $W_D=\operatorname{Sel} _ 2(E_D)$ for
 the first radical under E3.102 and
-$L_k=\operatorname{im}(\operatorname{Sel}_{2^k}(C_D)\to
-\operatorname{Sel}_2(C_D))$. The ordinary Cassels–Tate form on
+$L_k=\operatorname{im}(\operatorname{Sel} _ {2^k}(C_D)\to \operatorname{Sel} _ 2(C_D))$. The ordinary Cassels–Tate form on
 $W_D$ descends through $\phi$ to $L_2$ with radical $L_3$ there.
 If it has binary rank $s$, then
+
 $$
- s=\dim L_2-\dim L_3,\qquad
+s=\dim L_2-\dim L_3,\qquad
  (\mathbb Z/4\mathbb Z)^s\ \text{splits off orthogonally in }X_C.
 $$
+
 The summand can be made orthogonal to any fixed nondegenerate
 elementary summand of $X_C[2]$. No primitive vector in the
 order-four summand has a half in $X_C$.
@@ -38,17 +39,19 @@ to check its pairing modulo four.
 - [`Brocard.Draft.Frey.torsion_layer`](../lean/drafts/TorsionLayer.lean) — The image of doubles of four-torsion as quadruples of eight-torsion, given the maps and their properties.
 - [`Brocard.Draft.Frey.perfect_lift`](../lean/drafts/PerfectLift.lean) — Lifting invertibility to a finite endomorphism when doubles and two-torsion both equal the kernel of reduction.
 
-**Proof.** By E3.102 and its proof, $\operatorname{Sel}_\phi(E_D)=0$,
+**Proof.** By E3.102 and its proof, $\operatorname{Sel} _ \phi(E_D)=0$,
 $\phi$ is injective on $X_E$, $\widehat\phi$ maps $X_C$ onto $X_E$
-and $\phi(X_E)=2X_C$. Write $q:W_D\to\operatorname{Sel}_2(C_D)$
+and $\phi(X_E)=2X_C$. Write $q:W_D\to\operatorname{Sel} _ 2(C_D)$
 for the map induced by $\phi$ on two-torsion. On rational points
 $C_D(\mathbb Q)/\phi E_D(\mathbb Q)$ injects into the zero Selmer
 group. Thus $q$ has every rational class in its image. The Kummer
 sequences map onto $X_E[2]$ and $X_C[2]$. The image of $q$ above
 the rational classes is therefore
+
 $$
- \phi(X_E[2])=2X_C[4].
+\phi(X_E[2])=2X_C[4].
 $$
+
 More precisely it is the full inverse image of this subgroup.
 Likewise $L_k$ is the full inverse image of $2^{k-1}X_C[2^k]$,
 since reduction on rational classes is surjective. Hence
@@ -74,10 +77,12 @@ are killed by $\widehat\phi$ since $\phi$ is injective and
 $\phi\widehat\phi=[2]$. This leaves both relations unchanged.
 
 For the resulting lifts, adjointness [Fisher, Theorem 3.1(i)] gives
+
 $$
- 2\langle y_i,y_j\rangle_C
+2\langle y_i,y_j\rangle_C
  =\langle\phi x_i,y_j\rangle_C=\langle x_i,x_j\rangle_E.
 $$
+
 In units of $1/4$ modulo one the matrix on the lifts is invertible
 modulo two, hence invertible modulo four. Thus on their finite
 span the pairing is perfect. Subtracting the unique representative

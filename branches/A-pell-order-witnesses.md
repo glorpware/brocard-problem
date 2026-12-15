@@ -1,7 +1,11 @@
 # Local witnesses from an arbitrary global Pell unit
 
 For $n\ge4$, write $F=n!=Ds^2$ with $D$ squarefree. A prime in $(n/2,n]$ occurs once, so $D>1$. Set $c=\lceil\sqrt{D+1}\rceil$ and $T_0(X)=1$, $T_1(X)=X$, $T_{j+2}(X)=2XT_{j+1}(X)-T_j(X)$. Put
-$$K=\max\{j\ge0:T_j(c)^2\le F+1\}.$$
+
+$$
+K=\max\lbrace j\ge0:T_j(c)^2\le F+1\rbrace.
+$$
+
 This is a height bound computable with integer arithmetic. A candidate Brown unit is $\varepsilon^k=m+s\sqrt D$, where $\varepsilon=x_1+y_1\sqrt D>1$ generates the positive norm-one units of $\mathbb Z[\sqrt D]$. Since $x_1\ge c$ and $T_j$ increases on $[1,\infty)$ for $j\ge1$, $k\le K$.
 
 ### A6.37 Scalar orders of global units
@@ -19,9 +23,17 @@ A uniform one-power test sets $A=\operatorname{lcm}(1,\ldots,K)$ (empty lcm one)
 ### A sixth-power test for two prime powers
 
 Let $W=2^{v_2(s)}3^{v_3(s)}$ and write $\gamma^6=C+B\sqrt D$. At a Brown index
-$$\frac W{\gcd(W,B)}\mid k.$$
+
+$$
+\frac W{\gcd(W,B)}\mid k.
+$$
+
 For $\gamma=x+y\sqrt D$, $B=2xy(4x^2-1)(4x^2-3)$ is divisible by 6. For $p=2,3$ and every positive $u$,
-$$v_p\bigl([\sqrt D](C+B\sqrt D)^u\bigr)=v_p(B)+v_p(u).$$
+
+$$
+v_p\bigl([\sqrt D\rbrack(C+B\sqrt D)^u\bigr)=v_p(B)+v_p(u).
+$$
+
 Here $[\sqrt D]$ extracts the integral coefficient. Indeed $p\nmid C$ by the norm equation. For $u$ coprime to $p$, the binomial expansion after division by $B$ is $uC^{u-1}\bmod p$. Doubling adds one to the 2-adic valuation by $Y_2=2CB$. Tripling adds one to the 3-adic valuation by $Y_3=B(3C^2+DB^2)$. Iteration gives the formula, and $\gamma^{6k}$ is scalar modulo $s$ at a solution. In particular one fixed power and one gcd can supply a contradiction. The open step is to exhibit a global unit or a proved combination of units with a sufficiently small gcd at each remaining index.
 
 ### Worked certificates
@@ -37,7 +49,7 @@ Put $F=n!=Ds^2$ with $D$ squarefree, $n\ge8$. In the integer order $\mathbb Z[\s
 
 **Proof idea:** Determine the first scalar rank modulo the prime and lift it through the required prime powers.
 
-For $p\in\{2,3\}$ let $r_p=t_p$ and $b_p=v_p(y_{r_p})$. Both are recovered from the first three powers.
+For $p\in\lbrace2,3\rbrace$ let $r_p=t_p$ and $b_p=v_p(y_{r_p})$. Both are recovered from the first three powers.
 
 | Condition | $r_p$ | $y_{r_p}$ |
 |---|---:|---:|
@@ -47,24 +59,33 @@ For $p\in\{2,3\}$ let $r_p=t_p$ and $b_p=v_p(y_{r_p})$. Both are recovered from 
 | $p=3$, $3\nmid xy$ | 3 | $(4x^2-1)y$ |
 
 In the last row $3\mid D$ by the norm equation. This case can contribute more than a single power of three: $5+2\sqrt6$ gives $y_3=198$ and $b_3=2$. The first-rank assertion follows by reducing the displayed coefficients. If $p\mid y_j$, then
-$$v_p(y_{jm})=v_p(y_j)+v_p(m).$$
-Indeed $x_j$ is a unit modulo $p$. For $p\nmid m$, binomial expansion yields $y_{jm}/y_j\equiv m x_j^{m-1}\pmod p$. In the doubling step $y_{2j}=2x_jy_j$. In the tripling step $y_{3j}=(3x_j^2+D y_j^2)y_j$, whose factor in parentheses has 3-adic valuation exactly one when $3\mid y_j$. Iterating gives the formula. Thus $t_{p^w}=r_p p^{(w-b_p)_+}$ for $w\ge1$.
+
+$$
+v_p(y_{jm})=v_p(y_j)+v_p(m).
+$$
+
+Indeed $x_j$ is a unit modulo $p$. For $p\nmid m$, binomial expansion yields $y_{jm}/y_j\equiv m x_j^{m-1}\pmod p$. In the doubling step $y_{2j}=2x_jy_j$. In the tripling step $y_{3j}=(3x_j^2+D y_j^2)y_j$, whose factor in parentheses has 3-adic valuation exactly one when $3\mid y_j$. Iterating gives the formula. Thus $t_{p^w}=r_p p^{(w-b_p) _ +}$ for $w\ge1$.
 
 For $u=v_2(s)=\lfloor v_2(F)/2\rfloor$ and $v=v_3(s)=\lfloor v_3(F)/2\rfloor$, both positive here, the Chinese remainder theorem gives
+
 $$
-t_{2^u3^v}=\operatorname{lcm}\left(r_2 2^{(u-b_2)_+},\ r_3 3^{(v-b_3)_+}\right).
+t_{2^u3^v}=\operatorname{lcm}\left(r_2 2^{(u-b_2) _ +},\ r_3 3^{(v-b_3) _ +}\right).
 $$
 
 ## The depth a solution forces
 
 If $n$ is Brown, $m+s\sqrt D=\varepsilon^k$ for the fundamental positive norm-one unit of this integer order. Writing $\gamma=\varepsilon^j$, one sees that $\gamma^k$ is scalar modulo $s$. Hence $t_{2^u3^v}\mid k$. In particular **every** such integral global unit satisfies
+
 $$
-2^{(u-b_2)_+}3^{(v-b_3)_+}\mid k.
+2^{(u-b_2) _ +}3^{(v-b_3) _ +}\mid k.
 $$
+
 The elementary bound $k<\log_2 F$ suffices since $\varepsilon>2$, while $m+\sqrt F=\sqrt{F+1}+\sqrt F<F$ for $n\ge8$. Thus the sum of the two logarithmic deficits is less than $\log\log_2 F$. One may replace $\log_2 F$ by any sharper verified upper bound for $k$. If the displayed divisor exceeds that bound for **one** global unit, $n$ is excluded. Under the Brown hypothesis, Legendre's digit formula consequently forces
+
 $$
- b_2\ge n/2-O(\log n),\qquad b_3\ge n/4-O(\log n).
+b_2\ge n/2-O(\log n),\qquad b_3\ge n/4-O(\log n).
 $$
+
 Here $b_2,b_3$ concern possibly different powers of the same unit, of index at most three. This necessary condition and the exact divisibility require no abc or GRH. A unit in a local ring alone cannot witness the condition. Powers of a global unit divisible by high powers of 2 and 3 can erase the obstruction; a failed test has no converse.
 
 ### A6.39 Class-number plateaus measure the depth
@@ -74,9 +95,11 @@ Here $b_2,b_3$ concern possibly different powers of the same unit, of index at m
 **Proof idea:** Compare successive ring class number formulas.
 
 Take $\gamma=\varepsilon$ fundamental in the integer order and put $\delta=4D$. Let $h_j^+=h^+(\delta p^{2j})$, the narrow class number of $\mathbb Z[p^j\sqrt D]$. Its least totally positive unit is $\varepsilon^{t_{p^j}}$. For $j\ge1$ the quadratic-order class number formula gives
+
 $$
 \frac{h_j^+}{h_0^+}=\frac{p^j}{t_{p^j}}\left(1-\frac{\chi_\delta(p)}p\right).
 $$
+
 Indeed the discriminant square root gains $p^j$, the regulator gains $t_{p^j}$, and the Euler product loses the local factor at $p$ once. This includes the case $p\mid\delta$ with $\chi_\delta(p)=0$. The narrow normalization $h^+R^+=\sqrt\delta L(1,\chi_\delta)$ applies whether or not the smaller order has a unit of norm $-1$.
 
 Consequently, for $j\ge1$, the ratio $h_{j+1}^+/h_j^+$ is $p$ when $j<b_p$ and is 1 when $j\ge b_p$. The depth $b_p$ is exactly the first level $j\ge1$ at which the class number stays the same. At a Brown index **both** sequences must continue increasing to within a logarithmic loss of the respective factorial depths. This supplies a class-group target independent of computing a fundamental unit: prove that at least one sequence stops growing sufficiently early for the joint deficit to exceed the bound on $k$. A uniform sublinear bound on $b_2$ or on $b_3$ along the factorial discriminants would suffice for finiteness. The formula alone supplies no such bound. [Kaneko, Sakata and Takeuchi, Proposition 2](https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/54calibar_parity.pdf)

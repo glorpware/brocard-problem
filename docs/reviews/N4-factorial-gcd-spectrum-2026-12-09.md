@@ -139,7 +139,9 @@ The normalized count is zero outside the `n/2`-smooth integers and is a
 product of local factors in `[0,1]` inside them. For a middle-band prime its
 local defect is exactly
 
-$$\frac12 1_{p\mid g}+\frac12 1_{p^2\mid g}.$$
+$$
+\frac12 1_{p\mid g}+\frac12 1_{p^2\mid g}.
+$$
 
 This equals one, as required, for every exponent at least two. At lower odd
 primes and at 2, divisibility by the stated saturation threshold bounds the

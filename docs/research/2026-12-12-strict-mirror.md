@@ -20,22 +20,26 @@ disjoint from $\mathbb Q(\zeta_m)$ as in the
 [proof of the quotient](2026-12-12-mirror-quotients.md#4-galois-descent-and-the-quotient).
 Let $S$ be a finite set of rational primes containing $\ell$ and use
 the same symbol for all primes above them. Define
+
 $$
- L=E(\zeta_m),\quad K=L^{\langle(-1,-1)\rangle},\quad
+L=E(\zeta_m),\quad K=L^{\langle(-1,-1)\rangle},\quad
  \chi(\epsilon,b)=\epsilon b\in(\mathbb Z/m)^\times .
 $$
+
 Here $\epsilon$ is the sign on $\sqrt D$ and $b$ the exponent on
 $\zeta_m$. Thus $\chi$ identifies $\operatorname{Gal}(K/\mathbb Q)$
 with $(\mathbb Z/m)^\times$. Let
+
 $$
- \begin{aligned}
- X_m &=\{f:\mathrm{Cl}_S(K)\longrightarrow\mathbb Z/m\text{ additive}:
-           f(gI)=\chi(g) f(I)\},\\
- V_m &=\{[\beta]\in E^\times/E^{\times m}:
+\begin{aligned}
+ X_m &=\lbrace f:\mathrm{Cl} _ S(K)\longrightarrow\mathbb Z/m\text{ additive}:
+           f(gI)=\chi(g) f(I)\rbrace,\\
+ V_m &=\lbrace[\beta]\in E^\times/E^{\times m}:
  v_{\mathfrak p}(\beta)\in m\mathbb Z\text{ for all finite }\mathfrak p,
- \quad\beta\in E_{\mathfrak p}^{\times m}\text{ at }\mathfrak p\in S\}.
+ \quad\beta\in E_{\mathfrak p}^{\times m}\text{ at }\mathfrak p\in S\rbrace.
  \end{aligned}
 $$
+
 Valuations here count prime ideals. The class group with subscript
 $S$ is the ordinary one modulo the classes in $S$. A character is
 understood to satisfy the displayed transformation law for every
@@ -43,27 +47,31 @@ $g,I$. Use $U_m$ for the image of the units among the classes $V_m$.
 
 After choosing the primitive root $\zeta_m$ there is an isomorphism
 and an exact sequence
+
 $$
- X_m\simeq V_m,\qquad
+X_m\simeq V_m,\qquad
  0\longrightarrow U_m\longrightarrow X_m
  \xrightarrow{\ \pi\ }\mathrm{Cl}(E)[m],\qquad
  \pi(f)=[\mathfrak a]\quad\text{if }(\beta)=\mathfrak a^m .       \tag{1}
 $$
+
 There is no surjectivity assertion on the right. For $m=3$ we have
 $K=\mathbb Q(\sqrt{-3D})$, and every additive character of order
 dividing three qualifies. Indeed the product of an ideal and its
 conjugate is principal.
 
-Suppose $n\ge9$, $F=n!=Ds^2$, $S=\{p\le n\}$ and $m\mid M(n)$ in
+Suppose $n\ge9$, $F=n!=Ds^2$, $S=\lbrace p\le n\rbrace$ and $m\mid M(n)$ in
 the notation of the cubic test. At a Brown solution put
 $\alpha=\sqrt{F+1}+\sqrt F=\eta^h$ where $\eta>1$ generates the totally
 positive units in $E$. If $\ell\nmid h$, then
+
 $$
-              \eta\in E_{\mathfrak p}^{\times m}
+\eta\in E_{\mathfrak p}^{\times m}
                    \quad(\mathfrak p\in S).                      \tag{2}
 $$
+
 In particular $U_m$ then has order $m$. In fact the unit $\xi=\alpha^2$
-is locally an $m$th power by the extraction in §3 of the cubic test,
+is locally an $m$-th power by the extraction in §3 of the cubic test,
 and $2h$ is coprime to $m$. This applies unconditionally to hypothetical
 large solutions by A6.94. For $\ell=3$ it also applies at a particular
 index with the cubic irreducible by §2 there, with no asymptotic
@@ -82,10 +90,12 @@ prime parts are cyclic.
 
 Write $g$ for a generator acting on $\zeta_m$ by the integer $b$,
 $r=|\Gamma|$, $N=1+b+\cdots+b^{r-1}$. On $\mathbb Z/m$ we have
+
 $$
- \ker(b-1)=\operatorname{im} N,\qquad
+\ker(b-1)=\operatorname{im} N,\qquad
  \ker N=\operatorname{im}(b-1).                                 \tag{3}
 $$
+
 The trivial group is immediate. If $b-1$ is a unit then $N=0$.
 Otherwise let $0<c=v_\ell(b-1)<a$. Binomial expansion gives
 $v_\ell(b^j-1)=c+v_\ell(j)$ for $j>0$. Hence $r=\ell^{a-c}$ and
@@ -93,10 +103,12 @@ $v_\ell(N)=a-c$, which proves (3). In particular no restriction on
 the local squareclass of $D$ at 3 is needed.
 
 It follows that
+
 $$
-             A^\times/A^{\times m}
+A^\times/A^{\times m}
             \simeq (B^\times/B^{\times m})^\Gamma .             \tag{4}
 $$
+
 For injectivity, if $y^m\in A$ with $y\in B^\times$ then
 $g(y)/y$ is a root of unity in $\mu_m$ of norm one.
 By the second equality in (3) divide $y$ by a root of unity to
@@ -122,16 +134,18 @@ invertible, extension followed by division by two recovers the
 character on $K$.
 
 By Artin reciprocity and the Kummer pairing, characters of
-$\mathrm{Cl}_S(L)$ killed by $m$ identify with classes
-$[\beta]\in L^\times/L^{\times m}$ such that adjoining an $m$th
+$\mathrm{Cl} _ S(L)$ killed by $m$ identify with classes
+$[\beta]\in L^\times/L^{\times m}$ such that adjoining an $m$-th
 root of $\beta$ is unramified and all primes in $S$ split completely.
 Explicitly, on an ideal $I$ the character is the exponent of $\zeta_m$
 in the quotient of the Artin action on the root by that root.
 The field $L$ has no real places. For $g=(\epsilon,b)$ the pairing
 gives
+
 $$
-               f_{g\beta}(gI)=b f_\beta(I)
+f_{g\beta}(gI)=b f_\beta(I)
 $$
+
 by conjugation of Frobenius. Therefore the required law is exactly
 $[g\beta]=[\beta^\epsilon]$. This law already includes invariance
 of the character under $\tau$.
@@ -141,38 +155,37 @@ At a prime in $S$, splitting gives the local power in $L$, hence in
 $E$ by injectivity of (4). Outside $S$, $L/E$ is unramified by the
 cyclotomic description. If the radical extension is unramified, the
 root has integral valuation there, so all valuations of $\beta$ are
-multiples of $m$. Conversely, outside $S$ divide by the $m$th power
+multiples of $m$. Conversely, outside $S$ divide by the $m$-th power
 of a local uniformizer to the required exponent. A unit admits an
-$m$th root over an unramified extension because the reduced polynomial
+$m$-th root over an unramified extension because the reduced polynomial
 is separable and its roots lift. Thus these are exactly the conditions
-on $V_m$. Finally $\operatorname{Nm}_{E/\mathbb Q}\beta$ is a rational
-$m$th power by the valuations and oddness of $m$, so the remaining
+on $V_m$. Finally $\operatorname{Nm} _ {E/\mathbb Q}\beta$ is a rational
+$m$-th power by the valuations and oddness of $m$, so the remaining
 condition for $\epsilon=-1$ is automatic. This proves the isomorphism.
 
 Changing the representative of $\beta$ multiplies $\mathfrak a$
 by a principal ideal. The class of $\mathfrak a$ is zero precisely
-when dividing $\beta$ by an $m$th power gives a unit. This proves
-exactness in (1). The global unit classes modulo $m$th powers are
+when dividing $\beta$ by an $m$-th power gives a unit. This proves
+exactness in (1). The global unit classes modulo $m$-th powers are
 cyclic of order $m$ generated by $\eta$. Indeed the subgroup of
 totally positive units has index dividing four by the two signs.
-Its intersection with $E^{\times m}$ consists of $m$th powers of
+Its intersection with $E^{\times m}$ consists of $m$-th powers of
 totally positive units by valuations and oddness. Thus the unit
 term has order $m$ exactly when (2) holds.
 
 More precisely let $j$ be the largest integer $0\le j\le a$ for
-which $\eta$ is locally an $\ell^j$th power throughout $S$. Then
+which $\eta$ is locally an $\ell^j$-th power throughout $S$. Then
 $|U_m|\ge\ell^j$, but one must check local roots of unity before
-claiming equality. If $\eta^{\ell^i}$ is an $\ell^a$th power locally,
-$\eta$ need only be an $\ell^{a-i}$th power times an $\ell^i$th
+claiming equality. If $\eta^{\ell^i}$ is an $\ell^a$-th power locally,
+$\eta$ need only be an $\ell^{a-i}$-th power times an $\ell^i$-th
 root of unity. At $a=1$ this ambiguity does not enter, and
 $|U_\ell|$ is 1 or $\ell$. Thus at level three a nonzero imaginary
 character with a failed local unit test certifies actual 3-torsion
 of the ordinary real class group.
 
 Equivalently, if $r$ is the order of the diagonal local image of
-$\eta$ in $\prod_{\mathfrak p\in S}E_{\mathfrak p}^\times/
-E_{\mathfrak p}^{\times m}$, then $|U_m|=m/r$. In particular the
-existence of **any** order-$m$ character in $X_m$ forces an element
+$\eta$ in $\prod_{\mathfrak p\in S}E_{\mathfrak p}^\times/ E_{\mathfrak p}^{\times m}$, then $|U_m|=m/r$. In particular the
+existence of **any** order $m$ character in $X_m$ forces an element
 of order divisible by $r$ in $\mathrm{Cl}(E)[m]$. This follows by
 applying $\pi$ to its cyclic subgroup. A nontrivial $r$ is already
 fatal to (2) when its assumptions hold.
@@ -241,7 +254,7 @@ Thus for the 3-part we need only one direction per split prime.
   $(1,0)$ it is $(pc,-b,a/p)$. These are exactly the two split
   ideal multiplications. Indeed in an invertible ideal $I$ each
   of the two ideals $\mathfrak p I$ has index $p$, its norms are
-  multiples of $p\,NI$, and the two give distinct lines by
+  multiples of $p\thinspace NI$, and the two give distinct lines by
   invertibility. There are only two such lines since the local norm
   is a unit times the split product in a local basis. The middle
   coefficient modulo $2p$ fixes the direction, as verified next.
@@ -322,11 +335,11 @@ of odd unramified $p$, $\eta^{M/\gcd(M,m)}=1$ modulo $p$ is the test
 for $M=p-(D/p)$.
 
 At three work with both components together in
-$\mathcal O_E\otimes\mathbb Z_3$. The $3^j$th powers of
+$\mathcal O_E\otimes\mathbb Z_3$. The $3^j$-th powers of
 $1+3\mathcal O$ are exactly $1+3^{j+1}\mathcal O$ in that ring.
 One inclusion follows by expansion and the reverse by the contraction
 in §3 of the cubic test. Hence the desired root exists if and only
-if $\eta$ equals some $3^j$th power modulo $3^{j+1}$. Only the input
+if $\eta$ equals some $3^j$-th power modulo $3^{j+1}$. Only the input
 modulo 3 matters for the power of a unit at this precision.
 One implementation cubes the nine residue representatives repeatedly.
 The other searches all unit pairs modulo $3^{j+1}$ with ordinary
@@ -374,7 +387,7 @@ No primality assertion on the $b_i$ is needed.
 
 Take a row $(q,t)$ of the next table to mean the reduction
 $\sqrt D\mapsto t$ at the prime $q\equiv1\bmod3$. It gives the
-pair $((x_i+t y_i)^{(q-1)/3}\bmod q)_{i=1,2}$.
+pair $((x_i+t y_i)^{(q-1)/3}\bmod q) _ {i=1,2}$.
 
 | $n$ | First $(q,t)$ and pair | Second $(q,t)$ and pair |
 | ---: | --- | --- |

@@ -35,43 +35,43 @@ Shabat/Davenport–Zannier framework. No literature-priority claim is made.
 
 For a positive integer z define
 
-\[
-\operatorname{fr}_r(z)=\prod_p p^{\,v_p(z)\bmod r},
-\qquad D_r(h)=\operatorname{fr}_r(h(h-1))\quad(h\ge2),
-\]
+$$
+\operatorname{fr} _ r(z)=\prod_p p^{\thinspace v_p(z)\bmod r},
+\qquad D_r(h)=\operatorname{fr} _ r(h(h-1))\quad(h\ge2),
+$$
 
 using least nonnegative residues. For a real coefficient C>0, consider
 
-\[
+$$
 \mathcal H_r(C):\quad
 \exists K\in\mathbb R\ \forall h\in\mathbb Z_{\ge2},\qquad
 \log h\le C\log(2D_r(h))+K.                         \tag{1}
-\]
+$$
 
 All logarithms are natural. Constants in asymptotic estimates are
 independent of the member of a constructed sequence.
 
 The principal new project deduction is
 
-\[
+$$
 \boxed{\mathcal H_r(C)\Longrightarrow
  C\ge L_r:=\frac{r(r^2-r+1)}{r(r-1)^2-1}}
  \qquad(r\ge3\text{ odd}).                         \tag{2}
-\]
+$$
 
 In particular,
 
-\[
+$$
 \boxed{\mathcal H_3(C)\Longrightarrow C\ge21/11.}   \tag{3}
-\]
+$$
 
 The integrated E2.12 supplied C>(2r-1)/(2r-2) for odd r.
 E2.14, **assuming ordinary abc**, supplies every
 C>U_r:=(r-1)/(r-2). The exact difference is
 
-\[
+$$
 U_r-L_r=\frac1{(r-2)(r(r-1)^2-1)}.                \tag{4}
-\]
+$$
 
 For r=3 the necessary bound improves from C>5/4 to C>=21/11,
 while the conditional sufficient range remains C>2.
@@ -80,10 +80,10 @@ No upper bound with coefficient L_r is proved.
 
 At a Brown index n>=4,
 
-\[
+$$
 h=(m+1)/2,\qquad h(h-1)=n!/4,\qquad
-D_r(h)=R_r(n):=\operatorname{fr}_r(n!/4).           \tag{5}
-\]
+D_r(h)=R_r(n):=\operatorname{fr} _ r(n!/4).           \tag{5}
+$$
 
 Our constructions are not Brown solutions. Their p-adic specialization
 puts a positive fraction of logarithmic height at one fixed prime;
@@ -116,18 +116,18 @@ at an integer argument.
 
 Let r>=2, P,W in Q[T], and F in Z[T], with
 
-\[
+$$
 P(T)(P(T)-1)=W(T)^rF(T).                          \tag{6}
-\]
+$$
 
 Suppose deg P=d>0, deg F=v>=2, F is squarefree, and P(t)>1, F(t)>0
 for all sufficiently large real t. Suppose P(t) is integral at
 all integer t in a fixed progression t=a modulo M, where M>=1.
 Then there is an unbounded sequence of such t for which
 
-\[
+$$
 D_r(P(t))\ll t^{v-1}\asymp P(t)^{(v-1)/d}.         \tag{7}
-\]
+$$
 
 Constants may depend on the fixed polynomials, progression and chosen
 prime. No assertion that polynomial values are squarefree is needed.
@@ -139,27 +139,27 @@ The elementary argument below ensures existence. The root is simple.
 If F(b_j)=0 modulo p^j and F'(b_j) is a unit modulo p, exactly one
 integer u in [0,p) gives a root b_j+u p^j modulo p^(j+1), since
 
-\[
+$$
 F(b_j+u p^j)\equiv F(b_j)+u p^jF'(b_j)
  \pmod {p^{j+1}}.
-\]
+$$
 
 This constructs a root modulo p^(rk) for every k>=1. Use CRT with
 t=a modulo M, and select the representative
 
-\[
+$$
 Mp^{rk}\le t_k<2Mp^{rk}.                          \tag{8}
-\]
+$$
 
 The intervals are disjoint and t_k tends to infinity. Since
 p^(rk)|F(t_k), identity (6) gives
 
-\[
+$$
 D_r(P(t_k))
-=\operatorname{fr}_r(F(t_k))
-=\operatorname{fr}_r(F(t_k)/p^{rk})
+=\operatorname{fr} _ r(F(t_k))
+=\operatorname{fr} _ r(F(t_k)/p^{rk})
 \le F(t_k)/p^{rk}\ll t_k^{v-1}.
-\]
+$$
 
 Also P(t_k) is comparable to t_k^d. Discard finitely many initial terms
 for positivity. □
@@ -169,9 +169,9 @@ infinitely many prime divisors of its nonzero integer values. Otherwise
 let S contain all of them, let M_0 be their product, and choose a_0 with
 c=F(a_0) nonzero. The polynomial
 
-\[
+$$
 G(X)=F(a_0+cM_0X)/c
-\]
+$$
 
 belongs to Z[X], is nonconstant, and is congruent to 1 modulo M_0
 at every integer input. These facts follow by expanding the difference
@@ -183,9 +183,9 @@ argument, reproduced here; no prime search is undertaken.
 
 Substituting (7) into (1) and dividing by log t_k proves
 
-\[
+$$
 \mathcal H_r(C)\Longrightarrow C\ge d/(v-1).       \tag{9}
-\]
+$$
 
 This is a weak endpoint inequality, not a strict one.
 
@@ -193,20 +193,20 @@ This is a weak endpoint inequality, not a strict one.
 
 Fix an odd integer r>=3 and set
 
-\[
-I_r=\int_0^1(1-u^r)^{r-1}\,du,\qquad
-A_r(T)=I_r^{-1}\int_0^T(1-u^r)^{r-1}\,du.          \tag{10}
-\]
+$$
+I_r=\int_0^1(1-u^r)^{r-1}\thinspace du,\qquad
+A_r(T)=I_r^{-1}\int_0^T(1-u^r)^{r-1}\thinspace du.          \tag{10}
+$$
 
 These are finite polynomial integrations. In particular I_r is a positive
 rational number and A_r is a rational polynomial. Explicitly,
 
-\[
+$$
 I_r=\sum_{j=0}^{r-1}\frac{(-1)^j\binom{r-1}{j}}{rj+1},
 \quad
 A_r(T)=I_r^{-1}\sum_{j=0}^{r-1}
  \frac{(-1)^j\binom{r-1}{j}}{rj+1}T^{rj+1}.
-\]
+$$
 
 Positivity of I_r follows from its integral.
 
@@ -215,33 +215,33 @@ Positivity of I_r follows from its integral.
 Put a_r=r(r-1)+1, P_r=A_r^r, and d_r=r(r^2-r+1).
 There is a squarefree V_r in Q[T], of degree v_r=r(r-1)^2, with
 
-\[
+$$
 P_r-1=(T^r-1)^rV_r,\qquad
 P_r(P_r-1)=[A_r(T)(T^r-1)]^rV_r.                 \tag{11}
-\]
+$$
 
 The finite critical values of P_r lie in {0,1}; every finite local degree
 is 1 or r.
 
 **Proof.** We have deg A_r=a_r, A_r(1)=1 and
 
-\[
+$$
 A_r'(T)=I_r^{-1}(1-T^r)^{r-1}.                    \tag{12}
-\]
+$$
 
 All monomial exponents in A_r are 1 modulo r. Thus for every complex
 r-th root of unity zeta,
 
-\[
+$$
 A_r(\zeta T)=\zeta A_r(T),\qquad A_r(\zeta)=\zeta.
-\]
+$$
 
 At T=zeta, A_r' has exact zero order r-1; therefore
 
-\[
+$$
 A_r(T)=\zeta+c_\zeta(T-\zeta)^r+
  O((T-\zeta)^{r+1}),\qquad c_\zeta\ne0.
-\]
+$$
 
 It follows that A_r^r-1 has multiplicity exactly r at zeta.
 Any other repeated root of A_r^r-1 must be a zero of
@@ -274,18 +274,18 @@ at every prime, including denominator primes. Lemma 2.1 applies.
 
 There is an unbounded sequence of positive integers h such that
 
-\[
+$$
 D_r(h)\ll_r h^{(v_r-1)/d_r}.
-\]
+$$
 
 For each r the prime and progressions are fixed once and their constants
 are absorbed here. Equation (9) gives (2), and subtraction gives (4).
 
 This is stronger than the previous odd threshold: since
 
-\[
+$$
 U_r-\frac{2r-1}{2r-2}=\frac{r}{2(r-1)(r-2)},
-\]
+$$
 
 and r(r(r-1)^2-1)>2(r-1), the gap (4) is smaller.
 
@@ -315,29 +315,29 @@ integer progression needed in Lemma 2.1.
 
 For r=3,
 
-\[
+$$
 A(T)=\frac{2T^7-7T^4+14T}{9},
 \qquad A'(T)=\frac{14}{9}(T^3-1)^2.
-\]
+$$
 
 Define
 
-\[
+$$
 Q(Z)=8Z^4-60Z^3+258Z^2-557Z+729,\qquad F(T)=Q(T^3).
-\]
+$$
 
 The exact identity is
 
-\[
+$$
 \boxed{A(T)^3-1=
  \left(\frac{T^3-1}{9}\right)^3Q(T^3).}            \tag{13}
-\]
+$$
 
 It can be checked directly, without symbolic software, by multiplying
 
-\[
+$$
 Z(2Z^2-7Z+14)^3-729=(Z-1)^3Q(Z)
-\]
+$$
 
 and setting Z=T^3. Proposition 3.1 independently proves the multiplicity
 and separability of its quotient.
@@ -345,21 +345,21 @@ and separability of its quotient.
 For every integer t=1 modulo 9, both A(t) and (t^3-1)/9 are integers.
 For t>1, put h=A(t)^3. Then
 
-\[
+$$
 h(h-1)=
  \left(A(t)\frac{t^3-1}{9}\right)^3F(t),
 \qquad
-\boxed{D_3(h)=\operatorname{fr}_3(F(t)).}           \tag{14}
-\]
+\boxed{D_3(h)=\operatorname{fr} _ 3(F(t)).}           \tag{14}
+$$
 
 The exact equalities F(1)=378 and F'(1)=3Q'(1)=-567 show that
 1 is a simple root of F modulo 2. Hensel lifting and CRT give,
 for every k>=1, a t_k with
 
-\[
+$$
 t_k\equiv1\pmod9,\quad 2^{3k}\mid F(t_k),\quad
 9\cdot2^{3k}\le t_k<18\cdot2^{3k}.                 \tag{15}
-\]
+$$
 
 This defines a sequence without evaluating its large members.
 The intervals are disjoint, and A is strictly increasing; the h_k
@@ -367,27 +367,27 @@ are therefore distinct and unbounded.
 
 For t>=2,
 
-\[
+$$
 t^7/8\le A(t)\le t^7.
-\]
+$$
 
 For the first inequality use 7/t^3<=7/8 in the formula for A and
 keep its positive last term. For the second,
 
-\[
+$$
 t^7-A(t)=\frac{7t}{9}(t^3-1)(t^3+2)\ge0.
-\]
+$$
 
 Also 0<F(t)<=1612t^12 for t>=2, by summing the absolute coefficients
 of Q. Equations (14)–(15) imply
 
-\[
+$$
 D_3(h_k)
 \le F(t_k)/2^{3k}
 <29016t_k^{11}
 \le29016\cdot512^{11/21}h_k^{11/21}
 <10^6h_k^{11/21}.                                \tag{16}
-\]
+$$
 
 Here 512^(11/21)=2^(33/7)<32 and 29016*32=928512.
 This proves (3) with an explicit construction and bound.
@@ -407,27 +407,27 @@ be used to assert C>21/11. No distribution of p-adic digits is assumed.
 
 For each fixed prime p,
 
-\[
+$$
 \frac{v_p(n!)}{\log(n!)}\longrightarrow0
 \quad(n\longrightarrow\infty).                   \tag{17}
-\]
+$$
 
 **Proof.** Legendre's sum gives
 
-\[
+$$
 v_p(n!)=\sum_{j\ge1}\left\lfloor n/p^j\right\rfloor
 \le n/(p-1).
-\]
+$$
 
 The last floor(n/2) factors of n! are at least n/2.
 Thus the ratio in (17) is O_p(1/log n). □
 
 For the sequence in Lemma 2.1, with p avoiding the denominators of W,
 
-\[
+$$
 v_p(h_k(h_k-1))\ge rk,\qquad
-\log(h_k(h_k-1))=2d\,rk\log p+O(1).
-\]
+\log(h_k(h_k-1))=2d\thinspace rk\log p+O(1).
+$$
 
 Its valuation-to-log-height ratio has lower limit at least
 1/(2d log p)>0. If h_k(h_k-1)=n_k!/4 infinitely often,
@@ -443,15 +443,15 @@ on all Brown indices.
 There is a fixed prime p>=257 at which F(T)=Q(T^3) has a simple root.
 Use it in the cubic construction, choosing
 
-\[
+$$
 9p^{3k}\le t_k<18p^{3k},\qquad k\ge1.
-\]
+$$
 
 Every h_k satisfies (16), and **no** positive integer n satisfies
 
-\[
+$$
 4h_k(h_k-1)=n!.                                  \tag{18}
-\]
+$$
 
 **Prime existence.** F is nonconstant and squarefree by Proposition 3.1
 and (13). Schur's argument gives infinitely many prime divisors of
@@ -462,20 +462,20 @@ nonzero resultant with F'. This is an existence proof, not a search.
 would give v_p(n!)>=3k. Legendre's bound forces n>=3k(p-1).
 But h_k<=t_k^21, so
 
-\[
+$$
 n!=4h_k(h_k-1)<4t_k^{42}
 <4\cdot18^{42}p^{126k}.                           \tag{19}
-\]
+$$
 
 Integration of log x gives n!>(n/e)^n>(n/3)^n.
 Since n>=3k(p-1),
 
-\[
+$$
 n!>[k(p-1)]^{3k(p-1)}
 \ge(p-1)^{3k(p-1)}
->p^{(3/2)k(p-1)}
+\gt p^{(3/2)k(p-1)}
 \ge p^{384k}.
-\]
+$$
 
 We used p-1>sqrt p and p-1>=256. However,
 p^(258k)>4*18^42 for p>=257>18 and k>=1,
@@ -490,9 +490,9 @@ For (15), k>=2^43 precludes a factorial input. Its upper bound is
 n!<2^(126k+212), since 18<2^5. The forced valuation implies n>=3k,
 whereas
 
-\[
+$$
 n!\ge(3k)!>(3k/e)^{3k}>k^{3k}\ge2^{129k}.
-\]
+$$
 
 For k>=2^43, 129k>126k+212. This deliberately elementary cutoff
 is optional; Proposition 5.2 supplies a sequence with no undecided
@@ -516,34 +516,34 @@ This is a reproof of existing E2.14, not a new unconditional result.
 Assume ordinary integer abc: for each epsilon>0 there is
 K_epsilon>0 such that positive coprime a+b=c satisfy
 
-\[
+$$
 c\le K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}.
-\]
+$$
 
 Write h-1=A x^r and h=B y^r with A,B r-th-power-free.
 Coprimality gives AB=D_r(h)=D. Therefore
 
-\[
+$$
 \operatorname{rad}(h(h-1))
 \le Dxy
 =D^{1-1/r}(h(h-1))^{1/r}
 <D^{1-1/r}h^{2/r}.
-\]
+$$
 
 Apply abc to (h-1)+1=h. For 0<epsilon<(r-2)/2,
 
-\[
+$$
 h<
-K_\varepsilon^{\,r/(r-2-2\varepsilon)}
+K_\varepsilon^{\thinspace r/(r-2-2\varepsilon)}
 D^{(r-1)(1+\varepsilon)/(r-2-2\varepsilon)}.         \tag{20}
-\]
+$$
 
 For C>U_r=(r-1)/(r-2), choose
 
-\[
+$$
 \varepsilon=
 \frac{C(r-2)-(r-1)}{2C+r-1}>0.
-\]
+$$
 
 The exponent in (20) is C, proving (1) under abc.
 The unknown K_epsilon remains an unknown additive constant.
@@ -562,23 +562,23 @@ At a root of W of multiplicity k, either P or P-1 has multiplicity
 at least rk, so P' has multiplicity at least rk-1 >= (r-1)k.
 Consequently W^(r-1)|P', and
 
-\[
+$$
 (r-1)\deg W\le d-1,\qquad
 \deg V\ge\frac{(r-2)d+r}{r-1}.                    \tag{21}
-\]
+$$
 
 For our P_r,
 
-\[
+$$
 P_r'=\frac r{I_r}[A_r(T)(1-T^r)]^{r-1},
-\]
+$$
 
 so equality holds. After exactly the one-degree saving of Lemma 2.1,
 the coefficient furnished by the degree estimate is at most
 
-\[
+$$
 \frac{(r-1)d}{(r-2)d+1}<\frac{r-1}{r-2}.          \tag{22}
-\]
+$$
 
 This is a limit of the stated estimate at a fixed polynomial.
 It is not a lower bound on all residual integer values: further
@@ -605,9 +605,9 @@ Let A/B in Q(T) be a rational function with coprime integer
 polynomials A,B and deg B>0. Bezout over Q[T], with denominators
 cleared, gives U,V in Z[T] and a nonzero integer c such that
 
-\[
+$$
 UA+VB=c.
-\]
+$$
 
 If A(t)/B(t) is an integer at an integer t with B(t) nonzero,
 then B(t)|A(t), hence B(t)|c. Since B is nonconstant,
@@ -645,10 +645,10 @@ coverage nor an unconditional factorial height bound.
 
 A sufficient next arithmetic lemma is
 
-\[
+$$
 \exists C_0,K_0>0\ \forall n\ge4\ \forall h\ge2,\quad
 D_3(h)=R_3(n)\Longrightarrow \log h\le C_0n+K_0.   \tag{23}
-\]
+$$
 
 The quantifiers must be uniform in n and h, and the premise retains
 zero residual valuations at all primes above n. At a Brown input,
@@ -658,10 +658,10 @@ overlapping a justified initial classification. Neither step is supplied.
 
 Ordinary abc already gives (23) conditionally, using (20) and
 
-\[
+$$
 R_3(n)\le\left(\prod_{p\le n}p\right)^2,\qquad
 \log\prod_{p\le n}p=O(n).
-\]
+$$
 
 The last elementary estimate follows from the divisibility of
 the product of primes in (k,2k] into the central binomial coefficient
@@ -792,15 +792,19 @@ cubic corollary additionally uses the existing published finite result P2.1.
 (local label E2.12-W8; unconditional)
 
 Let G(T) be a nonconstant rational polynomial, factored as
-\[
+
+$$
 G(T)=c\prod_{i=1}^u f_i(T)^{m_i},\qquad
 c=a/b\in\mathbb Q^\times,\quad a\ne0,\ b>0,
-\]
+$$
+
 where the f_i are distinct primitive irreducible integer polynomials and
 the m_i are positive integers. Define
-\[
+
+$$
 S(T)=\prod_{m_i=1}f_i(T).
-\]
+$$
+
 Thus the zeros of S are exactly the simple complex zeros of G.
 If there are no simple zeros, S=1. All assertions here concern
 actual multiplicities over characteristic zero.
@@ -821,9 +825,11 @@ supplies such a prime for all sufficiently large n, a contradiction.
 
 Otherwise write s=deg S and let l be its nonzero leading coefficient.
 The monic integer polynomial
-\[
+
+$$
 g(Y)=l^{s-1}S(Y/l)
-\]
+$$
+
 is squarefree; its roots are l times the roots of S. Let K be its
 splitting field in C, D=[K:Q], and Delta=|disc(g)|>0.
 For a prime p not dividing l Delta, a root of S modulo p is equivalent
@@ -877,9 +883,11 @@ The only real zero of P_r is 0, with multiplicity r; the only real
 zero of P_r-1 is 1, also of multiplicity r. All simple zeros of
 P_r(P_r-1) are therefore nonreal (they are the zeros of V_r).
 By Section 9.1,
-\[
+
+$$
 4P_r(t)(P_r(t)-1)=n!,\qquad t\in\mathbb Q,
-\]
+$$
+
 has only finitely many solutions for each fixed r.
 In particular this excludes the entire fixed polynomial model
 at all sufficiently large n, **not just the Hensel sequences of
@@ -894,25 +902,30 @@ neighbor, let alone all Brown roots.
 
 Retain the notation of Section 9.1 with S nonconstant, no real
 zeros, and t an integer. Set B=|ab l| Delta and
-\[
+
+$$
 E_K(z)=\left(\frac{z}{2\pi}+2\right)\log|\operatorname{disc}K|
        +\left(\frac{z^2}{8\pi}+2\right)D .
-\]
+$$
+
 Assume GRH for the Dedekind zeta function(s) required by
 Grenié–Molteni's Chebotarev theorem in K/Q (in particular, GRH
 for zeta_K; the full Dedekind GRH is sufficient). Then at any
 solution with n>=2,
-\[
-\boxed{\frac n2\ \le\
-2\sqrt n\,E_K(\log n)+D\sqrt n\log n+D\log B.}       \tag{24}
-\]
+
+$$
+\boxed{\frac n2\ \le\space
+2\sqrt n\thinspace E_K(\log n)+D\sqrt n\log n+D\log B.}       \tag{24}
+$$
 
 **Proof.** Use the unramified prime-power function psi_C of
 Grenié–Molteni [S6, p. 2, Theorem 1.1, eq. (1.5)]:
-\[
+
+$$
 \left|\frac D{|C|}\psi_C(x)-x\right|
- \le \sqrt x\,E_K(\log x)\qquad(x\ge1).
-\]
+ \le \sqrt x\thinspace E_K(\log x)\qquad(x\ge1).
+$$
+
 Subtract the bounds at x=n and x=n/2 and use that E_K(z) is
 nondecreasing for z>=0. The normalized difference is at least
 n/2-2 sqrt(n) E_K(log n).
@@ -932,9 +945,11 @@ still with deg S=s and S without real zeros. Let H>=2 bound
 same Dedekind GRH hypotheses for the varying K, there are constants
 c_s>0 and n_s, depending only on s, such that any solution with
 integer t and n>=n_s must satisfy
-\[
-\boxed{\log H\ge c_s\,\frac{\sqrt n}{\log n}.}        \tag{25}
-\]
+
+$$
+\boxed{\log H\ge c_s\thinspace\frac{\sqrt n}{\log n}.}        \tag{25}
+$$
+
 The other factors and multiplicities of G need not have bounded
 degree or coefficient height. Only its rational constant and simple
 part enter this statement.
@@ -943,17 +958,21 @@ Here are the uniform field bounds. The coefficients of the monic g
 other than its leading coefficient have absolute value at most H^s.
 Every root has absolute value at most 1+H^s by the elementary
 Cauchy root bound. Thus
-\[
+
+$$
 \Delta\le (4H^s)^{s(s-1)},\quad
 \log B=O_s(\log H),\quad D\le s!.
-\]
+$$
+
 Furthermore, for a finite Galois field K of degree D ramified only
 at primes dividing Delta,
-\[
+
+$$
 \log|\operatorname{disc}K|
  \le D\bigl(\log\operatorname{rad}(\Delta)+\log D\bigr).
                                                             \tag{26}
-\]
+$$
+
 For completeness, at a ramified p the completion has ramification
 index e dividing D. Over its maximal unramified subfield it is
 totally ramified, generated by a uniformizer with Eisenstein minimal
@@ -972,10 +991,12 @@ computation of the Galois group or of the field discriminant.
 
 It follows that log|disc K|=O_s(log H). On inserting these bounds
 in (24), the right side is
-\[
-O_s\bigl(\sqrt n\,\log n\log H+
+
+$$
+O_s\bigl(\sqrt n\thinspace\log n\log H+
 \sqrt n(\log n)^2+\log H\bigr).
-\]
+$$
+
 For large n the middle term is o(n) uniformly at fixed s and
 sqrt(n) log n>=1. Absorb the middle term into n/4 and combine
 the first and last terms. This proves (25).
@@ -992,25 +1013,33 @@ G(T)=4T(T-1) itself has real simple roots.
 (E2.12-W11; GRH-conditional cutoff, then P2.1-dependent corollary)
 
 Keep
-\[
+
+$$
 A(T)=(2T^7-7T^4+14T)/9,\qquad P_3=A^3.
-\]
+$$
+
 We prove that, under the Dedekind GRH hypothesis for the fixed field
 defined below, no rational t can satisfy
-\[
+
+$$
 4A(t)^3(A(t)^3-1)=n!\qquad(n\ge 2^{28}).            \tag{27}
-\]
+$$
+
 This specializes Section 9.1 more efficiently than using the full
 degree-12 residual polynomial Q(T^3).
 
 **Algebraic reduction.** Put
-\[
+
+$$
 J(T)=2T^4+6T^3+12T^2+13T+9.
-\]
+$$
+
 Direct polynomial division gives
-\[
+
+$$
 9(A(T)-1)=(T-1)^3J(T).
-\]
+$$
+
 The only real root of A-1 is 1 and its multiplicity is exactly
 three, so J has no real root. It is squarefree by the derivative
 calculation for A in Section 3. If (27) holds with rational t,
@@ -1021,9 +1050,11 @@ The rational root theorem applied to
 2T^7-7T^4+14T-9A(t) now shows that the denominator of t divides 2.
 
 Let g(Y)=128 J((Y-3)/4), so
-\[
+
+$$
 g(Y)=Y^4+42Y^2+56Y+525.
-\]
+$$
+
 Let K be the compositum of the splitting field of g with
 Q(zeta_3). It is Galois over Q, of degree D<=4!*2=48.
 For complex conjugation kappa in Gal(K/Q), every member of its class
@@ -1041,35 +1072,45 @@ Either case contradicts v_p(n!)=1.
 
 **Discriminant by exact algebra, without computing a splitting field.**
 For each root alpha of J we have
-\[
+
+$$
 J'(\alpha)=14(\alpha^2+\alpha+1)^2/(\alpha-1),
-\]
+$$
+
 obtained by differentiating the factorization of A-1 and using
 9A'=14(T^3-1)^2. The products over the four roots are
-\[
+
+$$
 \prod(\alpha-1)=J(1)/2=21,\quad
 \prod(\alpha^2+\alpha+1)=9/4 .
-\]
+$$
+
 For the second equality use the resultant with T^2+T+1:
 J(zeta_3)=-3zeta_3^2 and its conjugate multiply to 9; divide
 by the leading coefficient 2 squared. The discriminant formula for
 a quartic of leading coefficient 2 gives
-\[
+
+$$
 \operatorname{disc}J=2^2\prod J'(\alpha)
- =2^2\,3^3\,7^3.
-\]
+ =2^2\thinspace3^3\thinspace7^3.
+$$
+
 The roots of g are 4alpha+3, so
-\[
+
+$$
 \operatorname{disc}g=4^{12}\operatorname{disc}J/2^6
 =2^{20}3^3 7^3.
-\]
+$$
+
 Thus K is unramified outside 2,3,7. Apply the proof of (26) directly
 with this three-prime set, which also contains the ramification of
 Q(zeta_3):
-\[
+
+$$
 \log|\operatorname{disc}K|
 \le D\log(42D)<8D\le384.
-\]
+$$
+
 The strict inequality uses 42*48=2016<exp(8), for example
 exp(1)>8/3 by its positive Taylor series.
 
@@ -1079,15 +1120,19 @@ For n>=2^28 all primes in the interval are above 7.
 If there were no class-C prime there, the same difference argument
 as in Section 9.3, now with no bad-prime cost in this interval,
 would require
-\[
+
+$$
 \frac{\sqrt n}{2}\le 2E_K(\log n)+48\log n.
-\]
+$$
+
 Using pi>3, D<=48 and log|disc K|<=384, with z=log n,
 the right side is at most
-\[
+
+$$
 2[384(z/6+2)+48(z^2/24+2)]+48z
 =4z^2+176z+1728.
-\]
+$$
+
 At n=2^28, z<20 by log 2<7/10, so this is less than 6848,
 while sqrt(n)/2=8192. For z>=28 log 2>14 the ratio of this
 positive quadratic to exp(z/2) is strictly decreasing:
@@ -1262,11 +1307,13 @@ Brocard conjecture or priority over the polynomial-factorial literature.
 
 Let F=n!, L=log F, e_p=v_p(F). For a fixed integer r>=2 and fixed
 0<=alpha<gamma<=1,
-\[
-\sum_{\substack{n^\alpha<p\le n^\gamma\\ e_p\equiv c\pmod r}}
+
+$$
+\sum_{\substack{n^\alpha<p\le n^\gamma\cr e_p\equiv c\pmod r}}
  e_p\log p=\left(\frac{\gamma-\alpha}{r}+o(1)\right)L.
 \tag{28}
-\]
+$$
+
 Here c is any fixed residue; n tends through all positive integers.
 For N=n!/4 (n>=4) the same conclusion holds with L=log N and
 e_p=v_p(N): the prime 2 contributes O(n) and the logarithmic
@@ -1284,27 +1331,33 @@ criterion, and Heath-Brown's published k-th derivative theorem
 to infinity. Suppose M is between constant multiples of P^u and P
 (or larger than the first and at most a constant times the second).
 On a real interval contained in [M,2M], suppose
-\[
+
+$$
 |g^{(k)}(x)|\asymp R M^{-k},\qquad P^c\ll R\ll P^C,
-\]
+$$
+
 with a fixed k>=3 chosen so that ku>C. The implied comparison
 constants are fixed. The sign is constant. Write N_0 for the number
 of integers in any subinterval. Translation of the subinterval and,
 if necessary, conjugation of the exponential sum allow [S10,
 Theorem 1] with lambda comparable to R M^{-k}. Its bound is
-\[
+
+$$
 \ll N_0^{1+\eta}
 \left(\lambda^{1/k(k-1)}
 +N_0^{-1/k(k-1)}
 +N_0^{-2/k(k-1)}\lambda^{-2/k^2(k-1)}\right).
-\]
+$$
+
 If N_0<=1 use the trivial estimate. Otherwise all powers of N_0
 after expansion are positive; replace N_0 by O(M). The bracket
 then becomes, after pulling out M^{1+eta},
-\[
- (RM^{-k})^{1/k(k-1)}
+
+$$
+(RM^{-k})^{1/k(k-1)}
  +M^{-1/k(k-1)}+R^{-2/k^2(k-1)}.
-\]
+$$
+
 Each term saves a positive fixed power of P. Choose the auxiliary
 eta>0 small enough to absorb M^eta. Thus on every subinterval
 the sum is O(M P^{-sigma}) for some sigma>0 depending on the
@@ -1315,24 +1368,29 @@ translation or by omitting at most one term.
 **Prime phases.** First assume
 1/(J+1)<alpha<gamma<1/J with J fixed. For a fixed nonzero
 integer vector (u_1,...,u_J), put
-\[
+
+$$
 f(x)=\frac n r\sum_{j=1}^J u_j x^{-j}.
-\]
+$$
+
 Let j0 be the least index of a nonzero u_j. On a dyadic interval
 (P,2P] meeting this band, put T=nP^{-j0}. Because the endpoints
 are strictly inside the band, there are fixed c0,C0>0 such that
 P^{c0} << T << P^{C0}. We prove, uniformly for any subinterval
 I of this dyadic piece,
-\[
+
+$$
 \sum_{p\in I}(\log p)\exp(2\pi i f(p))\ll P^{1-\sigma_0}.
 \tag{29}
-\]
+$$
 
 Use the finite Dirichlet convolution identity
-\[
-\Lambda=\Lambda_{\le V}+\mu_{\le U}*\log
- -\mu_{\le U}*1*\Lambda_{\le V}+\mu_{>U}*1*\Lambda_{>V},
-\]
+
+$$
+\Lambda=\Lambda_{\le V}+\mu_{\le U}\ast\log
+ -\mu_{\le U}\ast1\ast\Lambda_{\le V}+\mu_{>U}\ast1\ast\Lambda_{>V},
+$$
+
 where U=V=floor(P^{1/4}), log denotes the arithmetic function
 log x, and * is Dirichlet convolution. This identity follows
 by splitting mu and Lambda into their two truncations and using
@@ -1357,9 +1415,11 @@ in m, followed by expansion over ordered pairs l1,l2, leads to
 unweighted sums of the phase f(ml1)-f(ml2). For a nonzero
 separation Delta=|l1-l2| the derivative magnitude on the
 intersection of the two product intervals is
-\[
+
+$$
 \asymp (T\Delta/L_0) M^{-k}.
-\]
+$$
+
 Indeed the leading reciprocal-power difference is bounded
 above and below by constant multiples of Delta L_0^{-j0-1}
 by the mean value theorem. For a later index j, its ratio
@@ -1375,10 +1435,12 @@ multiples of P^{c0/2} and P^{C0}. Choose fixed k sufficiently
 large that k/5>C0, and use M>>P^{1/4}, hence M>>P^{1/5}.
 The derivative consequence gives O(M P^{-sigma_2}).
 The squared block sum is consequently at most
-\[
+
+$$
 \ll (ML_0\log(2P))^2
        (P^{-c0/2}+L_0^{-1}+P^{-sigma_2}).
-\]
+$$
+
 After taking square roots and summing O((log P)^2) blocks we
 still have a positive power saving. Removing proper prime
 powers from the von Mangoldt sum costs O(sqrt(P)(log P)^2).
@@ -1392,27 +1454,33 @@ frequency sum with weights log p/p is o(1). The total weight
 is (gamma-alpha)log n+O(1), by the prime Mertens estimate.
 Thus the probability measures on the J-dimensional torus
 at the points
-\[
-(\{n/(rp)\},\ldots,\{n/(rp^J)\})
-\]
+
+$$
+(\lbrace n/(rp)\rbrace,\ldots,\lbrace n/(rp^J)\rbrace)
+$$
+
 with weights proportional to log p/p converge weakly to
 uniform measure: their nontrivial Fourier coefficients tend to
 zero. Weyl's criterion, or approximation by continuous
 functions and then trigonometric polynomials, yields convergence
 on the half-open r-adic boxes, since their boundaries have
 Lebesgue measure zero. At all inputs including boundaries,
-\[
+
+$$
 \lfloor n/p^j\rfloor\bmod r
- =\lfloor r\{n/(r p^j)\}\rfloor .
-\]
+ =\lfloor r\lbrace n/(r p^j)\rbrace\rfloor .
+$$
+
 The valuation is the sum of the J floors. Exactly r^{J-1}
 of the r^J boxes have any specified sum residue. This proves
 the claimed residue fraction of reciprocal-prime weight.
 
 Uniformly for p<=n, Legendre gives
-\[
+
+$$
 |e_p-n/p|\le 1+n/(p(p-1)).
-\]
+$$
+
 Its total weighted error over ANY subset of primes is O(n),
 since theta(n)=O(n) and sum_p log p/(p(p-1)) converges.
 Stirling or the elementary integral bounds give L=n log n+O(n).
@@ -1431,29 +1499,34 @@ the discarded width tend to zero. This proves (28). □
 (E2.12-W13; unconditional asymptotic; also a unitary-split theorem)
 
 Let r>=3 be fixed, put
-\[
+
+$$
 \beta_r=\frac{r-2}{2(r-1)},\quad
 N=n!/4,\quad e_p=v_p(N),\quad L=\log N.
-\]
+$$
+
 For each fixed 0<alpha<beta_r define
-\[
+
+$$
 c_{r,\alpha}=(1-1/r)(\beta_r-\alpha)>0.
-\]
+$$
 
 **Theorem.** For any sequence of unitary splits N=ab,
 gcd(a,b)=1, with log a/L and log b/L tending to 1/2
 (in particular, every unbounded sequence of Brown indices),
 each d in {a,b} satisfies
-\[
+
+$$
 \begin{aligned}
-\sum_{\substack{p\mid d,\ p>n^\alpha\\r\nmid e_p}}
+\sum_{\substack{p\mid d,\ p>n^\alpha\cr r\nmid e_p}}
  e_p\log p&\ge(c_{r,\alpha}-o(1))L,\\
-\log\operatorname{fr}_r(d)
+\log\operatorname{fr} _ r(d)
  &\ge(c_{r,\alpha}-o(1))n^\alpha\log n,\\
-\#\{p\mid d:p>n^\alpha,\ r\nmid e_p\}
+\operatorname{card}\lbrace p\mid d:p>n^\alpha,\ r\nmid e_p\rbrace
  &\ge(c_{r,\alpha}/\alpha-o(1))n^\alpha .
 \end{aligned}                                                    \tag{30}
-\]
+$$
+
 In the last two estimates the error may depend on r, alpha
 and the convergence of the balance. For Brown indices the
 balance error is O(1/L), so the statement is uniform over
@@ -1465,10 +1538,12 @@ The total log mass of all r-divisible blocks is
 nonzero residue at primes p<=n^alpha is
 ((1-1/r)alpha+o(1))L by the same law.
 Even giving ALL these blocks to d leaves at least
-\[
+
+$$
 \left(\frac12-\frac1r-(1-1/r)\alpha-o(1)\right)L
 =(c_{r,\alpha}-o(1))L
-\]
+$$
+
 to be contributed by nonzero residues at p>n^alpha. This
 is the first inequality. Each such prime contributes at least
 log p to the logarithm of the r-free part of d. Since
@@ -1485,10 +1560,12 @@ log a, log b=L/2+O(1), as required. □
 
 Consequently for every fixed 0<epsilon<beta_r, for all
 sufficiently large hypothetical Brown indices,
-\[
-\boxed{\min(\operatorname{fr}_r(a),\operatorname{fr}_r(b))
+
+$$
+\boxed{\min(\operatorname{fr} _ r(a),\operatorname{fr} _ r(b))
               \ge\exp(n^{\beta_r-\epsilon}).}                 \tag{31}
-\]
+$$
+
 Use alpha=beta_r-epsilon in (30); c_{r,alpha}log n tends
 to infinity. Similarly each side has at least
 n^{beta_r-epsilon} distinct nonzero-residue primes eventually
@@ -1519,12 +1596,14 @@ uniform-in-degree threshold.
 
 For every fixed r>=3 and fixed beta_r<gamma<1, for all large n
 there is a unitary split ab=N with
-\[
+
+$$
 |\log a-L/2|=O(n),\qquad
 |\log b-L/2|=O(n),\qquad
-\log\operatorname{fr}_r(a)=O_r(n^\gamma).
+\log\operatorname{fr} _ r(a)=O_r(n^\gamma).
 \tag{32}
-\]
+$$
+
 There is no assertion of adjacency.
 
 **Proof.** Put all full blocks with e_p divisible by r into a.
@@ -1559,29 +1638,36 @@ Fix r>=2. Along a sequence of n tending to infinity, allow
 a,b,W,V,t to depend on n. Here a/b is a nonzero reduced
 rational constant, b>0, W,V are nonzero integer polynomials
 coprime over Q[T], t is rational, and
-\[
-n!=\frac a b\, W(t)^r V(t).
+
+$$
+n!=\frac a b\thinspace W(t)^r V(t).
 \tag{33}
-\]
+$$
+
 Use w=deg W, v=deg V and D=rw+v>0.
 Let H>=2 bound |a|, b, and the absolute coefficients of W,V.
 Assume that for some fixed 0<=beta<1,
-\[
+
+$$
 D\log(2DH)\le n^{\beta+o(1)}.                              \tag{34}
-\]
+$$
+
 The degrees may grow with n. The conclusion is
-\[
+
+$$
 \boxed{
 \frac{rw}{D}\le\frac1r+(1-1/r)\beta+o(1).
 }                                                         \tag{35}
-\]
+$$
 
 **Proof of the valuation step (exact inequality).** Write t=u/q
 in lowest terms, q>0. Put U=q^w W(u/q) and Z=q^v V(u/q),
 nonzero integers. Then
-\[
-n!=\frac{a}{b q^D}\,U^r Z .
-\]
+
+$$
+n!=\frac{a}{b q^D}\thinspace U^r Z .
+$$
+
 For W or V constant use the ordinary constant-polynomial
 resultant convention; coprimality and nonvanishing ensure
 R=|Res(W,V)| is a positive integer (if one factor is a
@@ -1593,12 +1679,14 @@ divide B, e_p=v_p(n!) is exactly r v_p(U), hence r divides e_p.
 For a prime dividing B we have in all cases
 r v_p(U)<=e_p+v_p(b q^D), since a and Z are integers.
 This also accounts for exterior primes p>n. Consequently
-\[
+
+$$
 r\log|U|\le\log(b q^D)+
-\sum_{\substack{p\le n\\ r\mid e_p}} e_p\log p+
-\sum_{\substack{p\le n,\ p\mid B\\ r\nmid e_p}}e_p\log p .
+\sum_{\substack{p\le n\cr r\mid e_p}} e_p\log p+
+\sum_{\substack{p\le n,\ p\mid B\cr r\nmid e_p}}e_p\log p .
 \tag{36}
-\]
+$$
+
 This inequality does not assume a fixed bad-prime set.
 
 **Uniform size estimates.** The rational root theorem applied
@@ -1607,37 +1695,47 @@ leading coefficient a lc(W)^r lc(V); in particular
 log q<=(r+2)log H. For the resultant, the Sylvester determinant
 has order w+v<=D with row Euclidean norms at most sqrt(D+1)H.
 Hadamard's inequality (including the constant-factor case) gives
-\[
+
+$$
 \log R\le D(\log H+\tfrac12\log(D+1)).
-\]
+$$
+
 Hence
-\[
+
+$$
 \log B=O_r(D\log(2DH)),\qquad
 \log(b q^D)=O_r(D\log(2DH)).
-\]
+$$
+
 The same bound implies log(b q^D)=o(log(n!)).
 In (33) the elementary polynomial upper bound
 |W(t)|<=H(w+1) max(1,|t|)^w and its analogue for V give
-\[
+
+$$
 \log(n!)\le D\log\max(1,|t|)
                 +O_r(\log(2DH)).
-\]
+$$
+
 By (34), D log(2DH)=o(log(n!)), so eventually |t|>2(D+1)H,
 uniformly in the changing polynomials. For any nonconstant
 integer polynomial f of degree k<=D and coefficient height H,
 the leading term dominates the sum of lower terms at such t:
 the latter is at most H |t|^k/(|t|-1), whereas the magnitude
 of the leading term is at least |t|^k. Thus
-\[
+
+$$
 \log|f(t)|=k\log|t|+O(\log(2DH)).
-\]
+$$
+
 The bound holds for a nonzero constant as well. Substituting
 in (33), using r fixed, yields
-\[
+
+$$
 \log(n!)=D\log|t|+O_r(\log(2DH)),
 \quad
 r\log|W(t)|=\frac{rw}{D}\log(n!)+O_r(\log(2DH)).
-\]
+$$
+
 Since |U|=q^w|W(t)|>=|W(t)|, (36) also bounds the last
 expression on the left. This direction avoids assuming that
 rational denominators are negligible individually; the full
@@ -1671,32 +1769,40 @@ Let P in Q[T] have degree d>1 with all finite critical values
 in {0,1} and every finite local degree 1 or r, for fixed
 odd r>=3. The factorization into rational roots grouped by
 multiplicity can be written
-\[
+
+$$
 4P(T)(P(T)-1)=c W(T)^r V(T),
 \qquad W,V\in Z[T],\quad \gcd_{\mathbb Q[T]}(W,V)=1 ,
-\]
+$$
+
 with W,V squarefree after multiplication by rational constants.
 Take c in lowest terms and H bounding the data of this
 particular integer factorization, as in (34).
 Because all finite critical points have local degree r,
-\[
+
+$$
 w=(d-1)/(r-1),\qquad D=2d .
-\]
+$$
+
 This follows from counting the zeros of P' with multiplicity,
 each contributing r-1. It does not assume any of the real-root
 restrictions in Section 9. Inserting into (35) proves that
 any infinite family of factorial inputs whose complexity
 D log(2DH) satisfies (34) must obey
-\[
+
+$$
 \frac{r(d-1)}{2d(r-1)}
  \le \frac1r+(1-1/r)\beta+o(1).
-\]
+$$
+
 Equivalently the asymptotic cost is
-\[
+
+$$
 \beta\ge
 \frac{r^2-2r+2}{2(r-1)^2}
 -\frac{r^2}{2d(r-1)^2}-o(1).                       \tag{37}
-\]
+$$
+
 In particular:
 
 * For each fixed nonconstant saturated model (d>1), there

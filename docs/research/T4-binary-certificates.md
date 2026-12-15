@@ -4,9 +4,11 @@
 
 For **all** distinct primes $5\le p,q\le10^6$, the only signed
 integer exponents $x,y$ with $\max(|x|,|y|)\le2^{78}$ and
+
 $$
-                   p^x q^y\equiv\pm1\pmod{2^{296}}
+p^x q^y\equiv\pm1\pmod{2^{296}}
 $$
+
 are $x=y=0$. Negative exponents are interpreted in the unit group.
 The two proofs use different maps to additive groups and different
 criteria for excluding short vectors. The smaller modulus here is an
@@ -35,10 +37,12 @@ that every coefficient is nonzero and $d_p\le20$.
 Reorder primes by this defect, with $d_p\le d_q$. Dividing by
 $2^{d_p}$, reducing to modulus $M$ and multiplying by the
 checked inverse of $u_p$ gives
+
 $$
- x+Ty\equiv0\pmod M,\qquad
+x+Ty\equiv0\pmod M,\qquad
  T=2^{d_q-d_p}u_q u_p^{-1}\bmod M .
 $$
+
 It suffices to find positive integers $h,k,a,b<2^{113}$ with
 $hT\equiv a$ and $kT\equiv-b$ modulo $M$.
 Then $hx+ay$ and $kx-by$ are multiples of $M$ with absolute
@@ -69,9 +73,11 @@ handled separately, and leading-zero counts only receive nonzero inputs.
 
 The [independent proof and implementation notes](T4-transducer.md)
 describe the additive map
+
 $$
- c(z)=(z^{2^{312}}-1)/2^{314}\bmod 2^{314}.
+c(z)=(z^{2^{312}}-1)/2^{314}\bmod 2^{314}.
 $$
+
 The algorithm uses only the congruence modulo $2^{294}$, replacing
 each exponent by its product with a power of 2 before bounding the
 resulting box. **Depth 296 is enough.** If $z\equiv\pm1\bmod2^{296}$

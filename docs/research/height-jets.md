@@ -6,7 +6,7 @@ a spectral inequality, period ring, or a theorem on abc.
 
 **Theorem.** For every prime $p$ there exists a jet in the sense of
 [H, equation (1)](conditional-height.md#1-the-height-input) with $Dp=1$.
-In fact the values can be taken in $\overline{\mathbb Q}_p$.
+In fact the values can be taken in $\overline{\mathbb Q} _ p$.
 
 Fix $p$ and an algebraic closure with valuation $V(p)=1$. Write
 $\mathcal O$ for its valuation ring, and $\mathcal O_K$ for the ring of
@@ -32,7 +32,7 @@ less than $e$ for the unit $x/\pi^n$. Put $P_x(X)=X^nU_x(X)$ and
 $P_0=0$. Then $P_x(\pi)=x$. Write
 
 $$
- P_p(X)-p=E(X)Q(X),\qquad Q\in A[X].
+P_p(X)-p=E(X)Q(X),\qquad Q\in A[X].
 $$
 
 Indeed division by the monic $E$ is integral and the remainder vanishes.
@@ -40,7 +40,7 @@ Since $P_p(0)=0$, $Q(0)=-p/E(0)$ is a unit. Hence $Q(\pi)$ is a unit
 and $P_p'(\pi)=E'(\pi)Q(\pi)\ne0$. Define
 
 $$
- T_K(x)=\frac{P_x'(\pi)}{P_p'(\pi)} .
+T_K(x)=\frac{P_x'(\pi)}{P_p'(\pi)} .
 $$
 
 Thus $T_K(p)=1$. If $R\in A[X]$ vanishes at $\pi$, then
@@ -62,7 +62,7 @@ its values on $A$ are integral. We claim that for each nonzero
 $x\in\mathcal O_K$,
 
 $$
- D x \equiv P_x'(\pi)D\pi \pmod{x\mathcal O}. \tag{18}
+D x \equiv P_x'(\pi)D\pi \pmod{x\mathcal O}. \tag{18}
 $$
 
 Here $\pi,P_x$ are the choices at the **smaller** level, even for
@@ -82,7 +82,7 @@ of $T_K$ and the raw operator $T_L$ have nonzero values of the same
 valuation on $\pi$. Set
 
 $$
- D_L=\frac{D_K\pi}{T_L\pi}\,T_L .
+D_L=\frac{D_K\pi}{T_L\pi}\thinspace T_L .
 $$
 
 The scalar is a unit of $L$. Both error estimates are therefore preserved
@@ -93,7 +93,7 @@ zero. We require exact matching only at the chosen uniformizer.
 ## 3. Passing to the algebraic closure
 
 There is an increasing sequence of finite extensions $K_i$ with
-$K_0=\mathbb Q_p$ and union $\overline{\mathbb Q}_p$. Here the
+$K_0=\mathbb Q_p$ and union $\overline{\mathbb Q} _ p$. Here the
 subscript denotes a level in the sequence. To see this, enumerate the
 countably many elements of the closure algebraic over $\mathbb Q$ and
 adjoin them successively to $\mathbb Q_p$. For any $x$ algebraic over

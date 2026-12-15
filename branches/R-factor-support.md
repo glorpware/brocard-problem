@@ -1,9 +1,11 @@
 # Prime support required by each normalized factor
 
 **Research integration, 10 December 2026.** Let $n\ge4$ and
+
 $$
- N=\frac{n!}{4}=a(a+1).
+N=\frac{n!}{4}=a(a+1).
 $$
+
 Every prime-power block of $N$ lies wholly in one of its two coprime neighbors.
 The estimates below quantify how many such blocks each neighbor needs. All
 mathematical claims here are unconditional; none uses the project's standing abc
@@ -47,40 +49,50 @@ The associated finite calculation is recorded separately in R4.9 below.
 
 ### R4.7 Each normalized factor needs order $\sqrt n/\log n$ primes
 
-**Plain statement:** Put $c_*=e^{\gamma-1/2}$. For every $\varepsilon>0$ there is
+**Plain statement:** Put $c_\ast=e^{\gamma-1/2}$. For every $\varepsilon>0$ there is
 $n_0(\varepsilon)$ such that every solution with $n\ge n_0(\varepsilon)$ and
-each $d\in\{a,a+1\}$ satisfies
+each $d\in\lbrace a,a+1\rbrace$ satisfies
+
 $$
- \frac{\omega(d)\log n}{\sqrt n}\ge2c_*-\varepsilon.
+\frac{\omega(d)\log n}{\sqrt n}\ge2c_\ast-\varepsilon.
 $$
-The leading coefficient is $2c_*=2.1605500573\ldots$. The assertion does not
+
+The leading coefficient is $2c_\ast=2.1605500573\ldots$. The assertion does not
 assume that there is an unbounded sequence of solutions.
 
 **Proof idea:** Since $a+1\le2a$, both normalized neighbors satisfy
+
 $$
- \log d\ge\frac12\log(n!)-\frac32\log2
+\log d\ge\frac12\log(n!)-\frac32\log2
  =\frac n2\log n-\frac n2+O(\log n).
  \tag{1}
 $$
+
 Write $t=\omega(d)$ and let $p_j$ be the $j$-th prime. Legendre's formula gives
 $v_p(d)\le v_p(n!)\le n/(p-1)$. Also $f(x)=\log x/(x-1)$ decreases for $x>1$.
 Consequently
+
 $$
- \frac{\log d}{n}
+\frac{\log d}{n}
  \le\sum_{p\mid d}\frac{\log p}{p-1}
  \le\sum_{j=1}^t\frac{\log p_j}{p_j-1}.
  \tag{2}
 $$
+
 The prime sum has the unconditional asymptotic
+
 $$
- \sum_{p\le x}\frac{\log p}{p-1}=\log x-\gamma+o(1).
+\sum_{p\le x}\frac{\log p}{p-1}=\log x-\gamma+o(1).
  \tag{3}
 $$
+
 For an explicit primary-source derivation, Rosser–Schoenfeld (1962), equation
 (2.8), defines
+
 $$
- E=-\gamma-\sum_p\sum_{k\ge2}\frac{\log p}{p^k},
+E=-\gamma-\sum_p\sum_{k\ge2}\frac{\log p}{p^k},
 $$
+
 and equation (2.31) gives $\sum_{p\le x}\log p/p=\log x+E+o(1)$.
 Adding the convergent correction yields (3). Axler (2024), equations (18)–(19)
 and the intervening bound, records the same constant. The Rosser–Schoenfeld paper is L72 in the literature registry. The
@@ -88,13 +100,15 @@ source statements, rather than related conditional claims, supply the inputs.
 
 As $n$ grows along any possible sequence, (1)–(2) force $t\to\infty$. Applying
 (3) at $p_t$ gives
+
 $$
- \log p_t\ge\tfrac12\log n+\gamma-\tfrac12+o(1).
+\log p_t\ge\tfrac12\log n+\gamma-\tfrac12+o(1).
 $$
-Thus $p_t\ge(c_*-o(1))\sqrt n$. For every fixed $0<\delta<c_*$ and all sufficiently
+
+Thus $p_t\ge(c_\ast-o(1))\sqrt n$. For every fixed $0<\delta<c_\ast$ and all sufficiently
 large such indices,
-$t\ge\pi((c_*-\delta)\sqrt n)$. The prime number theorem makes the latter
-$\bigl(2(c_*-\delta)+o(1)\bigr)\sqrt n/\log n$. Letting $\delta$ decrease
+$t\ge\pi((c_\ast-\delta)\sqrt n)$. The prime number theorem makes the latter
+$\bigl(2(c_\ast-\delta)+o(1)\bigr)\sqrt n/\log n$. Letting $\delta$ decrease
 proves the quantified statement.
 
 This is a cardinality consequence of the same prime-mass comparison used by
@@ -107,39 +121,45 @@ not use that conditional part or assume any abc inequality.
 ### R4.8 A fixed forbidden prime set and the 2,3 allocation
 
 **Plain statement:** Fix a finite set $S$ of primes and put
+
 $$
- W(S)=\sum_{p\in S}\frac{\log p}{p-1}.
+W(S)=\sum_{p\in S}\frac{\log p}{p-1}.
 $$
+
 For every $\varepsilon>0$ there is $n_0(S,\varepsilon)$ such that, at every
-solution with $n\ge n_0(S,\varepsilon)$, any $d\in\{a,a+1\}$ containing no
+solution with $n\ge n_0(S,\varepsilon)$, any $d\in\lbrace a,a+1\rbrace$ containing no
 prime of $S$ satisfies
+
 $$
- \frac{\omega(d)\log n}{\sqrt n}
- \ge2c_*e^{W(S)}-\varepsilon.
+\frac{\omega(d)\log n}{\sqrt n}
+ \ge2c_\ast e^{W(S)}-\varepsilon.
 $$
+
 The set $S$ is fixed before taking the limit; this statement claims no uniformity
 for a forbidden set growing with $n$.
 
 **Proof idea:** Let $r_j$ be the $j$-th prime outside $S$. In (2), replace the
 first $t$ primes by the first $t$ permitted primes. Their sum is
+
 $$
- \sum_{j\le t}\frac{\log r_j}{r_j-1}
+\sum_{j\le t}\frac{\log r_j}{r_j-1}
  =\log r_t-\gamma-W(S)+o(1).
 $$
+
 The subtraction is a fixed constant. Removing a fixed finite set leaves the
 prime-counting asymptotic unchanged. The proof of R4.7 now gives
-$r_t\ge(c_*e^{W(S)}-o(1))\sqrt n$ and the stated coefficient.
+$r_t\ge(c_\ast e^{W(S)}-o(1))\sqrt n$ and the stated coefficient.
 
 One normalized neighbor is odd and therefore excludes 2. If the assignment of 3
 is also recorded, the coefficients multiplying $\sqrt n/\log n$ are:
 
 | Allocation | Even normalized neighbor | Odd normalized neighbor |
 |---|---:|---:|
-| No information about 3 | $2c_*\approx2.16055$ | $4c_*\approx4.32110$ |
-| 2 and 3 together | $2c_*\approx2.16055$ | $4\sqrt3c_*\approx7.48436$ |
-| 2 and 3 split | $2\sqrt3c_*\approx3.74218$ | $4c_*\approx4.32110$ |
+| No information about 3 | $2c_\ast\approx2.16055$ | $4c_\ast\approx4.32110$ |
+| 2 and 3 together | $2c_\ast\approx2.16055$ | $4\sqrt3c_\ast\approx7.48436$ |
+| 2 and 3 split | $2\sqrt3c_\ast\approx3.74218$ | $4c_\ast\approx4.32110$ |
 
-Here $W(\{2\})=\log2$ and $W(\{3\})=\frac12\log3$. These are necessary lower
+Here $W(\lbrace2\rbrace)=\log2$ and $W(\lbrace3\rbrace)=\frac12\log3$. These are necessary lower
 coefficients with the quantified interpretation above, not estimates asserting
 that the minimum is attained. Each remains much smaller than
 $\pi(n)\sim n/\log n$, so it does not contradict the full partition by itself.

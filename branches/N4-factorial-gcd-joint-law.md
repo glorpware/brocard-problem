@@ -18,40 +18,50 @@ $m^2-t^2=n!$ uniformly. Equivalently, choose a divisor $u$ of $H$ uniformly,
 set $v=H/u$, and take $m=u+v,t=|v-u|$. As in N4.8, $H$ is nonsquare,
 so forgetting the ordering of $u,v$ gives each representation twice.
 Let $G=\gcd(m,t)$ and
+
 $$
 a_{n,p}=v_p(H),\qquad
 b_{n,p}=\frac{a_{n,p}\log p}{2n},\qquad
 b_p=\frac{\log p}{2(p-1)}.
 $$
+
 Here $b_{n,p}=0$ for $p>n$. All sums indexed by $p$ are over primes.
 Write $\mu_n=\mathbb E\log G$ and define the signed, shift, and centered
 gcd coordinates
+
 $$
 X_n=\frac{\log(v/u)}{2n},\qquad
 W_n=\frac1n\log\frac{t}{\sqrt H},\qquad
 Y_n=\frac{\log G-\mu_n}{n}.
 $$
+
 The sign of $X_n$ depends on the auxiliary ordering; $W_n$ and $Y_n$
 do not.
 
 ### N4.4 Joint limit at the natural scale
 
 Plain statement: set
+
 $$
 \kappa=\frac{\log2+\pi^2/8-1}{4}.
 $$
+
 For independent $U_p$ uniform on $[-1,1]$, put
+
 $$
 X=\sum_p b_p U_p,\qquad
 Y=-\sum_p b_p(|U_p|-1/2).
 $$
+
 These centered series converge in $L^2$ and in every finite $L^r$,
 $r\ge1$. Then
+
 $$
 \mu_n=\tfrac14\log H-\kappa n+o(n),\qquad
 \left(W_n,\frac{\log G-\tfrac14\log H}{n}+\kappa\right)
 \Longrightarrow (|X|,Y).
 $$
+
 In fact the exactly centered pair $(W_n,Y_n)$ admits a coupling converging
 in $L^r$ for every fixed $r\ge1$. The limit is dependent and non-Gaussian;
 N4.15 establishes its density and N4.14 its moment structure.
@@ -62,23 +72,29 @@ prime, couple the discrete grids to continuous uniform variables, and
 control the nonlinear shift transform even when the two divisors are close.
 
 **Exact mean.** Write $a=a_{n,p}$ and $J_p=v_p(u)$, uniform on
-$\{0,\ldots,a\}$ independently. Set $A_p=a-2J_p$. By N4.9
+$\lbrace0,\ldots,a\rbrace$ independently. Set $A_p=a-2J_p$. By N4.9
+
 $$
 v_p(G)=\frac{a-|A_p|}{2}
-  +\mathbf1_{\{p=2,\ 2J_p=a\}}.
+  +\mathbf1_{\lbrace p=2,\ 2J_p=a\rbrace}.
 $$
+
 For $a=2r$ or $2r+1$ respectively, direct summation gives
+
 $$
 \mathbb E|A_p|=\frac{2r(r+1)}{2r+1}\quad\text{or}\quad r+1.
 $$
+
 Define $\delta_a=\mathbb E|A_p|-a/2$. Thus $\delta_a=1/2$
 for odd $a$ and $a/(2(a+1))$ for even $a$. The exact formula is
+
 $$
 \mu_n=\frac14\log H
 -\frac12\sum_{p\le n}\delta_{a_{n,p}}\log p
-+\frac{\mathbf1_{\{a_{n,2}\text{ even}\}}\log2}{a_{n,2}+1}.
++\frac{\mathbf1_{\lbrace a_{n,2}\text{ even}\rbrace}\log2}{a_{n,2}+1}.
 \tag{1}
 $$
+
 For each fixed integer $k\ge1$, all primes in
 $(n/(k+1),n/k]$ eventually have $p^2>n$, and their factorial
 valuation is exactly $k$. The prime number theorem
@@ -87,12 +103,14 @@ normalized log weight of this band as $1/(k(k+1))$.
 For any fixed $K$ the omitted primes $p\le n/(K+1)$ contribute at most
 $\theta(n/(K+1))/(2n)$ to the normalized sum of $\delta_a\log p$.
 Taking $n\to\infty$ first, then $K\to\infty$, proves
+
 $$
 \frac1n\sum_{p\le n}\delta_{a_{n,p}}\log p
 \longrightarrow
 \sum_{k=1}^\infty\frac{\delta_k}{k(k+1)}
 =\frac12-\frac12\sum_{r\ge1}\frac1{2r(2r+1)^2}.
 $$
+
 The last sum equals $2-\log2-\pi^2/8$: expand its summand as
 $1/(2r)-1/(2r+1)-1/(2r+1)^2$, and use the alternating harmonic
 series and the odd reciprocal squares. This proves (1)'s asserted
@@ -102,10 +120,12 @@ in the finite formula.
 
 **Common probability space and convergence.** Take independent uniform
 $V_p\in[0,1)$, and for $p\le n$ put
+
 $$
 J_{n,p}=\lfloor(a_{n,p}+1)V_p\rfloor,\quad
 U_{n,p}=1-2J_{n,p}/a_{n,p},\quad U_p=1-2V_p.
 $$
+
 Every $a_{n,p}$ with $p\le n$ is positive. Each grid variable is
 symmetric with mean zero and $|U_{n,p}-U_p|\le2/a_{n,p}$.
 Legendre's formula implies $0\le b_{n,p}\le b_p$ and
@@ -115,27 +135,33 @@ sum the at most $\lfloor\log_p n\rfloor$ fractional parts and
 bound the remaining geometric tail by $p/(p-1)\le2$.
 The subtraction of 2 at $p=2$ changes the error by at most 2.
 Consequently for $p\le n$
+
 $$
 |b_{n,p}U_{n,p}-b_pU_p|
  \le d_{n,p}:=(b_p-b_{n,p})+\log p/n
  =O(\log n/n).
 $$
+
 For $p>n$ take $d_{n,p}=b_p$. Since $\sum b_p^2<\infty$,
 the centered independent series for $X,Y$ exist in $L^2$.
 By the PNT, $\pi(n)=O(n/\log n)$ and partial summation gives
 $\sum_{p>n}b_p^2=O(\log n/n)$. Thus
+
 $$
 \sum_p d_{n,p}^2=O(\log n/n).
 \tag{2}
 $$
+
 The exact finite coordinates are
+
 $$
 X_n=\sum_{p\le n}b_{n,p}U_{n,p},
 \quad
 Y_n=-\sum_{p\le n}b_{n,p}(|U_{n,p}|-\mathbb E|U_{n,p}|)
  +\frac{\log2}{n}(I_n-\mathbb EI_n),
 $$
-where $I_n=\mathbf1_{\{2J_{n,2}=a_{n,2}\}}$.
+
+where $I_n=\mathbf1_{\lbrace2J_{n,2}=a_{n,2}\rbrace}$.
 Each difference summand for $X_n-X$ is centered and bounded by
 $d_{n,p}$; for $Y_n-Y$ before the last correction it is centered
 and bounded by $2d_{n,p}$ by the Lipschitz property of absolute value.
@@ -152,10 +178,12 @@ By (2) the norms of $X_n-X$ and $Y_n-Y$ are
 $O_r(\sqrt{\log n/n})$, including the bounded correction at 2.
 
 **The shift coordinate is not simply the log-ratio.** Exactly,
+
 $$
 W_n=|X_n|+\frac1n\log(1-e^{-2n|X_n|}).
 \tag{3}
 $$
+
 There is no zero of $X_n$ since $H$ is nonsquare. On
 $|X_n|\ge1/n$ the absolute correction in (3) is at most
 $-\log(1-e^{-2})/n$. On $|X_n|<1/n$ it is at most
@@ -177,12 +205,14 @@ Plain statement: the local signed difference and gcd exponent have explicit
 rational moments, including a nonpositive mixed covariance at each prime.
 For $n\ge6$, $\operatorname{Cov}(X_n^2,Y_n)<0$.
 In the limit,
+
 $$
 \mathbb EX^2=\tfrac13\sum_p b_p^2,\quad
 \mathbb EY^2=\tfrac1{12}\sum_p b_p^2,\quad
 \mathbb E[XY]=0,\quad
 \boxed{\operatorname{Cov}(X^2,Y)=-\tfrac1{12}\sum_p b_p^3<0.}
 $$
+
 In particular $|X|$ and $Y$ are dependent. By N4.4 the same mixed
 covariance is the limit of $\operatorname{Cov}(W_n^2,Y_n)$.
 The signed marginal and the centered gcd marginal are not Gaussian.
@@ -193,21 +223,25 @@ uniform moments.
 
 Here are the exact finite formulas. Let $J$ be uniform on $0,\ldots,a$,
 $A=a-2J$, $B=(a-|A|)/2$ with the additional central correction
-$\mathbf1_{\{2J=a\}}$ only at prime 2. Write $M=\mathbb E|A|$,
+$\mathbf1_{\lbrace2J=a\rbrace}$ only at prime 2. Write $M=\mathbb E|A|$,
 $C=a(a+2)/3$ and let $\epsilon$ be one if the correction applies
 and $a$ is even, zero otherwise. Then
+
 $$
 \mathbb EA=\mathbb E(AB)=0,\quad \mathbb EA^2=C,\quad
 \mathbb EB=(a-M)/2+\epsilon/(a+1),
 $$
+
 $$
 \mathbb EB^2=(a^2-2aM+C)/4+\epsilon.
 $$
+
 The correction to $\mathbb EB^2$ is exactly one when active:
 the midpoint's squared exponent increases by $a+1$ on one
 of $a+1$ equally likely grid points.
 Using the sums of first, second and third powers (or the sums of
 odd cubes for odd $a$) gives
+
 $$
 \operatorname{Cov}(A^2,B)=
 \begin{cases}
@@ -216,17 +250,19 @@ $$
 \end{cases}
 \tag{4}
 $$
-For example in the even case $\mathbb E|A|^3=
-4r^2(r+1)^2/(2r+1)$; subtract $CM$, then multiply by $-1/2$.
+
+For example in the even case $\mathbb E|A|^3= 4r^2(r+1)^2/(2r+1)$; subtract $CM$, then multiply by $-1/2$.
 The central correction has $A=0$, so subtracts $\epsilon C/(a+1)$.
 In the odd case $\mathbb E|A|^3=(r+1)(2(r+1)^2-1)$
 gives the second line. Formula (4) is negative for $a\ge2$
 and zero for $a=1$. For independent prime allocations and arbitrary
 real weights $w_p$,
+
 $$
 \operatorname{Cov}\left((\sum_p w_p A_p)^2,\sum_p w_p B_p\right)
 =\sum_p w_p^3\operatorname{Cov}(A_p^2,B_p).
 $$
+
 Expansion proves this: off-diagonal terms in the square vanish in
 the covariance by $\mathbb EA_p=0$ and independence; diagonal terms
 paired with a different prime also vanish. Taking $w_p=\log p$ and
@@ -240,10 +276,12 @@ $\mathbb E[U(|U|-1/2)]=0$. First work with finite partial sums
 then pass by the $L^r$ estimates of N4.4. For example the
 mixed third moment passes by Hölder with $r=3$. The fourth
 cumulants of the two signed marginals are
+
 $$
 \mathbb EX^4-3(\mathbb EX^2)^2=-\tfrac{2}{15}\sum_p b_p^4,\qquad
 \mathbb EY^4-3(\mathbb EY^2)^2=-\tfrac1{120}\sum_p b_p^4.
 $$
+
 They are strictly negative, whereas a centered Gaussian has zero
 fourth cumulant. Here $1/2-|U|$ is uniform on $[-1/2,1/2]$.
 The folded marginal $|X|$ is also non-Gaussian, being nondegenerate
@@ -268,15 +306,17 @@ Split into alternating prime subsequences to prove positivity.
 
 Let $Z=(U,1/2-|U|)$ for a uniform $U\in[-1,1]$.
 The covariance matrix of $Z$ is diagonal with entries $1/3,1/12$.
-For $h=(s,t)$ let $R=\|h\|_2$. For a positive coefficient $b$
+For $h=(s,t)$ let $R=\Vert h\Vert_2$. For a positive coefficient $b$
 with $bR\le1/4$ and an independent copy $Z'$,
+
 $$
 |\mathbb E e^{i b h\cdot Z}|^2
 =\mathbb E\cos(bh\cdot(Z-Z'))
 \le1-\frac{b^2R^2}{24}.
 \tag{5}
 $$
-Indeed $\|Z\|\le\sqrt5/2$, so the cosine argument has absolute
+
+Indeed $\Vert Z\Vert\le\sqrt5/2$, so the cosine argument has absolute
 value below one; use $1-\cos x\ge x^2/4$ there and
 $\mathbb E[h\cdot(Z-Z')]^2=2\operatorname{Var}(h\cdot Z)\ge R^2/6$.
 The cosine inequality follows, for example, by the alternating Taylor
@@ -292,7 +332,7 @@ $c>0$. No effective value of $c$ is claimed.
 
 The integrable characteristic function gives the continuous density
 by Fourier inversion, and the same integral with complex arguments
-converges normally in a tube $\|\operatorname{Im}z\|_2<c$.
+converges normally in a tube $\Vert\operatorname{Im}z\Vert_2<c$.
 For example the density conclusion follows by first convolving
 the law with a centered Gaussian of covariance $\eta I$,
 using the Gaussian Fourier integral, then taking $\eta\downarrow0$
@@ -311,7 +351,7 @@ where it is nonzero, so the zeros of the nonzero one-variable analytic
 function $y\mapsto f_j(x_0,y)$ are at most countable; for each other
 $y$, zeros of $x\mapsto f_j(x,y)$ are at most countable.
 Fubini proves the assertion. It follows that the convolution
-$f_1*f_2$ is strictly positive at every point, because it integrates
+$f_1\ast f_2$ is strictly positive at every point, because it integrates
 a positive factor against a probability density outside a null set.
 The convolution is continuous (bounded continuous densities, dominated
 convergence), so it equals $f$ pointwise. The folding formula uses the
@@ -323,27 +363,31 @@ Plain statement: let $T_n\ge1$ with $\log T_n=o(n)$. Choose any distribution
 of admissible gcd values $G_n\le T_n$, and then sample uniformly from the
 representations having that gcd. This includes uniform representation sampling
 conditioned on any nonempty set of gcds contained in the window.
-For independent fair signs $\sigma_p\in\{-1,1\}$ put
+For independent fair signs $\sigma_p\in\lbrace-1,1\rbrace$ put
+
 $$
-Z_*=\sum_p b_p\sigma_p.
+Z_\ast=\sum_p b_p\sigma_p.
 $$
-Then the conditional signed log-ratio converges to $Z_*$ in law uniformly
+
+Then the conditional signed log-ratio converges to $Z_\ast$ in law uniformly
 over the stated gcd mixtures; it admits a coupling with $L^2$ error
 $O(\sqrt{\log n/n}+\log T_n/n)$. The shift coordinate $W_n$
-converges to $|Z_*|$ in law. If a statistic $V_n$ of the sampled gcd
+converges to $|Z_\ast|$ in law. If a statistic $V_n$ of the sampled gcd
 has a distributional limit $V$, then $(V_n,W_n)$ converges in law to
-the product law of $V$ and $|Z_*|$. In particular, for every fixed
+the product law of $V$ and $|Z_\ast|$. In particular, for every fixed
 $\alpha>0$, under uniform representation sampling conditioned on
 $G\le n^\alpha$,
+
 $$
 \boxed{
 \left(G/n^\alpha,\ W_n\right)
-\Longrightarrow \operatorname{Uniform}[0,1]\otimes\mathcal L(|Z_*|).
+\Longrightarrow \operatorname{Uniform}[0,1]\otimes\mathcal L(|Z_\ast|).
 }
 \tag{6}
 $$
+
 The sign limit differs from the all-divisor limit: the signed variances
-are $\mathbb EZ_*^2=\sum b_p^2=3\mathbb EX^2$ (equivalently this is a
+are $\mathbb EZ_\ast^2=\sum b_p^2=3\mathbb EX^2$ (equivalently this is a
 factor of three for the second raw moments of their absolute values,
 not necessarily their variances).
 
@@ -359,19 +403,23 @@ $v_2(g)=v_2(n!)/2\ge2$ and hence $K=4H/g^2$ is an integer
 divisor of $H$; in the even case $K=H/g^2$ is also a divisor.
 (The inequality $v_2(g)\ge2$ follows because $v_2(n!)\ge3$ is even
 in the odd-quotient case.) Both satisfy
+
 $$
 K\mid H,\qquad 1\le H/K\le g^2.
 $$
+
 For coprime factors $A,C$ of $K$ one has $v/u=C/A$ in either parity
 case, since $m\pm t$ are common positive multiples of $A,C$.
 As before $K$ is nonsquare, so two orientations give each representation
 twice. Write $c_{n,p}(g)=v_p(K)\log p/(2n)$. Then
+
 $$
 0\le c_{n,p}(g)\le b_{n,p},\qquad
 \sum_{p\le n}(b_{n,p}-c_{n,p}(g))
  =\log(H/K)/(2n)\le\log g/n.
 \tag{7}
 $$
+
 Choose the gcd first and independent fair signs second, assigning each
 complete nonzero block to a side. This is exactly the conditional law,
 including a uniform auxiliary ordering. With the same signs define
@@ -379,9 +427,9 @@ $Z_n(g)=\sum_{p\le n}c_{n,p}(g)\sigma_p$ and
 $Z_n(1)=\sum b_{n,p}\sigma_p$. Inequality (7) gives the deterministic
 bound $|Z_n(g)-Z_n(1)|\le\log T_n/n$ for every allowed $g$.
 The coefficient error in (2) gives the stated $L^2$ convergence of
-$Z_n(1)$ to $Z_*$. The series $Z_*$ exists in $L^2$.
+$Z_n(1)$ to $Z_\ast$. The series $Z_\ast$ exists in $L^2$.
 
-The limit $Z_*$ has no atoms. For any finite set of $k$ primes, the
+The limit $Z_\ast$ has no atoms. For any finite set of $k$ primes, the
 $2^k$ sign sums are distinct: their equality would give a rational linear
 relation among the logarithms of distinct primes, contradicting unique
 factorization after clearing denominators and exponentiating.
@@ -395,7 +443,7 @@ uniform divisor sampling is not transferred to small-gcd sampling
 without a separate argument.
 
 The common limiting sign variable is independent of the sampled gcd
-for each $n$. If $V_n$ converges in law, the pair $(V_n,|Z_*|)$
+for each $n$. If $V_n$ converges in law, the pair $(V_n,|Z_\ast|)$
 therefore converges to the product law (e.g. by factorization of the
 joint characteristic functions). Its second coordinate differs from
 $W_n$ by a quantity tending to zero in probability under the coupling.

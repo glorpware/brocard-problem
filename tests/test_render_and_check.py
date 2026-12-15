@@ -62,6 +62,28 @@ def run(
 
 
 ################################################################
+def test_digest_math_keeps_code_and_claim_intact(
+    connection: sqlite3.Connection,
+) -> None:
+    """Avoid Markdown conflicts in the generated copy only."""
+    original = (
+        r"Use the [function $K$](../note_(a).md) and a degree-$n$ map. "
+        r"The $n$th value is $$\{a_*\,b,\|v\|\}$$. "
+        r"See $\mathrm{Cl}_S(K_+)$ and $\operatorname*{argmax}_x f(x)$. "
+        r"Keep `$a_*$` and ``hello ` $a_*$``."
+    )
+    edit_claim(connection, "A", {"statement": original})
+    claim = next(c for c in list_claims(connection) if c.claim_id == "A")
+    result = render_node_digest(connection, claim)
+    assert r"[function](../note_(a).md) $K$ and a degree $n$ map" in result
+    assert r"$n$-th value is $\lbrace a_\ast\thinspace b,\Vert v\Vert\rbrace$" in result
+    assert r"$\mathrm{Cl} _ S(K_+)$" in result
+    assert r"$\operatorname*{argmax} _ x f(x)$" in result
+    assert "Keep `$a_*$` and ``hello ` $a_*$``." in result
+    assert claim.statement == original
+
+
+################################################################
 def test_index_lists_the_tree_with_status(connection: sqlite3.Connection) -> None:
     """The index nests children under parents and counts statuses."""
     text = render_index(connection)

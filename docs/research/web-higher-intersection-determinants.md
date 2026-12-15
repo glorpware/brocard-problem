@@ -86,10 +86,10 @@ were empty. Only the present manuscript was committed on this branch.
 All logarithms are natural. A Brown index is a positive integer n for
 which n!+1=m^2 with m a positive integer. For n>=4,
 
-\[
+$$
 a_n=\frac{m-1}{2},\qquad a_n(a_n+1)=\frac{n!}{4}.
 \tag{1.1}
-\]
+$$
 
 The two signed representatives are a_n and -a_n-1. Consecutive integers
 are coprime, so each complete prime-power block of a common factorial
@@ -99,57 +99,57 @@ belongs to exactly one side.
 
 Let 64<=n_1<...<n_k be Brown indices, k>=2. Put
 
-\[
+$$
 F=\frac{n_1!}{4},\qquad R_i=\frac{n_i!}{n_1!},\qquad
 M=\log F.
 \tag{1.2}
-\]
+$$
 
 At every index choose one signed representative x_i. For each prime
 p|F let q_p=p^{v_p(F)}, and set s_i(p)=+1 if q_p|x_i,
 and s_i(p)=-1 if q_p|x_i+1. For
 sigma in {+1,-1}^k define the cell product
 
-\[
+$$
 Q_\sigma=\prod_{\substack{p\mid F\\
 (s_1(p),\ldots,s_k(p))=\sigma}}q_p.
 \tag{1.3}
-\]
+$$
 
 Empty products equal one. Then, simultaneously for all patterns,
 
-\[
+$$
 \boxed{
 Q_\sigma^k
 <
-4\sqrt F\prod_{i=2}^k R_i^{\,i-1}.
+4\sqrt F\prod_{i=2}^k R_i^{\thinspace i-1}.
 }
 \tag{1.4}
-\]
+$$
 
 A second determinant gives the bound for the union of
 two complementary patterns:
 
-\[
+$$
 \boxed{
-(Q_\sigma Q_{-\sigma})^{\,k-1}
+(Q_\sigma Q_{-\sigma})^{\thinspace k-1}
 <
-4\sqrt F\,\sqrt{R_2}
-\prod_{i=3}^k R_i^{\,i-2}.
+4\sqrt F\thinspace\sqrt{R_2}
+\prod_{i=3}^k R_i^{\thinspace i-2}.
 }
 \tag{1.5}
-\]
+$$
 
 In particular,
 
-\[
+$$
 \log Q_\sigma
 <
 \frac{M}{2k}
 +\frac1k\sum_{i=2}^k(i-1)\log R_i
 +\frac{\log4}{k}.
 \tag{1.6}
-\]
+$$
 
 The main term M/(2k) is a higher-intersection restriction. For two
 indices it recovers the scale M/4 of the existing four-cell bounds.
@@ -161,22 +161,22 @@ bound is stronger than simply multiplying the two individual bounds.
 
 For integers N>=64 and H>=0 define
 
-\[
+$$
 M_N=\log(N!/4),\qquad
 w_N=(v_2(N!)-2)\log2,\qquad
 B_{N,H}=\log\frac{(N+H)!}{N!}.
 \tag{1.7}
-\]
+$$
 
 If an integer k>=2 satisfies
 
-\[
+$$
 \boxed{
-2k w_N\ \ge\
+2k w_N\ \ge\space
 M_N+k(k-1)B_{N,H}+2\log4,
 }
 \tag{1.8}
-\]
+$$
 
 then [N,N+H] contains at most k-1 Brown indices. N itself need
 not be a Brown index. One may replace B_{N,H} on the right by
@@ -189,23 +189,23 @@ It is not a criterion for excluding a single index.
 
 Write
 
-\[
-K(N,H)=\#\{n\in[N,N+H]: n\text{ is a Brown index}\},
+$$
+K(N,H)=\operatorname{card}\lbrace n\in[N,N+H]: n\text{ is a Brown index}\rbrace,
 \qquad \lambda=\log2.
 \tag{1.9}
-\]
+$$
 
 Let H=H(N)>=0 be integer valued. If
 
-\[
+$$
 \limsup_{N\to\infty}\frac{H(N)(\log N)^2}{N}
 \le c,\qquad 0\le c<\lambda^2,
 \tag{1.10}
-\]
+$$
 
 then
 
-\[
+$$
 \boxed{
 \limsup_{N\to\infty}
 \frac{K(N,H(N))}{\log N}
@@ -213,19 +213,19 @@ then
 \frac{1}{\lambda+\sqrt{\lambda^2-c}}.
 }
 \tag{1.11}
-\]
+$$
 
 Consequently,
 
-\[
+$$
 \boxed{
-H=o\!\left(\frac{N}{(\log N)^2}\right)
+H=o\negthinspace\left(\frac{N}{(\log N)^2}\right)
 \quad\Longrightarrow\quad
 K(N,H)\le
 \left(\frac{1}{2\log2}+o(1)\right)\log N.
 }
 \tag{1.12}
-\]
+$$
 
 The basic dyadic scalar packing bound gives coefficient 1/log2
 when H=o(N/log N) [R1, C5.42]. Thus (1.12) halves that
@@ -239,25 +239,25 @@ determinant proof, appears in Section 7.
 
 Let C_0=1 and
 
-\[
+$$
 C_{j+1}=\sum_{r=0}^{j} C_r C_{j-r}.
 \tag{2.1}
-\]
+$$
 
 These are integers. Define c_j=(-1)^{j-1}C_{j-1} for j>=1.
 The formal power series
 
-\[
+$$
 \phi(Z)=\sum_{j\ge1}c_j Z^j
 \tag{2.2}
-\]
+$$
 
 satisfies
 
-\[
+$$
 \phi(Z)+\phi(Z)^2=Z.
 \tag{2.3}
-\]
+$$
 
 Indeed the coefficient of Z is one, and the recurrence makes
 every subsequent coefficient zero. This is the classical Catalan
@@ -268,28 +268,28 @@ polynomial truncations are needed initially.
 For d>=0 put P_d(Z)=sum_{j=1}^d c_j Z^j, with P_0=0.
 Then
 
-\[
+$$
 Z-P_d(Z)-P_d(Z)^2\in Z^{d+1}\mathbb Z[Z].
 \tag{2.4}
-\]
+$$
 
 ### Lemma 2.1
 
 Suppose x(x+1)=z, q|z, and q|x, with x,z integers and
 q>=1. Then
 
-\[
+$$
 x\equiv P_d(z)\pmod{q^{d+1}}.
 \tag{2.5}
-\]
+$$
 
 **Proof.** Subtract the two quadratic expressions:
 
-\[
+$$
 (x-P_d(z))(1+x+P_d(z))
 =z-P_d(z)-P_d(z)^2.
 \tag{2.6}
-\]
+$$
 
 The right side is divisible by q^{d+1}. The second factor
 on the left is one modulo q, hence is coprime to q^{d+1}.
@@ -299,10 +299,10 @@ There is no division by two, so the proof includes q a power of two.
 If p|x+1 and p^e|z, then p^e|x+1 because x is a unit
 at p. Apply the lemma to -x-1 to obtain
 
-\[
+$$
 x\equiv -1-P_d(z)\pmod{p^{(d+1)e}}.
 \tag{2.7}
-\]
+$$
 
 The local branch is selected by divisibility, not by the real sign of x.
 In particular, a negative real root can be the branch congruent to zero
@@ -313,23 +313,23 @@ arguments is asserted.
 
 Every divisor Q used below is a positive integer. For this section assume
 
-\[
+$$
 F\ge6,\quad
 1=R_1<R_2<\cdots<R_k,\quad
 R_{i+1}\ge64R_i,\quad k\ge2,
 \tag{3.1}
-\]
+$$
 
 where F and the R_i are integers. Let integer roots x_i satisfy
 
-\[
+$$
 x_i(x_i+1)=FR_i.
 \tag{3.2}
-\]
+$$
 
 Define
 
-\[
+$$
 D_1=\det
 \begin{pmatrix}
 R_1&R_1^2&\cdots&R_1^{k-1}&x_1\\
@@ -338,7 +338,7 @@ R_2&R_2^2&\cdots&R_2^{k-1}&x_2\\
 R_k&R_k^2&\cdots&R_k^{k-1}&x_k
 \end{pmatrix}.
 \tag{3.3}
-\]
+$$
 
 ### Lemma 3.1: divisibility
 
@@ -346,10 +346,10 @@ If Q|F and Q|x_i for every i, then Q^k|D_1.
 
 **Proof.** Lemma 2.1 with d=k-1 gives
 
-\[
+$$
 x_i\equiv\sum_{j=1}^{k-1}c_j F^jR_i^j\pmod{Q^k}.
 \tag{3.4}
-\]
+$$
 
 Subtract this integer linear combination of the first k-1 columns
 from the final column. Every remaining entry in that column is
@@ -362,18 +362,18 @@ large divisibility. The next argument addresses that issue independently.
 
 Let
 
-\[
+$$
 V=\prod_{1\le a<b\le k}(R_b-R_a)>0,\qquad
 T_i=\frac{x_i}{R_i\prod_{j\ne i}(R_i-R_j)}.
 \tag{3.5}
-\]
+$$
 
 Factoring R_i from row i and applying Lagrange interpolation gives
 
-\[
+$$
 D_1=\left(\prod_i R_i\right)V\sum_i T_i.
 \tag{3.6}
-\]
+$$
 
 For completeness, the coefficient of X^{k-1} in the interpolating
 polynomial with values y_i at R_i is
@@ -384,36 +384,36 @@ the last column of the determinant. This proves (3.6);
 The two roots in (3.2) have absolute values between
 sqrt(FR_i)-1 and sqrt(FR_i)+1. Therefore, for any i,j,
 
-\[
+$$
 \frac{|x_i|}{|x_j|}
 <
 3\sqrt{\frac{R_i}{R_j}},
 \tag{3.7}
-\]
+$$
 
 because sqrt(FR_i),sqrt(FR_j)>=sqrt6>2.
 
 Put C=63/62. For every finite t>=1,
 
-\[
+$$
 \prod_{h=1}^t(1-64^{-h})
 \ge1-\sum_{h=1}^t64^{-h}>
 \frac{62}{63},
 \tag{3.8}
-\]
+$$
 
 and the inverse empty product is also at most C.
 
 For i>=2, cancel R_i-1 in the ratio of (3.5):
 
-\[
+$$
 \left|\frac{T_i}{T_1}\right|
 <
 3R_i^{-1/2}
 \prod_{j=2}^{i-1}\frac{R_j-1}{R_i-R_j}
 \prod_{j=i+1}^k\frac{R_j-1}{R_j-R_i}.
 \tag{3.9}
-\]
+$$
 
 The first product is at most
 C 64^{-(i-2)(i-1)/2}; the second is at most C.
@@ -422,65 +422,65 @@ use R_j/R_i<=64^{-(i-j)} in both numerator ratios and
 denominator factors. The second bound uses
 R_i/R_j<=64^{-(j-i)}. Thus
 
-\[
+$$
 \left|\frac{T_i}{T_1}\right|
 <
-3C^2\,64^{-(i-1)^2/2}.
+3C^2\thinspace64^{-(i-1)^2/2}.
 \tag{3.10}
-\]
+$$
 
 It follows that
 
-\[
+$$
 \sum_{i=2}^k\left|\frac{T_i}{T_1}\right|
 <
 3C^2\sum_{h\ge1}8^{-h^2}
 \le\frac{3C^2}{7}<1.
 \tag{3.11}
-\]
+$$
 
 The last inequality follows from 3*63^2<7*62^2; no
 approximate constant is used. Hence the first term cannot be
 cancelled by all the others, and D_1 is nonzero for every independent
 choice of signs. In fact
 
-\[
+$$
 \operatorname{sgn}D_1=(-1)^{k-1}\operatorname{sgn}x_1.
 \tag{3.12}
-\]
+$$
 
 ### Lemma 3.3: real size
 
 The absolute value of the first cofactor in (3.3) is
 
-\[
+$$
 A_1=\left(\prod_{i=2}^kR_i\right)
 \prod_{2\le a<b\le k}(R_b-R_a).
 \tag{3.13}
-\]
+$$
 
 Equation (3.11) gives |D_1|<2|x_1|A_1. Since
 R_b-R_a<R_b,
 
-\[
+$$
 \boxed{
 0<|D_1|
 <
-2(\sqrt F+1)\prod_{i=2}^kR_i^{\,i-1}
+2(\sqrt F+1)\prod_{i=2}^kR_i^{\thinspace i-1}
 <
-4\sqrt F\prod_{i=2}^kR_i^{\,i-1}.
+4\sqrt F\prod_{i=2}^kR_i^{\thinspace i-1}.
 }
 \tag{3.14}
-\]
+$$
 
 Combining Lemmas 3.1--3.3 proves
 
-\[
+$$
 Q^k\le |D_1|
 <
-4\sqrt F\prod_{i=2}^kR_i^{\,i-1}.
+4\sqrt F\prod_{i=2}^kR_i^{\thinspace i-1}.
 \tag{3.15}
-\]
+$$
 
 All constants are independent of k. The factorial ratio condition
 will supply (3.1) without restricting how many rows are selected.
@@ -494,7 +494,7 @@ choose different sides. This latter condition requires a new determinant.
 
 Define
 
-\[
+$$
 D_0=\det
 \begin{pmatrix}
 1&R_1&\cdots&R_1^{k-2}&x_1\\
@@ -503,7 +503,7 @@ D_0=\det
 1&R_k&\cdots&R_k^{k-2}&x_k
 \end{pmatrix}.
 \tag{4.1}
-\]
+$$
 
 For k=2 this means the two columns 1,x.
 
@@ -512,10 +512,10 @@ For k=2 this means the two columns 1,x.
 Suppose Q|F and, for every p|Q, either p|x_i for all i,
 or p|x_i+1 for all i; the choice may depend on p. Then
 
-\[
+$$
 Q^{k-1}\mid D_0.
 \tag{4.2}
-\]
+$$
 
 **Proof.** Work separately at p|Q. Put e=v_p(Q).
 The relation x_i(x_i+1)=FR_i implies that the selected side
@@ -534,36 +534,36 @@ of mixed-side primes would not justify Q^k divisibility.
 
 By the interpolation formula,
 
-\[
+$$
 D_0=V\sum_i U_i,\qquad
 U_i=\frac{x_i}{\prod_{j\ne i}(R_i-R_j)}.
 \tag{4.3}
-\]
+$$
 
 This time the second term dominates. First,
 
-\[
+$$
 \left|\frac{U_1}{U_2}\right|
-=
+{}=
 \frac{|x_1|}{|x_2|}
 \prod_{j=3}^k\frac{R_j-R_2}{R_j-1}
 <
 \frac{3}{\sqrt{R_2}}
 \le\frac38.
 \tag{4.4}
-\]
+$$
 
 For i>=3, cancelling R_i-R_2 gives
 
-\[
+$$
 \left|\frac{U_i}{U_2}\right|
-=
+{}=
 \frac{|x_i|}{|x_2|}
 \frac{R_2-1}{R_i-1}
 \prod_{j=3}^{i-1}\frac{R_j-R_2}{R_i-R_j}
 \prod_{j=i+1}^k\frac{R_j-R_2}{R_j-R_i}.
 \tag{4.5}
-\]
+$$
 
 Here (R_2-1)/(R_i-1)<=R_2/R_i. Use (3.7),
 replace the other numerators by their R_j, and apply (3.8).
@@ -571,21 +571,21 @@ The factors R_j/R_i for 3<=j<i contribute
 64^{-(i-3)(i-2)/2}, while the square-root and R_2/R_i
 factors together contribute 64^{-(i-2)/2}. Hence
 
-\[
+$$
 \left|\frac{U_i}{U_2}\right|
 <
-3C^2\,64^{-(i-2)^2/2}.
+3C^2\thinspace64^{-(i-2)^2/2}.
 \tag{4.6}
-\]
+$$
 
 Consequently,
 
-\[
+$$
 \sum_{i\ne2}\left|\frac{U_i}{U_2}\right|
 <
 \frac38+\frac{3C^2}{7}<1.
 \tag{4.7}
-\]
+$$
 
 Indeed C^2<7/6 makes the last expression less than 7/8.
 Thus D_0 is nonzero for every root-sign choice.
@@ -593,21 +593,21 @@ Thus D_0 is nonzero for every root-sign choice.
 The second cofactor is the Vandermonde product on all nodes except R_2.
 Its absolute value is at most
 
-\[
-A_2\le\prod_{i=3}^kR_i^{\,i-2},
+$$
+A_2\le\prod_{i=3}^kR_i^{\thinspace i-2},
 \tag{4.8}
-\]
+$$
 
 with equality allowed for the empty product when k=2. Therefore
 
-\[
+$$
 \boxed{
 0<|D_0|
 <
-4\sqrt F\,\sqrt{R_2}\prod_{i=3}^kR_i^{\,i-2}.
+4\sqrt F\thinspace\sqrt{R_2}\prod_{i=3}^kR_i^{\thinspace i-2}.
 }
 \tag{4.9}
-\]
+$$
 
 Together with (4.2), this proves the mixed-branch bound.
 
@@ -616,12 +616,12 @@ Together with (4.2), this proves the mixed-branch bound.
 At the indices of Theorem A, F is an integer at least six,
 R_1=1, and
 
-\[
+$$
 \frac{R_{i+1}}{R_i}
 =\prod_{r=n_i+1}^{n_{i+1}}r
 \ge n_i+1\ge65.
 \tag{5.1}
-\]
+$$
 
 Thus all the determinant hypotheses hold.
 
@@ -641,23 +641,23 @@ claim that one determinant contains the powers of all cells.
 Choose the unique even signed representative at each index.
 Then Q=2^{v_2(F)} divides them all. Let
 
-\[
+$$
 g_j=\log\frac{n_{j+1}!}{n_j!}>0,\qquad
 w=v_2(F)\log2.
 \tag{5.2}
-\]
+$$
 
 Since log R_i=sum_{j<i}g_j, (3.15) gives
 
-\[
+$$
 \boxed{
 \sum_{j=1}^{k-1}
-\frac{k(k-1)-j(j-1)}{2}\,g_j
->
+\frac{k(k-1)-j(j-1)}{2}\thinspace g_j
+\gt
 kw-\frac12\log F-\log4.
 }
 \tag{5.3}
-\]
+$$
 
 This retains the actual positions and is stronger than replacing
 every log R_i by the entire window's factorial ratio. It specifies
@@ -669,23 +669,23 @@ It gives no positive lower bound when its right side is negative.
 Suppose k Brown indices lie in [N,N+H], and anchor at their
 first index n_1. Put
 
-\[
+$$
 A=\log(n_1!/N!),\qquad B=B_{N,H}.
 \tag{5.4}
-\]
+$$
 
 Then
 
-\[
+$$
 \log F=M_N+A,\qquad
 0\le\log R_i\le B-A,\qquad
 v_2(F)\log2\ge w_N.
 \tag{5.5}
-\]
+$$
 
 Using sum_{i=2}^k(i-1)=k(k-1)/2 in (3.15),
 
-\[
+$$
 \begin{aligned}
 2k w_N
 &<
@@ -693,7 +693,7 @@ M_N+A+k(k-1)(B-A)+2\log4\\
 &\le M_N+k(k-1)B+2\log4,
 \end{aligned}
 \tag{5.6}
-\]
+$$
 
 because k>=2. This contradicts (1.8) and proves Theorem B.
 The left endpoint need not be a solution.
@@ -703,62 +703,62 @@ The left endpoint need not be a solution.
 Only elementary factorial estimates are required. Comparing the sum
 of log j with its integral gives
 
-\[
+$$
 \log(N!)=N\log N-N+O(\log N).
 \tag{6.1}
-\]
+$$
 
 Counting multiples of successive prime powers gives Legendre's formula
 
-\[
+$$
 v_p(N!)=\sum_{r\ge1}\left\lfloor\frac{N}{p^r}\right\rfloor
 =\frac{N}{p-1}+O_p(\log N)
 \tag{6.2}
-\]
+$$
 
 for each fixed prime p. There are O_p(log N) nonzero floor
 terms, and the omitted geometric tail is bounded. Consequently,
 
-\[
+$$
 M_N=N\log N-N+O(\log N),\qquad
 w_N=N\log2+O(\log N).
 \tag{6.3}
-\]
+$$
 
 Under (1.10), H=o(N), and
 
-\[
+$$
 B_{N,H}\le H\log(N+H)
 \le(c+o(1))\frac{N}{\log N}.
 \tag{6.4}
-\]
+$$
 
 Choose a fixed alpha>0 satisfying
 
-\[
+$$
 2\lambda\alpha>1+c\alpha^2,\qquad \lambda=\log2.
 \tag{6.5}
-\]
+$$
 
 Take k=ceil(alpha log N). From (6.3)--(6.4),
 
-\[
+$$
 \frac{2k w_N-M_N-k(k-1)B_{N,H}-2\log4}{N\log N}
 \ge 2\lambda\alpha-1-c\alpha^2+o(1)>0
 \tag{6.6}
-\]
+$$
 
 eventually. Theorem B gives K(N,H)<=k-1.
 
 For c>0, (6.5) holds between the two roots of
 c alpha^2-2 lambda alpha+1. Its smaller root is
 
-\[
+$$
 \alpha_-=
 \frac{\lambda-\sqrt{\lambda^2-c}}{c}
 =\frac1{\lambda+\sqrt{\lambda^2-c}}.
 \tag{6.7}
-\]
+$$
 
 For c=0 every alpha>1/(2 lambda) works. Let alpha
 decrease to the appropriate endpoint after taking the limsup.
@@ -774,12 +774,12 @@ in (6.5) collapses there.
 
 Let S be a fixed finite set of primes containing two. Put
 
-\[
+$$
 a_S=\sum_{p\in S}\frac{\log p}{p-1},\qquad
 g_S=2^{|S|-1},\qquad
 w_S(N)=\sum_{p\in S}v_p(N!/4)\log p.
 \tag{7.1}
-\]
+$$
 
 Assume N>=max(64,max S). Choose the unique even signed
 representative at each Brown index. Partition the indices by its
@@ -790,97 +790,97 @@ not necessarily that of D_1.
 
 For k>=2 define
 
-\[
+$$
 \Gamma_k=1+(k-1)(k-2).
 \tag{7.2}
-\]
+$$
 
 ### Finite grouped criterion
 
 If
 
-\[
+$$
 \boxed{
 2(k-1)w_S(N)
-\ \ge\
+\ \ge\space
 M_N+\Gamma_k B_{N,H}+2\log4,
 }
 \tag{7.3}
-\]
+$$
 
 then
 
-\[
+$$
 K(N,H)\le g_S(k-1).
 \tag{7.4}
-\]
+$$
 
 **Proof.** If one group contained k indices, anchor at its first
 index n_1. The common selected modulus is
 Q_S=prod_{p in S}p^{v_p(n_1!/4)}. Equation (4.9) gives
 
-\[
+$$
 2(k-1)\log Q_S
 <
 \log F+\log R_2+
 2\sum_{i=3}^k(i-2)\log R_i+2\log4.
 \tag{7.5}
-\]
+$$
 
 Using A,B from (5.4), the right side is at most
 
-\[
+$$
 M_N+A+\Gamma_k(B-A)+2\log4
 \le M_N+\Gamma_k B+2\log4,
 \tag{7.6}
-\]
+$$
 
-since \(\Gamma_k\ge1\). Also log Q_S>=w_S(N). This contradicts
+since $\Gamma_k\ge1$. Also log Q_S>=w_S(N). This contradicts
 (7.3), so each group has at most k-1 indices. QED.
 
 By (6.2),
 
-\[
+$$
 w_S(N)=a_S N+O_S(\log N).
 \tag{7.7}
-\]
+$$
 
 ### Grouped short-window theorem
 
 If
 
-\[
+$$
 \limsup_{N\to\infty}\frac{H(N)(\log N)^2}{N}
 \le c,\qquad 0\le c<a_S^2,
 \tag{7.8}
-\]
+$$
 
 then
 
-\[
+$$
 \boxed{
 \limsup_{N\to\infty}\frac{K(N,H(N))}{\log N}
 \le
 \frac{g_S}{a_S+\sqrt{a_S^2-c}}.
 }
 \tag{7.9}
-\]
+$$
 
 **Proof.** Set k=ceil(alpha log N). Both k-1 and k
 are asymptotic to alpha log N, and
-\(\Gamma_k=(\alpha^2+o(1))(\log N)^2\). The strict positivity
+$\Gamma_k=(\alpha^2+o(1))(\log N)^2$. The strict positivity
 condition in (7.3) is 2a_S alpha>1+c alpha^2.
 Proceed as in Section 6 and multiply the per-group bound by g_S. QED.
 
 For S={2,3}, this reads
 
-\[
+$$
 a=\log2+\frac{\log3}{2},\qquad
 \limsup\frac{K(N,H)}{\log N}
 \le\frac{2}{a+\sqrt{a^2-c}}
 \quad(0\le c<a^2).
 \tag{7.10}
-\]
+$$
 
 Where both apply, take the smaller of (1.11) and (7.10).
 At c=0 the dyadic coefficient is smaller: a<2 log2
@@ -893,38 +893,38 @@ The basic Q^k divisibility discards further exact local information.
 Here Q is a product of **full** prime-power blocks of F and
 Q|x_i for all i. Put
 
-\[
+$$
 \mathcal V=\left(\prod_i R_i\right)
 \prod_{a<b}(R_b-R_a).
 \tag{8.1}
-\]
+$$
 
 For a nonzero integer A write
 A_Q=prod_{p|Q}p^{v_p(A)}, and define
 
-\[
+$$
 \mathcal C_Q=
 \prod_{p\mid Q}
-p^{\min\{v_p(C_{k-1}),\,v_p(F)\}}.
+p^{\min\lbrace v_p(C_{k-1}),\thinspace v_p(F)\rbrace}.
 \tag{8.2}
-\]
+$$
 
 Then
 
-\[
+$$
 \boxed{Q^k\mathcal V_Q\mathcal C_Q\mid D_1.}
 \tag{8.3}
-\]
+$$
 
 For every p|Q with v_p(C_{k-1})<v_p(F), moreover,
 
-\[
+$$
 \boxed{
 v_p(D_1)=
-k\,v_p(F)+v_p(\mathcal V)+v_p(C_{k-1}).
+k\thinspace v_p(F)+v_p(\mathcal V)+v_p(C_{k-1}).
 }
 \tag{8.4}
-\]
+$$
 
 Under the separation hypotheses D_1 is nonzero, so these
 valuations are finite.
@@ -933,36 +933,36 @@ valuations are finite.
 
 Define
 
-\[
+$$
 h_d(R_1,\ldots,R_k)=
-\sum_{\substack{b_1,\ldots,b_k\ge0\\b_1+\cdots+b_k=d}}
+\sum_{\substack{b_1,\ldots,b_k\ge0\cr b_1+\cdots+b_k=d}}
 R_1^{b_1}\cdots R_k^{b_k},\qquad h_0=1.
 \tag{8.5}
-\]
+$$
 
 The elementary alternant identity is
 
-\[
-\det(R_i,R_i^2,\ldots,R_i^{k-1},R_i^\ell)_{i=1}^k
-=
+$$
+\det(R_i,R_i^2,\ldots,R_i^{k-1},R_i^\ell) _ {i=1}^k
+{}=
 \begin{cases}
 0,&1\le\ell<k,\\
 \mathcal V h_{\ell-k}(R),&\ell\ge k.
 \end{cases}
 \tag{8.6}
-\]
+$$
 
-For the second line, divide by \(\mathcal V\) and compare coefficients
+For the second line, divide by $\mathcal V$ and compare coefficients
 of t^{ell-k} in
 
-\[
+$$
 \prod_{i=1}^k(1-R_i t)^{-1}
-=
+{}=
 \sum_{i=1}^k
 \frac{R_i^{k-1}}{\prod_{j\ne i}(R_i-R_j)}
 \frac1{1-R_i t}.
 \tag{8.7}
-\]
+$$
 
 Multiply by the common denominator and evaluate at each t=1/R_i
 to verify this partial-fraction identity. The first line of (8.6)
@@ -971,36 +971,36 @@ follows from coinciding columns. No symmetric-function theorem is needed.
 Fix p|Q and put e=v_p(F), b=v_p(C_{k-1}). For any L>=k,
 Lemma 2.1 applied to q=p^e gives
 
-\[
+$$
 x_i\equiv P_L(FR_i)\pmod{p^{(L+1)e}}.
 \tag{8.8}
-\]
+$$
 
 Linearity in the final determinant column and (8.6) give
 
-\[
+$$
 D_1\equiv
 \mathcal V F^k
 \left(c_k+\sum_{\ell=k+1}^{L}
 c_\ell F^{\ell-k}h_{\ell-k}(R)\right)
 \pmod{p^{(L+1)e}}.
 \tag{8.9}
-\]
+$$
 
 The parenthesized integer is congruent to c_k modulo p^e.
 It has valuation at least min(b,e), and exactly b if b<e.
 Choose L sufficiently large that (L+1)e exceeds
-\(v_p(\mathcal V)\)+ke+b in the exact case, or reaches the desired
+$v_p(\mathcal V)$+ke+b in the exact case, or reaches the desired
 lower bound in the other case. Equation (8.9) proves
 (8.3)--(8.4), prime by prime.
 
 A degree-k truncation need not preserve enough precision after
-accounting for \(v_p(\mathcal V)\). The arbitrarily deeper truncation
+accounting for $v_p(\mathcal V)$. The arbitrarily deeper truncation
 is part of the proof. It again includes p=2.
 
 Combining (8.3) with the real bound gives
 
-\[
+$$
 \boxed{
 k\log Q+\log\mathcal V_Q+\log\mathcal C_Q
 <
@@ -1008,10 +1008,10 @@ k\log Q+\log\mathcal V_Q+\log\mathcal C_Q
 \sum_{i=2}^k(i-1)\log R_i+\log4.
 }
 \tag{8.10}
-\]
+$$
 
-Only the selected-prime part \(\mathcal V_Q\) can be inserted.
-The proof does not show that \(\mathcal V\) itself divides D_1.
+Only the selected-prime part $\mathcal V_Q$ can be inserted.
+The proof does not show that $\mathcal V$ itself divides D_1.
 This retains the selected local valuations of the factorial ratios
 and of their Vandermonde differences.
 
@@ -1022,10 +1022,10 @@ Let s_2(t) denote the number of ones in the binary expansion of
 a nonnegative integer t, with s_2(0)=0. The Catalan coefficient
 has the exact valuation
 
-\[
+$$
 v_2(C_{k-1})=s_2(k)-1.
 \tag{8.11}
-\]
+$$
 
 To prove it, solve (2.3) formally and expand its square root. The
 binomial coefficients give
@@ -1033,23 +1033,23 @@ C_{k-1}=k^{-1} binom(2k-2,k-1); this formula also appears
 in [S1, Theorem 1.4.1]. Legendre's sum in (6.2), evaluated
 digit by digit at two, is v_2(t!)=t-s_2(t). It follows that
 
-\[
+$$
 v_2\binom{2k-2}{k-1}=s_2(k-1).
-\]
+$$
 
 Writing t=v_2(k), binary subtraction gives
 s_2(k-1)=s_2(k)-1+t. Subtracting v_2(k) proves (8.11).
 
 For the canonical even roots and e=v_2(F), (8.4) therefore becomes
 
-\[
+$$
 \boxed{
 e>s_2(k)-1
 \quad\Longrightarrow\quad
 v_2(D_1)=ke+v_2(\mathcal V)+s_2(k)-1.
 }
 \tag{8.12}
-\]
+$$
 
 Without that strict hypothesis, (8.3) still gives the lower bound
 with the final term replaced by min(s_2(k)-1,e).
@@ -1058,52 +1058,52 @@ approximation to a determinant.
 
 The factorial nodes contribute an additional universal divisor. Define
 
-\[
+$$
 J_k=\prod_{j=0}^{k-1}(j!)^{k-j},\qquad
 T_k=v_2(J_k)=\sum_{j=0}^{k-1}(k-j)v_2(j!).
 \tag{8.13}
-\]
+$$
 
-Then \(J_k\) divides \(\mathcal V\). Indeed R_i divides R_j for i<j, and
+Then $J_k$ divides $\mathcal V$. Indeed R_i divides R_j for i<j, and
 
-\[
+$$
 \mathcal V
-=
-\prod_{i=1}^k R_i^{\,k-i+1}
+{}=
+\prod_{i=1}^k R_i^{\thinspace k-i+1}
 \prod_{i<j}\left(\frac{R_j}{R_i}-1\right).
 \tag{8.14}
-\]
+$$
 
 If d_i=n_i-n_1, then d_i>=i-1 and
 
-\[
+$$
 R_i=d_i!\binom{n_i}{d_i}.
-\]
+$$
 
 Thus (i-1)! divides R_i. Each factor in the second product
-of (8.14) is an integer, which proves \(J_k\mid\mathcal V\).
-In particular \(v_2(\mathcal V)\ge T_k\). Legendre's identity also gives
+of (8.14) is an integer, which proves $J_k\mid\mathcal V$.
+In particular $v_2(\mathcal V)\ge T_k$. Legendre's identity also gives
 
-\[
+$$
 T_k=
 \frac{k(k-1)(k+1)}6
 -\sum_{j=0}^{k-1}(k-j)s_2(j).
 \tag{8.15}
-\]
+$$
 
 There is an exact formula for the dyadic Vandermonde contribution:
 
-\[
+$$
 \boxed{
 v_2(\mathcal V)
-=
+{}=
 \sum_{i=1}^k(k-i+1)v_2(R_i)
-+
+{}+
 \sum_{\substack{1\le i<k\\
-n_{i+1}=n_i+1\\n_i\ {\rm even}}}v_2(n_i).
+n_{i+1}=n_i+1\cr n_i\ {\rm even}}}v_2(n_i).
 }
 \tag{8.16}
-\]
+$$
 
 For i<j, the ratio n_j!/n_i! is even unless n_j=n_i+1
 is odd. In every nonexceptional case R_j/R_i-1 is odd.
@@ -1114,20 +1114,20 @@ indices or a finite search.
 
 Finally let e_N=v_2(N!/4). The following strengthens (1.8):
 
-\[
+$$
 \boxed{
 \begin{aligned}
 &2k w_N+
-2\bigl(T_k+\min\{s_2(k)-1,e_N\}\bigr)\log2\\
+2\bigl(T_k+\min\lbrace s_2(k)-1,e_N\rbrace\bigr)\log2\\
 &\qquad\ge M_N+k(k-1)B_{N,H}+2\log4\\
 &\Longrightarrow\quad K(N,H)\le k-1.
 \end{aligned}
 }
 \tag{8.17}
-\]
+$$
 
 If a k-tuple existed, apply (8.3), (8.11) and
-\(v_2(\mathcal V)\ge T_k\) at its first index. Its dyadic factorial
+$v_2(\mathcal V)\ge T_k$ at its first index. Its dyadic factorial
 valuation is at least e_N, and the clipped Catalan term is
 monotone in that valuation. Thus the first line of (8.17) is
 a lower bound for 2 log|D_1|. The argument in (5.6) makes
@@ -1199,11 +1199,11 @@ There is also a quantitative obstruction to extending the coefficient
 improvement to the scale of the cubic global count. The present height
 cost is
 
-\[
+$$
 \sum_{i=2}^k(i-1)\log R_i
 =O(k^2 H\log(N+H)).
 \tag{9.1}
-\]
+$$
 
 For k of order log N this is compatible with the main factorial
 height only when H is of order N/(log N)^2 or smaller.
@@ -1214,18 +1214,18 @@ At H of order N/log N it is too large for this comparison.
 For n_1=N a Brown index and N<=n_i<=N+H, seek a nonzero
 integer A constructed from the exact roots, with
 
-\[
-v_2(A)\ge k\,v_2(N!/4)
+$$
+v_2(A)\ge k\thinspace v_2(N!/4)
 \tag{9.2}
-\]
+$$
 
 and a uniform estimate
 
-\[
+$$
 \log|A|
 \le\frac12\log(N!/4)+CkH\log(N+H)+O(k\log k),
 \tag{9.3}
-\]
+$$
 
 for an absolute constant C in a specified range k asymptotic to log N.
 The target is to replace quadratic dependence on k by linear
@@ -1331,22 +1331,22 @@ Let F be a positive integer, let 1<=R_1<...<R_k be distinct positive
 integers, and let integers x_i satisfy x_i(x_i+1)=F R_i. Take integers
 a>=b>=1 with k=a+b, and form the integer determinant
 
-\[
+$$
 D_{a,b}=\det
 \left(
-1,R_i,\ldots,R_i^{a-1},\
+1,R_i,\ldots,R_i^{a-1},\space
 x_i,x_iR_i,\ldots,x_iR_i^{b-1}
-\right)_{i=1}^k .
+\right) _ {i=1}^k .
 \tag{12.1}
-\]
+$$
 
 The column degree list, sorted in increasing real growth order, is
 
-\[
+$$
 d=(0,\tfrac12,1,\tfrac32,\ldots,b-1,b-\tfrac12,
                   b,b+1,\ldots,a-1).
 \tag{12.2}
-\]
+$$
 
 The last segment is empty if a=b. Write s_i=floor(d_i), with indexing
 starting at i=1. Thus s is the sorted list of integer powers of R in
@@ -1356,11 +1356,11 @@ For factorial nodes R_i=n_i!/n_1!, with F=n_1!/4, the R_i form a
 divisibility chain and R_1=1. More generally, whenever R_i|R_{i+1},
 define the integer
 
-\[
+$$
 G=\prod_{i=1}^k R_i^{s_{k+1-i}},
 \qquad A=D_{a,b}/G.
 \tag{12.3}
-\]
+$$
 
 Without this chain use G=1 and A=D_{a,b}. In either case A is an
 integer, as proved below.
@@ -1370,48 +1370,48 @@ as p divides x_i or x_i+1. Exactly one choice holds, since p|F R_i
 and consecutive integers are coprime. Let r_p be the smaller of
 their sizes. Define
 
-\[
+$$
 E_p=\begin{cases}(a-r_p)(b-r_p),&r_p\le b,\\
 0,&r_p>b.\end{cases}
 \tag{12.4}
-\]
+$$
 
 Our basic divisibility theorem is
 
-\[
+$$
 \boxed{\prod_{p\mid F}p^{e_p E_p}\ \mid\ A.}
 \tag{12.5}
-\]
+$$
 
 This divisibility statement allows A=0; the ensuing height
 comparison does not. If F>=N>=64, R_{i+1}/R_i>=N and
 k<=sqrt(N)/8, then for either independent real root sign,
 
-\[
+$$
 \boxed{0<|A|<4F^{b/2}
              \prod_{i=1}^k R_i^{d_i}/G.}
 \tag{12.6}
-\]
+$$
 
 In particular these hypotheses hold for factorial nodes with
 n_1>=N and k<=sqrt(N)/8. The integer normalization changes the
 logarithmic height cost, in the chain case, to
 
-\[
+$$
 \mathcal L_{a,b}(R)=
 \sum_{i=1}^k(d_i-s_{k+1-i})\log R_i .
 \tag{12.7}
-\]
+$$
 
 For a product Q of full prime-power blocks of F whose signs are
 constant across all rows (not necessarily the same sign at different
 primes), (12.5)--(12.6) imply
 
-\[
+$$
 \boxed{ab\log Q<
   \tfrac b2\log F+\mathcal L_{a,b}(R)+\log4.}
 \tag{12.8}
-\]
+$$
 
 The gain is the product ab, rather than just a single column's
 approximation order. In particular taking a,b proportional to k
@@ -1456,11 +1456,11 @@ supported on the r minority rows. Subtract the degree <a part of
 the reference polynomial using the first a columns in (12.1).
 The surviving reference column is
 
-\[
+$$
 \pm\sum_{\ell\ge a,\ 1\le\ell-j\le L}
-          c_{\ell-j} F^{\ell-j}(R_i^\ell)_i .
+          c_{\ell-j} F^{\ell-j}(R_i^\ell) _ i .
 \tag{12.9}
-\]
+$$
 
 Here a>=b ensures all displayed indices are positive. The
 minority correction remains an integer vector supported on r
@@ -1473,7 +1473,7 @@ nonzero term with t<=r, the remaining b-t powers ell from (12.9)
 are distinct (identical powers give identical columns), each
 at least a. Their total forced exponent of F is at least
 
-\[
+$$
 \begin{aligned}
 \sum_{\text{reference columns}}(\ell-j)
 &\ge
@@ -1482,7 +1482,7 @@ at least a. Their total forced exponent of F is at least
 &=(b-t)(a-t).
 \end{aligned}
 \tag{12.10}
-\]
+$$
 
 We maximized the sum of j by selecting the b-t largest column
 indices. For r<b the displayed quantity is at least
@@ -1507,19 +1507,19 @@ Order the columns by d in (12.2), paying only a sign.
 The determinant term assigning the increasing growth exponents
 to the increasing R_i has absolute size at least
 
-\[
+$$
 (2\sqrt F)^b\prod_i R_i^{d_i},
-\]
+$$
 
 and at most that expression times (1+1/(4F))^{b/2}.
 For any permutation pi, comparison with this ordered term gives
 
-\[
-\frac{|\text{term}_{\pi}|}{|\text{ordered term}|}
+$$
+\frac{|\text{term} _ {\pi}|}{|\text{ordered term}|}
 \le
 (1+1/(4F))^{b/2} N^{-\operatorname{inv}(\pi)/2}.
 \tag{12.11}
-\]
+$$
 
 Indeed every adjacent inverted pair of assigned exponents can
 be sorted at an increase in the power-product by at least
@@ -1531,22 +1531,22 @@ root-magnitude factors lie between one and
 
 Put q=N^{-1/2}. The inversion generating identity
 
-\[
+$$
 \sum_{\pi\in S_k}q^{\operatorname{inv}(\pi)}
 =\prod_{j=1}^k(1+q+\cdots+q^{j-1})
 \le(1-q)^{-k}
-\]
+$$
 
 follows by inserting the largest entry into each possible
 position. Since q<=1/8 and kq<=1/8, the total contribution
 of all nonordered permutations relative to the ordered term
 is at most
 
-\[
+$$
 \exp(b/(8F))(\exp(2kq)-1)
 \le (8/7)(1/3)<1 .
 \tag{12.12}
-\]
+$$
 
 For these bounds use -log(1-q)<=2q, b<=F, and
 exp(t)<=1/(1-t) for 0<=t<1. There can be no cancellation
@@ -1560,11 +1560,11 @@ one-root-column dominance proof, which is uniform in k.
 Without the separation hypothesis one always has the real
 upper bound
 
-\[
+$$
 |D_{a,b}|\le
 k! F^{b/2}(1+1/(4F))^{b/2}\prod_i R_i^{d_i}
 \tag{12.13}
-\]
+$$
 
 by the same rearrangement of the powers and the determinant
 term count. It is an upper bound even when the determinant
@@ -1578,30 +1578,30 @@ The lower bound (12.5) has an exact leading local coefficient.
 For a prime p|F, use its two sign classes I,J, with |J|=r=r_p
 the minority size. Write
 
-\[
+$$
 V_p=
-\prod_{\substack{i<j\\i,j\in I}}(R_j-R_i)
-\prod_{\substack{i<j\\i,j\in J}}(R_j-R_i).
+\prod_{\substack{i<j\cr i,j\in I}}(R_j-R_i)
+\prod_{\substack{i<j\cr i,j\in J}}(R_j-R_i).
 \tag{13.1}
-\]
+$$
 
 Empty products equal one. In a tie either order of the classes
 gives the same V_p. Define the shifted Catalan Hankel integer
 
-\[
-H_{m,s}=\det(C_{s+i+j})_{0\le i,j<m},
+$$
+H_{m,s}=\det(C_{s+i+j}) _ {0\le i,j<m},
 \qquad H_{0,s}=1 .
 \tag{13.2}
-\]
+$$
 
 The classical shifted-Hankel evaluation [S4, eq. (1.1)] is
 
-\[
+$$
 H_{m,s}=\prod_{1\le i\le j\le s-1}
                     \frac{2m+i+j}{i+j},
 \quad m,s\ge0 .
 \tag{13.3}
-\]
+$$
 
 In particular it is positive, H_{m,0}=H_{m,1}=1,
 and H_{m,2}=m+1. For m=0 the formula is also one.
@@ -1610,24 +1610,24 @@ Only the following local congruence argument is new here.
 For r<=b, put E=(a-r)(b-r), m=b-r and s=a-b.
 Then G divides V_p, and
 
-\[
+$$
 \boxed{
-v_p(A)\ \ge\
-E e_p +v_p(V_p/G)+\min\{e_p,v_p(H_{m,s})\}.
+v_p(A)\ \ge\space
+E e_p +v_p(V_p/G)+\min\lbrace e_p,v_p(H_{m,s})\rbrace.
 }
 \tag{13.4}
-\]
+$$
 
 For a nonzero A, if v_p(H_{m,s})<e_p this is an equality;
 indeed the strict inequality on H proves A nonzero itself,
 without any archimedean separation assumption:
 
-\[
+$$
 \boxed{
 v_p(A)=E e_p+v_p(V_p/G)+v_p(H_{m,s}).
 }
 \tag{13.5}
-\]
+$$
 
 For a potentially zero A, (13.4) means divisibility by the
 specified power. For r>b, the weaker extra lower bound
@@ -1667,10 +1667,10 @@ Vandermonde on I up to the permutation of reference exponents.
 The signed coefficient sum over those permutations is, up
 to sign,
 
-\[
-\det(c_{a+u-j})_{\substack{0\le u<b-r\\r\le j<b}}.
+$$
+\det(c_{a+u-j}) _ {\substack{0\le u<b-r\cr r\le j<b}}.
 \tag{13.6}
-\]
+$$
 
 Reverse the column order j, then extract alternating row and
 column signs using c_l=(-1)^{l-1}C_{l-1}. This changes (13.6)
@@ -1687,12 +1687,12 @@ degrees. Section 12.2 proves G|V_p (or G=1).
 Taking L>=k and then increasing it as needed, the finite
 local expansion consequently gives an integer Z_L with
 
-\[
+$$
 D_{a,b}\equiv
  F^E V_p(\pm H_{b-r,a-b}+F Z_L)
              \pmod {p^{(L+1)e_p}}.
 \tag{13.7}
-\]
+$$
 
 The sign may depend on the branch and row ordering, but
 has no effect on the valuation. Choose (L+1)e_p larger
@@ -1720,10 +1720,10 @@ p|F with p>2a-2 and r_p<=b, even when e_p=1. It also holds
 whenever a=b or a=b+1, since the Hankel shift is then 0
 or 1. More generally the elementary bound
 
-\[
+$$
 0\le \log H_{m,s}\le k^2\log(2k)
 \tag{13.8}
-\]
+$$
 
 follows from (13.3), bounding each numerator by 2k and the
 number of factors by k^2. Thus for k=O(log n) and a fixed
@@ -1735,9 +1735,9 @@ A useful interpretation is that the balanced case is already
 a Vandermonde in the signed square roots. In fact if y_i=2x_i+1,
 then
 
-\[
+$$
 R_i=(y_i^2-1)/(4F).
-\]
+$$
 
 The y version of (12.1), by triangular column operations
 within the even and odd columns, is up to sign
@@ -1754,9 +1754,9 @@ For completeness, positivity of the coefficient in (13.2)
 does not need the product formula. The Catalan numbers are
 moments of the positive measure
 
-\[
-d\nu(t)=\frac1{2\pi}\sqrt{\frac{4-t}{t}}\,dt,\quad 0<t<4.
-\]
+$$
+d\nu(t)=\frac1{2\pi}\sqrt{\frac{4-t}{t}}\thinspace dt,\quad 0<t<4.
+$$
 
 Indeed substitute t=4 sin^2(theta), yielding the moments
 4^j (4/pi) integral_0^{pi/2} sin^{2j}(theta)cos^2(theta)
@@ -1773,12 +1773,12 @@ more specific prime support and uniform size bound only.
 Retain M_N,w_N,B_{N,H},K(N,H) of (1.7)--(1.9). For a fixed
 finite prime set S containing two put
 
-\[
+$$
 \mu=\sum_{p\in S}\frac{\log p}{p-1},
 \quad g=2^{|S|-1},\quad
 w_S(N)=\sum_{p\in S}v_p(N!/4)\log p .
 \tag{14.1}
-\]
+$$
 
 Use the unique even signed representative at every Brown
 index and partition by its signs at S other than two.
@@ -1788,22 +1788,22 @@ There are at most g groups. For S={2} there is one group.
 
 For k=a+b<=sqrt(N)/8, a>=b>=1, N>=max(64,max S), put
 
-\[
+$$
 \mathcal W_{a,b}=
 \sum_{i>k/2}(s_i-s_{k+1-i})+\frac b2 .
 \tag{14.2}
-\]
+$$
 
 Then
 
-\[
+$$
 \boxed{
-ab\,w_S(N)\ge
+ab\thinspace w_S(N)\ge
 \frac b2 M_N+\mathcal W_{a,b} B_{N,H}+\log4
 \quad\Longrightarrow\quad K(N,H)\le g(k-1).
 }
 \tag{14.3}
-\]
+$$
 
 To prove it, suppose one group has k indices. Anchor at
 its first index n_1 and put A_0=log(n_1!/N!) (this is a
@@ -1813,10 +1813,10 @@ s_i-s_{k+1-i} is negative or zero on the first half,
 nonnegative on the second half, and each
 log R_i lies between zero and B_{N,H}-A_0, (12.7) gives
 
-\[
+$$
 \mathcal L_{a,b}(R)\le
 \mathcal W_{a,b}(B_{N,H}-A_0).
-\]
+$$
 
 Also log F=M_N+A_0 and \mathcal W_{a,b}>=b/2.
 The necessary strict inequality (12.8) now contradicts
@@ -1827,17 +1827,17 @@ The necessary strict inequality (12.8) now contradicts
 For a fixed t in (0,1/2], take b/k=t+O(1/k), and let k
 tend to infinity. The sorted integer degrees satisfy
 
-\[
+$$
 s_i=k f_t(i/k)+O(1),
-\qquad f_t(u)=\tfrac u2+\tfrac12(u-2t)_+.
+\qquad f_t(u)=\tfrac u2+\tfrac12(u-2t) _ +.
 \tag{14.4}
-\]
+$$
 
 The error is uniformly bounded in i by the degree list (12.2)
 and b/k=t+O(1/k). Here z_+=max(z,0).
 Consequently
 
-\[
+$$
 \mathcal W_{a,b}=k^2 h(t)+O(k),\quad
 h(t)=\int_{1/2}^1 f_t(u)du-\int_0^{1/2}f_t(u)du
 =\begin{cases}
@@ -1845,7 +1845,7 @@ h(t)=\int_{1/2}^1 f_t(u)du-\int_0^{1/2}f_t(u)du
 3/8-t+t^2,&1/4\le t\le1/2 .
 \end{cases}
 \tag{14.5}
-\]
+$$
 
 The Riemann sum error is O(k) after multiplying by k,
 since f_t is Lipschitz with constant at most one. The
@@ -1854,44 +1854,44 @@ integrating the two linear pieces at 2t.
 
 Let H=H(N)>=0 be integer valued and suppose
 
-\[
+$$
 \limsup_{N\to\infty}\frac{H(N)\log N}{N}\le c,
 \qquad 0\le c<2\mu .
 \tag{14.6}
-\]
+$$
 
 Define
 
-\[
+$$
 f_\mu(c)=
 \begin{cases}
 \mu-\sqrt{c(\mu-c)},&0\le c\le\mu/5,\\
 \mu+c-\sqrt{\frac32 c(\mu+c)},&\mu/5\le c<2\mu .
 \end{cases}
 \tag{14.7}
-\]
+$$
 
 These expressions agree at the boundary and are positive
 throughout the asserted domain. Then the new local theorem is
 
-\[
+$$
 \boxed{
 \limsup_{N\to\infty}
 \frac{K(N,H(N))}{\log N}\le \frac{g}{2 f_\mu(c)}.
 }
 \tag{14.8}
-\]
+$$
 
 In particular, without any assumption on the other primes,
 
-\[
+$$
 \boxed{
 H=o(N/\log N)
 \quad\Longrightarrow\quad
 K(N,H)\le(\tfrac1{2\log2}+o(1))\log N .
 }
 \tag{14.9}
-\]
+$$
 
 This retains the coefficient in (1.12) on a window scale
 larger by a logarithmic factor.
@@ -1902,19 +1902,19 @@ fixed alpha>0 and fixed t>0. Eventually b>=1 and
 k<=sqrt(N)/8. By Legendre and the elementary factorial
 growth estimates,
 
-\[
+$$
 w_S(N)=\mu N+O_S(L),\quad M_N=NL-N+O(L),\quad
 B_{N,H}\le(c+o(1))N.
-\]
+$$
 
 Dividing the difference of the two sides of the
 sufficient inequality in (14.3) by NL^2 shows that
 a strictly positive margin follows from
 
-\[
+$$
 \alpha\left[(1-t)\mu-\frac{c h(t)}t\right]>\frac12 .
 \tag{14.10}
-\]
+$$
 
 There is no circular use of a local count: the selected
 k-tuple contradiction bounds an arbitrary group.
@@ -1925,13 +1925,13 @@ mu+c-(mu+c)t-3c/(8t).
 For c>0 these are strictly concave, with matching first
 derivatives at t=1/4. The maximum is attained at
 
-\[
-t_*=\begin{cases}
+$$
+t_\ast=\begin{cases}
 \sqrt{c/(4(\mu-c))},&0<c\le\mu/5,\\
 \sqrt{3c/(8(\mu+c))},&\mu/5\le c<2\mu .
 \end{cases}
 \tag{14.11}
-\]
+$$
 
 Both expressions lie in their indicated intervals.
 Substitution gives (14.7); at c=0 the supremum mu
@@ -1951,10 +1951,10 @@ using sum_{i<j}(z_j-z_i)<=floor(k^2/4)(z_k-z_1)
 for ordered real z_i, gives the necessary leading
 inequality
 
-\[
+$$
 k^2 w_S(N)\le k M_{N+H}
                  +\tfrac12 k^2 B_{N,H}+O(k^2).
-\]
+$$
 
 Hence that pairwise argument alone gives coefficient
 g/(mu-c/2) for c<2mu. Taking t=1/2 in (14.10) recovers
@@ -1970,30 +1970,30 @@ over [R4].
 
 For a tuple of k Brown indices starting at n_1, define
 
-\[
-\beta_p=\frac{|\# I_p-\# J_p|}{k}
+$$
+\beta_p=\frac{|\operatorname{card} I_p-\operatorname{card} J_p|}{k}
         =1-\frac{2r_p}{k},\qquad
 \delta_k=\frac{a-b}{k},\qquad w_p=v_p(F)\log p .
-\]
+$$
 
 From (12.4),
 
-\[
-4E_p=k^2(\beta_p^2-\delta_k^2)_+.
-\]
+$$
+4E_p=k^2(\beta_p^2-\delta_k^2) _ +.
+$$
 
 Thus the single determinant, for k in the range of
 (12.6), controls all primes simultaneously:
 
-\[
+$$
 \boxed{
-\sum_{p\mid F}w_p(\beta_p^2-\delta_k^2)_+
+\sum_{p\mid F}w_p(\beta_p^2-\delta_k^2) _ +
 <
 \frac{2b}{k^2}\log F+
 \frac{4}{k^2}(\mathcal L_{a,b}(R)+\log4).
 }
 \tag{15.1}
-\]
+$$
 
 At equal column counts this uses the squared sign sums;
 unequal column counts discard the small biases while
@@ -2015,13 +2015,13 @@ all primes.
 
 With t=(1-delta)/2, (14.5) now yields
 
-\[
+$$
 \boxed{
-\frac1N\sum_{p\mid F}w_p(\beta_p^2-\delta^2)_+
+\frac1N\sum_{p\mid F}w_p(\beta_p^2-\delta^2) _ +
 \le \frac{1-\delta}{\alpha}+4c h(t)+o(1).
 }
 \tag{15.2}
-\]
+$$
 
 Here n_1/N tends to one; log F/(N log N) tends to one,
 and log R_k<=B_{N,H}. The estimate applies to all primes
@@ -2034,10 +2034,10 @@ then the left side of (15.2) is at least
 When c<2mu, letting delta range over its fixed values
 (equivalently optimizing t as in Section 14) gives
 
-\[
+$$
 \alpha\le \frac1{2 f_\mu(c)} .
 \tag{15.3}
-\]
+$$
 
 In particular at c=0, let delta increase to one after
 taking the limit, to obtain alpha<=1/(2mu). Unlike a
@@ -2057,10 +2057,10 @@ any actual cluster attaining the bound exists.
 For an integer n>=4 set F=n!/4 and let L_n(U) count
 positive integer m>1 with
 
-\[
+$$
 m^2-1=R n!,\qquad 1\le R\le U,\quad R\in\mathbb Z .
 \tag{16.1}
-\]
+$$
 
 This is the same L_n(Q) as [R6, W4.13], with U the
 multiplier cap; no coprimality of the multiplier with
@@ -2072,23 +2072,23 @@ caps, and more generally for a range of exponential caps.
 Let U=U(n)>=1 with limsup log U(n)/n<=c, and set
 lambda=log2. If 0<=c<lambda, then
 
-\[
+$$
 \boxed{
 \limsup_{n\to\infty}\frac{L_n(U(n))}{\log n}
 \le
 \frac{1}{2(\lambda+c-\sqrt{2c(\lambda+c)})}.
 }
 \tag{16.2}
-\]
+$$
 
 In particular for every fixed C>0,
 
-\[
+$$
 \boxed{
 L_n(n^C)\le(\tfrac1{2\log2}+o(1))\log n.
 }
 \tag{16.3}
-\]
+$$
 
 The same conclusion holds whenever log U=o(n).
 The constant is strictly better than the scalar dyadic
@@ -2110,30 +2110,30 @@ over all such selections, since the former is
 O(k^2 log k) and the latter n+O(log n).
 Thus D_{a,b} is nonzero and
 
-\[
-v_2(D_{a,b})\ge ab\,v_2(F).
-\]
+$$
+v_2(D_{a,b})\ge ab\thinspace v_2(F).
+$$
 
 This proof uses the exact local leading coefficient to
 replace the separation argument. No assumption is made
 that arbitrary multipliers grow geometrically. Use
 (12.13) with G=1. Since each R_i<=U,
 
-\[
-ab\,v_2(F)\log2
+$$
+ab\thinspace v_2(F)\log2
 \le \tfrac b2\log F+
   \left(\tfrac{a(a-1)}2+\tfrac{b^2}2\right)\log U+
   \log(k!)+\tfrac b2\log(1+1/(4F)).
 \tag{16.4}
-\]
+$$
 
 The last two terms are O(k log k). As before, divide
 by n(log n)^2. A contradiction follows if
 
-\[
+$$
 \alpha\left[(1-t)\lambda-
        \frac{c((1-t)^2+t^2)}{2t}\right]>\tfrac12.
-\]
+$$
 
 The bracket is lambda+c-(lambda+c)t-c/(2t).
 For 0<c<lambda its strictly concave maximum is at
@@ -2177,28 +2177,28 @@ failure of the scalar use of the new determinants.
 Let N<=U be integers with N>=max(64,max S), and take
 a,b as before, k<=sqrt(N)/8. Define
 
-\[
+$$
 B=\log(U!/N!),\quad
 \mathcal D_j=\sum_{i=j+1}^k(d_i-s_{k+1-i}),
 \quad 1\le j<k.
 \tag{17.1}
-\]
+$$
 
 All \mathcal D_j>=0: the sum of the largest k-j integer
 degrees minus the sum of the smallest k-j is nonnegative,
 and d_i-s_i>=0. If a sign group has m Brown indices in
 the interval, then, for
 
-\[
+$$
 P=ab w_S(N)-\tfrac b2\log(U!/4)-\log4>0,
-\]
+$$
 
 we have
 
-\[
+$$
 \boxed{m\le k-1+B\sum_{j=1}^{k-1}\mathcal D_j/P.}
 \tag{17.2}
-\]
+$$
 
 For m<k this is immediate. Otherwise apply (12.8) to
 each of the m-k+1 consecutive k-tuples of the group.
@@ -2214,19 +2214,19 @@ that the solution indices have uniform spacing.
 
 Using (14.4) and the same Riemann sum argument,
 
-\[
+$$
 \sum_{j=1}^{k-1}\mathcal D_j
 =\sum_{i=1}^k(i-1)(d_i-s_{k+1-i})
 =k^3 J(t)+O(k^2),
-\]
+$$
 
 where
 
-\[
-J(t)=\int_0^1(2u-1)f_t(u)\,du
+$$
+J(t)=\int_0^1(2u-1)f_t(u)\thinspace du
 =\frac16-t^2+\frac43t^3.
 \tag{17.3}
-\]
+$$
 
 The integral follows from f_t(u)=u/2+(u-2t)_+/2.
 
@@ -2235,14 +2235,14 @@ The integral follows from f_t(u)=u/2+(u-2t)_+/2.
 Let B_Brown(X) count all positive Brown indices through X.
 For every fixed 0<t<=1/2 we obtain
 
-\[
+$$
 \boxed{
 \limsup_{X\to\infty}\frac{B_{\rm Brown}(X)}{(\log X)^3}
 \le
 \frac{2gJ(t)}{3t(1-t)^2\mu^2}.
 }
 \tag{17.4}
-\]
+$$
 
 To prove this, use consecutive integer multiplicative
 shells [N,U] with N=floor((1+epsilon)^j),
@@ -2252,19 +2252,19 @@ Writing L=log N, we have B=(epsilon+o(1))NL,
 log(U!/4)=(1+epsilon+o(1))NL. Choose
 k=ceil(alpha L), b=floor(tk), a=k-b, with
 
-\[
+$$
 \alpha=(1+\epsilon)/((1-t)\mu).
-\]
+$$
 
 Then the leading margin P/(NL^2) is
 t alpha [(1-t)alpha mu-(1+epsilon)/2]>0.
 Substitute (17.3) in (17.2) and sum over the g groups.
 The shell count is at most
 
-\[
+$$
 \left(\frac{2\epsilon(1+\epsilon)gJ(t)}
                   {t(1-t)^2\mu^2}+o(1)\right)L^2 .
-\]
+$$
 
 The additive O(k) is lower order for fixed epsilon.
 Since L grows by log(1+epsilon)+o(1) per shell,
@@ -2277,11 +2277,11 @@ zero after the limsup, proving (17.4).
 For the explicit rational choice t=7/16,
 J(t)=89/1024 and t(1-t)^2=567/4096. Hence
 
-\[
+$$
 \limsup_{X\to\infty}\frac{B_{\rm Brown}(X)}{(\log X)^3}
 \le\frac{712g}{1701\mu^2}.
 \tag{17.5}
-\]
+$$
 
 For S={2,3} this is 1424/(1701 mu^2), close to but
 larger than the existing symmetric-gap coefficient
@@ -2294,11 +2294,11 @@ In fact no t in (17.4) beats the old symmetric-gap
 coefficient for the same fixed S. The elementary
 polynomial inequality
 
-\[
+$$
 8 J(t)-5t(1-t)^2
 =\frac{4-15t+6t^2+17t^3}{3}>0,\quad0\le t\le1/2,
 \tag{17.6}
-\]
+$$
 
 proves that the coefficient in (17.4) exceeds
 5g/(12 mu^2), which exceeds g pi^2/(24 mu^2)
@@ -2307,10 +2307,10 @@ inequality, let P_0(t)=4-15t+6t^2+17t^3.
 At t_0=7/16, P_0=39/4096 and P_0'=3/256.
 As P_0''>=12 throughout this interval,
 
-\[
+$$
 P_0(t)\ge39/4096+(3/256)(t-t_0)+6(t-t_0)^2
 \ge39/4096-(3/256)^2/24>0 .
-\]
+$$
 
 No numerical optimization is used.
 
@@ -2326,18 +2326,18 @@ among its k-subsets, because all \mathcal D_j>=0.
 Its leading normalized inequality (12.8), retaining
 only the selected fixed-prime weight, is
 
-\[
+$$
 t(1-t)\mu\le \frac{t}{2\alpha}+\frac{\alpha J(t)}{\rho}.
 \tag{17.7}
-\]
+$$
 
 For arbitrary subsets of the array the right side
 is no smaller. For every fixed alpha>0, the
 inequality holds whenever
 
-\[
+$$
 \rho\le\frac{2J(t)}{t(1-t)^2\mu^2},
-\]
+$$
 
 by the arithmetic-geometric mean inequality applied
 to the two terms on the right. Equation (17.6)
@@ -2521,54 +2521,54 @@ deduction uses a conjectural input or an external computational search.
 Let F>=2 be an integer with 2|F. Take a multiset of k>=2 pairs
 (R_i,x_i), 0<=i<k, satisfying
 
-\[
+$$
 1\le R_0\le\cdots\le R_{k-1}\le U,\qquad
 x_i(x_i+1)=F R_i,\qquad x_i\in2\mathbb Z.
 \tag{19.1}
-\]
+$$
 
 All R_i are positive integers. In particular, repeating one actual
 root a positive integer number of times is permitted. The even
 orientation is used to give nonvanishing at two. Write y_i=2x_i+1,
 M=log F, B=log U, w_p=v_p(F)log p. For each p|F let
 
-\[
+$$
 s_{p,i}=\begin{cases}
-1,&p\mid x_i,\\-1,&p\mid x_i+1,
+1,&p\mid x_i,\cr-1,&p\mid x_i+1,
 \end{cases}
 \qquad z_p=\sum_{i=0}^{k-1}s_{p,i},
 \quad r_p=(k-|z_p|)/2.
 \tag{19.2}
-\]
+$$
 
 The sums include multiplicities. Let h=floor(k/2),
 epsilon=k-2h in {0,1}, and choose 1<=j<=h. Define
 
-\[
+$$
 a=h+\epsilon+j,\quad b=h-j,\quad
 s=a-b=2j+\epsilon,\quad J=j(j+\epsilon),\quad
 D=2J-j=s(s-1)/2.
 \tag{19.3}
-\]
+$$
 
 We allow b=0 here. Let a_0=h+epsilon,b_0=h be the balanced
 column counts. Let e_0<...<e_{k-1} be the increasing list of
 
-\[
+$$
 0,2,\ldots,2a-2,\qquad 1,3,\ldots,2b-1
-\]
+$$
 
 with the odd list empty if b=0. Then e_i-i=(i-2b)_+ and
 sum(e_i-i)=D.
 
 Define the following symmetric polynomial in k indeterminates:
 
-\[
+$$
 \mathscr S_j(Y)=
-\frac{\det(Y_i^{e_\ell})_{0\le i,\ell<k}}
+\frac{\det(Y_i^{e_\ell}) _ {0\le i,\ell<k}}
      {\prod_{i<\ell}(Y_\ell-Y_i)} .
 \tag{19.4}
-\]
+$$
 
 This is a polynomial quotient, not a ratio defined only for
 distinct numerical Y_i. Indeed the numerator is alternating,
@@ -2582,10 +2582,10 @@ of Schur polynomials.
 
 Put
 
-\[
+$$
 T_j=2^{-D}\mathscr S_j(y_0,\ldots,y_{k-1}).
 \tag{19.5}
-\]
+$$
 
 The theorem below proves this is an integer, including when
 some or all of the y_i coincide.
@@ -2595,29 +2595,29 @@ some or all of the y_i coincide.
 For p|F let E_{0,p}=(h-r_p)(h+epsilon-r_p).
 The following claims hold:
 
-\[
+$$
 \begin{aligned}
 &T_j\in\mathbb Z,\\
-&v_p(T_j)\ge (J-E_{0,p})_+v_p(F)\quad(p\mid F).
+&v_p(T_j)\ge (J-E_{0,p}) _ +v_p(F)\quad(p\mid F).
 \end{aligned}
 \tag{19.6}
-\]
+$$
 
 The valuation inequality for T_j=0 means divisibility by the
 specified power. Moreover, whenever r_p<=b and
 v_p(H_{b-r_p,s})<v_p(F),
 
-\[
+$$
 v_p(T_j)=v_p(H_{b-r_p,s}).
 \tag{19.7}
-\]
+$$
 
 In particular, if
 
-\[
+$$
 v_2(F)>v_2(H_{b,s}),
 \tag{19.8}
-\]
+$$
 
 then T_j is nonzero. The H notation and classical product
 identity are those of (13.2)--(13.3); H_{0,s}=1.
@@ -2636,11 +2636,11 @@ two within-class Vandermondes in the indeterminates R_i.
 The column operations of Section 13 give an identity
 over this ring:
 
-\[
+$$
 \mathscr S_j(y(Z))D_{a_0,b_0}(Z)
        =\pm 2^D Z^J D_{a,b}(Z).
 \tag{19.9}
-\]
+$$
 
 For clarity, replacing x columns by y columns multiplies
 D_{a,b} by 2^b. Multiplying each column R_i^l by (4Z)^l
@@ -2671,10 +2671,10 @@ the exponent is E_0=(a_0-r)(b_0-r), and the leading
 coefficient after division by V_split is plus or minus
 H_{b_0-r,epsilon}=1. Thus
 
-\[
+$$
 D_{a_0,b_0}(Z)=V_{\rm split} Z^{E_0} U_0(Z),
 \qquad U_0(0)=\pm1.
-\]
+$$
 
 Here U_0 is a unit over the same integer formal-series
 ring. Divide (19.9) by the nonzero *formal* polynomial
@@ -2684,13 +2684,13 @@ the Z exponents cancel and the leading coefficient of
 When r>b, a nonnegative power Z^{J-E_0} remains.
 Equivalently there is an integer formal series U_1 with
 
-\[
+$$
 \mathscr S_j(y(Z))
-=2^D Z^{(J-E_0)_+}U_1(Z),
+=2^D Z^{(J-E_0) _ +}U_1(Z),
 \quad
 U_1(0)=\pm H_{b-r,s}\quad\text{if }r\le b.
 \tag{19.10}
-\]
+$$
 
 Now specialize the R_i to the actual integer multipliers,
 possibly equal, and for each prime p|F choose the classes
@@ -2718,10 +2718,10 @@ contributing to H_{b,s} is at most 2k (the empty product
 causes no issue). The number of factors is at most s^2.
 Consequently
 
-\[
+$$
 v_2(H_{b,s})\log2\le s^2\log(2k).
 \tag{19.11}
-\]
+$$
 
 This bound depends quadratically on the *imbalance* s,
 not on the number of repeated rows k. It is useful
@@ -2731,20 +2731,20 @@ even when there are many more copies than distinct roots.
 
 Put
 
-\[
+$$
 C_{k,j}(F)=D\log k+\log((s-1)!)+
                      \tfrac D2\log(1+1/(4F)).
 \tag{19.12}
-\]
+$$
 
 We claim that, whenever T_j is nonzero,
 
-\[
+$$
 \log|T_j|\le
 \tfrac D2 M+
-\tfrac12\sum_{i=0}^{k-1}(i-2b)_+\log R_i+C_{k,j}(F).
+\tfrac12\sum_{i=0}^{k-1}(i-2b) _ +\log R_i+C_{k,j}(F).
 \tag{19.13}
-\]
+$$
 
 Here no separation of the multipliers and no bound of
 the form k<=sqrt(N)/8 are required.
@@ -2778,9 +2778,9 @@ i+1 nodes is at most k^q(Y_i')^q. By rearrangement of the
 increasing exponents and the increasing log Y_i', each
 product is bounded by
 
-\[
+$$
 k^D\prod_i (Y_i')^{e_i-i}.
-\]
+$$
 
 There are at most (s-1)! terms. Finally
 Y_i'=sqrt(1+4FR_i)<=2 sqrt(FR_i) sqrt(1+1/(4F)).
@@ -2792,24 +2792,24 @@ a valid size bound when T_j=0, before taking logarithms.
 Assume (19.8). Summing (19.6) over p|F and using
 sum w_p=M gives
 
-\[
+$$
 J M-\sum_{p\mid F}w_p\min(J,E_{0,p})
 \le\log|T_j|.
-\]
+$$
 
 Since 4E_{0,p}=z_p^2-epsilon^2,
 4J=s^2-epsilon^2 and epsilon^2=epsilon, (19.13) yields
 the following exact finite inequality:
 
-\[
+$$
 \boxed{
 \sum_{p\mid F}w_p\min(s^2,z_p^2)
 \ge s M
- -2\sum_{i=0}^{k-1}(i-2b)_+\log R_i
+ -2\sum_{i=0}^{k-1}(i-2b) _ +\log R_i
  -4 C_{k,j}(F).
 }
 \tag{19.14}
-\]
+$$
 
 The terms on the left are a *lower* clipped tail, in
 contrast to the upper clipped tail (15.1). The parity
@@ -2822,13 +2822,13 @@ We may bound its contribution to the clipped sum by s^2 W_S.
 Since the remaining sum without clipping is at least
 its clipped value and sum (i-2b)_+=D, we obtain
 
-\[
+$$
 \boxed{
-\sum_{\substack{p\mid F\\p\notin S}}w_p z_p^2
+\sum_{\substack{p\mid F\cr p\notin S}}w_p z_p^2
 \ge s M-s^2 W_S-s(s-1) B-4 C_{k,j}(F).
 }
 \tag{19.15}
-\]
+$$
 
 Alignment on S is not required for this inequality.
 For multiplicities m_i on distinct actual roots, its
@@ -2845,9 +2845,9 @@ Consider factorial anchors F=N!/4, multipliers bounded
 by U_N with limsup log U_N/N<=c<infinity, and a fixed
 finite selected prime set S with
 
-\[
+$$
 \mu=\sum_{p\in S}\frac{\log p}{p-1}.
-\]
+$$
 
 Take even signed roots with integer multiplicities and
 total k=k(N). Suppose liminf k/log N>=alpha>0 and
@@ -2864,7 +2864,7 @@ Under this condition, M=N log N+O(N),
 W_S=mu N+O_S(log N), and C_{k,j}=o(N(log N)^2).
 It follows from (19.15) that
 
-\[
+$$
 \boxed{
 \liminf_{N\to\infty}
 \frac{\sum_{p\mid F,\ p\notin S}w_p z_p^2}
@@ -2872,7 +2872,7 @@ It follows from (19.15) that
 \ge \sigma-(\mu+c)\sigma^2.
 }
 \tag{19.16}
-\]
+$$
 
 For every alpha>0 this is strictly positive for
 sufficiently small positive sigma. If mu+c>0 and
@@ -2919,21 +2919,21 @@ independently. Define y_i=2x_i+1 and s_{p,i} as before.
 For any nonzero integer coefficient vector c=(c_i), let
 l=number of nonzero coefficients, L_c=sum |c_i|, and
 
-\[
-Q_c=\prod_{\substack{p\mid F\\\sum_i c_i s_{p,i}=0}}
+$$
+Q_c=\prod_{\substack{p\mid F\cr\sum_i c_i s_{p,i}=0}}
                            p^{v_p(F)}.
-\]
+$$
 
 The following finite support bound holds:
 
-\[
+$$
 \boxed{
 \log Q_c\le
 \tfrac12\log F+(l-\tfrac12)\log U+
 (l-1)\log4+\log(3L_c).
 }
 \tag{20.1}
-\]
+$$
 
 In other words the signs of the roots cannot satisfy
 a small-coefficient integer relation on arbitrarily
@@ -2941,9 +2941,9 @@ large factorial prime-power mass.
 
 **Proof.** Define the signed power moments
 
-\[
+$$
 M_d(c)=\sum_i c_i y_i R_i^d.
-\]
+$$
 
 Since the R_i of the l nonzero coefficients are
 distinct and all y_i are nonzero, the ordinary
@@ -2954,11 +2954,11 @@ over Q. Thus at least one M_d(c) is nonzero for
 The inverse square-root series has integral
 coefficients:
 
-\[
+$$
 B_d(T)=\sum_{u=0}^d (-1)^u\binom{2u}{u}T^u,
 \qquad
 (1+4T)^{-1/2}=\sum_{u\ge0}(-1)^u\binom{2u}{u}T^u.
-\]
+$$
 
 The latter formal identity follows by the binomial
 series; it can also be checked by differentiating
@@ -2967,11 +2967,11 @@ the series and comparing constant terms. Since
 The local inversion of Section 2 consequently gives,
 for every p|F with e=v_p(F),
 
-\[
+$$
 y_i B_d(FR_i)\equiv s_{p,i}
                    \pmod {p^{(d+1)e}}.
 \tag{20.2}
-\]
+$$
 
 This includes p=2: the signed expansion of x_i
 itself fixes the branch, so there is no division
@@ -2981,21 +2981,21 @@ For any prime in Q_c the weighted sum of (20.2)
 is zero. By the choice of d all lower real moments
 vanish *exactly*, not just modulo p. Hence
 
-\[
+$$
 Q_c^{d+1}\mid
  (-1)^d\binom{2d}{d} F^d M_d(c).
 \tag{20.3}
-\]
+$$
 
 The crucial cancellation is that Q_c is a product
 of full prime-power blocks. At each of its primes
 the valuation of F^d is precisely d times the
 valuation of Q_c. Therefore
 
-\[
+$$
 Q_c\mid \binom{2d}{d}M_d(c).
 \tag{20.4}
-\]
+$$
 
 It would be weaker to compare (20.3) directly with
 real height, paying a spurious factor d+1 on the
@@ -3014,10 +3014,10 @@ nonzero moment d in the bound. QED.
 
 For p|F consider the column pattern
 
-\[
-v_p=(s_{p,1},\ldots,s_{p,k})\in\{1,-1\}^k,
+$$
+v_p=(s_{p,1},\ldots,s_{p,k})\in\lbrace1,-1\rbrace^k,
 \qquad w_p=v_p(F)\log p .
-\]
+$$
 
 In this displayed definition the same letter v is
 traditionally used for the p-adic valuation; the
@@ -3028,15 +3028,15 @@ as u_p instead.
 
 For every proper real linear subspace L of R^k,
 
-\[
+$$
 \boxed{
-\sum_{\substack{p\mid F\\u_p\in L}}w_p
+\sum_{\substack{p\mid F\cr u_p\in L}}w_p
 \le
 \tfrac12\log F+(k-\tfrac12)\log U+
 (k-1)\log4+\log(3k^{(k+1)/2}).
 }
 \tag{20.5}
-\]
+$$
 
 **Proof.** Let P be the primes whose columns lie in L.
 Their sign-column matrix has rank r<k over R, hence
@@ -3066,19 +3066,19 @@ the ambient real subspace L.
 **Equivalent erasure statement.** For any set
 P of retained prime columns, let
 
-\[
+$$
 W=\log F-\sum_{p\in P}w_p .
-\]
+$$
 
 If
 
-\[
+$$
 \boxed{
 W+(k-\tfrac12)\log U+(k-1)\log4+
                   \log(3k^{(k+1)/2})<\tfrac12\log F,
 }
 \tag{20.6}
-\]
+$$
 
 then the sign matrix restricted to P has full row
 rank k. Its k row vectors are linearly independent
@@ -3104,9 +3104,9 @@ claim is vacuous; if k=1 every nonempty column
 set gives full rank. For all k>=2 the right side
 of (20.5) is
 
-\[
+$$
 (\tfrac12+o(1))\log F
-\]
+$$
 
 uniformly in the choice of subspace and the
 retained prime columns. Indeed k log U=o(n log n)
@@ -3181,13 +3181,13 @@ denote respectively the full normalized row and its
 S-projection. At a large real anchor t write
 L_t=sqrt(2t) and use the nonnegative cosine taper
 
-\[
+$$
 f_i(t)=
 \begin{cases}
 \cos(\pi(y(n_i)-t)/(2\mu)),&|y(n_i)-t|\le\mu,\\
 0,&\text{otherwise}.
 \end{cases}
-\]
+$$
 
 The earlier symmetric proof uses orthogonal projection
 and the pair ceiling to bound the kernel
@@ -3195,11 +3195,11 @@ mu-|y(n_i)-y(n_j)| with a diagonal of size L_t+O_S(1).
 If one could prove, for some fixed eta>0, the additional
 uniform estimate
 
-\[
-\left\|\sum_i f_i(t)(V_i-P_i)\right\|^2
+$$
+\left\Vert\sum_i f_i(t)(V_i-P_i)\right\Vert^2
      \ge \eta L_t \sum_i f_i(t)^2
 \tag{21.1}
-\]
+$$
 
 on sufficiently large anchors, then the same proof
 for these particular taper weights would replace the

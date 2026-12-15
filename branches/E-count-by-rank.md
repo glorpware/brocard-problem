@@ -8,10 +8,12 @@ $P_i$ be its odd primes, $R_i$ those congruent to $1\bmod4$,
 $T_i$ those congruent to $3\bmod4$ with odd valuation in $n!$.
 Write $Q_i=R_i\cup T_i$ and $t_i=|T_i|$. For $D=+1$ take
 $i=b,j=a$, and for $D=-1$ take $i=a,j=b$. Put
+
 $$
- j_D=r(P_j,R_i),\qquad l_D=r(P_j,Q_i),\qquad
+j_D=r(P_j,R_i),\qquad l_D=r(P_j,Q_i),\qquad
  d_D=2\max(0,j_D-1)+2\lfloor\max(0,t_i-1)/2\rfloor
 $$
+
 with $r$ as in [E3.150](E-rank-tail.md). Thus $l_+$ is
 the rank in [E3.85](E-rank-spacing.md). On
 $C_D:y^2=x(x^2-2Dm x+D^2)$ the full dual pairing has
@@ -22,13 +24,15 @@ symplectic pairs if necessary. Here perfect refers to the
 pairing on that summand.
 
 Write $L=\log n$, $M=\log L$, $G=M^2/L^3$. For fixed
-$\kappa,C>0$ put $H=C\sqrt n\,G/L^\kappa$. For a property
+$\kappa,C>0$ put $H=C\sqrt n\thinspace G/L^\kappa$. For a property
 $\mathcal E$ of Brown indices use the absolute count
+
 $$
- \mathcal B(\mathcal E)=
+\mathcal B(\mathcal E)=
  \limsup_{X\to\infty}\frac{(\log\log X)^2}{(\log X)^3}
-   \#\{8\le n\le X:n\text{ Brown and }\mathcal E(n)\}.
+   \operatorname{card}\lbrace8\le n\le X:n\text{ Brown and }\mathcal E(n)\rbrace.
 $$
+
 Use $\rho_f$ of [B8.148](B-moving-band-kernel.md),
 unrelated to $\rho_D$. These arguments are unconditional.
 They give no estimate for the proportion of Brown indices
@@ -85,9 +89,11 @@ coefficients are $s/2$ and $\min(s,1)/4$. Let $s\uparrow4\kappa$.
 
 **Plain statement:** The same estimate
 $\mathcal B(\mathcal E)\le 1/(3\rho_f A^2)$ holds with
+
 $$
- \mathcal E:\ \min_D d_D\le H,\qquad A=2\kappa+1/4.
+\mathcal E:\ \min_D d_D\le H,\qquad A=2\kappa+1/4.
 $$
+
 This includes every case with $\min_D\rho_D\le H$.
 Outside the counted set both curves have perfect elementary
 summands of dimension greater than $H$.
@@ -120,9 +126,11 @@ The implications for both signs follow from E3.96.
 
 **Plain statement:** For $0<\delta\le1$ and any fixed
 nonnegative $H_0=n L^{-1-\delta+o(1)}$ we have
+
 $$
- \mathcal B(\min_D d_D\le H_0)\le \frac{16}{3\rho_f\delta^2}.    \tag{1}
+\mathcal B(\min_D d_D\le H_0)\le \frac{16}{3\rho_f\delta^2}.    \tag{1}
 $$
+
 More generally, for any prescribed $H_0=o(n/L)$ there are
 $o((\log X)^3)$ exceptions through $X$ to **both** signs
 having elementary summands of dimension greater than $H_0$.
@@ -159,8 +167,7 @@ on its sign has dimension one less by E3.102.
 ### E3.156 A fixed fraction of the prime count
 
 **Plain statement:** Let $0<\theta<(\log2)/4$. Count
-the Brown indices through $X$ with $\min_D d_D\le
-(\theta+o(1))n/L$ using a fixed error envelope. With
+the Brown indices through $X$ with $\min_D d_D\le (\theta+o(1))n/L$ using a fixed error envelope. With
 $g_k=1/2$ on odd $k$, zero otherwise, its limsup after
 division by $(\log X)^3$ is bounded by (3) of
 [B8.155](B-terminal-projection.md) for every fixed finite
@@ -182,13 +189,15 @@ projection makes this worthwhile at the specified threshold.
 **Proof.** As in E3.155 we need only count indices with
 $\min(t_a,t_b)\le(\theta+o(1))n/L$ since adding two costs
 $o(n/L)$. For these progressions
+
 $$
- \sum_{k\ge1}\frac{g_k}{k(k+1)}
+\sum_{k\ge1}\frac{g_k}{k(k+1)}
  =\tfrac12\sum_{j\ge1}\big(1/(2j-1)-1/(2j)\big)
  =(\log2)/2
 $$
+
 as in [E3.71](E-selmer-growth.md). B8.155 therefore applies.
-At the indicated $\theta$ take $P=\{2\}$. B8.156 gives
+At the indicated $\theta$ take $P=\lbrace2\rbrace$. B8.156 gives
 $2/(3\rho_f(Q+\log2)^2)<1/(6\rho_f)$.
 For the last assertion use the sum of the radicals exactly
 as in E3.155, including finitely many small indices in

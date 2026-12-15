@@ -8,13 +8,19 @@ constants gives no such rate by this argument.
 
 For $N=n!/4$ in prime power blocks put $L=\log_2\log_2 n$.
 Uniformly for divisors $Q\mid N$, a collision at any target requires
+
 $$
- \log_N Q\le (c+o(1))/L,\qquad
+\log_N Q\le (c+o(1))/L,\qquad
  c=12\ \text{for the difference map},\qquad c=36\ \text{for }\Phi .
 $$
+
 Consequently, for each fixed $\eta>0$ the map is eventually injective
 if one checks the full prime powers through
-$$y=\left\lfloor n^{(c+\eta)/L}\right\rfloor.$$
+
+$$
+y=\left\lfloor n^{(c+\eta)/L}\right\rfloor.
+$$
+
 This uses at most $y=n^{o(1)}$ blocks. For the all-ones $\Phi$ target
 the smaller constant 12 suffices to leave only the empty word.
 Indeed at a zero bit both target tests require $b\equiv1$, and at a

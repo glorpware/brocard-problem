@@ -41,20 +41,20 @@ retained wherever needed; it is not asserted uniformly.
 
 For odd n>=9 define
 
-\[
+$$
 Q_n(X)=\prod_{j=1}^{n}(X-j),\quad
 g_n(X)=Q_n(X)-1,\quad f_n(Y)=g_n(Y^2),\quad N_n=n!+1.
 \tag{1.1}
-\]
+$$
 
 Let alpha_1,...,alpha_n be the roots of g_n, and put
 
-\[
+$$
 K_n=\mathbb Q(\alpha_1),\quad
 L_n=\mathbb Q(\alpha_1,\ldots,\alpha_n),\quad
 M_n=L_n(\sqrt{\alpha_1},\ldots,\sqrt{\alpha_n}).
 \tag{1.2}
-\]
+$$
 
 All root fields are conjugate and hence isomorphic. Section 2 proves, without
 any Brown hypothesis, that g_n and f_n are irreducible, all alpha_i are
@@ -62,20 +62,20 @@ positive, and alpha_1 is not a square in K_n. Thus [K_n:Q]=n.
 
 Write the harmonic number in lowest terms as
 
-\[
+$$
 H_n=\sum_{j=1}^{n}\frac1j=\frac{a_n}{b_n},
 \qquad a_n,b_n>0,\quad\gcd(a_n,b_n)=1.
 \tag{1.3}
-\]
+$$
 
 For a number field F, define
 
-\[
+$$
 C(F;2)=\operatorname{Cl}(F)/
  \left\langle[\mathfrak p]:\mathfrak p\mid2\right\rangle,\qquad
 r_2(F;2)=\dim_{\mathbb F_2} C(F;2)/2C(F;2).
 \tag{1.4}
-\]
+$$
 
 Here Cl(F) is the ordinary ideal class group. C(F;2) kills the classes of
 prime ideals above 2; it does **not** denote the 2-primary subgroup.
@@ -85,19 +85,19 @@ Equivalently it is the ideal class group of O_F[1/2]. These groups are finite.
 
 For every n>=15 with n congruent to 7 modulo 8,
 
-\[
+$$
 \boxed{\gcd(N_n,a_n)=1,\quad r_2(K_n;2)=0
 \quad\Longrightarrow\quad N_n\text{ is not a square}.}
 \tag{1.5}
-\]
+$$
 
 Equivalently, a Brown index in this residue class satisfying the stated
 coprimality condition forces a quotient
 
-\[
+$$
 C(K_n;2)\twoheadrightarrow\mathbb Z/2\mathbb Z.
 \tag{1.6}
-\]
+$$
 
 No Galois-group hypothesis is needed. The class-group parity condition
 has not been established uniformly for the relevant root fields.
@@ -106,28 +106,28 @@ has not been established uniformly for the relevant root fields.
 
 Suppose n>=9 is odd, N_n=m^2, and, in its natural action on the roots,
 
-\[
+$$
 A_n\subseteq G_n:=\operatorname{Gal}(L_n/\mathbb Q)\subseteq S_n.
 \tag{1.7}
-\]
+$$
 
 Define the relation space and the even-coordinate space by
 
-\[
-R_n=\left\{e\in\mathbb F_2^n:
- \prod_i\alpha_i^{e_i}\in L_n^{\times2}\right\},\qquad
-E_n=\left\{v\in\mathbb F_2^n:\sum_i v_i=0\right\}.
+$$
+R_n=\left\lbrace e\in\mathbb F_2^n:
+ \prod_i\alpha_i^{e_i}\in L_n^{\times2}\right\rbrace,\qquad
+E_n=\left\lbrace v\in\mathbb F_2^n:\sum_i v_i=0\right\rbrace.
 \tag{1.8}
-\]
+$$
 
 Then
 
-\[
+$$
 \boxed{R_n=\langle(1,\ldots,1)\rangle,\quad
 [M_n:L_n]=2^{n-1},\quad
 \operatorname{Gal}(M_n/\mathbb Q)=E_n\rtimes G_n.}
 \tag{1.9}
-\]
+$$
 
 The total product m^2 is the only nonempty square relation. No product
 of a proper nonempty subset of the roots is a square in L_n.
@@ -139,25 +139,25 @@ on the 2n roots, not just its abstract isomorphism type.
 
 Under Theorem B's hypotheses, additionally suppose
 
-\[
+$$
 n\equiv7\pmod8,\qquad \gcd(N_n,a_n)=1.
 \tag{1.10}
-\]
+$$
 
 There is a G_n-equivariant surjection
 
-\[
+$$
 \boxed{C(L_n;2)/2C(L_n;2)\twoheadrightarrow E_n.}
 \tag{1.11}
-\]
+$$
 
 Consequently
 
-\[
+$$
 \boxed{r_2(L_n;2)\ge n-1,\qquad
 2^{n-1}\mid |C(L_n;2)|.}
 \tag{1.12}
-\]
+$$
 
 An independently proved failure of this module quotient, or merely
 r_2(L_n;2)<n-1, excludes an index when the other hypotheses are established.
@@ -200,17 +200,17 @@ cannot have zero sum. Thus g_n is irreducible.
 
 Set A_0=1 and A_r=product_{k=1}^r(k-1/8). At the endpoints around j,
 
-\[
+$$
 |Q_n(j\pm1/8)|\ge\frac18 A_{j-1}A_{n-j}.
 \tag{2.1}
-\]
+$$
 
 For fixed r+s, balancing minimizes A_r A_s: if s>=r+2,
 
-\[
+$$
 \frac{A_rA_s}{A_{r+1}A_{s-1}}
 =\frac{s-1/8}{r+1-1/8}>1.
-\]
+$$
 
 Since n is odd, the minimum occurs at r=s=(n-1)/2>=4.
 Now A_2=105/64>1, and the next two factors exceed 2, so A_4>4.
@@ -228,25 +228,25 @@ Let beta^2=alpha_1. Its degree over Q is n or 2n. If it were n, its
 monic minimal polynomial U would be integral and its roots would
 choose one square root of each alpha_j. Thus
 
-\[
+$$
 U(Y)=\prod_{j=1}^{n}(Y-\epsilon_j\sqrt{\alpha_j}),\quad
-\epsilon_j\in\{1,-1\},\qquad f_n(Y)=-U(Y)U(-Y).
+\epsilon_j\in\lbrace1,-1\rbrace,\qquad f_n(Y)=-U(Y)U(-Y).
 \tag{2.2}
-\]
+$$
 
 Since f_n(1)=-1, we have |U(1)|=|U(-1)|=1. But at Y=-epsilon_1,
 the first factor has absolute value greater than 2 and the others
 have absolute values greater than sqrt(j-1/8)-1. Therefore
 
-\[
+$$
 |U(-\epsilon_1)|>
 2\prod_{j=2}^{n}(\sqrt{j-1/8}-1).
 \tag{2.3}
-\]
+$$
 
 Squaring positive quantities gives the fixed rational bounds
 
-\[
+$$
 \begin{aligned}
 \sqrt{2-1/8}-1&>1/3,&
 \sqrt{3-1/8}-1&>2/3,&
@@ -254,14 +254,14 @@ Squaring positive quantities gives the fixed rational bounds
 \sqrt{j-1/8}-1&>1\ (j\ge5),&&
 \sqrt{j-1/8}-1&>3/2\ (j\ge7).
 \end{aligned}
-\]
+$$
 
 Using the last bound at j=7,8,9 makes the right side of (2.3) exceed
 
-\[
+$$
 2\cdot\frac13\cdot\frac23\cdot\frac34
  \left(\frac32\right)^3=\frac98>1.
-\]
+$$
 
 This contradiction proves that f_n is irreducible and alpha_1 is
 not a square in K_n. The proof is uniform for odd n>=9; these fixed
@@ -291,10 +291,10 @@ belong to the subspace, and these span E.
 The square-relation space R is G-invariant and contains 1 because
 the total product is q^2. Since n is odd, 1 is not in E. Hence
 
-\[
+$$
 R=T\quad\text{or}\quad R=V.
 \tag{3.1}
-\]
+$$
 
 ### 3.2. A square root cannot lie in L
 
@@ -310,20 +310,20 @@ For G=S_n the stabilizer S_{n-1} has just one nontrivial homomorphism
 to a group of order two: its conjugate transpositions generate the
 group, so that homomorphism is the sign. Put
 
-\[
+$$
 d=\operatorname{disc}(g),\quad
 \delta=\prod_{i<j}(\alpha_i-\alpha_j),\quad \delta^2=d.
-\]
+$$
 
 The Vandermonde delta transforms by the sign and is not fixed by
 the root stabilizer. The unique quadratic extension of K inside L
 is therefore K(sqrt(d)). Moreover d is not a rational square because
 G=S_n. Thus alpha=d gamma^2 for some gamma in K^*. Taking norms gives
 
-\[
+$$
 q^2=d^n N_{K/\mathbb Q}(\gamma)^2.
 \tag{3.2}
-\]
+$$
 
 Since n is odd, this would make d a rational square, a contradiction.
 Consequently alpha is a nonsquare in L in both cases. The alternative
@@ -336,7 +336,7 @@ vector w in V, defined by sigma(beta_i)=(-1)^{w_i} beta_i.
 Let W be the image of this injective homomorphism. For e in V set
 beta_e=product beta_i^{e_i}. Then
 
-\[
+$$
 \begin{aligned}
 e\in W^\perp
 &\Longleftrightarrow \beta_e\text{ is fixed by }\operatorname{Gal}(M/L)\\
@@ -345,7 +345,7 @@ e\in W^\perp
 \Longleftrightarrow e\in R.
 \end{aligned}
 \tag{3.3}
-\]
+$$
 
 A square root of a square a^2 is a or -a, justifying the third
 equivalence. Finite-dimensional duality gives W=R^\perp=E.
@@ -357,9 +357,9 @@ The action on the roots plus-or-minus beta_i embeds Gal(M/Q) in
 V semidirect G. The product of the beta_i is q or -q, hence rational,
 so every occurring sign vector has even sum. Therefore
 
-\[
+$$
 \operatorname{Gal}(M/\mathbb Q)\subseteq E\rtimes G.
-\]
+$$
 
 Restriction onto G is surjective and its kernel is all of E by
 (3.3). Equality follows by orders. We have not assumed that an
@@ -377,10 +377,10 @@ for its distinguished root and in L_n for every root.
 
 Differentiation at zero gives
 
-\[
+$$
 g_n(0)=-m^2,\qquad g_n'(0)=n!H_n=n!\frac{a_n}{b_n}.
 \tag{4.1}
-\]
+$$
 
 The denominator b_n divides lcm(1,...,n). Every prime p dividing m
 is greater than n, because N_n is 1 modulo every prime through n.
@@ -390,9 +390,9 @@ above p: they are integral and their product m^2 is a unit.
 Suppose p divides m but not a_n. Then p>n and g_n'(0) is a p-adic
 unit. Hensel lifting gives a root r in p Z_p. Writing
 
-\[
+$$
 g_n(X)=-m^2+c_1X+X^2A(X),\qquad c_1\in\mathbb Z_p^\times,
-\]
+$$
 
 we get r(c_1+rA(r))=m^2 and v_p(r)=2v_p(m).
 Factor g_n=(X-r)h over Z_p. The polynomial h is monic with unit
@@ -400,10 +400,10 @@ constant term, so all its roots are units in every finite extension
 of Q_p. Thus any root with positive valuation equals this same
 rational p-adic root r. In a completion F of K_n or L_n,
 
-\[
-v_F(r)=e(F/\mathbb Q_p)\,2v_p(m),
+$$
+v_F(r)=e(F/\mathbb Q_p)\thinspace2v_p(m),
 \tag{4.2}
-\]
+$$
 
 which is even. This includes ramified base fields.
 
@@ -413,11 +413,11 @@ is trivial or unramified: X^2-u has separable reduction, and its
 factors lift. Composita of unramified local extensions are unramified.
 Therefore
 
-\[
+$$
 \boxed{\text{Odd ramification in }M_n/L_n
 \text{ is confined to primes over }\gcd(N_n,a_n).}
 \tag{4.3}
-\]
+$$
 
 The same assertion holds for K_n(sqrt(alpha_1))/K_n.
 Membership in this exceptional set does not assert actual ramification.
@@ -431,21 +431,21 @@ Every alpha-j, 1<=j<=n, is a global algebraic unit because their
 product is 1. The derivative of
 Q_4(X)=(X-1)(X-2)(X-3)(X-4) has even coefficients, so
 
-\[
+$$
 Q_4(X-4)\equiv Q_4(X)\pmod8,\qquad
 Q_8(X)\equiv Q_4(X)^2\pmod8.
 \tag{4.4}
-\]
+$$
 
 Every block of eight factors has the same reduction modulo 8.
 Hence Q_{8k}(X) is congruent to Q_4(X)^{2k} modulo 8.
 At a root alpha of g_n,
 
-\[
+$$
 \alpha\equiv\alpha-8k=Q_{8k}(\alpha)
 \equiv Q_4(\alpha)^{2k}\pmod{8\mathcal O}.
 \tag{4.5}
-\]
+$$
 
 Here O is the integers of K_n or L_n. The element v=Q_4(alpha)^k
 is a global unit. In any dyadic completion F, alpha/v^2 lies in
@@ -481,12 +481,12 @@ extension. Section 4 makes it unramified at every finite place, split
 at every real place, and split at every prime above 2. Artin
 reciprocity therefore factors as
 
-\[
+$$
 C(K_n;2)\twoheadrightarrow
 \operatorname{Gal}(K_n(\sqrt{\alpha_1})/K_n)
 \cong\mathbb Z/2\mathbb Z.
 \tag{5.1}
-\]
+$$
 
 This proves (1.6); its contrapositive is Theorem A. For a finite
 abelian group, r_2=0 is equivalent to the order being odd.
@@ -504,10 +504,10 @@ Add hypothesis (1.7). Theorem B identifies Gal(M_n/L_n) with E_n.
 The local proof makes this elementary abelian extension everywhere
 unramified and completely split at every prime above 2. Thus
 
-\[
+$$
 C(L_n;2)\twoheadrightarrow E_n.
 \tag{5.2}
-\]
+$$
 
 Since E_n has exponent two, this factors through C(L_n;2)/2C(L_n;2).
 It is G_n-equivariant: the Artin symbol at a conjugate prime is the
@@ -536,10 +536,10 @@ above p. Conjugation by Gal(M_n/Q) permutes these groups; its action
 on E_n factors through G_n. Thus I_p is a G_n-invariant subspace.
 Irreducibility of E_n gives
 
-\[
+$$
 I_p=0\quad\text{or}\quad I_p=E_n.
 \tag{6.1}
-\]
+$$
 
 If p ramifies anywhere in M_n/L_n, the second alternative holds.
 An intermediate extension F/L_n is unramified at every prime above p
@@ -600,10 +600,10 @@ Two precise consequences are:
   may be nonsquares, with k even. For even 0<=k<=n-1, the density
   among all rational primes is
 
-\[
+$$
 \frac{\binom nk}{2^{n-1}|G_n|}.
 \tag{7.1}
-\]
+$$
 
 For (7.1), count the binomial(n,k) sign vectors of weight k over
 the identity and divide by the whole group order. Their union is
@@ -621,12 +621,12 @@ For any separable g with nonzero root product P, the product of chosen
 square roots is a square root of P. The total-sign character acts
 on this element. Consequently
 
-\[
+$$
 \operatorname{Gal}(g(Y^2)/\mathbb Q)
-\subseteq\{\text{even sign vectors}\}
+\subseteq\lbrace\text{even sign vectors}\rbrace
 \quad\Longleftrightarrow\quad P\in\mathbb Q^{\times2}.
 \tag{7.2}
-\]
+$$
 
 For g_n, this is exactly N_n=m^2. Proving that the full signed group
 has an odd-sign element would already resolve that square question;
@@ -824,10 +824,10 @@ Take n odd, n>=401, and write O_K for the maximal order of K.
 The main factorial results in this continuation assume the **ideal-square
 condition**
 
-\[
+$$
 (\alpha)=J^2\quad\text{in }\mathcal O_K
 \tag{12.1}
-\]
+$$
 
 for an integral ideal J. Taking absolute norms implies N=m^2 and N(J)=m
 for a positive integer m. Thus (12.1) implies Brownness, but Brownness
@@ -838,12 +838,12 @@ harmonic gcd.
 
 For any finite set S of rational primes containing 2, put
 
-\[
+$$
 C(F;S)=\operatorname{Cl}(F)/
 \langle[\mathfrak p]:\mathfrak p\mid p,\ p\in S\rangle,
 \qquad
 r(F;S)=\dim_{\mathbb F_2}C(F;S)/2C(F;S).
-\]
+$$
 
 The prime-ideal classes are killed, not merely restricted to odd order.
 These groups classify ordinary unramified abelian extensions with complete
@@ -852,12 +852,12 @@ fields used here every real place must also split.
 
 Put
 
-\[
+$$
 P=\prod_{p\in S,\ p\ne2}p,\qquad t=4P,\qquad
 B_S=256\prod_{p\in S,\ p\ne2}(2p),\qquad
 T_S=(8t+2)^{B_S}.
 \tag{12.2}
-\]
+$$
 
 All products over an empty set equal 1. The following are the new
 local manuscript labels; no shared claim IDs are registered.
@@ -865,13 +865,13 @@ local manuscript labels; no shared claim IDs are registered.
 **OKR.9 (finite localization theorem).** Assume (12.1), n odd,
 n>=401, and n>=T_S. Then every prime of S is at most n, and
 
-\[
+$$
 \boxed{
 C(K;S)=\langle[J]\rangle\oplus C',\quad
 \langle[J]\rangle\simeq\mathbb Z/2\mathbb Z,\quad r(K;S)\ge2.
 }
 \tag{12.3}
-\]
+$$
 
 Here [J] denotes the image of the actual square-root ideal class.
 The theorem also holds for S={2} at every odd n>=401, without
@@ -884,10 +884,10 @@ all sufficiently large odd n satisfying (12.1), (12.3) holds
 simultaneously as a statement for each finite set S containing 2
 with
 
-\[
+$$
 \prod_{p\in S,\ p\ne2}p\le(\log n)^{1-\epsilon}.
 \tag{12.4}
-\]
+$$
 
 In particular it holds for S consisting of all primes at most
 y=(1-epsilon) log log n. There is no numerical asymptotic onset
@@ -903,23 +903,23 @@ natural Galois group G of L/Q contains A_n. For any finite set S
 of rational primes containing 2, set r=r(K;S). There is a
 G-equivariant surjection
 
-\[
+$$
 \boxed{
 C(L;S)/2C(L;S)\twoheadrightarrow E_n^{\oplus r},
-\qquad E_n=\{v\in\mathbb F_2^n:\sum v_i=0\}.
+\qquad E_n=\lbrace v\in\mathbb F_2^n:\sum v_i=0\rbrace.
 }
 \tag{12.5}
-\]
+$$
 
 The compositum over L of the conjugates of all S-split unramified
 quadratic extensions of K has degree exactly 2^{r(n-1)} over L.
 The whole localized class group of L can have other quotients as
 well. In the factorial setting, (12.3) implies
 
-\[
+$$
 \boxed{r(L;S)\ge2(n-1),\qquad 2^{2(n-1)}\mid |C(L;S)|.}
 \tag{12.6}
-\]
+$$
 
 Thus the previous lower bound n-1 is doubled, the mod-eight
 restriction is removed, and complete splitting at S is retained.
@@ -940,18 +940,18 @@ even nodes. In particular no root lies between 2i and 2i+1.
 
 Write ell=(n-1)/2 and define
 
-\[
+$$
 v_i=u_{2i}u_{2i+1},\qquad A_i=2i(2i+1)\quad(1\le i\le\ell).
 \tag{12.7}
-\]
+$$
 
 Both u_1 and all v_i are totally positive units, by the root
 locations. For i,j congruent modulo t define
 
-\[
+$$
 \eta_{ij}=v_iv_j .
 \tag{12.8}
-\]
+$$
 
 It is totally positive. Since the corresponding shifts differ
 by a multiple of 2t=8P, v_i and v_j agree modulo every odd
@@ -968,10 +968,10 @@ a character of C(K;S), possibly the trivial one.
 
 If 2t+1<=n, we can similarly define the **nonunit twist**
 
-\[
+$$
 \gamma_t=\alpha u_1v_t .
 \tag{12.9}
-\]
+$$
 
 Here gamma_t has norm N, is totally positive, and generates
 the same principal ideal as alpha. At every p in S, alpha
@@ -979,10 +979,10 @@ and alpha-1 are units locally: alpha has norm N prime to
 all p<=n, and alpha-1 is a global unit. At odd p in S,
 and at 2 modulo 8, we have
 
-\[
+$$
 \gamma_t\equiv\alpha^2(\alpha-1)^2 .
 \tag{12.10}
-\]
+$$
 
 This uses 2t=8P, so u_{2t} is congruent to alpha and u_{2t+1}
 to alpha-1. The same Hensel argument gives complete splitting.
@@ -1005,11 +1005,11 @@ about Jacobi symbols.
 n>=T_S, and let chi be a completely multiplicative sign on the
 positive integers with all prime factors at most n. Suppose
 
-\[
+$$
 \chi(A_i)=\chi(A_j)
 \quad\text{whenever }1\le i,j\le(n-1)/2,\quad i\equiv j\pmod t.
 \tag{12.11}
-\]
+$$
 
 Then chi(k)=1 for every positive integer k<=n.
 
@@ -1020,10 +1020,10 @@ at every odd n>=35, without the condition n>=T_S.
 
 **Proof of the general bound.** Use the elementary identity
 
-\[
+$$
 (4i+1)^2-4A_i=1.
 \tag{12.12}
-\]
+$$
 
 For a positive nonsquare integer D consider the ring
 R_D=(Z/(4t)Z)[X]/(X^2-D). The norm-one elements x+yX
@@ -1039,9 +1039,9 @@ needed.
 For each i=1,...,t put D=A_i and choose the explicit
 norm-one unit
 
-\[
+$$
 z=(4i+1)+2\sqrt{A_i}>1 .
-\]
+$$
 
 A_i is nonsquare because 2i and 2i+1 are coprime consecutive
 positive integers, and both could be squares only if they
@@ -1053,20 +1053,20 @@ For each of these units let h be its order in the finite
 norm-one group modulo 4t. Thus 1<=h<=B_S. Write its
 ordinary positive real h-th power as
 
-\[
+$$
 z^h=x_h+y_h\sqrt D,\quad x_h,y_h\in\mathbb Z,\qquad
 x_h\equiv1\pmod{4t},\quad y_h\equiv0\pmod{4t}.
-\]
+$$
 
 Both coefficients are positive, and x_h>1, by the norm-one
 identity and z^h>1. Put j=(x_h-1)/4. Then j is a positive
 multiple of t, and
 
-\[
+$$
 A_j=D(y_h/2)^2,\qquad
 2j+1=(x_h+1)/2<z^h<(8t+2)^{B_S}\le n.
 \tag{12.13}
-\]
+$$
 
 All factors of D and y_h/2 on the right divide the
 n-smooth integer A_j, so chi is defined there. Hence
@@ -1074,9 +1074,9 @@ chi(A_j)=chi(D). Let c_0 be the common sign in the
 zero residue class of (12.11), which is nonempty since
 n>=T_S>2t+1. Applying (12.13) to D=2,3,6 yields
 
-\[
+$$
 c_0=\chi(2)=\chi(3)=\chi(6)=\chi(2)\chi(3)=c_0^2=1.
-\]
+$$
 
 Applying it to each D=A_i, i=1,...,t, now gives
 chi(A_i)=c_0=1. These indices represent every class modulo t,
@@ -1092,9 +1092,9 @@ Write A=chi(2), B=chi(3), C=chi(5), D=chi(7) in this paragraph.
 The four common values c_1,c_2,c_3,c_0 of chi(A_i) are obtained
 from i=1,2,3,4:
 
-\[
+$$
 c_1=AB,\quad c_2=C,\quad c_3=ABD,\quad c_0=A .
-\]
+$$
 
 For every odd k=2i+1>=3, chi(k)=A chi(i)c_{i\bmod4}.
 At k=15 this gives chi(15)=B, while multiplicativity gives BC,
@@ -1119,12 +1119,12 @@ by raising to (p^{f_q}-1)/2 and comparing the odd/even parity
 of 1+p+...+p^{f_q-1}. Taking the Artin symbols with the ideal
 multiplicities therefore gives
 
-\[
+$$
 \theta_{ij}([J])=\left(\frac{A_i A_j}{m}\right)
 =\chi(A_i)\chi(A_j)
 \qquad(i\equiv j\pmod t).
 \tag{12.14}
-\]
+$$
 
 The norm relation N(J)=m accounts for all residue degrees.
 The formula is valid without assuming g_n has simple roots
@@ -1138,20 +1138,20 @@ at n>=400. We recall precisely the input: with epsilon_m
 the sign m modulo 4, there is at least one prime p<=n,
 p congruent to 3 modulo 4, such that
 
-\[
+$$
 m\equiv-\epsilon_m\pmod p.
 \tag{12.15}
-\]
+$$
 
 In fact V5.73 proves a positive log-mass bound n/26 for
 the full blocks of such primes. We only use existence.
 For clarity, the contradiction is
 
-\[
+$$
 \chi(p)=\left(\frac p m\right)
 =\epsilon_m\left(\frac m p\right)
 =\epsilon_m(-\epsilon_m)=-1
-\]
+$$
 
 by quadratic reciprocity (extended multiplicatively to
 the odd denominator m), since m is plus or minus one
@@ -1211,29 +1211,29 @@ linear, and v_q(alpha)=2v_p(m). In particular J has
 exponent v_p(m) there. Let r denote the simple local root,
 and use c_1=g_n'(0)=n!H_n. The local equation gives
 
-\[
+$$
 \frac r{m^2}=(c_1+rA(r))^{-1}\equiv c_1^{-1}\pmod p.
-\]
+$$
 
 Since n! congruent to -1 modulo p, c_1 congruent to -H_n.
 Evaluating the other factors of gamma_t at r gives
 
-\[
+$$
 \frac{\gamma_t}{m^2}\equiv\frac{A_t}{H_n}\pmod p .
-\]
+$$
 
 The denominator is a unit by harmonic coprimality.
 The local unit represents the same squareclass as gamma_t.
 Multiplying the Legendre symbols at p with multiplicity
 v_p(m), the Artin character of gamma_t satisfies
 
-\[
+$$
 \boxed{
 \theta_{\gamma_t}([J])=
 \left(\frac{A_t a_n b_n}{m}\right).
 }
 \tag{12.16}
-\]
+$$
 
 Inverses have the same quadratic sign. This identity
 retains the harmonic numerator and denominator in an
@@ -1253,21 +1253,21 @@ criterion (12.4). If S contains 2 and P is the product
 of its odd primes, then for every fixed delta>0 there
 is a constant c_delta such that
 
-\[
+$$
 2^{|S|-1}\le c_\delta P^\delta.
 \tag{12.17}
-\]
+$$
 
 Indeed 2<=p^delta for every sufficiently large prime p;
 the finitely many smaller primes cost at most a fixed
 constant. The bound is uniform in S. Consequently
 
-\[
+$$
 \log T_S
 =B_S\log(8t+2)
 \ll_\delta P^{1+\delta}\log(2P).
 \tag{12.18}
-\]
+$$
 
 If (12.4) holds, choose delta>0 so that
 (1-epsilon)(1+delta)<1. Then the right hand side of
@@ -1280,9 +1280,9 @@ For S_y consisting of all primes p<=y with
 y=(1-epsilon)log log n, the prime number theorem
 in the form theta(y)=sum_{p<=y}log p~y gives
 
-\[
+$$
 \log P=(1-\epsilon+o(1))\log\log n.
-\]
+$$
 
 For sufficiently large n this fits (12.4) with
 epsilon replaced by epsilon/2. This proves OKR.10.
@@ -1318,10 +1318,10 @@ adjoining its square root, by the half-integral valuation
 of that root in the base normalization. Total positivity
 and the norm formula for principal fractional ideals show
 
-\[
-N_{K/\mathbb Q}(a)\in\mathbb Q^{*2}.
+$$
+N_{K/\mathbb Q}(a)\in\mathbb Q^{\ast2}.
 \tag{12.19}
-\]
+$$
 
 This assertion also allows fractional representatives
 with negative even valuations. Splitting at a prime
@@ -1348,10 +1348,10 @@ as in Section 3.2. Thus a=d b^2 for b in K in the
 latter case. Its norm would be d^n N(b)^2, contradicting
 (12.19) since n is odd. We have proved
 
-\[
+$$
 U_K\hookrightarrow U_L.
 \tag{12.20}
-\]
+$$
 
 The same proof applies to every product of classes in
 U_K, so this is injectivity of a vector space, not
@@ -1363,10 +1363,10 @@ with the embeddings K into L, or equivalently the cosets
 of the root stabilizer in G. For each a in U_K there is
 a G-linear map
 
-\[
+$$
 \Phi_a:V\longrightarrow U_L,\qquad e_i\longmapsto
 [\sigma_i(a)].
-\]
+$$
 
 It is well-defined independently of the chosen extensions
 sigma_i of the embeddings. Equation (12.19) kills T.
@@ -1377,10 +1377,10 @@ Phi_a|_E is injective, with image isomorphic to E.
 
 **The endomorphism calculation.** We claim
 
-\[
-\operatorname{End}_{\mathbb F_2[G]}(E)=\mathbb F_2.
+$$
+\operatorname{End} _ {\mathbb F_2[G]}(E)=\mathbb F_2.
 \tag{12.21}
-\]
+$$
 
 Extend a G-endomorphism of E by zero on T. The resulting
 linear map on V commutes with all permutation matrices
@@ -1397,10 +1397,10 @@ assuming general Maschke semisimplicity for G.
 **Independence of the orbit modules.** Choose a basis
 a_1,...,a_r of U_K. Define
 
-\[
+$$
 \Psi:E^{\oplus r}\longrightarrow U_L,\qquad
 (w_1,\ldots,w_r)\longmapsto\sum_j\Phi_{a_j}(w_j).
-\]
+$$
 
 Suppose its kernel is nonzero. It contains a nonzero
 simple submodule W, by choosing an invariant nonzero
@@ -1411,9 +1411,9 @@ to E. With such an identification, every coordinate
 map E -> E is a scalar c_j in F_2 by (12.21), at
 least one nonzero. We would obtain
 
-\[
+$$
 \sum_j c_j\Phi_{a_j}(w)=0\quad\text{for all }w\in E.
-\]
+$$
 
 Take w=e_1+1, which belongs to E since n is odd,
 with e_1 corresponding to the inclusion of K.
@@ -1678,28 +1678,28 @@ closure, and G=Gal(L/Q) containing A_n in the permutation action on the
 embeddings. Write H=Gal(L/K), the stabilizer of coordinate 1. Thus
 (G,H) is (A_n,A_{n-1}) or (S_n,S_{n-1}). Set
 
-\[
+$$
 V=\mathbb F_2^n,\quad T=\langle\mathbf 1\rangle,\quad
-E=\{v:\textstyle\sum_i v_i=0\}.
-\]
+E=\lbrace v:\textstyle\sum_i v_i=0\rbrace.
+$$
 
 Oddness gives V=T direct sum E. Section 12.6 proved E simple,
 self-dual and End_G(E)=F_2. We now additionally have
 
-\[
+$$
 H^2(G,E)=0. \tag{13.1}
-\]
+$$
 
 Here H^2 is ordinary group cohomology, with the indicated G-module
 coefficients. To prove (13.1), the permutation module V is the induced
 trivial module from H, equivalently the coinduced module because the
 index is finite. Shapiro's lemma and the direct sum give
 
-\[
+$$
 H^2(H,\mathbb F_2)\simeq H^2(G,V)
  \simeq H^2(G,\mathbb F_2)\oplus H^2(G,E).
 \tag{13.2}
-\]
+$$
 
 The dimensions of the first and the first summand on the right are
 equal. Indeed for every k>=8 the integral second homology
@@ -1707,12 +1707,12 @@ equal. Indeed for every k>=8 the integral second homology
 are respectively trivial and C_2. With trivial coefficients F_2,
 the universal-coefficient theorem for homology gives
 
-\[
+$$
 \dim_{\mathbb F_2}H_2(Q,\mathbb F_2)
 =\dim(H_2(Q,\mathbb Z)\otimes\mathbb F_2)
- +\dim\operatorname{Tor}^{\mathbb Z}_1
+ +\dim\operatorname{Tor}^{\mathbb Z} _ 1
        (H_1(Q,\mathbb Z),\mathbb F_2).
-\]
+$$
 
 Here Q is a finite group, not the rational numbers. The bar chain
 and cochain complexes over F_2 with trivial coefficients are
@@ -1738,28 +1738,28 @@ For a field F of characteristic zero use additive notation
 [F^*/F^{*2}] for its squareclass vector space, and let [a] denote
 a squareclass. Define
 
-\[
-X_K=\ker\big(N_{K/\mathbb Q}:K^*/K^{*2}
-              \longrightarrow\mathbb Q^*/\mathbb Q^{*2}\big).
-\]
+$$
+X_K=\ker\big(N_{K/\mathbb Q}:K^\ast/K^{\ast2}
+              \longrightarrow\mathbb Q^\ast/\mathbb Q^{\ast2}\big).
+$$
 
 For any [a] in X_K the conjugate orbit defines a G-linear map
 
-\[
-\Phi_a:E\longrightarrow L^*/L^{*2},\qquad
+$$
+\Phi_a:E\longrightarrow L^\ast/L^{\ast2},\qquad
 \Phi_a(e_i+\mathbf1)=[\sigma_i(a)],
 \tag{13.3}
-\]
+$$
 
 where sigma_i run through the embeddings. More formally define the
 map on V by e_i -> [sigma_i(a)]; the norm-square condition kills
 T, and restriction to E gives (13.3). We claim the canonical map
 
-\[
+$$
 \boxed{X_K \simeq
-       \operatorname{Hom}_G(E,L^*/L^{*2})}.
+       \operatorname{Hom} _ G(E,L^\ast/L^{\ast2})}.
 \tag{13.4}
-\]
+$$
 
 **Injectivity.** If a becomes a square in L, K(sqrt a)/K
 is either trivial or a quadratic intermediate extension of L/K.
@@ -1779,9 +1779,9 @@ squareclass subspace isomorphic to E. Adjoin square roots of
 representatives of a basis of W to L, giving M. Stability makes
 M/Q Galois, and the Kummer pairing identifies
 
-\[
-\operatorname{Gal}(M/L)\simeq W^*\simeq E^*
-\]
+$$
+\operatorname{Gal}(M/L)\simeq W^\ast\simeq E^\ast
+$$
 
 equivariantly, so the Galois group of M/Q is an extension of G
 by E^*. By (13.1) and self-duality it splits. Choose a section
@@ -1797,11 +1797,11 @@ We still must ensure that a has rational square norm, not
 merely norm square in L. The sum of its conjugate classes in L
 is
 
-\[
+$$
 [N_{K/\mathbb Q}(a)]
 =\sum_i\Phi(e_i+\mathbf1)
 =\Phi(\mathbf1+n\mathbf1)=0.
-\]
+$$
 
 Thus its rational norm is square in L. If G=A_n it must
 already be square in Q, as L/Q has no quadratic subfield.
@@ -1827,15 +1827,15 @@ primes containing 2, let U_F denote the space of unramified quadratic
 radical classes of F, with all real places and all primes above S
 split, as in Section 12.6. Put
 
-\[
-W(K,L;S)=\{[a]\in X_K:\operatorname{res}_{L/K}[a]\in U_L\}.
-\]
+$$
+W(K,L;S)=\lbrace[a]\in X_K:\operatorname{res} _ {L/K}[a]\in U_L\rbrace.
+$$
 
 The exact descent isomorphism restricts to
 
-\[
-W(K,L;S)\simeq\operatorname{Hom}_G(E,U_L). \tag{13.5}
-\]
+$$
+W(K,L;S)\simeq\operatorname{Hom} _ G(E,U_L). \tag{13.5}
+$$
 
 Indeed a map has image in U_L if its value at e_1+1 does:
 the G-orbit spans E and U_L is G-stable. Conversely (13.4)
@@ -1845,9 +1845,9 @@ Let mu_E(L;S) be the maximum integer q such that C(L;S)/2C(L;S)
 has a G-equivariant quotient isomorphic to E^{direct sum q}.
 Then
 
-\[
+$$
 \boxed{\mu_E(L;S)=\dim W(K,L;S).} \tag{13.6}
-\]
+$$
 
 To see this, dualize with the equivariant Artin pairing; q
 becomes the largest multiplicity of E in a submodule of U_L.
@@ -1875,27 +1875,27 @@ degree of q over the rational prime p.
 
 **Primes outside S.** For p not in S (hence p odd) define
 
-\[
-I_p=\{\mathfrak q\mid p: 2\mid e(\mathfrak P/\mathfrak q)\}.
-\]
+$$
+I_p=\lbrace\mathfrak q\mid p: 2\mid e(\mathfrak P/\mathfrak q)\rbrace.
+$$
 
 If [a] is in W, v_P(a) is even because its radical over L is
 unramified. The relation v_P(a)=e(P/q)v_q(a) shows that odd
 valuations of a in K can only occur at q in I_p. Its square
 rational norm further gives
 
-\[
+$$
 \sum_{\mathfrak q\in I_p} f(\mathfrak q/p)v_\mathfrak q(a)
  \equiv0\pmod2 .
-\]
+$$
 
 Consequently the parity defect at p belongs to
 
-\[
-D_p=\ker\Big(\mathbb F_2^{I_p}\longrightarrow\mathbb F_2,\
+$$
+D_p=\ker\Big(\mathbb F_2^{I_p}\longrightarrow\mathbb F_2,\space
  (x_\mathfrak q)\mapsto\sum_\mathfrak q f(\mathfrak q/p)x_\mathfrak q\Big).
 \tag{13.7}
-\]
+$$
 
 Its dimension is |I_p|-epsilon_p, where epsilon_p=1 if some
 q in I_p has odd residue degree, and zero otherwise. Only
@@ -1905,14 +1905,14 @@ the quadratic extension being unramified or trivial.
 
 **Primes in S.** For p in S, put
 
-\[
-Z_\mathfrak q=\ker(K_\mathfrak q^*/K_\mathfrak q^{*2}
-               \to L_\mathfrak P^*/L_\mathfrak P^{*2}),\qquad
+$$
+Z_\mathfrak q=\ker(K_\mathfrak q^\ast/K_\mathfrak q^{\ast2}
+               \to L_\mathfrak P^\ast/L_\mathfrak P^{\ast2}),\qquad
 D_p=\ker\Big(
 \bigoplus_{\mathfrak q\mid p} Z_\mathfrak q
 \xrightarrow{\ \prod N_{K_\mathfrak q/\mathbb Q_p}\ }
-\mathbb Q_p^*/\mathbb Q_p^{*2}\Big). \tag{13.8}
-\]
+\mathbb Q_p^\ast/\mathbb Q_p^{\ast2}\Big). \tag{13.8}
+$$
 
 These are vector spaces. The local extension is Galois and
 Z_q identifies by Kummer theory with the quadratic characters
@@ -1923,9 +1923,9 @@ is the global norm viewed in Q_p, so the class belongs to D_p.
 
 Together these maps define a finite-dimensional linear defect map
 
-\[
+$$
 \delta:W(K,L;S)\longrightarrow\bigoplus_{p}D_p .
-\]
+$$
 
 Its kernel is exactly U_K: outside S the parity conditions
 are precisely the unramified condition at odd primes; at S
@@ -1933,18 +1933,18 @@ the zero local class means complete splitting; all real places
 already split. Conversely any class of U_K maps to zero.
 This proves the exact sequence
 
-\[
+$$
 0\to U_K\to W(K,L;S)\xrightarrow{\delta}
        \bigoplus_p D_p, \tag{13.9}
-\]
+$$
 
 with no claim of surjectivity at the last term. In particular,
 
-\[
+$$
 \boxed{0\le\mu_E(L;S)-r(K;S)
 =\dim\operatorname{im}\delta\le\sum_p\dim D_p.}
 \tag{13.10}
-\]
+$$
 
 If every relative ramification index outside S is odd and every
 relative local degree at S is odd, all defect spaces vanish, so
@@ -1958,9 +1958,9 @@ degrees of K at p be d_1,...,d_k and let l be the local degree
 of L over Q_p, equivalently the least common multiple of the
 d_i (the order of Frobenius on the embeddings). Write
 
-\[
-b_p=\#\{i: 2\mid l/d_i\}.
-\]
+$$
+b_p=\operatorname{card}\lbrace i: 2\mid l/d_i\rbrace.
+$$
 
 Exactly b_p of the spaces Z_q have dimension one, generated
 by the unique nontrivial unramified quadratic squareclass.
@@ -1976,16 +1976,16 @@ is represented by 1+4a. Its norm is congruent to
 of Q_2. Thus all b_p nonzero local norm maps have the same
 one-dimensional image, and
 
-\[
+$$
 \dim D_p=\max(0,b_p-1). \tag{13.11}
-\]
+$$
 
 This includes p=2 for the odd factorial polynomial:
 modulo 2,
 
-\[
+$$
 g_n(X)=X^{(n-1)/2}(X+1)^{(n+1)/2}+1.
-\]
+$$
 
 Its derivative has no zeros except possibly 0 and 1,
 neither of which is a root. The reduction is squarefree,
@@ -2011,17 +2011,17 @@ Return to odd factorial n>=401 and assume N=n!+1=m^2.
 Do NOT assume (alpha)=J^2 or harmonic coprimality in this section.
 Let S contain 2 and satisfy the new, much larger product budget
 
-\[
+$$
 P=\prod_{p\in S,\ p\ne2}p\le(n-1)/8,\qquad t=4P.
 \tag{13.12}
-\]
+$$
 
 Then 2t+1<=n and every selected prime is at most n.
 Use the twist from Section 12.2:
 
-\[
+$$
 \gamma_t=\alpha(\alpha-1)(\alpha-2t)(\alpha-2t-1).
-\]
+$$
 
 It is totally positive, has norm m^2, generates the same
 principal ideal as alpha, and is a square in every completion
@@ -2041,18 +2041,18 @@ in C(K;S) for the enlarged S.
 
 Define the squarefree integral ideal
 
-\[
+$$
 \mathfrak b_K=\prod_{\substack{\mathfrak q\text{ finite}\\
                                   v_\mathfrak q(\alpha)\text{ odd}}}
                       \mathfrak q .
 \tag{13.13}
-\]
+$$
 
 Its rational prime support is contained in
 
-\[
-\mathcal H_n=\{p:p\mid m,\ p\mid a_n\}, \tag{13.14}
-\]
+$$
+\mathcal H_n=\lbrace p:p\mid m,\ p\mid a_n\rbrace, \tag{13.14}
+$$
 
 all p>n. Indeed alpha is a unit over p not dividing m;
 at p dividing m but not a_n, the simple-root argument
@@ -2068,20 +2068,20 @@ Thus its conductor is exactly b_K, with no real part.
 For a squarefree odd finite modulus b in a field F disjoint
 from S, let
 
-\[
+$$
 C(F;\mathfrak b,S)=
-\operatorname{Cl}_\mathfrak b(F)/
-\langle[\mathfrak q]_\mathfrak b:\mathfrak q\mid p,\ p\in S\rangle.
-\]
+\operatorname{Cl} _ \mathfrak b(F)/
+\langle[\mathfrak q] _ \mathfrak b:\mathfrak q\mid p,\ p\in S\rangle.
+$$
 
 The ray class group here uses no infinite places, so the
 associated extensions split at every real place. For the
 unit modulus this recovers C(F;S). Artin reciprocity yields
 
-\[
+$$
 \boxed{C(K;\mathfrak b_K,S)\twoheadrightarrow C_2.}
 \tag{13.15}
-\]
+$$
 
 In the square-ideal case b_K=1, so (13.15) proves
 r(K;S)>=1 with (13.12), with no Galois hypothesis. In the
@@ -2108,10 +2108,10 @@ the elementary descent of Section 3.2 already proves
 injectivity of this particular norm-kernel class.
 Therefore
 
-\[
+$$
 [M:L]=2^{n-1},\qquad \operatorname{Gal}(M/L)\simeq E.
 \tag{13.16}
-\]
+$$
 
 As in Theorem B, since the product of the square roots of
 the gamma_i can be chosen rational, the full Galois group
@@ -2126,10 +2126,10 @@ extension. At p>n the units in gamma_i do not change these
 valuations. The normalized valuation in L of gamma_i is
 e_p lambda_i. Thus
 
-\[
-R_L=\{p\mid m:\ \exists i,\quad e_p\lambda_i\text{ is odd}\}
+$$
+R_L=\lbrace p\mid m:\ \exists i,\quad e_p\lambda_i\text{ is odd}\rbrace
        \ \subseteq\mathcal H_n. \tag{13.17}
-\]
+$$
 
 At all p in R_L the extension M/L ramifies at every prime
 of L over p: at the chosen P at least one quadratic radical
@@ -2139,17 +2139,17 @@ has even valuation. At 2 all the conjugates split by the
 twist; likewise all primes above S and all real places split.
 This proves that the modulus for this extension over L is
 
-\[
+$$
 \mathfrak b_L=\prod_{p\in R_L}\prod_{\mathfrak P\mid p}\mathfrak P,
-\]
+$$
 
 and yields the exact ray-class module quotient
 
-\[
+$$
 \boxed{C(L;\mathfrak b_L,S)/2C(L;\mathfrak b_L,S)
                         \twoheadrightarrow E.}
 \tag{13.18}
-\]
+$$
 
 If R_L is empty, the same quotient holds for the ordinary
 localized class group, even when b_K is nontrivial. This is a
@@ -2158,12 +2158,12 @@ condition in K.
 
 The relative discriminant and root discriminant are also exact:
 
-\[
-\mathfrak d_{M/L}=\mathfrak b_L^{\,2^{n-2}},\qquad
+$$
+\mathfrak d_{M/L}=\mathfrak b_L^{\thinspace2^{n-2}},\qquad
 \operatorname{rd}(M)=\operatorname{rd}(L)
                        \prod_{p\in R_L}p^{1/(2e_p)}.
 \tag{13.19}
-\]
+$$
 
 Indeed a local elementary abelian 2-extension of odd residue
 characteristic has inertia at most C_2: a squareclass is
@@ -2182,9 +2182,9 @@ controlled sufficiently tightly.
 
 **Newton polygon test.** Write
 
-\[
+$$
 g_n(X)=-m^2+c_1X+c_2X^2+\cdots+X^n .
-\]
+$$
 
 For p|m let a=v_p(m)>=1 and let ell be the multiplicity
 of the root zero in g_n modulo p, equivalently the smallest
@@ -2205,12 +2205,12 @@ positive valuation is ell by reducing the factorization.
 For any positive slope magnitude lambda=u/d in lowest terms,
 d divides e_p, and
 
-\[
+$$
 e_p\lambda\text{ is odd}
 \quad\Longleftrightarrow\quad
 u\text{ is odd and }v_2(d)=v_2(e_p).
 \tag{13.20}
-\]
+$$
 
 This is the exact criterion in L, since e_p lambda is an integer.
 Likewise in K, for each local irreducible factor of g_n,
@@ -2317,13 +2317,13 @@ epsilon>0 and S_n consisting of primes at most
 (1-epsilon) log n, establish for an explicit infinite
 family of odd n>=401 with alternating containment that
 
-\[
+$$
 W(K_n,L_n;S_n)=0
 \quad\text{and}\quad
 \text{no positive slope satisfies (13.20) at any }
 p\mid(n!+1),\ p\mid a_n .
 \tag{13.21}
-\]
+$$
 
 When formulating the second condition without assuming
 Brownness, the Newton polygon uses constant-term valuation

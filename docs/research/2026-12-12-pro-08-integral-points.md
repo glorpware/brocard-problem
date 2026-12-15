@@ -14,28 +14,36 @@ All statements newly assembled here are **AI candidate deductions pending indepe
 ### Strongest statement after continuation — PRO-08-L7–L9
 
 Fix an integer $r\ge3$. At any positive solution $n!+1=m^2$ with $n\ge4$, put $a=(m-1)/2$ and write $a=Ax^r$, $a+1=By^r$ with positive $r$-th-power-free $A,B$. Let
-\[
+
+$$
 C_{A,B}: BY^r-AX^r=Z^r,\qquad
 \mathcal A_{A,B}=\operatorname{Jac}(C_{A,B}),\qquad e_p=v_p(n!/4).
-\]
+$$
+
 For every prime $p\nmid r$, the exponent of $p$ in its conductor is exactly
-\[
+
+$$
 \boxed{f_p(\mathcal A_{A,B})
  =(r-2)\bigl(r-\gcd(r,e_p)\bigr).}
-\]
+$$
+
 The exponents at $p\mid r$ admit an explicit bound depending only on $r$. In particular, for $r=4$ and along any unbounded hypothetical sequence of Brown indices,
-\[
+
+$$
 \boxed{\frac{\log\operatorname{cond}(\mathcal A_{A,B})}{n}
  \longrightarrow5\log2+\frac{\pi}{2}.}
-\]
+$$
+
 If a Brown-associated Jacobian belongs to a supplied fixed finite list of $\mathbf Q$-isogeny classes, then $n<2M$, where $M$ is the largest of $2$, the primes dividing $r$, and the conductor primes of the supplied list.
 
 For even $r\ge4$, the map from Brown indices to abstract $\mathbf Q$-isomorphism classes of $C_{A,B}$ is injective. For odd $r\ge5$ each such class receives at most two Brown indices. However, the map to coarse geometric moduli is constant: all the curves are Fermat forms.
 
 These facts do not exclude an individual large Brown index. For every $n\ge4$ there is a global curve
-\[
+
+$$
 D_{n!/4}:Y^r-\frac{n!}{4}X^r=Z^r
-\]
+$$
+
 with a rational boundary point. Above an explicit threshold depending only on $r$—already $n\ge8$ when $r=4$—its Jacobian has exactly the full conductor that a hypothetical Brown diagonal curve would have. Thus global realizability of that conductor profile is automatic; the required nonboundary point and its factorial origin remain the missing conditions.
 
 Sections 14–16 give complete proofs, an independent quartic decomposition, explicit wild bounds, and the precise scope of this failure. Sections 1–13 establish the underlying point-field, rank, cover, and small-support results. Section 17 identifies the proposed uniform quartic height bound with a power-free-parts question and proves the necessary restriction $C\ge7/6$ on its coefficient. None of these deductions assumes abc, GRH, a rank conjecture, or an announced theorem.
@@ -44,88 +52,69 @@ Sections 14–16 give complete proofs, an independent quartic decomposition, exp
 
 Let $n,m$ be positive integers with $n\ge4$ and $n!+1=m^2$. Call such an $n$ a Brown index. Put
 
-\[
+$$
 F=n!,\qquad N=F/4,\qquad a=(m-1)/2,\qquad u=\frac a{a+1}.
-\]
+$$
 
 For an integer $r\ge2$, define
 
-\[
-\operatorname{fr}_r(b)=\prod_p p^{v_p(b)\bmod r},\qquad
-e_p=v_p(N),\qquad R_r(n)=\operatorname{fr}_r(N),
-\]
+$$
+\operatorname{fr} _ r(b)=\prod_p p^{v_p(b)\bmod r},\qquad
+e_p=v_p(N),\qquad R_r(n)=\operatorname{fr} _ r(N),
+$$
 
-where residues lie in $\{0,\ldots,r-1\}$. Write uniquely
+where residues lie in $\lbrace0,\ldots,r-1\rbrace$. Write uniquely
 
-\[
+$$
 a=A x^r,\qquad a+1=B y^r,
-\]
+$$
 
 with $A,B$ positive $r$-th-power-free integers and $x,y$ positive integers. Then:
 
 1. **The descent parameters have a forced growing product.** One has
-   \[
-   AB=R_r(n),\qquad
-   \prod_{n/2<p\le n}p\mid AB,\qquad
-   n<2P^+(AB),
-   \tag{1.1}
-   \]
+
+   $$AB=R_r(n),\qquad \prod_{n/2<p\le n}p\mid AB,\qquad n<2P^+(AB), \tag{1.1}$$
+
    where $P^+(b)$ is the largest prime divisor. In particular $AB>1$. For each fixed $r$,
-   \[
-   \log(AB)=n\log r+o(n).
-   \tag{1.2}
-   \]
+
+   $$\log(AB)=n\log r+o(n). \tag{1.2}$$
+
    Thus any fixed finite list of canonical coefficient pairs gives an explicit finite interval to check. This part concerns the parameters of marked diagonal covers. The separate abstract-isomorphism and intrinsic-conductor arguments in Sections 14–15 strengthen it beyond that marked setting.
 
 2. **The same fixed geometric curve is available, with necessarily varying arithmetic.** The point
-   \[
-   P_n=[\sqrt[r]{a}:1:\sqrt[r]{a+1}]
-   \in C_r:\ X^r+Y^r=Z^r
-   \tag{1.3}
-   \]
+
+   $$P_n=[\sqrt[r]{a}:1:\sqrt[r]{a+1}] \in C_r:\ X^r+Y^r=Z^r \tag{1.3}$$
+
    is defined over
-   \[
-   K_n=\mathbf Q(\sqrt[r]{a},\sqrt[r]{a+1}),\qquad [K_n:\mathbf Q]\le r^2.
-   \]
+
+   $$K_n=\mathbf Q(\sqrt[r]{a},\sqrt[r]{a+1}),\qquad [K_n:\mathbf Q]\le r^2.$$
+
    Throughout, choose positive real radicals and set $\sqrt[r]{u}=\sqrt[r]{a}/\sqrt[r]{a+1}$, so the field $L_n$ below is a subfield of $K_n$. The map $C_r\to\mathbf P^1$, $[X:Y:Z]\mapsto X^r/Z^r$, sends $P_n$ to $u$. Distinct Brown indices give distinct $u$, hence distinct lifted points, regardless of the choices of roots.
 
-3. **A degree-$r$ subfield already has forced discriminant.** Let
-   \[
-   L_n=\mathbf Q(\sqrt[r]{u}),\qquad
-   J_r(n)=\prod_{p\le n}p^{\,r-\gcd(r,e_p)}.
-   \]
+3. **A degree $r$ subfield already has forced discriminant.** Let
+
+   $$L_n=\mathbf Q(\sqrt[r]{u}),\qquad J_r(n)=\prod_{p\le n}p^{\thinspace r-\gcd(r,e_p)}.$$
+
    Then
-   \[
-   [L_n:\mathbf Q]=r,\qquad
-   J_r(n)\mid |D_{L_n}|,
-   \tag{1.4}
-   \]
+
+   $$[L_n:\mathbf Q]=r,\qquad J_r(n)\mid |D_{L_n}|, \tag{1.4}$$
+
    with $D_L$ the field discriminant. Every number field $K$ containing an $r$-th root of $u$ satisfies
-   \[
-   \log\operatorname{rd}(K)
-   \ge \sum_{p\le n}\left(1-\frac{\gcd(r,e_p)}r\right)\log p
-   \ge\left(1-\frac1r\right)
-        \bigl(\vartheta(n)-\vartheta(n/2)\bigr),
-   \tag{1.5}
-   \]
+
+   $$\log\operatorname{rd}(K) \ge \sum_{p\le n}\left(1-\frac{\gcd(r,e_p)}r\right)\log p \ge\left(1-\frac1r\right) \bigl(\vartheta(n)-\vartheta(n/2)\bigr), \tag{1.5}$$
+
    where $\operatorname{rd}(K)=|D_K|^{1/[K:\mathbf Q]}$ and $\vartheta(t)=\sum_{p\le t}\log p$. In particular,
-   \[
-   \log|D_{L_n}|\ge (r-1)\bigl(\vartheta(n)-\vartheta(n/2)\bigr)
-   =\left(\frac{r-1}{2}+o(1)\right)n.
-   \tag{1.6}
-   \]
+
+   $$\log|D_{L_n}|\ge (r-1)\bigl(\vartheta(n)-\vartheta(n/2)\bigr) =\left(\frac{r-1}{2}+o(1)\right)n. \tag{1.6}$$
 
 4. **The leading discriminant growth is determined exactly.** For $p\nmid r$,
-   \[
-   v_p(D_{L_n})=r-\gcd(r,e_p).
-   \]
+
+   $$v_p(D_{L_n})=r-\gcd(r,e_p).$$
+
    The contribution of primes dividing $r$ differs from that in $J_r(n)$ by an explicitly bounded amount depending only on $r$. Consequently, for each fixed $r$ and along any unbounded sequence of Brown indices,
-   \[
-   \frac{\log|D_{L_n}|}{n}\longrightarrow\kappa_r,\qquad
-   \frac{\log\operatorname{rd}(K_n)}{n}\longrightarrow\frac{\kappa_r}{r},
-   \qquad
-   \kappa_r=\sum_{j\ge1}\frac{r-\gcd(r,j)}{j(j+1)}>0.
-   \]
+
+   $$\frac{\log|D_{L_n}|}{n}\longrightarrow\kappa_r,\qquad \frac{\log\operatorname{rd}(K_n)}{n}\longrightarrow\frac{\kappa_r}{r}, \qquad \kappa_r=\sum_{j\ge1}\frac{r-\gcd(r,j)}{j(j+1)}>0.$$
+
    In particular $\kappa_2=\log2$ and $\kappa_4=\frac52\log2+\frac\pi4$. The formulas do not depend on which neighbor receives each prime block.
 
 The elementary proof of (1.1), the asymptotic proof of (1.2), and the local-field proofs of parts 3–4 appear in Sections 3–4. None assumes abc, GRH, a rank conjecture, an announced theorem, or the existence of infinitely many Brown indices. Statements involving an unbounded sequence mean implications along any such hypothetical sequence.
@@ -134,12 +123,12 @@ The elementary proof of (1.1), the asymptotic proof of (1.2), and the local-fiel
 
 There is also an effective special-case classification, proved in Section 8:
 
-\[
-\boxed{\min\{\omega(a),\omega(a+1)\}\le2
-\quad\Longleftrightarrow\quad n\in\{4,5,7\}}
+$$
+\boxed{\min\lbrace\omega(a),\omega(a+1)\rbrace\le2
+\quad\Longleftrightarrow\quad n\in\lbrace4,5,7\rbrace}
 \quad\text{at a Brown solution with }n\ge4.
 \tag{1.7}
-\]
+$$
 
 Here $\omega$ counts distinct prime divisors. A proof gives the exact cutoff $n<48$, followed by two independent exact finite checks. Thus every additional Brown solution must have at least three distinct prime divisors in **each** normalized neighbor. This is a classification of a restricted subfamily, not finiteness of all Brown indices.
 
@@ -149,36 +138,36 @@ Here $\omega$ counts distinct prime divisors. A proof gives the exact cutoff $n<
 
 For $n\ge4$, $m$ is odd, and
 
-\[
+$$
 a(a+1)=N,\qquad \gcd(a,a+1)=1.
 \tag{2.1}
-\]
+$$
 
-Let $S_n=\{p\text{ prime}:p\le n\}$. At every $p\in S_n$,
+Let $S_n=\lbrace p\text{ prime}:p\le n\rbrace$. At every $p\in S_n$,
 
-\[
+$$
 e_p=\sum_{j\ge1}\left\lfloor\frac n{p^j}\right\rfloor
       -2\mathbf1_{p=2}>0.
 \tag{2.2}
-\]
+$$
 
 The positivity at $2$ uses $v_2(n!)\ge3$. Define the disjoint sets
 
-\[
-S_- =\{p:p\mid a\},\qquad S_+=\{p:p\mid a+1\};
+$$
+S_- =\lbrace p:p\mid a\rbrace,\qquad S_+=\lbrace p:p\mid a+1\rbrace;
 \qquad S_-\sqcup S_+=S_n.
-\]
+$$
 
 Using the standard integer-valued valuation $v_p(p)=1$, the finite divisors of the two rational functions evaluated at the point are
 
-\[
-\operatorname{div}_{\mathrm{fin}}(u)
+$$
+\operatorname{div} _ {\mathrm{fin}}(u)
  =\sum_{p\in S_-}e_p[p]-\sum_{p\in S_+}e_p[p],
 \qquad
-\operatorname{div}_{\mathrm{fin}}(1-u)
+\operatorname{div} _ {\mathrm{fin}}(1-u)
  =-\sum_{p\in S_+}e_p[p].
 \tag{2.3}
-\]
+$$
 
 In particular,
 
@@ -190,33 +179,33 @@ In particular,
 
 The section never meets $1$ at a finite prime: $1-u=1/(a+1)$ has no numerator prime. This is a strong feature of the chosen coordinate, but it does not make the other two boundary divisors disappear.
 
-For $U=\mathbf P^1\setminus\{0,1,\infty\}$, the point is integral over $\mathbf Z[S_n^{-1}]$. Its **minimal** prime set of integrality is exactly $S_n$. The whole exponent $e_p$ goes to one side because of (2.1). This block allocation is the same arithmetic already recorded in repository claim A3.1; the formulas here reconstruct it directly.
+For $U=\mathbf P^1\setminus\lbrace0,1,\infty\rbrace$, the point is integral over $\mathbf Z[S_n^{-1}]$. Its **minimal** prime set of integrality is exactly $S_n$. The whole exponent $e_p$ goes to one side because of (2.1). This block allocation is the same arithmetic already recorded in repository claim A3.1; the formulas here reconstruct it directly.
 
 ### 2.2 Height and the real place
 
 With logarithmic Weil height $h(c/d)=\log\max(|c|,|d|)$ for coprime integers $c,d$,
 
-\[
+$$
 h(u)=h(1-u)=\log(a+1)
 =\log\frac{\sqrt{n!+1}+1}{2}
 =\frac12\log(n!)-\log2+O((n!)^{-1/2}).
 \tag{2.4}
-\]
+$$
 
 At the real place,
 
-\[
+$$
 0<u<1,\qquad -\log|1-u|=h(u).
 \tag{2.5}
-\]
+$$
 
 Thus the large real proximity to the missing point $1$ balances the finite denominators supported at the other boundary. By Stirling's formula and the prime number theorem,
 
-\[
+$$
 h(u)=\tfrac12n\log n-\tfrac12n+O(\log n),
 \qquad \log\operatorname{rad}(N)=\vartheta(n)\sim n.
 \tag{2.6}
-\]
+$$
 
 The height is much larger than the logarithmic radical. Turning that comparison into a universal upper bound on height is precisely the missing arithmetic step; it is not supplied by the existence of the fixed curve $U$.
 
@@ -230,15 +219,15 @@ The height is much larger than the logarithmic radical. Turning that comparison 
 
 For $n=7$, the valuations of $(u,1-u)$ at $2,3,5,7$ are respectively $(-2,-2),(-2,-2),(1,0),(1,0)$. For $n=4$ they are $(1,0),(-1,-1)$; for $n=5$, $(-1,-1),(-1,-1),(1,0)$. Section 11 reproduces all entries with exact rational arithmetic.
 
-### 2.4 An invalid fixed-$S$ proof and its exact failure
+### 2.4 An invalid fixed $S$ proof and its exact failure
 
 The following argument is invalid: “All Brown points lie on $U$. The $S$-unit theorem makes its integral points finite. Therefore there are finitely many Brown indices.” The theorem fixes $S$ **before** choosing the points. Here the appropriate set is $S_n$, which is unbounded if the index set is unbounded.
 
 Indeed, for every integer $a\ge1$, not necessarily arising from a factorial,
 
-\[
+$$
 \left(\frac a{a+1},\frac1{a+1}\right)
-\]
+$$
 
 is a unit-equation solution over the prime set dividing $a(a+1)$. These infinitely many points have the same one-side block-allocation pattern and the same vanishing of the finite intersection with $1$. For example $a=8$ gives $u=8/9$, but $4a(a+1)=288$ lies strictly between $5!=120$ and $6!=720$. Thus those features alone do not characterize Brown points.
 
@@ -250,22 +239,22 @@ Fixing a finite set $T$ does repair the quantifiers: any Brown point integral ou
 
 Coprimality in (2.1) means that reducing exponents modulo $r$ commutes with the product:
 
-\[
-A B=\operatorname{fr}_r(a)\operatorname{fr}_r(a+1)
-   =\operatorname{fr}_r(N).
-\]
+$$
+A B=\operatorname{fr} _ r(a)\operatorname{fr} _ r(a+1)
+   =\operatorname{fr} _ r(N).
+$$
 
 If $n/2<p\le n$, then $p\ge3$, $p^2>n$, and $v_p(N)=1$. The exponent of $p$ in $AB$ is therefore one for **every** $r\ge2$. Bertrand's postulate ensures such a prime for every $n\ge4$; at odd $n=2k+1$, a prime strictly between $k$ and $2k$ is also larger than $n/2$, and the small cases pose no exception. Consequently
 
-\[
+$$
 P^+(AB)>n/2.
-\]
+$$
 
 If a specified finite list of pairs is $\mathcal T$, let
 
-\[
-M=\max\bigl(\{2\}\cup\{P^+(AB):(A,B)\in\mathcal T,\ AB>1\}\bigr).
-\]
+$$
+M=\max\bigl(\lbrace2\rbrace\cup\lbrace P^+(AB):(A,B)\in\mathcal T,\ AB>1\rbrace\bigr).
+$$
 
 Every Brown solution assigned to that list satisfies $4\le n<2M$. This is an effective restriction: enumerate that finite interval and test $n!+1$ by exact arithmetic. Neither Faltings nor an ineffective finiteness theorem is needed for this subfamily.
 
@@ -275,41 +264,41 @@ This estimate is already repository claim **E1.8**, with a written proof and rec
 
 First use $n!$ in place of $N$. For any fixed $J$, once $n>(J+1)^2$, the primes in
 
-\[
+$$
 \frac n{j+1}<p\le\frac nj,\qquad 1\le j\le J,
-\]
+$$
 
 have $v_p(n!)=j$. Their logarithmic mass is
 
-\[
+$$
 \vartheta(n/j)-\vartheta(n/(j+1))
 =\frac n{j(j+1)}+o(n).
-\]
+$$
 
 The primes below $n/(J+1)$ contribute between zero and $(r-1)\vartheta(n/(J+1))$ to the logarithm of the residual part. Divide by $n$, first let $n\to\infty$, and only then let $J\to\infty$. It follows that
 
-\[
-\lim_{n\to\infty}\frac{\log\operatorname{fr}_r(n!)}n
+$$
+\lim_{n\to\infty}\frac{\log\operatorname{fr} _ r(n!)}n
 =\sum_{j\ge1}\frac{j\bmod r}{j(j+1)}.
-\]
+$$
 
 If $s_j=j\bmod r$, summation by parts gives, for every $J\ge1$,
 
-\[
+$$
 \sum_{j=1}^J\frac{s_j}{j(j+1)}
 =H_J-H_{\lfloor J/r\rfloor}-\frac{s_J}{J+1}
 \longrightarrow\log r.
 \tag{3.1}
-\]
+$$
 
 Dividing $n!$ by $4$ changes just the exponent at $2$; the logarithms of the two residual parts differ by at most $(r-1)\log2$. This proves (1.2). The error term is for each fixed $r$; no uniformity in an unbounded exponent is asserted.
 
 Combining (1.2) with (2.4) yields, along any unbounded Brown sequence,
 
-\[
+$$
 \frac{\log(a+1)}{\log(AB)}\sim\frac{\log n}{2\log r}\longrightarrow\infty.
 \tag{3.2}
-\]
+$$
 
 This ratio quantifies the height estimate that a uniform theorem would have to control.
 
@@ -317,10 +306,10 @@ This ratio quantifies the height estimate that a uniform theorem would have to c
 
 Fix $r\ge2$. Each value of $R_r(n)$, for integers $n\ge4$, occurs at most twice. If $R_r(n)=R_r(k)$ with $n>k\ge4$, then necessarily
 
-\[
+$$
 n=k+1\quad\text{and}\quad n\text{ is an }r\text{-th power}.
 \tag{3.3}
-\]
+$$
 
 For **even** $r\ge2$, $R_r(n)$ is injective on the set of Brown indices $n\ge4$.
 
@@ -328,9 +317,9 @@ For **even** $r\ge2$, $R_r(n)$ is injective on the set of Brown indices $n\ge4$.
 
 If $r$ is even, write $n=q^2$. Were $n-1$ also Brown, say $M^2=(n-1)!+1$, then $M\ge q$, because $(n-1)!\ge n-1$. But
 
-\[
+$$
 (qM-1)^2<n!+1=(qM)^2-q^2+1<(qM)^2,
-\]
+$$
 
 where the left difference is $2qM-q^2>0$. This excludes a square at $n$, proving injectivity. □
 
@@ -340,17 +329,17 @@ This strengthens the distinctness audit for the quartic descent $r=4$: hypotheti
 
 The rational descent point lies on
 
-\[
+$$
 C_{A,B}:\quad B Y^r-A X^r=Z^r,
 \qquad [X:Y:Z]=[x:y:1].
 \tag{3.4}
-\]
+$$
 
 On $XYZ\ne0$ the map to $U$ is $u=A X^r/(B Y^r)$, with $1-u=Z^r/(B Y^r)$. Over an algebraic closure, (3.4) is a Fermat curve. Its geometric genus and map degree are
 
-\[
+$$
 g_r=\frac{(r-1)(r-2)}2,\qquad \deg(C_{A,B}\to\mathbf P^1)=r^2.
-\]
+$$
 
 The geometric ramification index at each of $0,1,\infty$ is $r$. The displayed plane model has smooth reduction away from primes dividing $rAB$: its three partial derivatives cannot vanish simultaneously at a projective point at such a prime. This is an upper set of possible bad primes for this model, not an assertion that every divisor of $rAB$ is intrinsically bad for every isomorphic curve.
 
@@ -364,17 +353,17 @@ The fixed-data distinction is visible in the proof of [DG95, §3, pp. 526–527]
 
 Let $K$ contain $\alpha$ with $\alpha^r=u$. For a finite prime $v\mid p$, use the normalized valuation $v_v$ taking integer values, and write $e_v=e(v/p)$, $f_v=f(v/p)$. Equation (2.3) gives
 
-\[
+$$
 r v_v(\alpha)=e_v v_p(u)=\pm e_v e_p.
-\]
+$$
 
 Hence
 
-\[
+$$
 q_p:=\frac r{\gcd(r,e_p)}\mid e_v
 \quad\text{for every }v\mid p.
 \tag{4.1}
-\]
+$$
 
 This holds independently of the allocation of the prime block. In particular, at each prime in $(n/2,n]$, $r\mid e_v$.
 
@@ -382,7 +371,7 @@ At one such prime, either $X^r-u$, or $X^r-u^{-1}$, is Eisenstein over $\mathbf 
 
 Let $d_v$ be the local different exponent. The standard local-field inequality $d_v\ge e_v-1$, valid also at wild primes, is [St26, Theorem 4.13 and Corollary 7.2]. If $d=[K:\mathbf Q]$, then
 
-\[
+$$
 \begin{aligned}
 v_p(D_K)
  &=\sum_{v\mid p}f_v d_v\\
@@ -391,7 +380,7 @@ v_p(D_K)
  \ge d\left(1-\frac1{q_p}\right),
 \end{aligned}
 \tag{4.2}
-\]
+$$
 
 because $\sum e_v f_v=d$ and $e_v\ge q_p$. Summing (4.2) with weights $\log p$ proves (1.5). For $K=L_n$, $d=r$, the lower bound is the integer $r-\gcd(r,e_p)$, proving the divisibility (1.4). The terminal-prime contribution proves (1.6). No primes dividing $r$ have to be discarded for these lower bounds. □
 
@@ -399,9 +388,9 @@ The prime number theorem in (1.6) provides an asymptotic rate, not a numerical o
 
 For $r=2$, $u=N/(a+1)^2$, so
 
-\[
+$$
 L_n=\mathbf Q(\sqrt N)=\mathbf Q(\sqrt{n!}).
-\]
+$$
 
 Its squarefree defining parameter is $R_2(n)$. For the three known points the fields are $\mathbf Q(\sqrt6)$, $\mathbf Q(\sqrt{30})$, and $\mathbf Q(\sqrt{35})$, with discriminants $24,120,140$, respectively. These follow from the usual quadratic integral bases; they are illustrative exact values, not a number-field census.
 
@@ -409,55 +398,55 @@ Its squarefree defining parameter is $R_2(n)$. For the three known points the fi
 
 For the specific field $L_n=\mathbf Q(\sqrt[r]{u})$, the lower bound is exact away from the primes dividing $r$:
 
-\[
+$$
 v_p(D_{L_n})=r-\gcd(r,e_p)\qquad(p\nmid r),
 \tag{4.4}
-\]
+$$
 
 where $e_p=0$ when $p>n$. Moreover,
 
-\[
+$$
 0\le \log|D_{L_n}|-\log J_r(n)
 \le r\sum_{p\mid r}\bigl(1+\lfloor\log_p r\rfloor\bigr)\log p.
 \tag{4.5}
-\]
+$$
 
 **Proof.** Work at $p\nmid r$ over the maximal unramified extension of $\mathbf Q_p$. Every unit has an $r$-th root there: choose a root in the algebraic closure of the finite residue field and apply Hensel's lemma, whose derivative is a unit. The $r$-th roots of unity are there too. If $k=v_p(u)=\pm e_p$, adjoining an $r$-th root of $u$ therefore amounts to adjoining an $r$-th root of $p^k$. Bezout's identity, after dividing $r,k$ by their gcd, shows its ramification index is exactly $q_p=r/\gcd(r,e_p)$. The same holds for every completion of the possibly non-Galois field $L_n$. Tame ramification makes the different exponent $q_p-1$; summing local degrees proves (4.4).
 
 At $p\mid r$, [St26, Theorem 4.13] also gives
 
-\[
+$$
 d_v\le e_v-1+e_v v_p(e_v).
-\]
+$$
 
 As $e_v\le r$, the total discriminant exponent is at most $r(1+\lfloor\log_p r\rfloor)$. Combining this with (1.4) proves (4.5). In particular the quotient $|D_{L_n}|/J_r(n)$ is an integer supported on the primes dividing $r$, with bounded exponents depending only on $r$. □
 
 The identical tame argument works for $K_n=\mathbf Q(\sqrt[r]{a},\sqrt[r]{a+1})$: at a prime dividing one neighbor, the root of the other is a root of a unit and adds no ramification over the maximal unramified extension. The degree bound $r^2$ bounds the wild contribution. Consequently
 
-\[
+$$
 \log\operatorname{rd}(K_n)
 =\frac1r\log J_r(n)+O_r(1).
 \tag{4.6}
-\]
+$$
 
 The weighted prime-band proof in Section 3.2 now yields
 
-\[
+$$
 \frac{\log|D_{L_n}|}{n}\longrightarrow\kappa_r,
 \qquad
 \frac{\log\operatorname{rd}(K_n)}n\longrightarrow\frac{\kappa_r}{r},
 \qquad
 \kappa_r=\sum_{j\ge1}\frac{r-\gcd(r,j)}{j(j+1)}>0.
 \tag{4.7}
-\]
+$$
 
 As with (1.2), the limit refers to any unbounded sequence of Brown indices and holds for each fixed $r$; the deterministic expression $\log J_r(n)/n\to\kappa_r$ itself holds over all integers $n\ge4$. The coefficients are bounded and periodic, so the same tail estimate applies. For example $\kappa_2=\log2$, and
 
-\[
+$$
 \kappa_4=3\sum_{j\text{ odd}}\frac1{j(j+1)}
        +2\sum_{j\equiv2\ (4)}\frac1{j(j+1)}
        =\frac52\log2+\frac\pi4.
-\]
+$$
 
 The last equality follows from the alternating harmonic and arctangent series. No numerical threshold is inferred from it. The normalized projective height of (1.3) is exactly $h(P_n)=\log(a+1)/r$, since its coordinates are algebraic integers and all conjugates have the same absolute magnitudes. Thus the fixed Fermat curve receives points with height of order $n\log n$, while their normalized field discriminants have logarithm of order $n$.
 
@@ -467,18 +456,18 @@ The curve $C_r$ in (1.3) is fixed over $\mathbf Q$, is smooth in characteristic 
 
 Faltings says that $C_r(K)$ is finite for **each fixed number field** $K$. It does not say that the union over all fields of degree at most $r^2$ is finite. There is a direct negative control: every integer $b\ge1$ supplies
 
-\[
+$$
 [\sqrt[r]{b}:1:\sqrt[r]{b+1}]
-\]
+$$
 
 on the same curve, in degree at most $r^2$, and these points have distinct images $b/(b+1)$.
 
-There are even infinitely many points of degree at most $r-1$. In the affine chart $Z=1$, draw lines $Y=1+tX$ through $[0:1:1]$, with $t\in\mathbf Q\setminus\{0\}$. Substitution gives
+There are even infinitely many points of degree at most $r-1$. In the affine chart $Z=1$, draw lines $Y=1+tX$ through $[0:1:1]$, with $t\in\mathbf Q\setminus\lbrace0\rbrace$. Substitution gives
 
-\[
+$$
 \frac{X^r+(1+tX)^r-1}{X}=0.
 \tag{4.8}
-\]
+$$
 
 Apart from finitely many slopes, this polynomial has degree $r-1$ and nonzero constant term $rt$. Any root supplies a non-base point of degree at most $r-1$. Distinct slopes give distinct points. This explicit construction prevents a bounded-degree finiteness theorem from being used at the degree supplied by (1.3).
 
@@ -494,24 +483,24 @@ Unbounded coefficients alone would not prove infinitely many abstract isomorphis
 
 Fix a finite set $T$ of rational primes. Suppose a proposed condition on $u\in U(\mathbf Q)$ requires that, outside $T$, every positive intersection multiplicity with **both** $0$ and $\infty$ be at least two. This includes a requirement that each such multiplicity be divisible by a specified integer at least two. Then every Brown point satisfying the condition has
 
-\[
-n<2\max(T\cup\{2\}).
+$$
+n<2\max(T\cup\lbrace2\rbrace).
 \tag{5.1}
-\]
+$$
 
-**Proof.** A terminal prime $n/2<p\le n$ outside $T$ meets exactly one of these two boundaries with multiplicity one, by (2.3). If $n\ge2\max(T\cup\{2\})$, Bertrand supplies such a prime. □
+**Proof.** A terminal prime $n/2<p\le n$ outside $T$ meets exactly one of these two boundaries with multiplicity one, by (2.3). If $n\ge2\max(T\cup\lbrace2\rbrace)$, Bertrand supplies such a prime. □
 
-For an orbifold on $\mathbf P^1$ supported at $0,1,\infty$, specify weights $w_b\in\{1,2,\ldots,\infty\}$, with $1/\infty=0$. Its orbifold canonical degree is
+For an orbifold on $\mathbf P^1$ supported at $0,1,\infty$, specify weights $w_b\in\lbrace1,2,\ldots,\infty\rbrace$, with $1/\infty=0$. Its orbifold canonical degree is
 
-\[
+$$
 -2+\sum_b(1-1/w_b)=1-\sum_b1/w_b.
-\]
+$$
 
-A positive degree requires every weight to exceed one. Even the weak arithmetic rule “zero intersection or intersection at least the weight” therefore fails for Brown points at the terminal primes outside fixed $T$. The stronger divisibility rule also fails. For an infinite weight, the rule means no positive intersection at all. Thus a fixed hyperbolic orbifold with this standard three-point boundary cannot contain an unbounded Brown sequence as points satisfying those fixed-$T$ rules. Changing $T$, changing the boundary, or changing the notion of an admissible point changes the assertion.
+A positive degree requires every weight to exceed one. Even the weak arithmetic rule “zero intersection or intersection at least the weight” therefore fails for Brown points at the terminal primes outside fixed $T$. The stronger divisibility rule also fails. For an infinite weight, the rule means no positive intersection at all. Thus a fixed hyperbolic orbifold with this standard three-point boundary cannot contain an unbounded Brown sequence as points satisfying those fixed $T$ rules. Changing $T$, changing the boundary, or changing the notion of an admissible point changes the assertion.
 
 ### 5.1 A Galois-cover version
 
-Fix a geometrically connected finite Galois cover $f:C\to\mathbf P^1$, defined together with its deck group over a fixed number field $K_0$, branched only in $\{0,1,\infty\}$. Suppose the ramification indices $e_0,e_\infty$ at $0,\infty$ are both greater than one. There is a fixed finite set $T_f$ of rational primes containing the full bad-model exceptional set in [Ch09, Remark 3.3], primes dividing the group order, and primes ramified in $K_0$.
+Fix a geometrically connected finite Galois cover $f:C\to\mathbf P^1$, defined together with its deck group over a fixed number field $K_0$, branched only in $\lbrace0,1,\infty\rbrace$. Suppose the ramification indices $e_0,e_\infty$ at $0,\infty$ are both greater than one. There is a fixed finite set $T_f$ of rational primes containing the full bad-model exceptional set in [Ch09, Remark 3.3], primes dividing the group order, and primes ramified in $K_0$.
 
 For a Brown value $u$, define the specialization field $M_u=K_0(f^{-1}(u))$ by adjoining coordinates of all geometric points of the fiber. Since every deck transformation is defined over $K_0$, any one point of this unramified fiber generates the same field. Outside $T_f$, the specialization theorem makes $M_u/K_0$ ramify above every terminal prime $p$. More precisely, for a prime $\mathfrak p$ of $K_0$ above $p$, its inertia is generated by the $I_{\mathfrak p}(u,b)$-th power of a branch-inertia generator. Here the relevant boundary is $b=0$ or $\infty$. Since $p$ is unramified in $K_0$ and $v_p(u)=\pm1$, one has $I_{\mathfrak p}(u,b)=1$; the inertia order is therefore $e_0$ or $e_\infty$, greater than one. This is the precise local statement in Chapdelaine [Ch09, Theorem 3.2 and Remark 3.3, p. 67], citing Beckmann's Theorem 1.2. The original Beckmann article was not separately opened; the quoted formulation and its hypotheses were checked in [Ch09].
 
@@ -523,18 +512,18 @@ For a Galois cover whose compactification has positive genus, ramification at ea
 
 It would be false to remove the requirement about both relevant boundary points. The cover
 
-\[
+$$
 z^2=1-u
 \tag{5.2}
-\]
+$$
 
 is unramified over $0$, and admits a rational lift exactly when $a+1$ is a square. At $n=7$, $a=35$, it has the rational point $z=1/6$. The terminal primes $5,7$ both belong to $a$, so both meet the unramified cusp $0$.
 
 More generally, a Kummer equation
 
-\[
-z^r=c\,u^A(1-u)^B
-\]
+$$
+z^r=c\thinspace u^A(1-u)^B
+$$
 
 with $c\in\mathbf Q^\times$, $A,B\in\mathbf Z$, and $\gcd(r,A,B)=1$ is geometrically connected and has branch indices $r/\gcd(r,A)$, $r/\gcd(r,B)$, and $r/\gcd(r,A+B)$ at $0,1,\infty$. If $A\equiv0\pmod r$ or $A+B\equiv0\pmod r$, a relevant cusp can be unramified. The argument does not prove that some terminal prime must fall on its ramified alternative. Resolving (5.2) for every large Brown point would address the separate square-upper-neighbor problem, not follow from the present cover theorem.
 
@@ -544,17 +533,17 @@ with $c\in\mathbf Q^\times$, $A,B\in\mathbf Z$, and $\gcd(r,A,B)=1$ is geometric
 
 For any set $I$ of Brown indices $n\ge4$, let
 
-\[
+$$
 \Gamma_I=\langle (u_n,1-u_n):n\in I\rangle
 \subset(\mathbf Q_{>0}^{\times})^2.
-\]
+$$
 
 Then
 
-\[
-\operatorname{rank}\Gamma_I\ge \#\{S_n:n\in I\}.
+$$
+\operatorname{rank}\Gamma_I\ge \operatorname{card}\lbrace S_n:n\in I\rbrace.
 \tag{6.1}
-\]
+$$
 
 For an infinite right side, the assertion means that arbitrarily large finite independent sets exist.
 
@@ -562,13 +551,13 @@ For an infinite right side, the assertion means that arbitrarily large finite in
 
 For the three known points, taking rows $2,5,7$ gives
 
-\[
-\begin{pmatrix}1&-1&-2\\0&1&1\\0&0&1\end{pmatrix},
-\]
+$$
+\begin{pmatrix}1&-1&-2\cr0&1&1\cr0&0&1\end{pmatrix},
+$$
 
 with determinant one. If Brown indices were infinite, their distinct prime supports would be infinite, so their group could not be put into a fixed finite-rank multiplicative group, even after taking a divisible hull.
 
-Beukers–Schlickewei [BS96, Theorem 1.1] gives a genuine uniform bound: the equation $x+y=1$ has at most $2^{8\rho+8}$ solutions in the rational-power closure of a rank-$\rho$ finitely generated subgroup of $(\mathbf C^\times)^2$. For all $S_n$-unit pairs, $\rho=2\pi(n)$, giving $2^{16\pi(n)+8}$. The rank of the smaller subgroup generated by Brown points can be lower, but (6.1) shows why it cannot remain bounded in the hypothetical infinite case. The distinction between scalar-unit rank and pair-group rank matters.
+Beukers–Schlickewei [BS96, Theorem 1.1] gives a genuine uniform bound: the equation $x+y=1$ has at most $2^{8\rho+8}$ solutions in the rational-power closure of a rank $\rho$ finitely generated subgroup of $(\mathbf C^\times)^2$. For all $S_n$-unit pairs, $\rho=2\pi(n)$, giving $2^{16\pi(n)+8}$. The rank of the smaller subgroup generated by Brown points can be lower, but (6.1) shows why it cannot remain bounded in the hypothetical infinite case. The distinction between scalar-unit rank and pair-group rank matters.
 
 ### PRO-08-L5 — Direct rational substitutions have a precise limitation
 
@@ -576,52 +565,52 @@ There are three related assertions.
 
 **(a) Regular self-maps of $U$ cannot reduce the prime set.** Every nonconstant regular morphism $U\to U$ in characteristic zero is one of
 
-\[
+$$
 u,\quad1-u,\quad1/u,\quad1/(1-u),\quad
 u/(u-1),\quad(u-1)/u.
 \tag{6.2}
-\]
+$$
 
-To prove this, extend the rational function to a degree-$d$ morphism of projective lines. The inverse images of the three missing points contain at most three geometric points; call their number $s\le3$. Their ramification contribution is $3d-s$. Riemann–Hurwitz [Stacks, §53.12] gives $3d-s\le2d-2$, hence $d\le1$. Nonconstancy forces degree one and a permutation of the three boundary points. Every map in (6.2), and its inverse, expresses the new coordinates as products and ratios of $u,1-u$ up to sign. It therefore preserves their minimal prime support exactly.
+To prove this, extend the rational function to a degree $d$ morphism of projective lines. The inverse images of the three missing points contain at most three geometric points; call their number $s\le3$. Their ramification contribution is $3d-s$. Riemann–Hurwitz [Stacks, §53.12] gives $3d-s\le2d-2$, hence $d\le1$. Nonconstancy forces degree one and a permutation of the three boundary points. Every map in (6.2), and its inverse, expresses the new coordinates as products and ratios of $u,1-u$ up to sign. It therefore preserves their minimal prime support exactly.
 
 The hypothesis is regularity on **all of $U$**. A rational map with extra poles or extra preimages of the target boundary inside $U$ is outside the statement. A map that happens to be defined only at the Brown points has to be analyzed separately.
 
 **(b) Every fixed algebraic relation in $n,a$ already bounds the index effectively.** For every nonzero $P(T,X)\in\mathbf Q[T,X]$, one can compute an integer $B(P)$ such that
 
-\[
+$$
 n\ge4,\quad4a(a+1)=n!,\quad P(n,a)=0
 \quad\Longrightarrow\quad n<B(P).
 \tag{6.3}
-\]
+$$
 
 Here is an explicit procedure, so that “effective” is not inferred from an ineffective theorem. Clear denominators in $P$; let $d=\deg_X P$, let $D=\deg_T P$, and let $H\ge1$ bound the absolute values of its integer coefficients. If $d=0$, Cauchy's root bound gives $B=H+2$. Otherwise put $C=d(D+1)H$, and find the first integer $B$ satisfying
 
-\[
-B\ge\max\{4,H+2,2D+1\},\qquad
+$$
+B\ge\max\lbrace4,H+2,2D+1\rbrace,\qquad
 B!>16C^2 B^{2D}.
 \tag{6.4}
-\]
+$$
 
 This finite search terminates. For $n\ge B$, $n!/n^{2D}$ is increasing: its successive ratio is $(n+1)(n/(n+1))^{2D}\ge n+1-2D>1$, by Bernoulli's inequality. Thus
 
-\[
+$$
 a\ge\sqrt{n!}/4>Cn^D.
-\]
+$$
 
 Write $P(T,X)=\sum_{j=0}^d p_j(T)X^j$. The integer $p_d(n)$ is nonzero for $n>1+H$, by Cauchy's bound, and has magnitude at least one. Also $|p_j(n)|\le(D+1)Hn^D$. Therefore
 
-\[
+$$
 \left|\sum_{j<d}p_j(n)a^j\right|
 \le Cn^D a^{d-1}<a^d\le |p_d(n)a^d|.
-\]
+$$
 
 The leading term cannot cancel. This proves (6.3). It also proves that an infinite set of Brown pairs would be Zariski dense in $\mathbf A^2$. No experiment implementing (6.4) was run; it is an explicitly proved terminating algorithm.
 
 **(c) Rational coordinates cannot give nonconstant images on one positive-genus curve along an infinite Brown set.** Suppose finitely many rational functions of $n,a$ give projective coordinates on a fixed smooth projective curve $C/\mathbf Q$ at infinitely many Brown pairs. By (b), every pulled-back defining equation of $C$ must vanish identically, giving a rational map $\mathbf A^2\dashrightarrow C$. If it were nonconstant, its restriction to a suitable general line would be nonconstant. Properness extends that restriction to $\mathbf P^1\to C$. For $g(C)\ge1$, Riemann–Hurwitz would give
 
-\[
+$$
 -2=\deg(f)(2g(C)-2)+\deg(R)\ge0,
-\]
+$$
 
 a contradiction.
 
@@ -635,42 +624,42 @@ This section reconstructs existing repository results **E3.1–E3.2** to audit a
 
 For a Brown solution with $n\ge8$, set
 
-\[
-q=\begin{cases}-a,&a\text{ even},\\a+1,&a\text{ odd}.
+$$
+q=\begin{cases}-a,&a\text{ even},\cr a+1,&a\text{ odd}.
 \end{cases}
-\]
+$$
 
 Then $q(q-1)=N$ and $32\mid q$, because $v_2(N)\ge5$. The integral equation
 
-\[
+$$
 E_q:\quad Y^2+XY=X^3+\frac q4X^2+\frac q{16}X
 \tag{7.1}
-\]
+$$
 
 has Weierstrass invariants
 
-\[
+$$
 c_4=N+1,\qquad \Delta=N^2/256=(n!)^2/2^{12}.
 \tag{7.2}
-\]
+$$
 
 These follow directly from $b_2=q+1,b_4=q/8,b_6=0,b_8=-q^2/256$. At every prime dividing $\Delta$, $c_4$ is a unit. The integral model is consequently minimal and has multiplicative reduction there; all remaining primes are good. The standard local criteria and the conductor exponent one for multiplicative reduction are discussed in [Si09, III §1 and VII §5] and [Su25, §§24.7–24.8]. Thus
 
-\[
+$$
 \operatorname{cond}(E_q)=\prod_{p\le n}p,
 \qquad j(E_q)=256\frac{(N+1)^3}{N^2}
              =64\frac{(n!+4)^3}{(n!)^2}.
 \tag{7.3}
-\]
+$$
 
 The rational function $256(N+1)^3/N^2$ is strictly increasing for $N>2$, since its derivative is $256(N+1)^2(N-2)/N^3$. Hence distinct Brown indices give distinct points on the fixed moduli $j$-line. There is no collapse of images. But the conductor and its prime support grow, so a theorem for good reduction outside a fixed set does not apply to their union.
 
 More quantitatively,
 
-\[
+$$
 \log|\Delta_{\min}|=2\log(n!)-12\log2,
 \qquad \log\operatorname{cond}(E_q)=\vartheta(n),
-\]
+$$
 
 and the ratio is asymptotic to $2\log n$. A uniform fixed-exponent discriminant/conductor inequality would force finiteness. This is an additional arithmetic input, such as a suitable Szpiro-type hypothesis, not a consequence of merely placing the curves in a fixed moduli space.
 
@@ -684,38 +673,38 @@ Repository E3.1 goes further for all $n\ge8$: if $n!+1=d s^2$ with $d$ squarefre
 
 Let $T$ be a finite prime set and define
 
-\[
+$$
 C_T=\sum_{p\in T}\frac{\log p}{p-1}.
-\]
+$$
 
 If a Brown solution with $n\ge4$ has either $a$ or $a+1$ supported on $T$, then
 
-\[
+$$
 \boxed{n<4e^{2C_T}=4\prod_{p\in T}p^{2/(p-1)}.}
 \tag{8.1}
-\]
+$$
 
 The other neighbor may use arbitrary primes through $n$.
 
-**Proof.** Let $b\in\{a,a+1\}$ be the $T$-supported neighbor. Legendre's formula gives
+**Proof.** Let $b\in\lbrace a,a+1\rbrace$ be the $T$-supported neighbor. Legendre's formula gives
 
-\[
+$$
 \log b\le \sum_{p\in T}v_p(n!)\log p\le n C_T.
-\]
+$$
 
 For $F=n!\ge24$, $a=(\sqrt{F+1}-1)/2\ge\sqrt F/3$. Squaring the equivalent nonnegative inequality reduces it to $5F\ge12\sqrt F$, which holds in this range. Therefore
 
-\[
+$$
 \tfrac12\log(n!)-\log3\le nC_T.
-\]
+$$
 
-Using $\log(n!)\ge\int_1^n\log t\,dt=n\log n-n+1$,
+Using $\log(n!)\ge\int_1^n\log t\thinspace dt=n\log n-n+1$,
 
-\[
+$$
 \log n\le2C_T+1+\frac{2\log3-1}{n}
 \le2C_T+\frac34+\frac12\log3
 <2C_T+\log4.
-\]
+$$
 
 The final strict inequality follows from $9e^3<243<256$, using $e<3$. This proves (8.1) without a numerical approximation. □
 
@@ -723,20 +712,20 @@ The function $f(x)=\log x/(x-1)$ decreases strictly for $x>1$: its derivative ha
 
 For $k=2$,
 
-\[
+$$
 C_T\le\log2+\tfrac12\log3,
 \qquad n<4\cdot2^2\cdot3=48.
 \tag{8.2}
-\]
+$$
 
 The two exact methods in Section 11 agree on $4\le n\le60$, hence on the required range $4\le n\le47$, and return only $(4,5),(5,11),(7,71)$. Each known pair satisfies the support restriction: the neighbor support counts are $(1,1),(1,2),(2,2)$. This proves (1.7), subject to the explicitly reported computational verification of the finite interval. If at most one prime is allowed, the same proof gives $n<16$, and the known cases satisfying that stronger condition are $n=4,5$.
 
 This is closely related to the already-existing capacity arguments R4.6–R4.8. Those include the stronger asymptotic necessity
 
-\[
+$$
 \omega(b)\ge\bigl(2e^{\gamma-1/2}-o(1)\bigr)\frac{\sqrt n}{\log n}
 \qquad(b=a\text{ or }a+1),
-\]
+$$
 
 with a quantified eventual interpretation. The purpose of (8.1) here is an elementary **explicit cutoff** and a fully reproduced restricted classification. The manuscript makes no priority claim for it and does not infer a numerical threshold from the repository's asymptotic statement.
 
@@ -746,41 +735,41 @@ with a quantified eventual interpretation. The purpose of (8.1) here is an eleme
 
 | Construction | Fixed geometric data | Point map and distinctness | Arithmetic parameter that still varies | First unsupported step in a finiteness argument |
 |---|---|---|---|---|
-| $U=\mathbf P^1-\{0,1,\infty\}$ | Curve and three boundary points; genus zero | $n\mapsto a/(a+1)$, injective | $S_n$, height, multiplicative rank | Treating an infinite union of fixed-$S$ finite sets as finite |
+| $U=\mathbf P^1-\lbrace0,1,\infty\rbrace$ | Curve and three boundary points; genus zero | $n\mapsto a/(a+1)$, injective | $S_n$, height, multiplicative rank | Treating an infinite union of fixed $S$ finite sets as finite |
 | Canonical diagonal descent $C_{A,B}$ | Plane degree $r$, covering degree $r^2$, genus $g_r$, geometric signature $(r,r,r)$; one geometric moduli point | $[x:y:1]$; $u=A x^r/(B y^r)$; abstract $\mathbf Q$-classes injective for even $r\ge4$ | The Jacobian conductor grows by (14.4) for $r\ge3$. There is no rank bound here. | Supplying a uniform height bound or another restriction across infinitely many arithmetic forms |
 | Fixed Fermat curve $C_r$ | Curve over $\mathbf Q$, bad reduction contained in $p\mid r$, map degree $r^2$ | (1.3), distinct because $u$ is distinct | Point fields of degree at most $r^2$, with root discriminant growing exponentially in $n$ | Replacing a fixed number field by a degree bound |
 | Fixed triangle cover or standard hyperbolic orbifold | Branch points and ramification indices or weights | Specialization above $u$ | Forced terminal-prime ramification, or an exceptional prime set that must grow | Assuming the necessary local multiplicities hold outside one fixed set |
 | Fixed elliptic moduli $j$-line | A fixed genus-zero moduli curve | (7.3), strictly increasing | Conductor $\exp(\vartheta(n))$, discriminant of factorial size | Using fixed-good-reduction finiteness with unbounded bad primes |
 | Direct rational formulas in $n,a$ into a positive-genus curve | Curve and rational formulas | Either a nonzero algebraic relation or a constant image | New arithmetic relation not supplied | Assuming a nonconstant rational map exists along a dense Brown set |
 
-All constructions are over $\mathbf Q$, except for explicitly specified point fields or the fixed field needed to define a Galois deck group. The geometric genus does not grow in the fixed-$r$ descents. The necessary arithmetic data do.
+All constructions are over $\mathbf Q$, except for explicitly specified point fields or the fixed field needed to define a Galois deck group. The geometric genus does not grow in the fixed $r$ descents. The necessary arithmetic data do.
 
 ### 9.2 A genuinely uniform Mordell theorem still does not count the family
 
 Dimitrov–Gao–Habegger [DGH21, Theorem 1.1] proves that for integers $g\ge2,d\ge1$ there is $c(g,d)\ge1$ such that
 
-\[
-\#C(K)\le c(g,d)^{1+\rho},\qquad
+$$
+\operatorname{card}C(K)\le c(g,d)^{1+\rho},\qquad
 [K:\mathbf Q]\le d,\qquad
 \rho=\operatorname{rank}\operatorname{Jac}(C)(K).
 \tag{9.1}
-\]
+$$
 
 The theorem is unconditional. Applied to (3.4), it removes coefficient-height dependence from a **cardinality bound on each curve**. No uniform bound on the relevant ranks has been proved here. Even if such a rank bound were supplied, a bounded number of points on each of infinitely many curves would still allow one Brown point on each. The same issue arises for one curve over infinitely many fields. Equation (9.1) supplies neither a finite list of parameters nor the needed height cutoff; no effective value of its constant is used.
 
 A negative control is the family
 
-\[
+$$
 (b+1)Y^r-bX^r=Z^r,\qquad b=1,2,\ldots.
-\]
+$$
 
 Every member has the rational point $[1:1:1]$, while for $r\ge4$ each has genus at least three. This example does not require the coefficient pairs to be power-free: it tests the logical claim that finite sets on separate fibers give a finite total set.
 
 ### 9.3 Nonabelian Chabauty and logarithmic structures
 
-Kim's primary example [K05, Introduction and §3] proves fixed-$S$ finiteness on $U$ using a fixed set of allowed ramification, an auxiliary prime outside $S$, and a dimension comparison for unipotent Selmer varieties. For the present $S_n$, no fixed auxiliary prime remains outside $S_n$ as $n\to\infty$, and the underlying unit rank already grows by (6.1). Reusing that theorem requires new uniform control of the growing local conditions and of the relevant levels and dimension bounds. None is established here. This is not a claim that every possible nonabelian method is impossible.
+Kim's primary example [K05, Introduction and §3] proves fixed $S$ finiteness on $U$ using a fixed set of allowed ramification, an auxiliary prime outside $S$, and a dimension comparison for unipotent Selmer varieties. For the present $S_n$, no fixed auxiliary prime remains outside $S_n$ as $n\to\infty$, and the underlying unit rank already grows by (6.1). Reusing that theorem requires new uniform control of the growing local conditions and of the relevant levels and dimension bounds. None is established here. This is not a claim that every possible nonabelian method is impossible.
 
-The logarithmic pair $(\mathbf P^1,\{0,1,\infty\})$ is already fixed. Its logarithmic geometry retains the boundary incidence in (2.3); it does not fix the arithmetic base $\operatorname{Spec}\mathbf Z[S_n^{-1}]$. A root construction along the boundary imposes divisibility conditions on contact orders, and the terminal contacts have order one. Sections 4–5 quantify the fields or exceptional primes needed to compensate. Simply renaming the model as logarithmic or stack-theoretic does not establish that compensation uniformly.
+The logarithmic pair $(\mathbf P^1,\lbrace0,1,\infty\rbrace)$ is already fixed. Its logarithmic geometry retains the boundary incidence in (2.3); it does not fix the arithmetic base $\operatorname{Spec}\mathbf Z[S_n^{-1}]$. A root construction along the boundary imposes divisibility conditions on contact orders, and the terminal contacts have order one. Sections 4–5 quantify the fields or exceptional primes needed to compensate. Simply renaming the model as logarithmic or stack-theoretic does not establish that compensation uniformly.
 
 An unlikely-intersection proposal would need an exact ambient variety, a specified class of special subvarieties, and a proof that the actual image is not contained in an allowed exceptional locus. The rational image phenomenon in PRO-08-L5 and the varying moduli conductor show why this is an additional obligation. No instance satisfying it was found.
 
@@ -790,16 +779,16 @@ The repository's Pell-surface comparison is instructive. Its R4.20 excludes nonc
 
 The concrete R4.23 control can be checked without trusting its broader setup. At $n=10$, let
 
-\[
+$$
 N=10!/4=907200,\quad b=4096575,\quad t=4301.
-\]
+$$
 
 Exact multiplication gives
 
-\[
+$$
 b(b+1)=N t^2,\qquad \gcd(t,N)=1.
 \tag{9.2}
-\]
+$$
 
 Thus all valuations at primes $2,3,5,7$ equal those of $N$, every block lies wholly in one neighbor, and the gap is one. Yet the extra square cofactor makes this a non-Brown point. The original equation also prohibits external primes, and (9.2) has lost that prohibition. Section 11 checks both integer identities. This rejects an attempted repair that keeps only a finite list of internal multiplicities.
 
@@ -807,16 +796,16 @@ Thus all valuations at primes $2,3,5,7$ equal those of $N$, every block lies who
 
 Assume the ordinary integer abc conjecture: for every $\varepsilon>0$, there exists $K_\varepsilon>0$ such that every coprime positive triple $A+B=C$ satisfies
 
-\[
+$$
 C\le K_\varepsilon\operatorname{rad}(ABC)^{1+\varepsilon}.
-\]
+$$
 
 Applied to $1+a=a+1$, it gives
 
-\[
+$$
 \log(a+1)\le\log K_\varepsilon+(1+\varepsilon)\vartheta(n).
 \tag{9.3}
-\]
+$$
 
 Equations (2.4)–(2.6) contradict this for all sufficiently large $n$. This is **conditional finiteness**, already repository E1.1 and covered by Luca [L02, Proposition 1] with $P(X)=X^2-1$. It does not classify the remaining finite set. Ordinary abc does not specify a numerical value for $K_\varepsilon$, so no numerical final-index cutoff follows here.
 
@@ -827,33 +816,31 @@ No GRH result, announced December 2026 statement, effective Mordell claim, unifo
 A concrete sufficient next target is the following **unproved** uniform height statement for the quartic diagonal family:
 
 > There exist constants $C,K>0$ such that, for every pair of positive coprime fourth-power-free integers $A,B$ and positive integers $x,y$ with $B y^4-A x^4=1$,
-> \[
-> \log(B y^4)\le C\log(2AB)+K.
-> \tag{H4}
-> \]
+>
+> $$\log(B y^4)\le C\log(2AB)+K. \tag{H4}$$
 
 If (H4) held, (1.2) would make its right side $O(n)$ at a Brown point, contradicting (2.4). With explicit $C,K$, an explicit final interval could then be computed; with unspecified constants it would only give finiteness. No unconditional theorem establishing (H4) was identified, and the manuscript does not assert it. Restricting it to the canonical factorial coefficient pairs is a weaker, more targeted question.
 
 Ordinary abc does imply an inequality of this shape. Put $H=B y^4$, so $A x^4=H-1$. Then
 
-\[
+$$
 \operatorname{rad}(ABxy)\le ABxy\le(AB)^{3/4}H^{1/2}.
-\]
+$$
 
 Using abc with $0<\varepsilon<1$ bounds
 
-\[
+$$
 H^{(1-\varepsilon)/2}
 \le K_\varepsilon(AB)^{3(1+\varepsilon)/4}.
-\]
+$$
 
 This calculation labels the exact conjectural height input; it is not an unconditional proof of (H4).
 
 The analogous statement for exponent two is false. The equation $3y^2-2x^2=1$ has infinitely many positive solutions, generated from $(x,y)=(1,1)$ by
 
-\[
+$$
 (x,y)\longmapsto(5x+6y,\ 4x+5y).
-\]
+$$
 
 It keeps $A=2,B=3$ fixed while $a=2x^2$ grows without bound. The first three pairs are $(1,1),(11,9),(109,89)$. This is an explicit reason to test a positive-genus family rather than assuming every fixed exponent admits a useful coefficient-height bound.
 
@@ -889,7 +876,7 @@ The statuses in this table are **observed registry labels**, not verification re
 |---|---|---|---|
 | [E2, geometry](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/E-geometry.md) and [G3, obstacles](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/G-obstacles.md) | `heuristic`; `blocked` | Fixed-prime-support finiteness does not handle growing $S_n$ | Quantified by exact support, rank growth, forced ramification, and the endomorphism restriction |
 | [E1.1](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/ai/E1.1.md) | `formalized`, `built` in the registry | abc implies finite Brown set, with explicit hypothesis | Reconstructed conditionally; no Lean build rerun, no unconditional use |
-| [E1.8](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/E-geometry.md) | `derived` | $\log\operatorname{fr}_r(n!)/n\to\log r$, fixed $r$ | Reconstructed and applied to the product of canonical descent parameters; credited as existing |
+| [E1.8](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/E-geometry.md) | `derived` | $\log\operatorname{fr} _ r(n!)/n\to\log r$, fixed $r$ | Reconstructed and applied to the product of canonical descent parameters; credited as existing |
 | [E1.18–E1.21](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/E-factorial-binary-forms.md) | `derived` | E1.18–19 use abc; E1.20 includes a fixed-exponent unconditional descent; E1.21 has unconditional existence and a conditional height conclusion | The fixed forms, coefficients, exponent, and small-prime set must be checked separately; no conditional radical inequality is imported as unconditional |
 | [R4.19–R4.23](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/R-factorial-pell-surfaces.md) | `derived` | Polynomial units versus units on fibers; full-conductor return must attain an exact coefficient | The $n=10$ extra-cofactor example is independently checked in (9.2) |
 | [E3.1–E3.2](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/E-factorial-conductors.md) | `derived` | Factorial $j$-invariant and exact conductor/minimal discriminants | Brown specialization reconstructed to display the growing moduli invariant |
@@ -1182,7 +1169,7 @@ PASS: all exact checks; no asymptotic or field-discriminant computation claimed
 
 ### 11.2 Supplementary number-field illustrations: one software method
 
-A separate subtask used the already-installed SymPy **1.14.0**, with Python **3.12.16**, on the full set $a\in\{2,5,35,3,10\}$, $r\in\{2,3,4\}$: **15 cases**. The first three $a$'s are the Brown controls; $a=3,10$ are non-Brown controls, since $4a(a+1)=48,440$, respectively. The polynomial $X^r-b$ uses the least nonnegative exponent representatives of the rational class $a/(a+1)$, so its root field is the field under study.
+A separate subtask used the already-installed SymPy **1.14.0**, with Python **3.12.16**, on the full set $a\in\lbrace2,5,35,3,10\rbrace$, $r\in\lbrace2,3,4\rbrace$: **15 cases**. The first three $a$'s are the Brown controls; $a=3,10$ are non-Brown controls, since $4a(a+1)=48,440$, respectively. The polynomial $X^r-b$ uses the least nonnegative exponent representatives of the rational class $a/(a+1)$, so its root field is the field under study.
 
 This is **one software method**, SymPy's `round_two` maximal-order algorithm. It checks the exact tame formula and the all-prime discriminant divisor against a computed field discriminant. It is not described as an independently cross-checked finite number-field classification. The theorem rests on the local proof in Section 4, not on these examples. No software was installed for this check.
 
@@ -1303,16 +1290,16 @@ The intended handoff is solely this manuscript at the path and branch listed in 
 References below give the theorem or section actually used. All web access was on 2026-12-12. Short theorem statements and independently reconstructed arguments are used; no long source passages are reproduced.
 
 - **[ES75]** Paul Erdős and John L. Selfridge (1975), *The product of consecutive integers is never a power*, **Illinois Journal of Mathematics 19**, 292–301. [DOI: 10.1215/ijm/1256050816](https://doi.org/10.1215/ijm/1256050816). [Primary PDF](https://users.renyi.hu/~p_erdos/1975-46.pdf), **Theorem 1, p. 292**, opened. Used only for PRO-08-L2; the main ramification obstruction does not require it.
-- **[B02]** Kevin A. Broughan (2002), *Asymptotic order of the square-free part of $N!$*, **Integers 2**, Article A10. [Journal PDF](https://math.colgate.edu/~integers/c10/c10.pdf), **Theorem 1, pp. 3–4**, opened. Supplies the published squarefree comparison.
+- **[B02]** Kevin A. Broughan (2002), *Asymptotic order of the square-free part of* $N!$, **Integers 2**, Article A10. [Journal PDF](https://math.colgate.edu/~integers/c10/c10.pdf), **Theorem 1, pp. 3–4**, opened. Supplies the published squarefree comparison.
 - **[J17]** Rafael Jakimczuk (2017), *On the h-th free part of the factorial*, **International Mathematical Forum 12(13)**, 629–634. [DOI: 10.12988/imf.2017.7542](https://doi.org/10.12988/imf.2017.7542). [Journal PDF](https://www.m-hikari.com/imf/imf-2017/13-16-2017/p/jakimczukIMF13-16-2017-1.pdf), **Theorem 2.1, pp. 630–632**, opened. Fixed-exponent residual-part asymptotic.
-- **[DG95]** Henri Darmon and Andrew Granville (1995), *On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$*, **Bulletin of the London Mathematical Society 27**, 513–543. [DOI: 10.1112/blms/27.6.513](https://doi.org/10.1112/blms/27.6.513). [Author PDF](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf), **Theorem 2, p. 515; §3, pp. 526–527**, opened. Fixed coefficients, fixed signature, bounded-ramification descent, and the fixed-field use of Faltings.
-- **[BS96]** Frits Beukers and Hans Peter Schlickewei (1996), *The equation $x+y=1$ in finitely generated groups*, **Acta Arithmetica 78**, 189–199. [DOI: 10.4064/aa-78-2-189-199](https://doi.org/10.4064/aa-78-2-189-199). [Author PDF](https://webspace.science.uu.nl/~beuke106/s-units.pdf), **Theorem 1.1, first page**, opened. The hosted copy carries a later preparation date; the publication year is 1996.
+- **[DG95]** Henri Darmon and Andrew Granville (1995), *On the equations* $z^m=F(x,y)$ *and* $Ax^p+By^q=Cz^r$, **Bulletin of the London Mathematical Society 27**, 513–543. [DOI: 10.1112/blms/27.6.513](https://doi.org/10.1112/blms/27.6.513). [Author PDF](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf), **Theorem 2, p. 515; §3, pp. 526–527**, opened. Fixed coefficients, fixed signature, bounded-ramification descent, and the fixed-field use of Faltings.
+- **[BS96]** Frits Beukers and Hans Peter Schlickewei (1996), *The equation* $x+y=1$ *in finitely generated groups*, **Acta Arithmetica 78**, 189–199. [DOI: 10.4064/aa-78-2-189-199](https://doi.org/10.4064/aa-78-2-189-199). [Author PDF](https://webspace.science.uu.nl/~beuke106/s-units.pdf), **Theorem 1.1, first page**, opened. The hosted copy carries a later preparation date; the publication year is 1996.
 - **[DGH21]** Vesselin Dimitrov, Ziyang Gao and Philipp Habegger (2021), *Uniformity in Mordell–Lang for curves*, **Annals of Mathematics 194**, 237–298. [DOI: 10.4007/annals.2021.194.1.4](https://doi.org/10.4007/annals.2021.194.1.4). [arXiv:2001.10276](https://arxiv.org/abs/2001.10276), **Theorem 1.1, pp. 1–2 of the author PDF**, opened. Cardinality bound depending on genus, field degree, and Jacobian rank.
 - **[St26]** Peter Stevenhagen (2026), *Local Fields*, Leiden course notes, version **23 September 2026**. [Author PDF](https://websites.math.leidenuniv.nl/algebra/localfields.pdf), **Theorem 4.13; Theorem 7.1 and Corollary 7.2**, opened. Local different estimates and local-to-global discriminants. Theorem 4.13 is on printed p. 51, and Corollary 7.2 on printed p. 70 in the accessed version.
 - **[Ch09]** Hugo Chapdelaine (2009), *Non-abelian descent and the generalized Fermat equation*, in **Arithmetic Geometry**, Clay Mathematics Proceedings **8**, 55–68. [Publisher-hosted volume](https://www.claymath.org/wp-content/uploads/2022/03/cmip08c.pdf), **Theorem 3.2 and Remark 3.3, p. 67**, opened. Its cited original is Sybilla Beckmann (1991), *On extensions of number fields obtained by specializing branched coverings*, **Journal für die reine und angewandte Mathematik 419**, 27–53, Theorem 1.2. The original article was not separately inspected; the specialization formulation used here was verified in Chapdelaine.
 - **[Stacks]** The Stacks Project, *Algebraic Curves*, **Section 53.12, Riemann–Hurwitz**, especially Lemma 53.12.2. [Tag 0C1B](https://stacks.math.columbia.edu/tag/0C1B), opened. Used for the genus and rational-map obstructions.
-- **[K05]** Minhyong Kim (2005), *The motivic fundamental group of $\mathbf P^1\setminus\{0,1,\infty\}$ and the theorem of Siegel*, **Inventiones Mathematicae 161**, 629–656. [arXiv:math/0409456](https://arxiv.org/abs/math/0409456), **Introduction, pp. 1–2, and §3 of the author PDF**, opened. Only its fixed-$S$ setup and the need for the stated global-to-local dimension comparison are used.
-- **[L02]** Florian Luca (2002), *The Diophantine equation $P(x)=n!$ and a result of M. Overholt*, **Glasnik Matematički 37(57)**, 269–273. [Journal PDF](https://hrcak.srce.hr/file/7833), **Proposition 1 and equation (4), p. 270**, opened. Conditional abc comparison only.
+- **[K05]** Minhyong Kim (2005), *The motivic fundamental group of* $\mathbf P^1\setminus\lbrace0,1,\infty\rbrace$ *and the theorem of Siegel*, **Inventiones Mathematicae 161**, 629–656. [arXiv:math/0409456](https://arxiv.org/abs/math/0409456), **Introduction, pp. 1–2, and §3 of the author PDF**, opened. Only its fixed $S$ setup and the need for the stated global-to-local dimension comparison are used.
+- **[L02]** Florian Luca (2002), *The Diophantine equation* $P(x)=n!$ *and a result of M. Overholt*, **Glasnik Matematički 37(57)**, 269–273. [Journal PDF](https://hrcak.srce.hr/file/7833), **Proposition 1 and equation (4), p. 270**, opened. Conditional abc comparison only.
 - **[Su25]** Andrew V. Sutherland (2025), *18.783 Elliptic Curves, Lecture 24: Modular forms and L-functions*, MIT, 9 December 2025. [Course PDF](https://math.mit.edu/classes/18.783/2025/LectureNotes24.pdf), **§§24.7–24.8, especially Definition 24.31**, opened. Reduction types and the semistable conductor.
 - **[Si09]** Joseph H. Silverman (2009), *The Arithmetic of Elliptic Curves*, second edition, Graduate Texts in Mathematics **106**, Springer. [DOI: 10.1007/978-0-387-09494-6](https://doi.org/10.1007/978-0-387-09494-6), **III §1 and VII §5**. Primary book reference supplied by the examined E3 proof; the book text was not directly opened in this session. The polynomial invariants were reconstructed, and the reduction/conductor discussion was checked in [Su25].
 - **Faltings source status.** Gerd Faltings (1983), *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*, **Inventiones Mathematicae 73**, 349–366, [DOI: 10.1007/BF01388432](https://doi.org/10.1007/BF01388432). The publisher metadata was opened; the original full proof was not obtained. The precise fixed-number-field finiteness statement used in the audit was checked in [DG95, p. 513] and [DGH21, Introduction]. No effective bound is attributed to it.
@@ -1326,199 +1313,253 @@ The initial progress commit preserved Sections 1–13. The continuation addresse
 ### PRO-08-L7 — Exact tame conductor and effective escape from finite isogeny lists
 
 Fix an integer $r\ge3$. For positive coprime integers $A,B$, let
-\[
+
+$$
 C_{A,B}:\quad BY^r-AX^r=Z^r,\qquad
 \mathcal A_{A,B}=\operatorname{Jac}(C_{A,B}),\qquad
 g_r=\frac{(r-1)(r-2)}2.
-\]
+$$
+
 The coefficient pair in this statement need not be power-free. Let $\mathcal N_{A,B}$ be the conductor of $\mathcal A_{A,B}$ over $\mathbf Q$, and write $f_p(\mathcal A_{A,B})=v_p(\mathcal N_{A,B})$. Then, for every prime $p\nmid r$,
-\[
+
+$$
 \boxed{f_p(\mathcal A_{A,B})
  =(r-2)\bigl(r-\gcd(r,v_p(AB))\bigr).}
 \tag{14.1}
-\]
+$$
+
 Here $\gcd(r,0)=r$. In particular the conductor exponent is zero at $p\nmid rAB$.
 
 For a Brown index and its canonical coefficients, put $e_p=v_p(n!/4)$ as before. Since $v_p(AB)\equiv e_p\pmod r$, formula (14.1) becomes
-\[
+
+$$
 f_p(\mathcal A_{A,B})
  =(r-2)\bigl(r-\gcd(r,e_p)\bigr),\qquad p\nmid r.
 \tag{14.2}
-\]
+$$
+
 Thus the tame conductor is independent of which neighbor receives the prime block.
 
 For an explicit error at the remaining primes define
-\[
+
+$$
 d_p(g)=\left\lfloor\frac{2g}{p-1}\right\rfloor,\qquad
 \lambda_p\left(\sum_i c_i p^i\right)=\sum_i i c_i p^i
 \quad(0\le c_i<p),
-\]
-\[
-B_p(g)=2g+p\,d_p(g)+(p-1)\lambda_p(d_p(g)),\qquad
+$$
+
+$$
+B_p(g)=2g+p\thinspace d_p(g)+(p-1)\lambda_p(d_p(g)),\qquad
 E_r=\sum_{p\mid r}B_p(g_r)\log p.
-\]
+$$
+
 Then every Brown-associated pair satisfies
-\[
+
+$$
 \boxed{\left|\log\mathcal N_{A,B}-(r-2)\log J_r(n)\right|\le E_r.}
 \tag{14.3}
-\]
+$$
+
 Consequently, along any unbounded hypothetical sequence of Brown indices,
-\[
+
+$$
 \boxed{\frac{\log\mathcal N_{A,B}}n\longrightarrow(r-2)\kappa_r>0.}
 \tag{14.4}
-\]
+$$
+
 The fixed exponent $r$ fixes both the dimension and the leading constant; the arithmetic conductor still grows.
 
 There is an effective finite-list consequence. Given finitely many abelian varieties $\mathcal A_1,\ldots,\mathcal A_t$ over $\mathbf Q$, with conductors $N_1,\ldots,N_t$, set
-\[
-M=\max\bigl(\{2\}\cup\{p\text{ prime}:p\mid rN_1\cdots N_t\}\bigr).
-\]
+
+$$
+M=\max\bigl(\lbrace2\rbrace\cup\lbrace p\text{ prime}:p\mid rN_1\cdots N_t\rbrace\bigr).
+$$
+
 If $\mathcal A_{A,B}$ at a Brown index is $\mathbf Q$-isogenous to one of this list, then
-\[
+
+$$
 \boxed{n<2M.}
 \tag{14.5}
-\]
+$$
+
 Thus infinitely many Brown indices would force infinitely many $\mathbf Q$-isogeny classes of the associated Jacobians, and hence infinitely many abstract $\mathbf Q$-isomorphism classes of curves. This statement alone does not assert pairwise distinction for all indices; Section 15 supplies that stronger conclusion for even $r\ge4$.
 
 ### 14.1 Proof of the exact tame formula
 
 Fix $p\nmid r$ and an auxiliary prime $\ell\nmid pr$. Work first over the maximal unramified extension of $\mathbf Q_p$. Hensel's lemma gives $r$-th roots of every unit and all $r$-th roots of unity there. Extracting roots of the coefficients identifies the curve with the standard Fermat curve
-\[
+
+$$
 F_r:\quad x^r+y^r=1.
-\]
+$$
+
 This curve has smooth proper reduction in characteristic $p$. If $p\mid A$, coprimality makes $B$ a unit. Write $s=v_p(A)$, $d=\gcd(r,s)$ and $q=r/d$. Under the identification, the image of inertia is the cyclic subgroup $H$ of order $q$ acting by scaling $x$. One may take a generator $x\mapsto\zeta_r^s x$, up to inversion. The case $p\mid B$ is symmetric. If $p\nmid AB$, inertia acts trivially.
 
 This action is tame, since $q\mid r$ and $p\nmid r$. The Swan conductor is zero. The quotient by $H$ has function field
-\[
+
+$$
 w^d=1-y^r,\qquad w=x^q.
-\]
-Its degree-$d$ map to the $y$-line is totally ramified at the $r$ distinct roots of $1-y^r$ and unramified at infinity, since $d\mid r$. For $d=1$ the same assertion means the identity map of a rational curve. Riemann–Hurwitz gives
-\[
+$$
+
+Its degree $d$ map to the $y$-line is totally ramified at the $r$ distinct roots of $1-y^r$ and unramified at infinity, since $d\mid r$. For $d=1$ the same assertion means the identity map of a rational curve. Riemann–Hurwitz gives
+
+$$
 2g(F_r/H)-2=-2d+r(d-1),\qquad
 g(F_r/H)=\frac{(d-1)(r-2)}2.
 \tag{14.6}
-\]
+$$
 
 Smooth proper base change and the quotient-cohomology identification give
-\[
+
+$$
 H^1_{\mathrm{\acute et}}(F_r,\mathbf Q_\ell)^H
  \simeq H^1_{\mathrm{\acute et}}(F_r/H,\mathbf Q_\ell).
-\]
+$$
+
 The identification for arbitrary smooth projective curves is stated in [DD18, Theorem 3.1(2), (4)]; the tame conductor framework is [BK94, equation (6.1)] and [BW17, Theorem 2.4 and Corollary 2.6]. The latter paper's initial genus-at-least-two setup is not used to cover $r=3$: the general Artin-conductor definition and [DD18] suffice in that genus-one case.
 
 The codimension of inertia invariants is therefore
-\[
+
+$$
 \begin{aligned}
 f_p(\mathcal A_{A,B})
  &=2g_r-2g(F_r/H)\\
  &=(r-1)(r-2)-(d-1)(r-2)\\
  &=(r-2)(r-d).
 \end{aligned}
-\]
+$$
+
 This proves (14.1). For canonical coefficients, the exponents of $A,B$ at $p$ are zero except possibly for one, whose value is the residue of $e_p$ modulo $r$. This proves (14.2). □
 
 There is a separate differential check of (14.6). On the Fermat curve a basis of regular differentials is
-\[
+
+$$
 x^i y^j\frac{dx}{r y^{r-1}},
 \qquad i,j\ge0,\quad i+j\le r-3.
-\]
+$$
+
 Invariance under $H$ requires $q\mid i+1$. Counting gives
-\[
+
+$$
 \sum_{k=1}^{d-1}(r-1-qk)=\frac{(d-1)(r-2)}2.
-\]
+$$
+
 For $q=1$ a final zero summand may be included. This checks the same quotient genus without reusing the ramification count.
 
 ### 14.2 Wild primes, discriminants, and effectiveness
 
 Brumer–Kramer [BK94, Theorem 6.2, p. 243] proves $f_p(\mathcal A)\le B_p(g)$ for every $g$-dimensional abelian variety over $\mathbf Q_p$. It does not require the potentially good reduction assertion used at tame primes. Since
-\[
+
+$$
 0\le (r-2)\bigl(r-\gcd(r,e_p)\bigr)\le2g_r\le B_p(g_r),
-\]
+$$
+
 the discrepancy at $p\mid r$ has absolute value at most $B_p(g_r)$. Summing proves (14.3). The established limit for $\log J_r(n)/n$ proves (14.4). This is an unconditional asymptotic; it supplies no asserted numerical onset.
 
 There is an elementary independent reason for a bounded wild error. For $h=2v_p(r)+1$, Hensel's lemma implies
-\[
+
+$$
 1+p^h\mathbf Z_p\subset(\mathbf Q_p^\times)^r.
-\]
+$$
+
 The group $\mathbf Q_p^\times/(\mathbf Q_p^\times)^r$ consequently has representatives
-\[
+
+$$
 p^s c,\qquad 0\le s<r,\quad 1\le c<p^h,\quad p\nmid c.
-\]
+$$
+
 There are finitely many local coefficient classes and hence finitely many local diagonal curves for fixed $p,r$. This proves boundedness without a conductor algorithm; [BK94] makes the bound explicit.
 
 To prove (14.5), suppose $n\ge2M$. Bertrand's postulate gives $n/2<p\le n$. Then $p>M$, $p\nmid rN_1\cdots N_t$, and $e_p=1$. Equation (14.2) gives
-\[
+
+$$
 f_p(\mathcal A_{A,B})=(r-1)(r-2)=2g_r>0,
-\]
+$$
+
 contradicting invariance of the conductor under $\mathbf Q$-isogeny. This is an effective restriction on a single possible solution relative to a supplied finite list; no ineffective finiteness theorem has been converted into a numerical threshold.
 
 The existing field-discriminant calculation has an intrinsic counterpart:
-\[
+
+$$
 f_p(\mathcal A_{A,B})=(r-2)v_p(D_{L_n}),\qquad p\nmid r.
 \tag{14.7}
-\]
+$$
+
 At $p\mid r$, both integer exponents have bounds depending only on $r$. It follows that
-\[
+
+$$
 \frac{\mathcal N_{A,B}}{|D_{L_n}|^{r-2}}
-\]
-lies in a fixed finite set of positive rational numbers supported on primes dividing $r$. These are two manifestations of the same tame inertia, for a degree-$r$ point field and for a fixed-dimensional Jacobian.
+$$
+
+lies in a fixed finite set of positive rational numbers supported on primes dividing $r$. These are two manifestations of the same tame inertia, for a degree $r$ point field and for a fixed-dimensional Jacobian.
 
 ### 14.3 Independent quartic proof through three elliptic factors
 
 For $r=4$ the Jacobian has dimension three. The following explicit construction independently recovers the tame exponents:
-\[
+
+$$
 \mathcal A_{A,B}\sim_{\mathbf Q}
 E_1\times E_2\times E_3,
-\]
-\[
+$$
+
+$$
 \begin{aligned}
-E_1&:\ v^2=u^3+4A^2B\,u,\\
-E_2&:\ v^2=u^3-4AB^2\,u,\\
-E_3&:\ v^2=u^3+4AB\,u.
+E_1&:\ v^2=u^3+4A^2B\thinspace u,\\
+E_2&:\ v^2=u^3-4AB^2\thinspace u,\\
+E_3&:\ v^2=u^3+4AB\thinspace u.
 \end{aligned}
 \tag{14.8}
-\]
+$$
+
 The symbol $\sim_{\mathbf Q}$ denotes isogeny over $\mathbf Q$.
 
 Here is a direct proof that also fixes the signs. Write $E_c:v^2=u^3+cu$ and work on $By^4-Ax^4=1$. The maps
-\[
+
+$$
 \begin{aligned}
-\psi_1(x,y)&=(AB\,y^2,\ A^2B\,x^2y)\in E_{-A^2B},\\
-\psi_2(x,y)&=(AB\,x^2,\ AB^2\,xy^2)\in E_{AB^2},\\
+\psi_1(x,y)&=(AB\thinspace y^2,\ A^2B\thinspace x^2y)\in E_{-A^2B},\\
+\psi_2(x,y)&=(AB\thinspace x^2,\ AB^2\thinspace xy^2)\in E_{AB^2},\\
 \psi_3(x,y)&=(-Ax^2/y^2,\ -Ax/y^3)\in E_{-AB}
 \end{aligned}
 \tag{14.9}
-\]
-satisfy the indicated equations by direct substitution and extend to morphisms of smooth projective curves. Put $\Omega=dx/(By^3)$. The three regular forms $\Omega,x\Omega,y\Omega$ are a basis on the smooth plane quartic. Using $By^3\,dy=Ax^3\,dx$ gives
-\[
-\psi_1^*\frac{du}{2v}=x\Omega,\qquad
-\psi_2^*\frac{du}{2v}=y\Omega,\qquad
-\psi_3^*\frac{du}{2v}=\Omega.
-\]
+$$
+
+satisfy the indicated equations by direct substitution and extend to morphisms of smooth projective curves. Put $\Omega=dx/(By^3)$. The three regular forms $\Omega,x\Omega,y\Omega$ are a basis on the smooth plane quartic. Using $By^3\thinspace dy=Ax^3\thinspace dx$ gives
+
+$$
+\psi_1^\ast\frac{du}{2v}=x\Omega,\qquad
+\psi_2^\ast\frac{du}{2v}=y\Omega,\qquad
+\psi_3^\ast\frac{du}{2v}=\Omega.
+$$
+
 The induced homomorphism from the Jacobian to the product of these three elliptic curves is an isogeny: its pullback on regular differentials is an isomorphism. The homomorphism on degree-zero Picard varieties does not require choosing a rational point on $C_{A,B}$.
 
 Finally the explicit $2$-isogeny
-\[
+
+$$
 E_c\longrightarrow E_{-4c},\qquad
 (u,v)\longmapsto
 \left(u+\frac cu,\ v\left(1-\frac c{u^2}\right)\right)
 \tag{14.10}
-\]
+$$
+
 gives precisely (14.8). Thus no general binary-quartic invariant formula is required for this proof.
 
 At any odd prime, $E_c$ has conductor exponent
-\[
+
+$$
 f_p(E_c)=
 \begin{cases}
 0,&4\mid v_p(c),\\
 2,&4\nmid v_p(c).
 \end{cases}
 \tag{14.11}
-\]
+$$
+
 Indeed, after unramified extraction of the unit part, adjoining a fourth root of $c$ identifies $E_c$ with $v^2=u^3+u$, which has good reduction at every odd prime. The inertia order is $4/\gcd(4,v_p(c))$. Its nontrivial actions, of order two or four, have no invariant vectors on the two-dimensional rational Tate module. They are tame, including at $p=3$, proving (14.11).
 
 If $p\mid A$, the coefficient valuations of the three intermediate elliptic curves are $2e,e,e$, where $e=v_p(AB)$; if $p\mid B$, they are $e,2e,e$. Additivity under products and isogeny invariance now give
-\[
+
+$$
 f_p(\mathcal A_{A,B})=
 \begin{cases}
 6,&e\text{ odd},\\
@@ -1527,22 +1568,28 @@ f_p(\mathcal A_{A,B})=
 \end{cases}
 \qquad p\ne2.
 \tag{14.12}
-\]
+$$
+
 This agrees with (14.1).
 
 At $2$, [BK94] gives $B_2(1)=8$ for each elliptic factor, hence $0\le f_2(\mathcal A_{A,B})\le24$. This improves the direct dimension-three bound $B_2(3)=28$. Therefore
-\[
+
+$$
 \boxed{\left|\log\mathcal N_{A,B}-2\log J_4(n)\right|\le24\log2,}
-\]
-\[
+$$
+
+$$
 \boxed{\frac{\log\mathcal N_{A,B}}n
  \longrightarrow5\log2+\frac{\pi}{2}}
 \tag{14.13}
-\]
+$$
+
 along an unbounded Brown sequence. In particular
-\[
+
+$$
 \prod_{n/2<p\le n}p^6\mid\mathcal N_{A,B}.
-\]
+$$
+
 Every such terminal prime is odd for $n\ge4$.
 
 Coprimality is essential to the product-only formula: if a prime divides both coefficients with valuations $1,1$, the three elliptic valuations are $3,3,2$, giving conductor exponent six at an odd prime. Substituting $v_p(AB)=2$ into the coprime formula would incorrectly give four. Section 18 includes this negative control, together with two independent point-count methods. The general proof and the elliptic proof are the mathematical justification; finite point counts alone do not prove an isogeny or compute a conductor.
@@ -1553,16 +1600,18 @@ Coprimality is essential to the product-only formula: if a prime divides both co
 ### PRO-08-L8 — Exact $\mathbf Q$-isomorphism classification
 
 Fix $r\ge4$. For positive coprime $r$-th-power-free integers $A,B,A',B'$:
-\[
+
+$$
 \boxed{
 C_{A,B}\simeq_{\mathbf Q}C_{A',B'}
 \iff
 \begin{cases}
 (A,B)=(A',B'),&r\text{ even},\\
-\{A,B\}=\{A',B'\},&r\text{ odd}.
+\lbrace A,B\rbrace=\lbrace A',B'\rbrace,&r\text{ odd}.
 \end{cases}}
 \tag{15.1}
-\]
+$$
+
 These are isomorphisms of abstract smooth projective curves; preservation of the displayed map to $U$ is not assumed.
 
 **Proof.** Over $\overline{\mathbf Q}$, diagonal coordinate scalings identify both curves with the Fermat curve. Its full automorphism group for $r\ge4$ consists of monomial projectivities, with group $(\mu_r)^2\rtimes S_3$; see [BDR16, generators on p. 135 and Theorem 3.1 on pp. 136–137]. Therefore any abstract isomorphism between the two diagonal curves is itself a monomial projectivity.
@@ -1575,7 +1624,7 @@ Hence a source coefficient moved into the normalized target $Z$-position must ha
 
 When $r$ is even, rational $r$-th powers are positive. Each coefficient vector has exactly one positive and two negative entries. The common scalar must be positive, and the unique positive coordinate $Y$ must be preserved. Only $X$ and $Z$ can be exchanged. If $A>1$ the valuation argument forbids the exchange; if $A=1$ it changes no parameter. The remaining positive coefficient ratios are rational $r$-th powers, so uniqueness of positive power-free representatives gives $A'=A$ and $B'=B$.
 
-When $r$ is odd, signs are themselves rational $r$-th powers. The unit coefficient forced into the target $Z$-position leaves the two positive canonical classes $A,B$ in either order. Thus $\{A',B'\}=\{A,B\}$. Conversely the interchange is realized by $[X:Y:Z]\mapsto[Y:X:-Z]$; substituting into the target form multiplies the source form by $-1$. This proves (15.1). □
+When $r$ is odd, signs are themselves rational $r$-th powers. The unit coefficient forced into the target $Z$-position leaves the two positive canonical classes $A,B$ in either order. Thus $\lbrace A',B'\rbrace=\lbrace A,B\rbrace$. Conversely the interchange is realized by $[X:Y:Z]\mapsto[Y:X:-Z]$; substituting into the target form multiplies the source form by $-1$. This proves (15.1). □
 
 Combining (15.1) with PRO-08-L2 gives:
 
@@ -1586,7 +1635,7 @@ The conductor argument did not require the automorphism classification and works
 
 ### 15.1 The coarse moduli map really does collapse
 
-Every $C_{A,B}$ for this fixed $r$ is isomorphic to the Fermat curve over $\overline{\mathbf Q}$. Consequently its point in the coarse moduli space of genus-$g_r$ curves is the same single geometric point. The associated geometric Jacobians likewise have one fixed geometric isomorphism class.
+Every $C_{A,B}$ for this fixed $r$ is isomorphic to the Fermat curve over $\overline{\mathbf Q}$. Consequently its point in the coarse moduli space of genus $g_r$ curves is the same single geometric point. The associated geometric Jacobians likewise have one fixed geometric isomorphism class.
 
 There is no conflict with (14.4) or (15.1): conductors and $\mathbf Q$-forms record descent arithmetic that coarse geometric moduli forgets. Thus this proposal gives a precise failure of the requested noncollapse condition. Passing to the coarse moduli variety loses all the variation. Retaining arithmetic forms in the moduli stack retains a growing conductor and an unbounded twist set. No theorem bounding the number of geometric moduli points can by itself bound these forms.
 
@@ -1597,67 +1646,86 @@ This rejects that specific coarse-moduli encoding. It does not reject every poss
 ### PRO-08-L9 — Allocation disappears locally at all sufficiently deep primes
 
 Let $r\ge2$, $a\ge1$, $b=a+1$, and $N=ab$. The canonical curve $C_{A,B}$ is globally $\mathbf Q$-isomorphic to
-\[
+
+$$
 C_{a,b}:\quad bY^r-aX^r=Z^r
-\]
+$$
+
 via the map $C_{a,b}\to C_{A,B}$ given by $[X:Y:Z]\mapsto[xX:yY:Z]$ when $a=Ax^r$ and $b=By^r$. If a prime $p$ satisfies
-\[
+
+$$
 v_p(N)>2v_p(r),
 \tag{16.1}
-\]
+$$
+
 then
-\[
+
+$$
 \boxed{C_{A,B}/\mathbf Q_p\simeq D_N/\mathbf Q_p,\qquad
 D_N:\ Y^r-NX^r=Z^r.}
 \tag{16.2}
-\]
+$$
 
 **Proof.** Exactly one neighbor is divisible by $p$. If $p\mid a$, apply Hensel's lemma at one to $T^r-b$. Its value has valuation $v_p(a)=v_p(N)>2v_p(r)$, so there is $t\in\mathbf Q_p^\times$ with $t^r=b$. The substitution
-\[
+
+$$
 X'=X/t,\qquad Y'=tY
-\]
+$$
+
 changes $bY^r-aX^r$ into $Y'^r-NX'^r$.
 
 If $p\mid b$, Hensel's lemma instead gives $s^r=-a=1-b$. Set
-\[
+
+$$
 X'=Y/s,\qquad Y'=sX.
-\]
+$$
+
 Then $Y'^r-NX'^r=-aX^r+bY^r$ because $s^r=-a$. This proves (16.2), including its sign. □
 
 At every prime $p\nmid r$ dividing $N$, condition (16.1) is automatic. For fixed $r$, define $n_r$ to be the least integer $n\ge4$ such that
-\[
+
+$$
 v_p(n!/4)>2v_p(r)\quad\text{for every }p\mid r.
 \tag{16.3}
-\]
+$$
+
 Legendre's formula proves existence, monotonic persistence, and effective computability of $n_r$. One explicit sufficient bound is
-\[
+
+$$
 n_r\le
-\max\left(\{4\}\cup
-\{\,p(2v_p(r)+1+2\mathbf1_{p=2}):p\mid r\,\}\right),
+\max\left(\lbrace4\rbrace\cup
+\lbrace\thinspace p(2v_p(r)+1+2\mathbf1_{p=2}):p\mid r\thinspace\rbrace\right),
 \tag{16.4}
-\]
+$$
+
 since already the first summand $\lfloor n/p\rfloor$ of the factorial valuation suffices. For $r=4$, the exact condition holds from $n_4=8$ onward, since $v_2(8!/4)=5>4$.
 
 It follows that, at a Brown index $n\ge n_r$,
-\[
+
+$$
 \boxed{\operatorname{cond}(\mathcal A_{A,B})
  =\operatorname{cond}(\operatorname{Jac}D_{n!/4}).}
 \tag{16.5}
-\]
+$$
+
 Indeed, at primes dividing $rN$ the required local isomorphisms hold; at the remaining primes both curves have smooth reduction. No local isomorphism at those remaining good primes is asserted. For $r=2$ both Jacobians are zero-dimensional; the substantive conductor consequence is for $r\ge3$.
 
 For the quartic family this proves that the complete conductor, including its $2$-part, is determined by $n$ once $n\ge8$, independently of the block allocation. At $2$, the local Jacobian is isogenous to
-\[
+
+$$
 E_{-N^2}\times E_N\times E_{-N}.
-\]
+$$
+
 An exact table for that $2$-part has not been computed here. The bound $24$ is sufficient for (14.13), and no numerical conductor values are claimed from it.
 
 ### 16.1 A globally realizable negative control for every index
 
 For every integer $n\ge4$, whether Brown or not, the smooth global curve
-\[
+
+$$
 D_{n!/4}:\quad Y^r-\frac{n!}{4}X^r=Z^r
-\]
+$$
+
 exists over $\mathbf Q$ and has the rational point $[0:1:1]$. For every $n\ge n_r$, its Jacobian realizes exactly the full conductor profile that (16.5) would require of a hypothetical Brown diagonal curve.
 
 Therefore a contradiction based solely on the nonexistence of a global Jacobian with that conductor profile cannot eliminate any $n\ge n_r$: the displayed curve already supplies one. This is a precise failure statement for a proposed use of the conductor, not a denial that conductor information can help when combined with additional conditions.
@@ -1669,23 +1737,28 @@ The rational point displayed here is a boundary point, since $X=0$. It is not th
 ### PRO-08-L10 — Exact reformulation of (H4) and a necessary exponent
 
 For every integer $h\ge2$, define
-\[
-A(h)=\operatorname{fr}_4(h-1),\qquad
-B(h)=\operatorname{fr}_4(h),\qquad
+
+$$
+A(h)=\operatorname{fr} _ 4(h-1),\qquad
+B(h)=\operatorname{fr} _ 4(h),\qquad
 D(h)=A(h)B(h),\qquad
 \lambda(h)=\max(A(h),B(h)).
-\]
+$$
+
 The canonical decomposition gives positive integers $x,y$ with
 $B(h)y^4-A(h)x^4=1$. Conversely every positive solution in (H4) is obtained this way with $h=By^4$. Thus (H4) is exactly the assertion that some constants $C,K>0$ satisfy
-\[
+
+$$
 \log h\le C\log(2D(h))+K\qquad(h\ge2).
 \tag{17.1}
-\]
+$$
+
 It is equivalent to the existence of constants $c,\delta>0$ with
-\[
+
+$$
 \lambda(h)\ge c h^\delta\qquad(h\ge2).
 \tag{17.2}
-\]
+$$
 
 **Proof of equivalence.** Since $\lambda\le D\le\lambda^2$, (17.1) implies
 $D\ge \tfrac12\exp(-K/C)h^{1/C}$ and therefore
@@ -1694,68 +1767,85 @@ Conversely (17.2) and $D\ge\lambda$ give
 $\log h\le\delta^{-1}\log D-\delta^{-1}\log c$; increasing the constant term puts this in the form (17.1). □
 
 This identifies the proposed uniformity as a power-free-parts question already studied explicitly by de Weger and van de Woestijne [DW99]: their $\lambda_{2,4}(h)$ is exactly $\lambda(h)$. Their Theorem 1.3 gives an effective bound of logarithmic size,
-\[
+
+$$
 \lambda(h)>c_0(\log h)^{1/7}
-\]
+$$
+
 for an effectively computable positive constant. It does not give (17.2). The later survey [ST16, §6] discusses related logarithmic estimates. These inspected sources do not justify (H4); this manuscript makes no claim that the 1999 estimate is the strongest result available as of December 2026.
 
 ### 17.1 Why a verified effective Thue bound has the wrong size here
 
 The exact bound reproduced as [DW99, Lemma 3.1, p. 393] from [BG96, Theorem 3] has the following form. If an irreducible integral binary form $F$ of degree $k\ge3$ has coefficient height at most $H_c\ge3$, and $F(x,y)=b$ with $|b|\le B_0$, $B_0\ge3$, then
-\[
+
+$$
 \max(|x|,|y|)
- <\exp\left(c_4(k)H_c^{\,2k-2}
-       (\log H_c)^{\,2k-1}\log B_0\right),
-\]
-\[
+ <\exp\left(c_4(k)H_c^{\thinspace2k-2}
+       (\log H_c)^{\thinspace2k-1}\log B_0\right),
+$$
+
+$$
 c_4(k)=3^{3(k+9)}k^{18(k+1)}.
 \tag{17.3}
-\]
+$$
+
 The original [BG96] full text was not obtained; the exact theorem form used here was read in the primary paper [DW99]. No stronger version is silently imported.
 
 At a Brown point the quartic form $BY^4-AX^4$ is irreducible: a terminal prime has valuation $+1$ or $-1$ in $A/B$, so the appropriate binomial or its reciprocal is Eisenstein over $\mathbf Q_p$. Taking $k=4$, $B_0=3$, and $H_c=\max(3,A,B)$ gives the explicit consequence
-\[
+
+$$
 \log(a+1)
  <\log H_c+
- 4\cdot3^{39}4^{90}\,H_c^6(\log H_c)^7\log3.
+ 4\cdot3^{39}4^{90}\thinspace H_c^6(\log H_c)^7\log3.
 \tag{17.4}
-\]
+$$
+
 Since $AB\ge3$ and $\sqrt{AB}\le H_c\le AB$, the right side of (17.4) itself is exponentially large in $n$: its logarithm lies between $(3\log4+o(1))n$ and $(6\log4+o(1))n$. In contrast, the logarithmic height to be bounded is only $\frac12n\log n+O(n)$. This verified effective theorem is therefore far too weak to produce a contradiction. It illustrates the quantitative difference between effective solvability of each supplied equation and useful uniformity in its coefficients.
 
 ### 17.2 A polynomial family that constrains the constant
 
 For integers $t\ge2$, put
-\[
+
+$$
 A_0(t)=20t^3-70t^2+84t-35,\qquad
 B_0(t)=20t^3+10t^2+4t+1.
-\]
+$$
+
 Direct polynomial multiplication gives
-\[
+
+$$
 \boxed{B_0(t)(t-1)^4-A_0(t)t^4=1.}
 \tag{17.5}
-\]
+$$
+
 Both coefficients are positive: for example
 $A_0(t)=20(t-2)^3+50(t-2)^2+44(t-2)+13$.
 Any common prime divisor would divide the left side of (17.5), so
 $\gcd(A_0(t),B_0(t))=1$.
 
 Set $h=A_0(t)t^4+1=B_0(t)(t-1)^4$. Extracting fourth powers from the two coefficients gives the canonical values $A(h),B(h)$, and
-\[
+
+$$
 D(h)\le A_0(t)B_0(t)\sim400t^6,\qquad
 h\sim20t^7.
-\]
+$$
+
 If (17.1) held with a fixed $C,K$, division by $\log t$ and passage to the limit would give
-\[
+
+$$
 \boxed{C\ge\frac76.}
 \tag{17.6}
-\]
+$$
+
 This argument uses an upper bound on the canonical product, so it remains valid even when a coefficient has a large fourth-power divisor. It neither assumes the coefficients are always fourth-power-free nor infers an asymptotic lower bound for their residual parts.
 
 The identity is an explicit instance of the polynomial Chinese-remainder construction discussed in [DW99, §2]; no priority is claimed. At $t=100$ the exact values are
-\[
+
+$$
 h=1930836500000001,\qquad
 A_0B_0=388105879154365.
-\]
+$$
+
 Thus even $h>2A_0B_0\ge2D(h)$, refuting the particular proposed constants $C=1,K=0$. More generally (17.6) refutes every fixed $C<7/6$, regardless of $K$. It does not refute (H4) with larger constants.
 
 The polynomial identity and its values are checked by two independent exact methods in Section 18. Canonical factorization in that supplementary script uses one trial-division method; no claim of independent factorization verification is needed for either the identity or the inequality $h>2A_0B_0$.
@@ -1764,7 +1854,7 @@ The polynomial identity and its values are checked by two independent exact meth
 
 The broad (H4) statement would prove Brocard finiteness, but it is a substantial uniform power-free-parts assertion. A weaker sufficient target should impose the factorial residue profile. One precise candidate is:
 
-> There exist constants $C,K>0$ such that, for every integer $n\ge4$, every positive coprime fourth-power-free pair $A,B$ with $AB=\operatorname{fr}_4(n!/4)$, and every positive solution of $By^4-Ax^4=1$, one has $\log(By^4)\le Cn+K$.
+> There exist constants $C,K>0$ such that, for every integer $n\ge4$, every positive coprime fourth-power-free pair $A,B$ with $AB=\operatorname{fr} _ 4(n!/4)$, and every positive solution of $By^4-Ax^4=1$, one has $\log(By^4)\le Cn+K$.
 
 This is unproved and may itself be false. It is weaker in the needed direction than proving (H4) for all consecutive integers; at Brown points with sufficiently large $n$ it would contradict (2.4). A still narrower version may additionally require that the complete exponents of $Ax^4$ and $By^4$ are exactly the allocated factorial blocks. That last version is logically equivalent to Brown finiteness: it implies finiteness by (2.4), and a finite Brown set admits such constants. It should not be presented as an independent simplification of the original finiteness problem.
 
@@ -1777,10 +1867,12 @@ The next finite test should search for solutions on a specified range of canonic
 The complete program below uses only the Python standard library. The observed runtime was Python 3.12.16. Its full input is all coprime pairs $1\le A,B\le12$, together with $(35,36)$, and all odd primes $3\le p\le97$ not dividing $AB$. Thus there are 92 coefficient pairs. The known Brown quartic pairs $(2,3),(5,6),(35,36)$ and the non-Brown consecutive pair $(8,9)$ are included.
 
 Projective quartic counts are obtained independently by enumerating the affine chart and points at infinity, and by fourth-power residue histograms. Elliptic counts are obtained independently by enumerating affine pairs and by Euler-criterion character sums. Every decision is exact. The tested trace identity is
-\[
-\#C_{A,B}(\mathbf F_p)=
-\sum_{i=1}^3\#E_i(\mathbf F_p)-2(p+1).
-\]
+
+$$
+\operatorname{card}C_{A,B}(\mathbf F_p)=
+\sum_{i=1}^3\operatorname{card}E_i(\mathbf F_p)-2(p+1).
+$$
+
 Changing the sign of the second elliptic coefficient and omitting points at infinity are deliberate negative controls. The valuation comparison checks $0\le e\le1000$ on both allocation sides, and separately demonstrates failure if a prime is shared between $A,B$.
 
 Save the following complete source as `pro08_quartic_checks.py` and run:

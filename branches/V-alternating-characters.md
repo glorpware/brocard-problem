@@ -34,7 +34,7 @@ See the [full proofs and trace table](../docs/research/2026-12-11-alternating-gr
 
 **Plain statement:** If n ≥ 9 and n! divides m² − 1, a virtual character of degree m on the alternating group with absolute trace one off the identity exists exactly when m has one common sign modulo (n!/2) divided by the product of the primes in (n − 3, n]. In that case a real-valued lift exists, and it can be taken to be a difference of permutation characters.
 
-**Proof idea:** The order-12 and order-$3p$ subgroups force a common sign on all primes through $n-3$. The omitted primes each use so many letters that a permutation involving one of them must be just that cycle. Every nontrivial cyclic subgroup therefore has a common sign. Apply V5.18 to obtain a difference of permutation characters with those traces.
+**Proof idea:** The order-12 and order $3p$ subgroups force a common sign on all primes through $n-3$. The omitted primes each use so many letters that a permutation involving one of them must be just that cycle. Every nontrivial cyclic subgroup therefore has a common sign. Apply V5.18 to obtain a difference of permutation characters with those traces.
 
 **Lean:** `Brocard.Alternating.global_lift_classification`.
 

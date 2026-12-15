@@ -16,17 +16,20 @@ and lower frequencies.
 **Plain statement:** Assume Dirichlet GRH. Put
 $\ell=(\log 2)/2$, $l=\log(n/\sqrt2)$,
 $H(x)=\max(0,1-|x|/\ell)$ and
+
 $$
- J(v)=2^{-1/4}\int_{-\ell}^{\ell}e^{(1/2+iv)x}H(x)\,dx,\qquad
+J(v)=2^{-1/4}\int_{-\ell}^{\ell}e^{(1/2+iv)x}H(x)\thinspace dx,\qquad
  A=J(0)=2^{-1/4}\frac{16\sinh^2(\ell/4)}{\ell}>0.29.
 $$
+
 For any Dirichlet character $\chi$ modulo $B$ with primitive
 conductor $q$, uniformly for $\log B\le C\sqrt n$ with $C$
 fixed and all real $v$,
+
 $$
- \left|\sum_{n/2<p\le n} \frac{\log p}{\sqrt p}
+\left|\sum_{n/2<p\le n} \frac{\log p}{\sqrt p}
      H(\log p-l)\chi(p)p^{iv}
- -\mathbf1_{\chi\ {\rm principal}}\sqrt n\,e^{ivl}J(v)\right|
+ -\mathbf1_{\chi\ {\rm principal}}\sqrt n\thinspace e^{ivl}J(v)\right|
  \le\log q+\log(2+|v|)+O_C(\log^2 n). \tag{1}
 $$
 
@@ -62,12 +65,14 @@ The possible pole terms are bounded independently of $v$.
 The value at zero contributes $\log q+O(1)$ since there are
 only two parities. With parity parameter $\kappa=0$ or $1$ the
 remaining integral is
+
 $$
- \int_0^\infty\frac{e^{-(1+2\kappa)x/2}}{1-e^{-2x}}
-      (2-2H(x)\cos(vx))\,dx
- =\int_0^\ell\frac{1-\cos(vx)}x\,dx+O(1)
+\int_0^\infty\frac{e^{-(1+2\kappa)x/2}}{1-e^{-2x}}
+      (2-2H(x)\cos(vx))\thinspace dx
+ =\int_0^\ell\frac{1-\cos(vx)}x\thinspace dx+O(1)
  =\log(2+|v|)+O(1).
 $$
+
 Use the expansion $1/(2x)+O(1)$ of the kernel at zero.
 After rescaling, integration by parts bounds the cosine
 integral from one to any larger endpoint. Consequently the
@@ -98,14 +103,18 @@ $d\mid B$, and let $G$ be the subgroup of units modulo $B$
 that are one modulo $d$. Among primes in $(n/2,n]$ belonging
 to $G$, retain all but $o(n/\log n)$ in a set $\mathcal P$.
 Fix $\epsilon>0$. Suppose
+
 $$
- \log B+\log(2+|v|)\le(A/\varphi(d)-\epsilon)\sqrt n.
+\log B+\log(2+|v|)\le(A/\varphi(d)-\epsilon)\sqrt n.
 $$
+
 For any character $\psi$ of $G$ and real $\theta$,
+
 $$
- \sum_{p\in\mathcal P}|1-e^{i\theta}\psi(p)p^{iv}|^2
+\sum_{p\in\mathcal P}|1-e^{i\theta}\psi(p)p^{iv}|^2
  \gg_{d,\epsilon,v_0} n/\log n \tag{2}
 $$
+
 if $\psi$ is nonprincipal or $|v|\ge v_0$ for any fixed
 $v_0>0$. Onset can also depend on the deletion bound.
 
@@ -124,8 +133,8 @@ integral.
 modulo $d$ is onto by prime-power lifting and the Chinese
 remainder theorem. Extend $\psi$ to the units modulo $B$.
 To extend a character over one extra generator, if its least
-positive power in the current subgroup is the $r$th, choose
-any $r$th root of the prescribed value for its image. This
+positive power in the current subgroup is the $r$-th, choose
+any $r$-th root of the prescribed value for its image. This
 gives a well-defined extension, and iteration suffices.
 There are $\varphi(d)$ extensions by multiplication by the
 characters of the quotient. Averaging their values imposes

@@ -8,10 +8,12 @@ How many norm equations suffice to identify the actual relation and read
 the local data of the fundamental unit?
 
 **Answer.** At precision $k$ it suffices to solve
+
 $$
- \sum_{j=1}^k (1+r_{2^{j+1}}(G))
+\sum_{j=1}^k (1+r_{2^{j+1}}(G))
  \ \le\ k+v_2(|G|)-r_2(G)                                      \tag{1}
 $$
+
 rational norm equations. Here $G$ is the maximal narrow class group and
 $r_{2^i}$ counts cyclic factors of its 2-part of order at least $2^i$.
 The bound constructs the group $L_k$ below for any $k\ge1$. At
@@ -54,25 +56,28 @@ after adjustment by a unit. Equivalently take $1+\eta$ up to positive
 rational factors. Indeed its norm is $\operatorname{Tr}\eta+2$ and it
 has the indicated quotient, so its ideal represents that ramified
 product. For clarity write
+
 $$
- D_j=\{e\in E:[e]\in 2^jG\},\qquad
- L_j=\{(e,z\bmod 2^jT):b(z)-e\in 2^j I\}\quad(j\ge1).
+D_j=\lbrace e\in E:[e]\in 2^jG\rbrace,\qquad
+ L_j=\lbrace(e,z\bmod 2^jT):b(z)-e\in 2^j I\rbrace\quad(j\ge1).
 $$
+
 Here $[e]$ denotes the image in $G$. Then $D_1$ is the ramified kernel
 $W_1$ of PRO-01. The later $D_j$ are class-group divisibility tests and
 differ from adding odd unramified rows to $W_1$.
 
 The image of $L_j$ on $E$ is $D_j$. Also, $T$ has no torsion by the
-injective map $z\mapsto z/\bar z$ into the positive reals. If $b(z)\in
-2I$, then the norm of $z$ is a positive rational square. Rescale $z$
+injective map $z\mapsto z/\bar z$ into the positive reals. If $b(z)\in 2I$, then the norm of $z$ is a positive rational square. Rescale $z$
 to norm one and write $z=y/\bar y$ with $y=1+z$ totally positive.
 In $T$ this means $z=2y$. In particular $L_1\to D_1$ is an isomorphism.
 
 For every $j\ge2$ there is an exact sequence
+
 $$
- 0\longrightarrow L_{j-1}\xrightarrow{(e,z)\mapsto(0,2z)}
+0\longrightarrow L_{j-1}\xrightarrow{(e,z)\mapsto(0,2z)}
  L_j\longrightarrow D_j\longrightarrow0.                       \tag{2}
 $$
+
 Indeed $2e=0$ and $E\cap 2^{j-1}I=0$, so $z\bmod 2^{j-1}$ determines $e$
 uniquely and the first map is injective. For a kernel element $(0,z')$
 write $z'=2z$ as above. Then $2b(z)\in2^jI$, giving
@@ -84,10 +89,12 @@ can simply be doubled.
 
 Let $\nu:I\to G/2G$ be reduction of the class. In explicit coordinates
 evaluate at each odd $p\mid D$ on an ideal of positive norm $c$ the sign
+
 $$
- \left(\frac{c p^{-a}}p\right)\left(\frac{-D/p}p\right)^a,
+\left(\frac{c p^{-a}}p\right)\left(\frac{-D/p}p\right)^a,
  \qquad a=v_p(c).
 $$
+
 As in [the proof of B5.32, §3](2026-12-11-conic-tower.md#3-building-the-subgroups-with-few-norm-equations)
 these characters detect exactly $2G$, including the case $D=2$ with no
 odd rows. A zero test therefore needs no class number. For $D_1$ take
@@ -95,9 +102,11 @@ the kernel on $E$. Each basis element admits a rational norm solution
 giving $b(z)=e+2A$ by the construction below.
 
 At step $j$ keep representatives with
+
 $$
- b(z)=e-(-2)^j A.                                                \tag{3}
+b(z)=e-(-2)^j A.                                                \tag{3}
 $$
+
 The obstacle to lifting the pair to $L_{j+1}$ is the image of $\nu(A)$
 modulo $\nu(E)$. Replacing $A$ by another choice changes it by $E$.
 Changing $z$ by $2^j y$ changes $A$ by a principal ideal up to $E$.
@@ -105,9 +114,11 @@ Thus the obstacle is a homomorphism on $L_j$. If the pair extends it
 vanishes, by subtracting (3) for the two representatives. Conversely,
 if it vanishes choose $e'\in E$ with $\nu(A+e')=0$. Then a single
 rational norm solve gives
+
 $$
- b(t)=A+e'+2A',\qquad z'=z+(-2)^j t.
+b(t)=A+e'+2A',\qquad z'=z+(-2)^j t.
 $$
+
 This has $b(z')=e-(-2)^{j+1}A'$ as $2e'=0$.
 
 To compute $D_{j+1}$, take the binary kernel of this obstacle on the
@@ -133,8 +144,7 @@ certificate of nonexistence.
 
 Finally $D_j$ is the inverse image of $G[2]\cap 2^jG$. Each cyclic
 2-primary factor contributes one binary dimension to this intersection
-exactly when its order is at least $2^{j+1}$. Thus $\dim D_j=1+
-r_{2^{j+1}}(G)$ and (1) follows by summing. The actual count is known
+exactly when its order is at least $2^{j+1}$. Thus $\dim D_j=1+ r_{2^{j+1}}(G)$ and (1) follows by summing. The actual count is known
 from the computed dimensions. The first $j\ge1$ with dimension one is
 $s'=\max(1,s)$, where $2^s$ is the exponent of $G(2)$. This identifies
 $\delta$ without a class-number computation.
@@ -144,9 +154,11 @@ $\delta$ without a class-number computation.
 Suppose $w:T\to U$ takes values in a finite abelian 2-group of exponent
 dividing $2^R$. The image of $L_k$ by $(e,z)\mapsto(e,w(z))$, read
 modulo $2^kU$, contains
+
 $$
- (0,2i v),\quad (J_\delta,(2i+1)v),\qquad i\in\mathbb Z,          \tag{4}
+(0,2i v),\quad (J_\delta,(2i+1)v),\qquad i\in\mathbb Z,          \tag{4}
 $$
+
 when $w(z)=\phi(z/\bar z)$ for a homomorphism $\phi$ on the group
 of totally positive norm-one elements and $v=\phi(\eta)$. Indeed
 $w(\alpha)=v$ and $w(\eta)=2v$.
@@ -176,11 +188,13 @@ For the split case the second component is the reciprocal of the first.
 
 ## 4. A single dyadic measurement
 
-Put $v_{2\mathcal O}(x)=\max\{j:x\in2^j(\mathcal O\otimes\mathbb Z_2)\}$
+Put $v_{2\mathcal O}(x)=\max\lbrace j:x\in2^j(\mathcal O\otimes\mathbb Z_2)\rbrace$
 for nonzero integral local $x$, and
+
 $$
- B(D)=v_{2\mathcal O}(\eta^{12}-1).
+B(D)=v_{2\mathcal O}(\eta^{12}-1).
 $$
+
 The number $B(D)$ is finite and at least two. The units modulo $2\mathcal O$
 have order one, two or three according to splitting type, so the sixth
 power is 1 there and the twelfth power is 1 modulo $4\mathcal O$. For
@@ -200,11 +214,13 @@ small depth without computing the entire unit.
 
 At a Brown index $n\ge4$ put $F=n!=Ds^2_0$, $\alpha_0=m+s_0\sqrt D=\eta^h$,
 $u=v_2(h)$ and $e=v_2(F)$. Then
+
 $$
- \boxed{B(D)+u=\lfloor e/2\rfloor+2,\qquad
- u+1=\max_{\substack{p\le n\\ p\ \mathrm{odd\ prime}}}\lambda_p .}   \tag{5}
+\boxed{B(D)+u=\lfloor e/2\rfloor+2,\qquad
+ u+1=\max_{\substack{p\le n\cr p\ \mathrm{odd\ prime}}}\lambda_p .}   \tag{5}
 $$
-Indeed $\alpha_0^2-1=2s_0\sqrt D\,\alpha_0$ has exact depth
+
+Indeed $\alpha_0^2-1=2s_0\sqrt D\thinspace\alpha_0$ has exact depth
 $1+\lfloor e/2\rfloor\ge2$ because $\sqrt D\notin2\mathcal O$.
 Raising $\alpha_0^2$ to the sixth power adds one. Raising $\eta^{12}$
 to $h$ adds $u$. This proves the first equality. For the second,
@@ -221,17 +237,19 @@ along the factorials.
 
 ## 5. The dyadic row is exactly a depth threshold on the true word
 
-For any positive squarefree $D>1$ let $[\,\cdot\,]_2$ denote the squareclass
-in $\mathbb Q_2$ and let $H_D$ be generated by $[2]_2$ for $D\equiv7\bmod8$
-and by $[-D]_2$ otherwise. Then
+For any positive squarefree $D>1$ let $[\thinspace\cdot\thinspace] _ 2$ denote the squareclass
+in $\mathbb Q_2$ and let $H_D$ be generated by $[2] _ 2$ for $D\equiv7\bmod8$
+and by $[-D] _ 2$ otherwise. Then
+
 $$
- \boxed{[\delta]_2\in H_D
+\boxed{[\delta] _ 2\in H_D
  \iff B(D)\ge
  \begin{cases}
  4 & D\text{ even or }D\equiv3\bmod8,\\
  5 & D\equiv1,5,7\bmod8 .
  \end{cases}}                                                   \tag{6}
 $$
+
 This compares the [PRO-01-L7](2026-12-12-pro-01-quadratic-rank.md#131-pro-01-l7--the-additional-dyadic-row-and-its-limits)
 row with the actual unit. It says nothing about the depth of a spurious
 word.
@@ -241,16 +259,20 @@ This is automatic when the maximal order is the integer Pell order.
 Otherwise $\mathcal O/2\mathcal O$ is split or the field with four
 elements, so cubing a unit makes it 1 there and
 $\epsilon\in\mathbb Z+2\mathcal O$. The trace identity
+
 $$
- \operatorname{Tr}(\eta^3)+2=(\operatorname{Tr}\eta+2)
+\operatorname{Tr}(\eta^3)+2=(\operatorname{Tr}\eta+2)
        (\operatorname{Tr}\eta-1)^2
 $$
+
 gives $\delta=\operatorname{sf}(2(x+1))$. Directly,
-$\epsilon^4-1=4xy\sqrt D\,\epsilon^2$. Since $\sqrt D\notin 2\mathcal O$
+$\epsilon^4-1=4xy\sqrt D\thinspace\epsilon^2$. Since $\sqrt D\notin 2\mathcal O$
 and $\epsilon$ is a unit, this gives
+
 $$
- B(D)=v_{2\mathcal O}(\epsilon^4-1)=2+v_2(xy).                   \tag{7}
+B(D)=v_{2\mathcal O}(\epsilon^4-1)=2+v_2(xy).                   \tag{7}
 $$
+
 The following check uses only $x^2-Dy^2=1$. An odd unit is a square
 over $\mathbb Q_2$ exactly for residue 1 modulo 8, by successive lifting
 of an odd square one digit at a time.
@@ -262,7 +284,7 @@ of an odd square one digit at a time.
 * For odd $x$ the two neighbors have minimum valuation 1. If
   $v_2(x^2-1)\ge5$, then $x\equiv\pm1\bmod16$. Either $(x+1)/2$
   is a square or $(x-1)/2$ is the negative of a square. Use
-  $2(x+1)=Dy^2/((x-1)/2)$ in the second case. Both classes $1,[-D]_2$
+  $2(x+1)=Dy^2/((x-1)/2)$ in the second case. Both classes $1,[-D] _ 2$
   are allowed, including when $-D$ is a square.
 * If $v_2(x^2-1)=3$, then $D$ is even and $v_2(y)=1$. For
   $x\equiv5\bmod8$, $(x+1)/2\equiv3\bmod4$, so its class is neither
@@ -270,8 +292,8 @@ of an odd square one digit at a time.
   $(x-1)/2\equiv1\bmod4$, so the class of $D/((x-1)/2)$ has odd
   valuation but differs from that of $-D$.
 * In the remaining case $v_2(x^2-1)=4$, $D$ is odd, $v_2(y)=2$ and
-  $x\equiv7,9\bmod16$. The class of $2(x+1)$ is $[-5D]_2$ or
-  $[5]_2$ respectively. Each belongs to $H_D$ exactly at
+  $x\equiv7,9\bmod16$. The class of $2(x+1)$ is $[-5D] _ 2$ or
+  $[5] _ 2$ respectively. Each belongs to $H_D$ exactly at
   $D\equiv3\bmod8$.
 
 This proves (6) in both directions. Cubing here also covers a
@@ -294,9 +316,11 @@ For example at 7 we get $D=35,\delta=14,B=3$ and the row fails.
 There is also a sharper screening question than asking for just the
 first few bits of $B$. Even before computing the $\lambda_p$, (5)
 requires
+
 $$
- B(D)\ge T+3-\lfloor\log_2(n+1)\rfloor.                          \tag{8}
+B(D)\ge T+3-\lfloor\log_2(n+1)\rfloor.                          \tag{8}
 $$
+
 Thus the required depth grows essentially as $n/2$. Merely ruling out
 bounded depths or obtaining a density estimate for unrelated fields
 would leave the exceptional indices open. A uniform upper bound
@@ -327,15 +351,19 @@ we used congruences and the lattice reduction of
 [conic_points.py](../../scripts/modular/conic_points.py). Only the
 positive certificates matter. We verify the norm, trace and membership
 and form
+
 $$
- H=(\xi)\bar J/q.
+H=(\xi)\bar J/q.
 $$
+
 This integral ideal has norm $Z^2$. If $J=(q,\omega-R)$ the two
 generators of $H$ have coordinates
+
 $$
- (X,Y),\qquad
+(X,Y),\qquad
  \left(\frac{X(\tau-R)-cY}{q},-\frac{X+RY}{q}\right).
 $$
+
 Alternatively use all four products of the two separate conjugate
 bases with $\xi/q$. The gcd of the two-row minors gives the index.
 Divide the coordinates by their common gcd $m$. A Bézout combination

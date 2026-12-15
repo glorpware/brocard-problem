@@ -27,9 +27,11 @@ $\mathcal R$ first. Among the frozen primes outside
 $\mathcal R$ every selected block is in $E$, every other one
 in $D$. For each real $|s|\le A_n$ the split $DE=N$ can then
 be completed with
+
 $$
- 0\le\log(E/D)-s\le n^{b/4}.
+0\le\log(E/D)-s\le n^{b/4}.
 $$
+
 The limits hold uniformly in the unit, target and choices of
 subsets of $\mathcal R$ realizing the required correction.
 
@@ -88,19 +90,23 @@ the assertion, including both sharp limits.
 **Plain statement:** Let $\lambda=1$ for $\rho<1$ and
 $\lambda=1/2$ for $\rho=1$. Put $H_0=L^2/M$,
 $H_1=L^{5/2}/M^{3/2}$. Take fixed parameters
+
 $$
- 0<c_0<1/(2\log2),\qquad 0\le b_0<\lambda/4,\qquad
+0<c_0<1/(2\log2),\qquad 0\le b_0<\lambda/4,\qquad
  0<\tau<A_\lambda(b_0)
    =\sqrt{2/(133.66\lambda)}(\lambda/4-b_0)^{3/2}.
 $$
+
 Let $B\mid N$ have $\log B\le b_0 H_0$ with every prime
 factor at most $c_0 LM$. For all sufficiently large $n$,
 for any unit $w$ modulo $B$ and $h=\exp(-\tau H_1)$,
 the sharp limits are attained by coprime splits $DE=N$ with
+
 $$
- B\mid D,\qquad E-D\equiv\Phi\equiv w\bmod B,\qquad
+B\mid D,\qquad E-D\equiv\Phi\equiv w\bmod B,\qquad
  h<\log(E/D)<2h,\qquad E-D>1.
 $$
+
 This is unconditional and uniform over a family whose size
 has logarithm at least $(1-o(1))n M/L^2$ if $\rho<1$ and
 $(1/2-o(1))\sqrt n/L$ if $\rho=1$.
@@ -143,10 +149,12 @@ of [I4.39](I4-two-bands.md) and its $\mu,\sigma$ before
 choosing the tuning target. Since $|\mu|\sim2l K L$,
 choose $s=-\mu$ in B8.146. For the resulting split
 $D_0 E_0=N$ we have
+
 $$
- E_0\in wH\bmod B,\qquad r=\log(E_0/D_0),\qquad
+E_0\in wH\bmod B,\qquad r=\log(E_0/D_0),\qquad
  0\le r+\mu\le n^{b/4}=o(\sigma).
 $$
+
 Indeed $\sigma\sim2l n^{\lambda/2}$ and $b\le\lambda$.
 
 Use I4.39 with $g=w E_0^{-1}\bmod B$ in $H$ and interval

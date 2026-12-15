@@ -31,10 +31,12 @@ AI deductions and computations.
 ## 1. A uniform split-prime inequality
 
 For **every** $n\ge4$,
+
 $$
- Y=\prod_{\substack{p\le n\\p\equiv \pm1\bmod8}}p^{v_p(F)}
+Y=\prod_{\substack{p\le n\cr p\equiv \pm1\bmod8}}p^{v_p(F)}
        \quad\text{satisfies}\quad 4Y^2\le6^{-n/4}F.                       \tag{1}
 $$
+
 Equality holds just at four. For $n=5,6$ and every $n\ge8$
 we show $4Y^2<e^{-n/2}F$, stronger since $e^2>6$.
 For $n>10^8$ use the stronger estimate
@@ -46,10 +48,12 @@ grows by a factor $n+1$ at every step. Since $e<3$ this settles
 all small cases. Here is a short treatment of the rest.
 
 Sum only over the two displayed residue classes, and put
+
 $$
-     S(x)=2\sum_{p\le x}\frac{\log p}{p-1},\qquad
+S(x)=2\sum_{p\le x}\frac{\log p}{p-1},\qquad
      U(x)=2\sum_{p\le x}\log p .
 $$
+
 By Legendre's formula $2\log Y\le nS(n)$. It suffices to show
 $S(n)<\log n-1-(\log4)/n-1/2$ by integration of $\log x$. For the
 prefix $17\le n<256$ use monotonicity on each row.
@@ -82,15 +86,17 @@ and the final paragraph of that page give $U(x)\le x+4\sqrt x$
 for $m\le x\le n$. Indeed use $\theta\le\psi$ and the sharper
 absolute error $\sqrt x$ for $\psi$ in each of the two classes
 modulo 8. By partial summation,
+
 $$
 \begin{aligned}
  S(n)&\le S(m)+\frac{m}{m-1}
- \left(\frac{U(n)}n-\frac{U(m)}m+\int_m^n\frac{U(x)}{x^2}\,dx\right)\\
+ \left(\frac{U(n)}n-\frac{U(m)}m+\int_m^n\frac{U(x)}{x^2}\thinspace dx\right)\\
  &< 3.23+\frac{256}{255}
         \left(1-0.84+\log(n/256)+8/16\right)\\
  &< \log n-1.59 .
 \end{aligned}
 $$
+
 Here $1/(p-1)\le m/((m-1)p)$ for the tail, the remaining square-root
 term is negative, $\log 256>5.54$ and $\log(10^8/256)<13$
 (the latter follows by summing $\sum_{j=0}^{20}13^j/j!$).
@@ -106,9 +112,11 @@ zero. An odd prime of $D$ is lower, and so is an odd inert prime,
 since the upper choice requires $-D$ to be square there. Thus $b$ is
 supported on $P_3$, where $(2/p)=1$. This gives
 $b^2\le Y^2<N$, contrary even to ordering. In particular
+
 $$
- n\text{ Brown},\ n\ge8\quad\Longrightarrow\quad Z_3\ne\{1\}.   \tag{2}
+n\text{ Brown},\ n\ge8\quad\Longrightarrow\quad Z_3\ne\lbrace1\rbrace.   \tag{2}
 $$
+
 More precisely, over $B=1$ no ordered allocation can be represented
 by the identity triple, even if $Z_3$ is nontrivial. This uses the
 exact kernel on the character side. In the case $B>1$ it is already
@@ -133,7 +141,7 @@ or $\beta=v+u\sqrt D$ if $B=1$, $b=v^2$, $a=Du^2$. The former
 unit cannot be square by the trace identity, and in the latter
 case $\beta^2=m+\sqrt F$ so $\beta$ cannot be square either.
 Both units lie in the integral-coordinate order. PRO-01 gives
-$d=\operatorname{sf}(\operatorname{Tr}\beta+2)\in Z_3\setminus\{1\}$
+$d=\operatorname{sf}(\operatorname{Tr}\beta+2)\in Z_3\setminus\lbrace1\rbrace$
 since this is where its size hypothesis was needed. For $B>1$
 we have $d=B$. For either choice, put $\operatorname{Tr}\beta+2=dt^2$.
 Then $(1+\beta)/t$ is totally positive with square $d\beta$ and
@@ -146,18 +154,22 @@ entire rank.
 ## 3. A certificate in the other direction
 
 Take $n=19$, $D=230945$, $A=4199$, $B=55$ and place the blocks as
+
 $$
-   a=3^8\cdot13\cdot17\cdot19=27549639,\qquad
+a=3^8\cdot13\cdot17\cdot19=27549639,\qquad
    b=2^{14}5^3 7^2\cdot11=1103872000.
 $$
+
 This has $b>a$, $4ab=19!$. At each odd prime the opposite signed
 coefficient is square. Roots for $B$ at $3,13,17,19$ are $1,4,2,6$,
 and for $-A$ at $5,7,11$ they are $1,1,5$. At 2 we have
 $-A\equiv1\bmod8$. Use the following inputs to (12)–(14) of
 [the character test](2026-12-12-quartic-placements.md).
+
 $$
-   (X,Y,Z)=(367,3,56),\qquad x_2=w=1,\qquad t=1615=5\cdot17\cdot19.
+(X,Y,Z)=(367,3,56),\qquad x_2=w=1,\qquad t=1615=5\cdot17\cdot19.
 $$
+
 Indeed $X^2+AY^2=BZ^2=172480$, $X$ is prime to $2N$, and
 $32\mid BZ^2$. At $p=5,11,13,17,19$ replace the factor $p$ of
 $t$ when present by $-D/p$. The residues of the adjusted $tX$
@@ -174,10 +186,12 @@ this separates the two obstructions in both directions.
 ## 4. All local fourth powers form one quadratic map
 
 For every placement put
+
 $$
- r_p(x)=(-1)^{x_p}\prod_{\substack{q\le n\\q\ne p}}
+r_p(x)=(-1)^{x_p}\prod_{\substack{q\le n\cr q\ne p}}
                   q^{e_q(x_p\oplus x_q)} ,
 $$
+
 where products are over primes and $\oplus$ is addition modulo two.
 This is the signed unit side at $p$. It agrees with $b-a$ modulo
 $p^{e_p}$. Thus for odd $p$ it determines its local square and
@@ -197,16 +211,20 @@ $1,9\bmod16$. At $3\bmod4$ no further test remains. Write
 $\ell_p$ for the bit of the Legendre symbol, or the bit of $(2/\cdot)$
 for odd arguments when $p=2$. For the rows used here
 $\ell_p(-1)=0$. Define on **all** bit vectors
+
 $$
-        L_p(z)=\sum_{q\ne p} e_q\ell_p(q)(z_q+z_p)
+L_p(z)=\sum_{q\ne p} e_q\ell_p(q)(z_q+z_p)
                      \quad\text{in }\mathbb F_2 .
 $$
+
 We use $L_p$ only in this section, separately from the sign in
 (13) of the character test. The complete fourth-power map
-$f=(f_p)_p$ has polarization
+$f=(f_p) _ p$ has polarization
+
 $$
-       f_p(x+y)+f_p(x)+f_p(y)=L_p(x\wedge y),                    \tag{3}
+f_p(x+y)+f_p(x)+f_p(y)=L_p(x\wedge y),                    \tag{3}
 $$
+
 where $\wedge$ means the **coordinatewise product**.
 
 In fact the ratio $r_p(x+y)/(r_p(x)r_p(y))$ is the inverse square
@@ -229,7 +247,7 @@ Here are two consequences.
    This dimension condition holds on $Q$ throughout $8\le n\le32768$
    by [B6.29](../../ai/B6.29.md) (twenty nonidentity classes at
    twenty distinct indices) and B5.56.
-2. More generally, if $K_0=\ker(B|_V)$ and
+2. More generally, if $K_0=\ker(B| _ V)$ and
    $r=\dim B(V)$, compute $f$ on bases of $K_0$ and a complement
    and use only $\binom r2$ additional vectors $L(x_i\wedge x_j)$.
    In the quotient by $f(K_0)$ the resulting quadratic system in
@@ -250,8 +268,8 @@ orders or decide ordering by linear algebra.
 
 Use the same prime-block tests at the support of the nonfactorial
 $N=2^6\cdot113\cdot(449\cdot881\cdot977)^5$. Take upper supports
-$\{881,977\}$ and $\{449,977\}$. Their sum as bit vectors has
-upper support $\{449,881\}$. Even the smallest upper product is
+$\lbrace881,977\rbrace$ and $\lbrace449,977\rbrace$. Their sum as bit vectors has
+upper support $\lbrace449,881\rbrace$. Even the smallest upper product is
 larger than its complement, since
 $(449\cdot881/977)^5>2^6\cdot113$. All three signed differences
 are 1 modulo 16. In the order $113,449,881,977$ the entries in

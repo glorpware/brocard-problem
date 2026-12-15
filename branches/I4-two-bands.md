@@ -11,8 +11,8 @@ any long products.
 
 **Plain statement:** Let $Q$ be a finite abelian group in
 which every element has order at most a fixed $k\ge2$. Write
-$R=1+\log |Q|$. Every sequence of at least $C'_k R^3$
-terms, for a suitable constant $C'_k$, has a nonempty
+$R=1+\log |Q|$. Every sequence of at least $C' _ k R^3$
+terms, for a suitable constant $C' _ k$, has a nonempty
 subsequence of product one. Moreover if every
 nontrivial character detects at least $C_k R^2$ terms in a
 sequence, for a suitable $C_k$, then $O_k(R^2)$ of the terms
@@ -68,11 +68,13 @@ This gives the asserted cubic bound.
 For the rest write $L=\log n$, $M=\log L$,
 $H_0=L^2/M$, $H_1=L^{5/2}/M^{3/2}$, $N=n!/4$,
 $e_p=v_p(N)$. Fix $0<\lambda\le1$ and constants
+
 $$
- 0\le b_0<\lambda/4,\qquad
+0\le b_0<\lambda/4,\qquad
  0<a<A_\lambda(b_0)
      =\sqrt{\frac{2}{133.66\lambda}}(\lambda/4-b_0)^{3/2}.
 $$
+
 Take a positive integer $B$ with $\log B\le b_0H_0$.
 A main band $\mathcal P$ is any set of $\gg n/L$ primes
 in $[\xi n,n]$ for fixed $\xi>0$, prime to $B$, with
@@ -83,11 +85,13 @@ common fixed exponent $e_p=l\ge1$.
 **Plain statement:** Fix $2b_0<\gamma<\lambda/2$. For some
 $\delta>0$, uniformly for every Dirichlet character $\chi$
 modulo $B$ and $n^{-\delta}\le|\tau|\le e^{aH_1}$,
+
 $$
- \sum_{p\in\mathcal P}
+\sum_{p\in\mathcal P}
  \left|1-\chi(p)^l p^{2il\tau}\right|^2\ge n^{1-\lambda+\delta}.
  \tag{1}
 $$
+
 If $\chi$ has order at least $n^\gamma$ this holds for
 all smaller frequencies too.
 
@@ -104,10 +108,12 @@ a short arc is bounded directly.
 **Proof.** Choose a slightly larger $a'$ below $A_\lambda(b_0)$.
 As in [I4.24](I4-product-sums.md) take $d<\lambda/4$
 sufficiently close to $\lambda/4$ and choose $\eta$ so that
+
 $$
- b_0<d,\qquad
- 2d<\eta<\min\{\lambda/2,(d-b_0)^3/(133.66(a')^2)\}.
+b_0<d,\qquad
+ 2d<\eta<\min\lbrace\lambda/2,(d-b_0)^3/(133.66(a')^2)\rbrace.
 $$
+
 Use products of $u=\lfloor dL/M\rfloor$ or $u-3$ primes
 and the character $\chi^l$ at frequency $l\tau$. For
 $1\le|l\tau|\le e^{a'H_1}$ the proof of I4.24 gives at
@@ -133,8 +139,7 @@ If half the primes have angle at most
 $\Delta/u'$ in magnitude for $\Delta=n^{-\eta'}$,
 their $u'$-fold products give at least
 $n^{u'-2b_0+o(1)}$ integers in the arc. Yet the dyadic
-bound gives only $O(n^{u'}(n^{-\eta'}+l n^{-\gamma})
-+B u'L)$ integers. This contradiction gives the requisite
+bound gives only $O(n^{u'}(n^{-\eta'}+l n^{-\gamma}) +B u'L)$ integers. This contradiction gives the requisite
 half-band count and hence (1), decreasing $\delta$ below
 $\lambda-2\eta'$ if necessary.
 
@@ -210,16 +215,20 @@ constant on the retained main band of size $m$. Put
 $K=n^\lambda/L^2$. Independently include each retained prime
 with probability $K/m$ on the main band and $n^{\nu-1}$ off it.
 For the included primes set
+
 $$
- W=\prod p^{\epsilon_p e_p}\bmod B,\qquad
+W=\prod p^{\epsilon_p e_p}\bmod B,\qquad
  S=2\sum\epsilon_p e_p\log p .
 $$
+
 Uniformly for $g\in H$ and intervals $(s,s+h)$ with
 $e^{-aH_1}\le h\le1$ we have
+
 $$
- \frac{|H|\sigma}{h}\Pr(W=g,\ s<S<s+h)
+\frac{|H|\sigma}{h}\Pr(W=g,\ s<S<s+h)
  =\frac{e^{-(s-\mu)^2/(2\sigma^2)}}{\sqrt{2\pi}}+o(1), \tag{2}
 $$
+
 where $\mu=\mathbb E S$, $|\mu|\sim 2lKL$ and
 $\sigma=\sqrt{\operatorname{Var} S}\sim2l\sqrt K L$.
 Open or closed endpoints work. At bounded standardized
@@ -247,9 +256,11 @@ Let $T=\exp(a'H_1)$ with $a<a'<A_\lambda(b_0)$.
 For a character of $H$, take any extension $\chi$ to $G$.
 In $\mathbb E[\chi(W)e^{i\tau S}]$ a prime included with
 probability $\beta_p$ contributes the factor
+
 $$
- 1-\beta_p+\beta_p(\chi(p)^{e_p}p^{2i\tau e_p})^{\epsilon_p}.
+1-\beta_p+\beta_p(\chi(p)^{e_p}p^{2i\tau e_p})^{\epsilon_p}.
 $$
+
 Its magnitude is at most
 $\exp(-\beta_p(1-\beta_p)D_p(\tau)/2)$, where
 $D_p(\tau)=|1-\chi(p)^{e_p}p^{2i\tau e_p}|^2$.

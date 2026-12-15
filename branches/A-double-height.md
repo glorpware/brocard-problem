@@ -19,9 +19,11 @@ The arguments are AI-written and use no analytic hypotheses.
 
 **Plain statement:** Put $e=(vb-u)/a$ and $f=(uc+v)/d$. There are
 integers $h,j$ satisfying
+
 $$
- uh=efL-K^2,\qquad vj=efK+L^2.                       \tag{1}
+uh=efL-K^2,\qquad vj=efK+L^2.                       \tag{1}
 $$
+
 In turn $e\mid hj+KL^2$ and $f\mid hj-K^2L$.
 
 **Proof idea:** Each signed assignment expresses the same modulus
@@ -36,10 +38,12 @@ reducing modulo the assignment parameters gives the second pair.
 **Proof.** Both $e$ and $f$ are positive integers. For $e$ this is
 A4.52, and $f$ is positive by definition and integral by acceptance.
 The two quotient identities give
+
 $$
- Kb=u^2-ve,\quad Lc=v^2-uf,\qquad
+Kb=u^2-ve,\quad Lc=v^2-uf,\qquad
  Ne=b(vb-u),\quad Nf=c(uc+v).                         \tag{2}
 $$
+
 Both $e,f$ are coprime to $uv$ by their defining identities and
 primitivity. Also $b,c$ are units modulo $uv$.
 
@@ -59,8 +63,9 @@ claimed divisibilities. No coprimality between $e$ and $f$ is needed.
 ### A4.55 Size of the two quotients
 
 **Plain statement:** Put $R=N/H^4\ge1$. Then
+
 $$
- R eK^2<\min(v,u-1),\qquad R fL^2<\min(u,v-1).       \tag{3}
+R eK^2<\min(v,u-1),\qquad R fL^2<\min(u,v-1).       \tag{3}
 $$
 
 **Proof idea:** The positive quotient gives a strict bound directly.
@@ -75,9 +80,11 @@ side. The distinct coordinates leave at least one unit of slack.
 **Proof.** The first half of (2) gives
 $NeK^2=(u^2-ve)(vu^2-v^2e-Ku)<vu^4$, since both factors are
 positive. Hence $u^4>H^3$. The second half yields
+
 $$
- NfL^2=(v^2-uf)(uv^2-u^2 f+vL)<uv^4+v^3L.
+NfL^2=(v^2-uf)(uv^2-u^2 f+vL)<uv^4+v^3L.
 $$
+
 Consequently $L^2<H+L/H$. First $L\le H$, since for $L>H\ge2$
 we have $H+L/H<2L\le L^2$. Then $L^2\le H$ by integrality.
 Now $vL\le H^{3/2}<u^2\le u^2f$, so $NfL^2<uv^4$.
@@ -105,28 +112,38 @@ both congruences together leave just two small numerical cases.
 
 **Proof.** Suppose $N^3\ge H^{13}$, so that $R^3\ge H$. The preceding
 same-sign result reduces the argument to A4.54–55. In particular
+
 $$
- K^2e,\ L^2 f < H/R\le R^2,\qquad K,L<R.
+K^2e,\ L^2 f < H/R\le R^2,\qquad K,L<R.
 $$
+
 By (1) we have $j\ge1$ and $h\ge0$ because $K^2<u$. If $h=0$
 then $e\mid K^2$ forces $e=1$ by coprimality. But then
+
 $$
- v\le fK+L^2\le fKL^2+1<R fL^2+1<v,
+v\le fK+L^2\le fKL^2+1<R fL^2+1<v,
 $$
+
 a contradiction. Thus $h\ge1$. Equations (1) and (3) give
+
 $$
- h<\frac{e}{LR},\qquad j<\frac{f/K+1/f}{R}.
+h<\frac{e}{LR},\qquad j<\frac{f/K+1/f}{R}.
 $$
+
 Hence $e>LR$, $K^2 L<R$, and
+
 $$
- \frac{KL^2}{e}<\frac{KL}{R}<\frac1K,\qquad
+\frac{KL^2}{e}<\frac{KL}{R}<\frac1K,\qquad
  \frac{hj}{e}<\frac1{KL^3}+\frac1{LfR^2}.            \tag{4}
 $$
+
 If $K\ge L$, the second estimate improves to $hj/e<1/(KL^3)$.
 Indeed
+
 $$
- uvhj=e^2f^2KL+ef(L^3-K^3)-K^2L^2\le e^2f^2KL.
+uvhj=e^2f^2KL+ef(L^3-K^3)-K^2L^2\le e^2f^2KL.
 $$
+
 Use $uv>R^2efK^2L^2$ from (3) and $fL^2<R^2$.
 
 For $K\ge L$ with $K\ge2$, (4) with this improvement gives

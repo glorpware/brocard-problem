@@ -188,7 +188,7 @@ $$
 For $p\ge5$, $\rho_p$ is the order of $Q$ in $E(\mathbb F_p)$ and
 
 $$
-\rho_p\mid\#E(\mathbb F_p)/4,\qquad
+\rho_p\mid\operatorname{card}E(\mathbb F_p)/4,\qquad
 \rho_p\le(p+1+2\sqrt p)/4<p. \tag{5}
 $$
 
@@ -196,8 +196,8 @@ Writing $k_p(n)=v_p(n!)$, the exact period is
 
 $$
 R_n=\operatorname{lcm}\left(
-2^{\max(k_2(n)-1,0)},\ 3^{k_3(n)},\
-\left\{\rho_p p^{\max(k_p(n)-\lambda_p,0)}:5\le p\le n\right\}
+2^{\max(k_2(n)-1,0)},\ 3^{k_3(n)},\space
+\left\lbrace\rho_p p^{\max(k_p(n)-\lambda_p,0)}:5\le p\le n\right\rbrace
 \right).
 \tag{6}
 $$
@@ -227,7 +227,7 @@ whose smooth group has order three.
 
 At a good prime $p\ge5$, reduction identifies $\rho_p$ with the order
 of $Q$. The four rational 2-torsion points remain distinct, and $Q=2P$.
-The image of doubling has size $\#E(\mathbb F_p)/4$, so Lagrange's theorem
+The image of doubling has size $\operatorname{card}E(\mathbb F_p)/4$, so Lagrange's theorem
 and Hasse's bound give (5). This is where the factor four enters.
 [Milne, II §3 and IV Theorem 9.4][milne]
 
@@ -245,7 +245,7 @@ $\lambda_{211}=2$, which changes the least period.
 **Plain statement:** For every $n\ge0$, $R_n\mid n!$. For every $n\ge3$,
 
 $$
-\boxed{R_n\mid 3\,\frac{n!}{\mathcal P(n)}.} \tag{8}
+\boxed{R_n\mid 3\thinspace\frac{n!}{\mathcal P(n)}.} \tag{8}
 $$
 
 Consequently $(n!)Q$ constructs a tuple with $n!\mid b$ for every $n$;
@@ -319,7 +319,7 @@ large $n$ satisfy
 
 $$
 \boxed{\max(a^2,b^2)\ge
-\exp\big((n!)^{\,2/3-\varepsilon}\big).} \tag{13}
+\exp\big((n!)^{\thinspace2/3-\varepsilon}\big).} \tag{13}
 $$
 
 For this fixed system, this proves an unconditional form of the height
@@ -355,8 +355,9 @@ $$
 \log R_n
 &\ge\sum_{5\le p\le m}(k_p(n)-\lambda_p)\log p\\
 &\ge \sum_{p\le m}k_p(n)\log p
- -n(\log2+\tfrac12\log3)-C\sum_{p\le m}p^2. \tag{16}
+ -n(\log2+\tfrac12\log3)-C\sum_{p\le m}p^2.
 \end{aligned}
+\tag{16}
 $$
 
 Negative terms on the first right-hand side cause no problem. We used
@@ -382,7 +383,7 @@ $$
 \log R_n\ge
 \left\lfloor\frac nm\right\rfloor\log(m!)
 -n(\log2+\tfrac12\log3)
--C\,\frac{m(m+1)(2m+1)}6. \tag{17}
+-C\thinspace\frac{m(m+1)(2m+1)}6. \tag{17}
 $$
 
 Choose $m=\lfloor n^{1/3}\rfloor$ and use

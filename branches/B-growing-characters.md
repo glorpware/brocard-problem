@@ -1,11 +1,13 @@
 # False positives for many simultaneous character tests
 
-**Precise link.** For $n\ge4$ write $N=n!/4=ab$ with $a,b$ positive and coprime. A solution has $b=a+1$. Put $e_p=v_p(N)$ and $U_p=N/p^{e_p}$. At $p\mid a$ the unit $b$ must equal 1 modulo $p^{e_p}$. At $p\mid b$ the same holds for $-a$. The order-$H$ test requires every multiplicative character of order dividing $H$ to have value one on these respective units, also at 2. B6.1–3 considered fixed orders. This file quantifies the failure of growing collections of tests.
+**Precise link.** For $n\ge4$ write $N=n!/4=ab$ with $a,b$ positive and coprime. A solution has $b=a+1$. Put $e_p=v_p(N)$ and $U_p=N/p^{e_p}$. At $p\mid a$ the unit $b$ must equal 1 modulo $p^{e_p}$. At $p\mid b$ the same holds for $-a$. The order $H$ test requires every multiplicative character of order dividing $H$ to have value one on these respective units, also at 2. B6.1–3 considered fixed orders. This file quantifies the failure of growing collections of tests.
 
-When $H\mid e_p$, $p>H$ and $-U_p$ is an $H$th power modulo $p$, call $p$ eligible. In an interval $(P,2P]$ write $D$ for the prime count, $d_p=\gcd(H,p-1)$ and
+When $H\mid e_p$, $p>H$ and $-U_p$ is an $H$-th power modulo $p$, call $p$ eligible. In an interval $(P,2P]$ write $D$ for the prime count, $d_p=\gcd(H,p-1)$ and
+
 $$
- A(P,H)=\frac1H\sum_{P<p\le2P}\frac1{d_p}.
+A(P,H)=\frac1H\sum_{P<p\le2P}\frac1{d_p}.
 $$
+
 Throughout, $n$ ranges over integers in $[X,2X)$, $P=X^\alpha$, and $2\le H\le X^u$ is a prescribed integer. A power saving in the count means relative error $O(X^{-\delta})$ outside $O(X^{1-\delta})$ indices for some fixed $\delta>0$. Exponents $\alpha,u$ are fixed before $X$ grows. The exceptional set can depend on $H$ unless specified.
 
 ### B6.4 Free choices at larger primes
@@ -34,13 +36,13 @@ Throughout, $n$ ranges over integers in $[X,2X)$, $P=X^\alpha$, and $2\le H\le X
 
 ### B6.8 The half-logarithm threshold away from equality
 
-**Plain statement:** For $H_n=\operatorname{lcm}(1,\ldots,\lfloor c\log n\rfloor)$, fixed $0<c<1/2$ and $0<\eta<1-2c$, almost every $n$ has at least $2^{n^\eta}$ different assignments with $1<b<a$ and $b$ a global $H_n$th power passing every character test of order at most $c\log n$. For any $\epsilon>0$ the number of such global-power assignments is at most $2^{n^{1-2c+\epsilon}}$ at almost every index. For fixed $c>1/2$ almost every index has no global $H_n$th power $b>1$ in a coprime split.
+**Plain statement:** For $H_n=\operatorname{lcm}(1,\ldots,\lfloor c\log n\rfloor)$, fixed $0<c<1/2$ and $0<\eta<1-2c$, almost every $n$ has at least $2^{n^\eta}$ different assignments with $1<b<a$ and $b$ a global $H_n$-th power passing every character test of order at most $c\log n$. For any $\epsilon>0$ the number of such global-power assignments is at most $2^{n^{1-2c+\epsilon}}$ at almost every index. For fixed $c>1/2$ almost every index has no global $H_n$-th power $b>1$ in a coprime split.
 
 **Proof idea:** In B6.7 use the least common multiple through the upper end of each dyadic interval. The prime number theorem puts this at $X^{c+o(1)}$, so taking $\alpha$ near $1-c$ leaves enough eligible primes. For the upper bound use the lower endpoint's least common multiple. Each exponent value persists for at most $p$ indices, giving the first moment (5) in the window proof. The upper bounds apply to global powers only. The lower examples all violate the elementary ordering required of a Brown pair.
 
 ### B6.9 An estimate close to the threshold
 
-**Plain statement:** Let $\mathcal B_H(n)$ count the passing assignments with $1<b<a$ and $b$ a global $H$th power. If $t=\log(\sqrt X/H)$ and $t/\log\log X\to\infty$, then $\log\log_2(1+\mathcal B_H(n))=2t+O(\sqrt{t\log\log X})$ outside $o(X)$ indices.
+**Plain statement:** Let $\mathcal B_H(n)$ count the passing assignments with $1<b<a$ and $b$ a global $H$-th power. If $t=\log(\sqrt X/H)$ and $t/\log\log X\to\infty$, then $\log\log_2(1+\mathcal B_H(n))=2t+O(\sqrt{t\log\log X})$ outside $o(X)$ indices.
 
 **Proof idea:** Use Matomäki and Teräväinen's theorem on products of two primes in short intervals. Rescaling the interval by many integers gives a supply of primes whose factorial valuations are exactly divisible by $H$ in the sense $H\mid e_p$. An upper sieve removes primes with too large a local index $d_p$. The explicit estimate behind B6.7 still works in this thinner range. Apply the first moment for the other direction. See [§§1–3](../docs/research/2026-12-11-endpoint-orders.md).
 

@@ -1,33 +1,42 @@
 # Aggregate heights and counts of very large starts
 
 **PRO-12. Unconditional. Independently reviewed by an AI referee.** For even $k\ge6$ let
+
 $$
- \mathcal S_k=\{a\in\mathbb Z_{>0}:F(a)=1+\prod_{i=0}^{k-1}(a+i)
-             \text{ is a square}\}.
+\mathcal S_k=\lbrace a\in\mathbb Z_{>0}:F(a)=1+\prod_{i=0}^{k-1}(a+i)
+             \text{ is a square}\rbrace.
 $$
+
 As $k$ tends to infinity through even integers,
+
 $$
- \begin{aligned}
+\begin{aligned}
  |\mathcal S_k|&\le (9/8+o(1))k,\\
  \sum_{a\in\mathcal S_k}\log a
- &\le\left(\frac{5+3\sqrt3}{4}+o(1)\right)k\log k.                \tag{1}
+ &\le\left(\frac{5+3\sqrt3}{4}+o(1)\right)k\log k.
  \end{aligned}
+\tag{1}
 $$
+
 In the superpolynomial range the constant in the height bound decreases.
 For **any** function $b(k)\to\infty$,
+
 $$
- \sum_{\substack{a\in\mathcal S_k\\a\ge k^{b(k)}}}\log a
+\sum_{\substack{a\in\mathcal S_k\cr a\ge k^{b(k)}}}\log a
  \le (1/4+o(1))k\log k .                                    \tag{2}
 $$
+
 Thus the number of these very large starts is at most
 $(1/4+o(1))k/b(k)=o(k)$. More generally, if $\mathcal T_k$ consists
 of **any** $j=j(k)=o(k)$ successful starts, then
+
 $$
- \prod_{a\in\mathcal T_k}a\le k^{(1/4+o(1))k}.
+\prod_{a\in\mathcal T_k}a\le k^{(1/4+o(1))k}.
 $$
+
 Indeed, take $b(k)=\sqrt{k/(j+1)}$ in (2). The $j$ starts contribute
 at most $jb(k)\log k=o(k\log k)$ below the cutoff. In particular,
-if $j\ge1$ and the $j$th largest start exists, it is at most
+if $j\ge1$ and the $j$-th largest start exists, it is at most
 $k^{(1/4+o(1))k/j}$.
 
 This leaves the possibility of linearly many
@@ -47,10 +56,12 @@ degree of the auxiliary polynomial to improve (2).
 ## 1. Centering and the integer-valued lattice
 
 Put $m=k/2$, $e=m\bmod 2$, $n=(m+e)/2$, $u=2a+k-1$ and $S=u^2$. Then
+
 $$
- \mathcal F(S)=S^e\left(\prod_{i=1}^m(S-(2i-1)^2)+4^m\right)
+\mathcal F(S)=S^e\left(\prod_{i=1}^m(S-(2i-1)^2)+4^m\right)
               =4^m u^{2e} F(a).
 $$
+
 A successful start gives an integer square at $S$. Also $\mathcal F$
 is monic of degree $2n$ and cannot be a rational-function square.
 Substituting $S=(2a+k-1)^2$ would make $F$ a rational-function square,
@@ -58,9 +69,11 @@ excluded by the factorization at zero in the
 [single-tail proof, §2](2026-12-12-integer-valued.md#2-one-short-vector-for-the-entire-tail).
 
 With $R=4k^2$, write the positive square root at infinity as
+
 $$
- Y(S)=S^n\sum_{j\ge0}c_jS^{-j},\qquad c_0=1.
+Y(S)=S^n\sum_{j\ge0}c_jS^{-j},\qquad c_0=1.
 $$
+
 For $|z|\le1/R$ the product $\prod_i(1-(2i-1)^2z)$ has modulus
 at least $(3/4)^m$, larger than $|4^m z^m|$. The normalized analytic
 square root of their sum has modulus at most $2^m$ on this disk.
@@ -70,11 +83,13 @@ by the binomial expansion as in the
 
 Take $d\ge1$, $N=d+1$, $C=4^{n+d}$, $L=C2^mR^n$. For a rational
 polynomial $q(S)=\sum_{i=0}^d q_i S^i$ put
+
 $$
- M=Cq,\qquad V(q)=[CqY]_{\ge0},\qquad
+M=Cq,\qquad V(q)=[CqY] _ {\ge0},\qquad
  L_j(q)=[S^{-j}]CqY=C\sum_i q_i c_{n+i+j}\quad(j\ge1).
 $$
-Here $[\ ]_{\ge0}$ means the polynomial part. For integral $q$, $V(q)$
+
+Here $[\ ] _ {\ge0}$ means the polynomial part. For integral $q$, $V(q)$
 has integer coefficients.
 
 Fix $0\le\lambda\le1$. For odd primes $p\le\lambda N$ take
@@ -85,14 +100,16 @@ Thus $M$ and $V(q)$ are integer-valued on those arguments.
 The case $\lambda=0$ gives $D=1$.
 
 The index of $\mathbb Z^N$ in this lattice is at least
+
 $$
- I=\prod_{p}p^{s_pN-h_p s_p(s_p+1)},                         \tag{3}
+I=\prod_{p}p^{s_pN-h_p s_p(s_p+1)},                         \tag{3}
 $$
+
 where the product uses the same primes as $D$. Indeed there are $h_p$
 square residues modulo $p$ including zero, by pairing each nonzero root
 with its negative. Cycle through representatives $t_0,t_1,\ldots$ of
 these residues periodically. In the monic integral basis
-$\prod_{i<j}(S-t_i)$, the degree-$j$ element takes values divisible
+$\prod_{i<j}(S-t_i)$, the degree $j$ element takes values divisible
 by $p^{\lfloor j/h_p\rfloor}$ at every square. Consequently the number
 of polynomial functions on squares modulo $p^s$, in any degree, is
 at most $p^{h_p s(s+1)/2}$. Apply this to both polynomials and take
@@ -100,10 +117,12 @@ the kernel on the $p^{sN}$ coefficient vectors. Multiplication over
 primes by the Chinese remainder theorem proves (3).
 
 For fixed $\lambda$ this gives
+
 $$
- \log I\ge (\lambda-\lambda^2/2)N^2\log N-O(N^2),\qquad
+\log I\ge (\lambda-\lambda^2/2)N^2\log N-O(N^2),\qquad
  \log D\le\lambda N\log N+O(N).                             \tag{4}
 $$
+
 For $\lambda>0$, expanding each exponent in (3) gives
 $(\lambda-\lambda^2/2)N^2/p+O(N+N^2/p^2)$.
 Use $\sum_{p\le t}\log p=O(t)$ and
@@ -116,14 +135,18 @@ For $\lambda=0$ both assertions hold directly.
 
 Choose a real cutoff $A$ for $S$ with $T=A/R\ge2$ and an integer
 $1\le r\le d$. Set $H=T^r/(8NL)$. Embed the lattice above by
+
 $$
- q\longmapsto
- \big((q_iR^i/H)_{0\le i\le d},\ (4rL_j(q)/A^j)_{1\le j\le r}\big).
+q\longmapsto
+ \big((q_iR^i/H) _ {0\le i\le d},\ (4rL_j(q)/A^j) _ {1\le j\le r}\big).
 $$
+
 Its covolume in the span is at most
+
 $$
- U=2^N N^{N/2} I^{-1} R^{dN/2}H^{-N}T^{r(r-1)/2}.             \tag{5}
+U=2^N N^{N/2} I^{-1} R^{dN/2}H^{-N}T^{r(r-1)/2}.             \tag{5}
 $$
+
 In fact, factoring $R^i/H$ out of column $i$ leaves the identity above
 and entries bounded by $4rHLT^{-j}\le T^{r-j}$ in lower row $j$.
 The product of these row factors bounds their contribution to every
@@ -133,36 +156,43 @@ Cauchy–Binet and (3) give (5).
 
 If $(2\sqrt N)^N U<1$, the cube argument of the single-tail proof gives
 a nonzero vector of Euclidean length less than one. For all $S\ge A$,
+
 $$
- |MY-V(q)|\le \frac14+NLH\sum_{j>r}T^{-j}
+|MY-V(q)|\le \frac14+NLH\sum_{j>r}T^{-j}
             =\frac14+\frac{1}{8(T-1)}<1.
 $$
+
 Every successful start with $u^2\ge A$ therefore gives a root of
+
 $$
- E(S)=D^2(V(q)^2-M^2\mathcal F)\in\mathbb Z[S].
+E(S)=D^2(V(q)^2-M^2\mathcal F)\in\mathbb Z[S].
 $$
+
 The polynomial is nonzero by the nonsquare property. Its degree is at
 most $n+d-1$ since $MY-V(q)$ has only negative powers and $MY+V(q)$
 has degree at most $n+d$ at infinity.
 
-For the product bound, write $\|P\|_R=\sum_j |[S^j]P|R^j$.
+For the product bound, write $\Vert P\Vert_R=\sum_j |[S^j]P|R^j$.
 This norm is submultiplicative. We have
+
 $$
- \|M\|_R\le CNH,\qquad \|V(q)\|_R\le(n+d+1)NLH,\qquad
- \|\mathcal F\|_R\le 2^{2m} R^{2n}.
+\Vert M\Vert_R\le CNH,\qquad \Vert V(q)\Vert_R\le(n+d+1)NLH,\qquad
+ \Vert\mathcal F\Vert_R\le 2^{2m} R^{2n}.
 $$
+
 The second bound follows by estimating each weighted coefficient using
 $|q_i|R^i\le H$ and the estimate on $c_j$. For the third, expand the
 defining product in absolute values and use $(5/4)^m+k^{-2m}\le 2^{2m}$.
-In particular $\|E\|_R\le D^2(n+d+2)^2 T^{2r}$.
+In particular $\Vert E\Vert_R\le D^2(n+d+2)^2 T^{2r}$.
 
 Divide $E$ by its largest power of $S$. The constant term remaining
-is a nonzero integer of modulus at most $\|E\|_R$. The product of all
+is a nonzero integer of modulus at most $\Vert E\Vert_R$. The product of all
 distinct positive integer roots divides this constant term by successive
 division by monic linear factors. Since $a\mapsto u^2$ is injective
 for positive starts and $a\le u$, this proves
+
 $$
- \sum_{\substack{a\in\mathcal S_k\\u^2\ge A}}\log a
+\sum_{\substack{a\in\mathcal S_k\cr u^2\ge A}}\log a
  \le \log D+r\log T+\log(n+d+2).                            \tag{6}
 $$
 
@@ -172,11 +202,13 @@ Take $d=\lceil ck\rceil$, $r=\lfloor xd\rfloor$ with fixed $c>0$,
 $0<x\le1$ and $\log T=(2\tau+o(1))\log k$ for fixed $\tau\ge1$.
 Then $\log R=(2+o(1))\log k$ and $\log L=(1/2+o(1))k\log k$.
 By (4) and (5),
+
 $$
- \frac{\log((2\sqrt N)^N U)}{k^2\log k}
+\frac{\log((2\sqrt N)^N U)}{k^2\log k}
  \le c/2-c^2 J+o(1),\qquad
  J=\lambda-\lambda^2/2+\tau(2x-x^2)-1 .
 $$
+
 Thus for $J>0$ and $c>1/(2J)$ the construction works for large $k$.
 It gives at most $(1/4+c+o(1))k$ tail starts and, by (4) and (6),
 a tail sum of logarithms at most
@@ -193,11 +225,13 @@ and $(\lambda+2x)/(2J)=(3+\sqrt6)/2$.
 
 For the preliminary estimate toward (2), fix any $\tau>1$, choose $A=k^{2(1+\tau)}$ and set
 $\lambda=0$, $x=1/\sqrt\tau$. Then $J=2\sqrt\tau-2>0$. We get
+
 $$
- \limsup_{k\to\infty}
+\limsup_{k\to\infty}
  \frac{\sum_{a\in\mathcal S_k,\ a\ge k^{1+\tau}}\log a}{k\log k}
  \le \frac{\sqrt\tau}{2(\sqrt\tau-1)}.                      \tag{7}
 $$
+
 The starts in (2) form a subset of this range for every fixed $\tau$
 once $k$ is sufficiently large. Letting $\tau\to\infty$ gives constant $1/2$
 without requiring uniform error estimates in $\tau$.
@@ -209,14 +243,18 @@ Write $s$ for the number of successful tail starts and
 $\sigma=\sum_{a\in\mathcal S_k,\ u^2\ge A}\log a/(k\log k)$.
 Let $\mathcal Q$ be all the vectors of our embedded lattice of length
 less than one, including zero. Set
+
 $$
- B=c(\lambda+2x),\qquad
+B=c(\lambda+2x),\qquad
  Z=c^2(\lambda-\lambda^2/2+2x-x^2-1)-c/2 .
 $$
+
 For fixed parameters with $Z>0$,
+
 $$
- \log |\mathcal Q|\ge (Z+o(1))k^2\log k.                    \tag{8}
+\log |\mathcal Q|\ge (Z+o(1))k^2\log k.                    \tag{8}
 $$
+
 Indeed, project a cube of side $1/(2\sqrt N)$ in the span onto a
 fundamental parallelepiped by lattice translations. The average number
 of preimages is at least $(2\sqrt N)^{-N}/U$. Choose a fiber of at
@@ -226,26 +264,32 @@ The bound on $U$ in §3 yields (8).
 
 For each such vector form the integral polynomial pair
 $(P,Q)=(DM,DV(q))$. The estimates in §2 give
+
 $$
- \|P\|_R\le k^{(B-1/2+o(1))k},\qquad
- \|Q\|_R\le k^{(B+o(1))k}.                                 \tag{9}
+\Vert P\Vert_R\le k^{(B-1/2+o(1))k},\qquad
+ \Vert Q\Vert_R\le k^{(B+o(1))k}.                                 \tag{9}
 $$
+
 Every pair satisfies $P(S)Y(S)-Q(S)=0$ at the same $s$ arguments.
 For two pairs consider $P_1Q_2-P_2Q_1$. It has degree at most $d-1$
 because the terms involving $P_1P_2Y$ cancel and each
 $P_iY-Q_i$ has only negative powers at infinity. If any such determinant
 is nonzero, we have
+
 $$
- s\le d-1,\qquad \sigma\le B-1/4+o(1).                      \tag{10}
+s\le d-1,\qquad \sigma\le B-1/4+o(1).                      \tag{10}
 $$
+
 The second inequality follows from (9) by bounding the product of its
 integer roots as in (6). In particular $u^2\ge a^2$ accounts for the
 factor two in the logarithms.
 
 **If every determinant vanishes**, all the pairs have the form
+
 $$
- (P,Q)=W(P_0,Q_0),\qquad W\in\mathbb Z[S],
+(P,Q)=W(P_0,Q_0),\qquad W\in\mathbb Z[S],
 $$
+
 where $P_0,Q_0$ are integral, $P_0\ne0$, and $P_0Y-Q_0$ vanishes at all
 $s$ arguments. To see this, reduce the common ratio $Q/P$ of nonzero
 pairs over $\mathbb Q[S]$. Include in both polynomials of that reduced
@@ -264,17 +308,20 @@ property. Since there is a nonzero pair, $\ell\ge1$ and every multiplier
 has degree at most $\ell-1$. In particular $Q_0$ has degree $n+f$.
 The nonzero polynomial $Q_0^2-P_0^2\mathcal F$ has degree at most
 $n+f-\ell$ and vanishes at the $s$ arguments, so
+
 $$
- f\ge s-n+\ell.                                               \tag{11}
+f\ge s-n+\ell.                                               \tag{11}
 $$
 
 To bound the number of possible multipliers, define for nonzero
 $G$ of degree $h$ with leading coefficient $g_h$ and complex roots
 $z_i$ counted with multiplicity
+
 $$
- J_R(G)=|g_h|\prod_i\max(R,|z_i|).
+J_R(G)=|g_h|\prod_i\max(R,|z_i|).
 $$
-This is multiplicative and $J_R(G)\le\|G\|_R\le2^h J_R(G)$.
+
+This is multiplicative and $J_R(G)\le\Vert G\Vert_R\le2^h J_R(G)$.
 For the first inequality replace each factor $S-z_i$ with $|z_i|<R$
 by $R-\overline{z_i}S/R$. The modulus on $|S|=R$ stays unchanged and
 the modulus of the new constant term is $J_R(G)$, at most the maximum
@@ -283,16 +330,20 @@ norms of the factors.
 
 Put $K=\max(k^{k/2}J_R(P_0),J_R(Q_0))$. For each multiplier write
 $W=\sum_i w_i S^i$. By (9), multiplicativity and $\deg W\le d=O(k)$,
+
 $$
- |w_i|\le R^{-i}k^{(B+o(1))k}/K.                             \tag{12}
+|w_i|\le R^{-i}k^{(B+o(1))k}/K.                             \tag{12}
 $$
+
 This holds also for the zero multiplier. We have two useful lower bounds
+
 $$
- K\ge k^{k/2}R^f,\qquad K\ge k^{(\sigma-o(1))k}.                    \tag{13}
+K\ge k^{k/2}R^f,\qquad K\ge k^{(\sigma-o(1))k}.                    \tag{13}
 $$
+
 The first follows from integrality. For the second, the norm of
 $Q_0^2-P_0^2\mathcal F$ is at most $K^2 k^{o(k)}$ by the two inequalities
-for $J_R$, the degree bounds and $\|\mathcal F\|_R\le k^{(1+o(1))k}$.
+for $J_R$, the degree bounds and $\Vert\mathcal F\Vert_R\le k^{(1+o(1))k}$.
 The product of its positive integer roots is at least $k^{2\sigma k}$
 and at most that norm.
 
@@ -304,14 +355,16 @@ Every determinant vanishes by (10). With $t=\min(\ell,d-f+1)$,
 each multiplier has degree at most $t-1$ and $f\ge d-n+t$ by (11).
 Each vector determines a different multiplier.
 By (12) and the first bound of (13),
+
 $$
- \begin{aligned}
+\begin{aligned}
  \log |\mathcal Q|
  &\le\left(\sum_{i=0}^{t-1}(Bk-k/2-2f-2i)+o(k^2)\right)\log k\\
  &\le\left(t((2c/3)k-3t)+o(k^2)\right)\log k\\
  &\le (c^2/27+o(1))k^2\log k .
  \end{aligned}
 $$
+
 In the first line each coefficient contributes the logarithm of at
 most one plus twice the bound in (12), using $K\ge k^{k/2}R^f$
 from its definition. The individual exponents in this sum
@@ -325,15 +378,19 @@ to $9/8$ gives the count in (1), including the negligible prefix of §3.
 **Height.** Choose any fixed $B>(6+3\sqrt3)/4$, and set
 $c=(B-1/2)/2$, $\lambda=x=B/(3c)$. These parameters are in the allowed
 range, and
+
 $$
- Z=(B-1/2)^2/4-B^2/6>1/64.
+Z=(B-1/2)^2/4-B^2/6>1/64.
 $$
+
 If every determinant vanishes, (12) and the second bound of (13) give
+
 $$
- \log |\mathcal Q|
+\log |\mathcal Q|
  \le \left(\sum_{i=0}^d\max(0,(B-\sigma)k-2i)+o(k^2)\right)\log k
  \le \left(\frac{\max(0,B-\sigma)^2}{4}+o(1)\right)k^2\log k .
 $$
+
 The last inequality sums a decreasing arithmetic progression, with
 an $O(k)$ endpoint error. Comparing with (8) gives
 $\sigma\le B-2\sqrt Z+o(1)\le B-1/4+o(1)$. The same last bound holds
@@ -351,23 +408,28 @@ including the roots that do not come from successful starts.
 **Moment estimate.** Fix a sufficiently small absolute $\delta>0$.
 Put $l=\lfloor\delta k\rfloor$, $N_0=k-1$ and
 $\rho(s)=\sqrt{\prod_{i=0}^{k-1}|s-i|}$. For a polynomial $p$ set
+
 $$
- \mathcal I(p)=\sum_{j=0}^{m-1}(-1)^j
-    \int_{2j}^{2j+1}p(s)\rho(s)\,ds.
+\mathcal I(p)=\sum_{j=0}^{m-1}(-1)^j
+    \int_{2j}^{2j+1}p(s)\rho(s)\thinspace ds.
 $$
+
 For all sufficiently large $k$ depending on $\delta$, every nonzero
 real polynomial $p$ of degree $D_0\le l/100$ has
+
 $$
- \mathcal I(p h_1)\ne0
+\mathcal I(p h_1)\ne0
  \quad\text{for some }h_1\text{ of degree at most }D_0+2l+1.  \tag{14}
 $$
 
 Normalize $\max_{[0,N_0]}|p|=1$. Take $h_1=p h$ where
+
 $$
- h(s)=\left(\frac{N_0-2s}{k}\right)^{1-e}
+h(s)=\left(\frac{N_0-2s}{k}\right)^{1-e}
  \prod_{r=1}^l\frac{(b_r-s)(N_0-b_r-s)}{k^2},\qquad
  b_r=2r-1/2.
 $$
+
 On the first $l$ cuts $[2j,2j+1]$ the sign of $h$ is $(-1)^j$,
 since the first $j$ factors $b_r-s$ are negative. Reflection multiplies
 $h$ by $(-1)^{1-e}=(-1)^{m-1}$, so the last $l$ cuts also contribute
@@ -376,45 +438,52 @@ nonnegatively. On $[0,N_0]$ we have $|h|\le1$.
 We compare the end contributions with the middle. Write $v=\log(1/\delta)$.
 The implied constants below are absolute for $k$ sufficiently large
 depending on $\delta$. If $j=\lfloor s\rfloor$ then
+
 $$
- \rho(s)\le\sqrt{(j+1)!(N_0-j)!}
+\rho(s)\le\sqrt{(j+1)!(N_0-j)!}
            =\sqrt{k!}\binom{k}{j+1}^{-1/2}.
 $$
+
 By reflection it suffices to bound the middle on $2l\le s\le N_0/2$.
-For $s\le\sqrt\delta\,k$, each $|b_r-s|/k\le\sqrt\delta$.
+For $s\le\sqrt\delta\thinspace k$, each $|b_r-s|/k\le\sqrt\delta$.
 Also $\binom{k}{j+1}\ge\binom{k}{2l}\ge(k/(2l))^{2l}$.
 Thus $\rho |h|\le\sqrt{k!}\exp(-3lv/2+O(l))$ there.
-For $s\ge\sqrt\delta\,k$, use instead the binomial at
-$\lfloor\sqrt\delta\,k\rfloor$ and $|h|\le1$. This gives the same
+For $s\ge\sqrt\delta\thinspace k$, use instead the binomial at
+$\lfloor\sqrt\delta\thinspace k\rfloor$ and $|h|\le1$. This gives the same
 bound since $\sqrt\delta/4>3\delta/2$ for small $\delta$.
 The total absolute middle contribution is at most
+
 $$
- k\sqrt{k!}\exp(-3lv/2+O(l)).                                \tag{15}
+k\sqrt{k!}\exp(-3lv/2+O(l)).                                \tag{15}
 $$
 
 For a lower bound take $E_1$ to be the union of the middle halves
 $[2j+1/4,2j+3/4]$ of cuts contained in $[0,l/4]$.
 Its length is at least $l/32$ for large $l$. On this set,
 $|h|\ge\exp(-lv-O(l))$. Indeed each $|b_r-s|$ is at least $1/2$,
-and in increasing order the $i$th distance is at least $i/2$ since
+and in increasing order the $i$-th distance is at least $i/2$ since
 the $b_r$ are spaced by two. Thus their product is at least $l!/2^l$.
 All the reflected factors divided by $k$ and the possible central
 factor have modulus at least $1/2$ here. Also, with $j=\lfloor s\rfloor$,
+
 $$
- \rho(s)\ge\tfrac14\sqrt{j!(N_0-j-1)!}
+\rho(s)\ge\tfrac14\sqrt{j!(N_0-j-1)!}
   =\tfrac14\sqrt{(k-2)!}\binom{k-2}{j}^{-1/2}
   \ge \frac{\sqrt{k!}}{4k}\exp(-lv/8-O(l)).
 $$
+
 The first bound keeps the two nearest distances and bounds every
 remaining one below by its distance from the nearer endpoint of the
 unit interval. The last uses $j\le l/4$ and
 $\binom{k-2}{j}\le (\exp(1)k/j)^j$ for $j>0$.
 
 We use the interpolation bound
+
 $$
- \int_{E_1} p^2\,ds\ge \frac{|E_1|}{2}
+\int_{E_1} p^2\thinspace ds\ge \frac{|E_1|}{2}
    \left(\frac{|E_1|}{C_1 k}\right)^{2D_0}
 $$
+
 for an absolute $C_1$. On a subset of length at least $|E_1|/2$,
 $|p|$ is at most the square root of twice its mean square over $E_1$.
 Choose $D_0+1$ points there with mutual spacing at least
@@ -427,10 +496,12 @@ $\sum_i1/(i!(D_0-i)!)=2^{D_0}/D_0!$ proves the assertion by the
 normalization of $p$.
 
 Consequently just $E_1$ contributes at least
+
 $$
- \frac{|E_1|\sqrt{k!}}{8k}
+\frac{|E_1|\sqrt{k!}}{8k}
  \exp\big(-(1+1/8+2/100)lv-O(l)\big).
 $$
+
 For sufficiently small fixed $\delta$ and then sufficiently large $k$
 this exceeds (15). This proves (14).
 
@@ -452,33 +523,41 @@ vector from §2. Substitute $S=(2X+k-1)^2$ and set
 $p(-X)=(2X+k-1)^e M(S)$. Suppose $2d+e\le l/100$.
 Since $Y(S)=2^m(2X+k-1)^e\sqrt{P_k(X)+1}$ on the positive ray and
 $\sqrt{P_k+1}-\sqrt{P_k}=O_k(X^{-m})$, we have
+
 $$
- p(-X)\sqrt{P_k(X)}-2^{-m}V(q)(S)
+p(-X)\sqrt{P_k(X)}-2^{-m}V(q)(S)
  =O(X^{-2h_0})+O(X^{D_0-m}),\qquad D_0=\deg p .
 $$
+
 If $2h_0>D_0+2l+2$, the coefficients of $X^{-i-1}$ would vanish
 through $i=D_0+2l+1$, since $m-D_0>D_0+2l+2$ for small $\delta$.
 This contradicts (14), so $h_0\le 2l$ for large $k$. Hence
+
 $$
- \deg E=n+\deg M-h_0\ge n-2l.                               \tag{16}
+\deg E=n+\deg M-h_0\ge n-2l.                               \tag{16}
 $$
+
 Here $MY+V(q)$ has the same leading term as $2MY$.
 
 Finally use the parameters of (7) for sufficiently large fixed $\tau$
 and $c$ sufficiently close to $1/(2J)$ from above, so that
 $2d+e\le l/100$. For the $s$ successful starts in the tail $u^2\ge A$,
 multiplicativity of $J_R$ and integrality of $E$ give
+
 $$
- R^{\deg E-s}\prod_{u^2\ge A,\ a\in\mathcal S_k} u^2
- \le J_R(E)\le\|E\|_R .
+R^{\deg E-s}\prod_{u^2\ge A,\ a\in\mathcal S_k} u^2
+ \le J_R(E)\le\Vert E\Vert_R .
 $$
+
 By (6) and $u^2\ge A$, one has $s/k\le 2c\tau x/(1+\tau)+o(1)$,
 using the product estimate there for $u$ in place of $a$.
-Now (16) and the bound on $\|E\|_R$ in §2 show that the limsup of the
+Now (16) and the bound on $\Vert E\Vert_R$ in §2 show that the limsup of the
 normalized sum in (7) is at most
+
 $$
- 2c\tau x\left(1+\frac{1}{1+\tau}\right)-\frac14+2\delta.
+2c\tau x\left(1+\frac{1}{1+\tau}\right)-\frac14+2\delta.
 $$
+
 First let $c$ decrease to $1/(2J)$. For any $b(k)\to\infty$, the tail
 in (2) is included in this range for each fixed $\tau$ eventually.
 Let $\tau\to\infty$ and finally $\delta\to0$. This proves (2).

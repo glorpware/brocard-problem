@@ -13,7 +13,7 @@ premise.
 ## The individual-index restriction
 
 Write $N=n!/4$, $e_p=v_p(N)$, $M=\log N$ and
-$\operatorname{fr}_r(z)=\prod p^{v_p(z)\bmod r}$.
+$\operatorname{fr} _ r(z)=\prod p^{v_p(z)\bmod r}$.
 A Brown pair gives a coprime split $N=ab$ in which each side has
 logarithm $(1/2+o(1))M$. For fixed $r\ge3$ put
 $\beta=(r-2)/(2(r-1))$. E2.44 predicts on **each** side at least
@@ -26,7 +26,7 @@ most $(1/r+(1-1/r)\alpha+o(1))M$ by B8.23. For $0<\alpha<\beta$
 this leaves at least $((1-1/r)(\beta-\alpha)-o(1))M$ to be supplied
 above $n^\alpha$. Legendre's bound on the size of each such block
 gives the count in (30). Every contributing prime also occurs in
-$\operatorname{fr}_r$. The construction (32) shows why block balance
+$\operatorname{fr} _ r$. The construction (32) shows why block balance
 alone cannot improve the exponent. For $r=2$ the calculation leaves
 no positive $\alpha$.
 
@@ -40,7 +40,7 @@ no positive $\alpha$.
 ## Two different uses of a polynomial
 
 For all integers $h\ge2$, ask which constants $C$ allow
-$\log h\le C\log(2\operatorname{fr}_r(h(h-1)))+O(1)$.
+$\log h\le C\log(2\operatorname{fr} _ r(h(h-1)))+O(1)$.
 Polynomial integration constructs a family with many multiplicities
 $r$. Lifting a simple residual root at a fixed prime then removes one
 more degree of height. This forces $C\ge21/11$ when $r=3$. The

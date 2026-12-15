@@ -33,8 +33,8 @@ curve $Y^4-NX^4=Z^4$ and the field $\mathbb Q(\sqrt[4]{N})$.
 For positive integers $z$ and $r\ge2$ write
 
 $$
-\operatorname{fr}_r(z)=\prod_p p^{v_p(z)\bmod r},
-\qquad D_r(h)=\operatorname{fr}_r(h(h-1))\quad(h\ge2).
+\operatorname{fr} _ r(z)=\prod_p p^{v_p(z)\bmod r},
+\qquad D_r(h)=\operatorname{fr} _ r(h(h-1))\quad(h\ge2).
 $$
 
 The residues are least nonnegative. Put $h-1=Ax^r$ and $h=By^r$ with
@@ -55,7 +55,7 @@ Woestijne, [definition (1) and Theorems 1.1–1.4](https://deweger.net/papers/%5
 Their maximum lies between $\sqrt{D_r(h)}$ and $D_r(h)$. A fixed exponent
 for one formulation therefore needs care when translated to the other.
 
-For the factorial problem put $N=n!/4$, $R_r(n)=\operatorname{fr}_r(N)$
+For the factorial problem put $N=n!/4$, $R_r(n)=\operatorname{fr} _ r(N)$
 for $n\ge4$. If $n!+1=m^2$ with $m>0$, call $n$ a **Brown index**.
 Then $m$ is odd and $a=(m-1)/2$, $b=a+1$ satisfy $ab=N$. In this case
 $h=b$ and $D_r(h)=R_r(n)$. Prescribing just this last equality allows
@@ -214,7 +214,7 @@ already divides $D_4(h_0)$, with the same exponent. Thus (2) along
 this sequence forces
 
 $$
-\prod_{\substack{n/2<p\le n\\p\equiv3\bmod4}}p\ \mid\ D_4(h_0).
+\prod_{\substack{n/2<p\le n\cr p\equiv3\bmod4}}p\ \mid\ D_4(h_0).
 \tag{9}
 $$
 
@@ -360,7 +360,7 @@ At a Brown index set $u=a/b$ and
 $L_n=\mathbb Q(\gamma)$ with $\gamma=u^{1/r}>0$. A prime
 $n/2<p\le n$ occurs once in $N$. Use the prime from §3 for $n\ge7$,
 and $3,5,5$ at $n=4,5,6$. Thus $v_p(u)=\pm1$ and either $\gamma$
-or its inverse satisfies a degree-$r$ Eisenstein equation over
+or its inverse satisfies a degree $r$ Eisenstein equation over
 $\mathbb Q_p$. In particular $[L_n:\mathbb Q]=r$.
 
 **Positive radicals.** Call a positive real number a radical if some
@@ -396,7 +396,7 @@ Let $S$ consist of the $j$ modulo $r$ for which the embedding
 $\sigma_j:\gamma\mapsto\zeta^j\gamma$ fixes $K$. Write
 
 $$
-\operatorname{Tr}_{L/K}(\gamma^i)=\gamma^i z,\qquad
+\operatorname{Tr} _ {L/K}(\gamma^i)=\gamma^i z,\qquad
 z=\sum_{j\in S}\zeta^{ij}.
 $$
 
@@ -464,7 +464,7 @@ the proof.
 In particular, even if the two exponents differ, the ratio fields at
 distinct Brown indices have **no isomorphic subfields of degree above
 one**. Indeed by the trace argument any common degree $d>1$ would give
-an isomorphism between the two degree-$d$ ratio fields. The two
+an isomorphism between the two degree $d$ ratio fields. The two
 fields are even **linearly disjoint**. Their cyclic groups of radical
 classes have trivial intersection since a common nonidentity class
 would give a common irrational radical. Thus the group generated
@@ -540,7 +540,7 @@ $\zeta_{2r}$ a primitive $2r$-th root of unity. There is a set of
 good primes $p$ splitting completely in $K$ with
 
 $$
-\#C_n(\mathbb F_p)\not\equiv\#C_k(\mathbb F_p)\pmod{r^2}.
+\operatorname{card}C_n(\mathbb F_p)\not\equiv\operatorname{card}C_k(\mathbb F_p)\pmod{r^2}.
 \tag{11}
 $$
 
@@ -631,8 +631,8 @@ three, so the residues determine the sums exactly. Equality everywhere
 would give equality of the two multisets of cyclic character subgroups
 
 $$
-\big\{\langle\chi_{a_j}\rangle,\langle\chi_{b_j}\rangle,
-                  \langle\chi_{u_j}\rangle\big\},\qquad j=n,k.
+\big\lbrace\langle\chi_{a_j}\rangle,\langle\chi_{b_j}\rangle,
+                  \langle\chi_{u_j}\rangle\big\rbrace,\qquad j=n,k.
 $$
 
 To see this, the indicator of the kernel of a character $\chi$ is
@@ -698,7 +698,7 @@ If $t>1$, the very same comparison on $U$ gives a contradiction.
 For $r=3$ we have $t=3$ and both product characters on $U$ still
 have order three. For $r\ge4$ use the multiset argument on $U$,
 testing valuations modulo $t$ in place of $s$. The terminal prime
-still makes the ratio set nonempty, and the degree-$t$ ratio fields
+still makes the ratio set nonempty, and the degree $t$ ratio fields
 would coincide. Thus $s\mid d$.
 
 In the first application $d$ divides
@@ -748,7 +748,7 @@ $s=r/\gcd(r,2)$.
    $\mathbb Q$.
 2. The curves become isomorphic over such an extension.
 3. One of $a,b$ is a perfect $s$-th power.
-4. The two degree-$r$ fields $L_n,M_n$ coincide.
+4. The two degree $r$ fields $L_n,M_n$ coincide.
 
 Indeed, for the first implication toward condition 3, put the field
 of definition into $K$ as above. Apply the character comparison with
@@ -845,7 +845,7 @@ For either coefficient pair $(U,V)$ use
 $E_c:\ v^2=u^3+cu$ and the rational isogeny
 
 $$
-J_{U,V}\ \sim_{\mathbb Q}\
+J_{U,V}\ \sim_{\mathbb Q}\space
 E_{-U^2V}\times E_{UV^2}\times E_{-UV}.
 \tag{13}
 $$
@@ -949,7 +949,7 @@ the same test since $(1+\mathrm i)^4=-4$. Put
 
 $$
 F_\pi=\mathbb Q(\sqrt[4]{A'},\sqrt[4]{B'}),\qquad
-m_\pi=\#\langle A',B'\rangle
+m_\pi=\operatorname{card}\langle A',B'\rangle
 \quad\text{in }\mathbb Q_{>0}^{\times}/(\mathbb Q_{>0}^{\times})^4 .
 $$
 
@@ -966,7 +966,7 @@ $$
 Conversely $T=F_\pi$ works for that matching. Thus $\min_\pi m_\pi$
 is the least field degree for an isogeny. All the $m_\pi$ are powers
 of two dividing $16$, so the minimum divides every possible degree.
-At distinct Brown indices it belongs to $\{4,8,16\}$ by §4, since
+At distinct Brown indices it belongs to $\lbrace4,8,16\rbrace$ by §4, since
 degree one or two would be abelian.
 
 Here is a short certificate for the three known pairs. Order the
@@ -1005,7 +1005,7 @@ because the products agree. Thus it too is a fourth power.
 If $\mathrm i\notin T$, an element of $T^\times$ is a fourth power
 in $T(\mathrm i)$ exactly when it is a fourth power or $-4$ times
 a fourth power in $T$. Indeed a fourth root $\lambda$ has
-$\tau(\lambda)/\lambda$ in $\{1,-1,\mathrm i,-\mathrm i\}$.
+$\tau(\lambda)/\lambda$ in $\lbrace1,-1,\mathrm i,-\mathrm i\rbrace$.
 The corresponding solutions lie on the $T$-lines generated by
 $1,\mathrm i,1-\mathrm i,1+\mathrm i$, respectively, as one sees
 by writing $\lambda=x+\mathrm i y$. This proves the criterion.
@@ -1165,7 +1165,7 @@ Thus $16\log2$ suffices for the error in PRO-08 (14.13).
 The value $16$ occurs already for $(a,b)=(7,8)$ among consecutive
 neighbors. For Brown indices no attainment of $16$ is asserted.
 
-Most importantly, the conductor recovers $\operatorname{fr}_2(N)$.
+Most importantly, the conductor recovers $\operatorname{fr} _ 2(N)$.
 Keep an odd prime exactly when its conductor exponent is six, and
 keep $2$ exactly when its exponent is $21$ or $22$. Hence distinct
 Brown indices give distinct quartic conductors and pairwise
@@ -1243,10 +1243,10 @@ $$
 $$
 
 The possible exponents on the right lie in
-$\{-1,0,4,8,12\}$. The three known indices have $d_2=11,11,6$,
+$\lbrace-1,0,4,8,12\rbrace$. The three known indices have $d_2=11,11,6$,
 respectively, so the ratios are $1/2,1/2,16$. The valuations of
 the discriminant are odd exactly at primes dividing
-$\operatorname{fr}_2(N)$, including the prime two. Thus the discriminants
+$\operatorname{fr} _ 2(N)$, including the prime two. Thus the discriminants
 themselves distinguish the quartic fields of distinct Brown indices,
 although for each single index they agree with the corresponding
 control-field discriminant. At $n=4,5$ the two fields in each comparison
@@ -1342,7 +1342,7 @@ for every odd degree.
   (2018), [Explicit bounds for primes in arithmetic progressions](https://arxiv.org/abs/1802.00085),
   *Illinois Journal of Mathematics* **62**, 427–532, Theorem 1.2.
 * Bruce C. Berndt and William F. Galway (2000),
-  [On the Brocard–Ramanujan Diophantine equation $n!+1=m^2$](https://doi.org/10.1023/A:1009873805276),
+  [On the Brocard–Ramanujan Diophantine equation](https://doi.org/10.1023/A:1009873805276) $n!+1=m^2$,
   *Ramanujan Journal* **4**, 41–42, p. 41 at (2).
 * Marby Bolaños Ortiz, Maribel Díaz and Martha Romero Rojas (2016),
   [The group of automorphisms of the Fermat curve](https://doi.org/10.18273/revint.v34n2-2016002),

@@ -18,14 +18,18 @@ status and resolves the overlap with concurrent research.
 
 **Plain statement:** For 1 <= i < j, write R = j!/i! = (i+1)...j. Then
 
-$$ A_j = R A_i-(R-1),\qquad
-\gcd(A_i,A_j)=\gcd(A_i,R-1). $$
+$$
+A_j = R A_i-(R-1),\qquad
+\gcd(A_i,A_j)=\gcd(A_i,R-1).
+$$
 
 **Proof idea:** The second identity follows by replacing A_j by R A_i-A_j in the gcd.
 In particular, gcd(A_i,A_{i+1}) = gcd(A_i,i) = 1.
 For g = gcd(A_i,A_j), g <= A_i and g+1 <= R. Hence
 
-$$ A_j = (A_i-1)R+1 \ge (g-1)(g+1)+1=g^2. $$
+$$
+A_j = (A_i-1)R+1 \ge (g-1)(g+1)+1=g^2.
+$$
 
 More generally, every common divisor $d$ satisfies $d<R\le j^{j-i}$ and
 $d^2\le A_j$. If $d>1$, then $j<d$, since $d\le j$ would make $d$ divide
@@ -38,19 +42,25 @@ $0!+1=1!+1=2$. Lean checks the identity itself for $0\le i\le j$.
 
 For I = {N,...,N+H}, put
 
-$$ V_i=\frac{A_i}{\gcd(A_i,\prod_{j\in I,\ j\ne i}A_j)}. $$
+$$
+V_i=\frac{A_i}{\gcd(A_i,\prod_{j\in I,\ j\ne i}A_j)}.
+$$
 
 The elementary valuation inequality
 min(x,sum y_j) <= sum min(x,y_j) shows that the denominator divides
 the product of pairwise gcds. Therefore
 
-$$ \log V_i\ge\log A_i-\sum_{j\ne i}|i-j|\log(N+H)
- \ge \log(N!)-\frac{H(H+1)}2\log(N+H). $$
+$$
+\log V_i\ge\log A_i-\sum_{j\ne i}|i-j|\log(N+H)
+ \ge \log(N!)-\frac{H(H+1)}2\log(N+H).
+$$
 
 Take H=floor(c sqrt(N)) with fixed 0<c<sqrt(2). Stirling gives, uniformly
 for i in I,
 
-$$ \log V_i \ge (1-c^2/2-o(1))N\log N. $$
+$$
+\log V_i \ge (1-c^2/2-o(1))N\log N.
+$$
 
 In particular V_i>1 eventually. Some prime q_i then has
 v_{q_i}(A_i) > sum_{j ne i} v_{q_i}(A_j). These q_i must be distinct:
@@ -86,9 +96,11 @@ the congruence and fails to divide $A_2=3$.
 **Plain statement:** For every $0\le i<j<k\le i+4$, the three successors have gcd one. Two occurrences are possible even at positive indices. For example $7!\equiv-1\pmod{71}$ and $8\cdot9\equiv1\pmod{71}$, so 71 divides both $A_7$ and $A_9$.
 
 **Proof idea:** Every common divisor of $A_n,A_{n+2},A_{n+4}$ divides both $Q(n)$ and $Q(n+2)$ for $Q(x)=x^2+3x+1$, by W1.3. The identity
-\[
+
+$$
 (4n+2)Q(n+2)-(4n+18)Q(n)=4
-\]
+$$
+
 forces it to divide 4. Every nontrivial divisor of $A_{n+4}$ exceeds $n+4$, a contradiction. Three positive indices of span at most four either contain adjacent indices (W1.1) or have gaps two and two. If the first index is zero, a common divisor divides 2 and the last successor is odd.
 
 **Lean:** [`Brocard.FactorialSuccessor.five_term_overlap`](../lean/Brocard/Side/FactorialSuccessorTriple.lean) covers arbitrary triples in the window. The same module proves `gcd_gap_two_triple` explicitly.
@@ -98,15 +110,19 @@ forces it to divide 4. Every nontrivial divisor of $A_{n+4}$ exceeds $n+4$, a co
 **Plain statement:** Fix an integer $H\ge2$ and let $B=(H+1)^{\lfloor H^2/4\rfloor}$. For every prime $p>B$ and every $n\ge0$, each nonzero residue modulo $p$ occurs at most twice among $n!,\ldots,(n+H)!$. For $n\ge B$ every prime divides at most two of $A_n,\ldots,A_{n+H}$. Consequently $\prod_{j=n}^{n+H}A_j$ divides $\operatorname{lcm}(A_n,\ldots,A_{n+H})^2$.
 
 **Proof idea:** Suppose three factorials share a nonzero residue at indices $x,x+a,x+a+b$, where $a,b\ge1$ and $a+b\le H$. Divide successive congruences to obtain $F(x)\equiv G(x)\equiv0\pmod p$, where
-\[
- F(X)=\prod_{r=1}^a(X+r)-1,\qquad G(X)=\prod_{t=1}^b(X+a+t)-1 .
-\]
+
+$$
+F(X)=\prod_{r=1}^a(X+r)-1,\qquad G(X)=\prod_{t=1}^b(X+a+t)-1 .
+$$
+
 Each polynomial is irreducible over $\mathbb Q$. In any nontrivial monic integral factorization $UV$, the two factors take opposite unit values at every integer node of the product. Thus $U+V$ vanishes at all those nodes, although its degree is smaller than the number of nodes and its leading coefficient is positive. Gauss's lemma rules out a rational factorization as well. If the degrees agree, the two monic polynomials still differ: at $X=-a$, $F=-1$ while $G=b!-1$. Hence $R=\operatorname{Res}(F,G)$ is a nonzero integer. The common root modulo $p$ forces $p\mid R$ by reduction of the Sylvester determinant.
 
 For each complex root $\alpha$ of $F$, some $r$ satisfies $|\alpha+r|\le1$, because the product of those distances is one. For every $1\le t\le b$ the triangle inequality gives $|\alpha+a+t|\le1+a+t-r\le H$. Thus $|G(\alpha)|\le H^b+1\le(H+1)^b$. Multiplying over all $a$ roots with multiplicity gives
-\[
- 0<|R|\le(H+1)^{ab}\le B.
-\]
+
+$$
+0<|R|\le(H+1)^{ab}\le B.
+$$
+
 This contradicts $p>B$. For the successor statement, a prime dividing any $A_j$ exceeds $j$, so a triple occurrence in the window starting at $n\ge B$ would give three factorials equal to $-1$ modulo a prime greater than $B$. Each prime then contributes at most two nonzero valuations to the product. Their sum is at most twice the maximum, which proves the lcm divisibility. The case $H=4$ in W1.4 has the stronger unconditional starting index zero. [Resultant product and determinant formulas](https://mathworld.wolfram.com/Resultant.html)
 
 **Verification:** Independently reviewed written proof. The Lean results in W1.1, W1.3 and W1.4 cover the elementary special cases.
@@ -124,7 +140,9 @@ Let Q_i be the product of primes occurring exactly once in A_i and not
 dividing any other A_j in I. Then U_i/Q_i divides the product of pairwise
 gcds. The same calculation as W1.2 yields
 
-$$ \log Q_i\ge(1-c^2/2-o(1))N\log N,\qquad c<\sqrt2. $$
+$$
+\log Q_i\ge(1-c^2/2-o(1))N\log N,\qquad c<\sqrt2.
+$$
 
 Each member has a distinct private simple prime. The valuations on
 these primes give an identity matrix: for every integer k>=2 and all
@@ -178,7 +196,9 @@ d large holds here because d_n>n. The theorem generalizes the
 Burgess–Norton estimate to arbitrary nonprincipal characters. Therefore,
 uniformly along nonsquare indices,
 
-$$ d_n\ge n^{4\sqrt e-o(1)}. $$
+$$
+d_n\ge n^{4\sqrt e-o(1)}.
+$$
 
 Under Dirichlet GRH, apply Lamzouri–Li–Soundararajan Theorem 1.1(2)
 (corrected arXiv v3, 2016). If n>=3000 and d_n>1 but
@@ -186,7 +206,9 @@ Under Dirichlet GRH, apply Lamzouri–Li–Soundararajan Theorem 1.1(2)
 (log d_n)^2; the proper subgroup ker(chi) must omit some prime
 <= (log d_n)^2, a contradiction. Thus
 
-$$ d_n=1\quad\text{or}\quad d_n>\exp(\sqrt n)\qquad(n\ge3000) $$
+$$
+d_n=1\quad\text{or}\quad d_n>\exp(\sqrt n)\qquad(n\ge3000)
+$$
 
 under GRH. This sharpens the constant in B3.11's squarefree-kernel
 corollary. It does NOT prove nonsquareness because the character
@@ -234,13 +256,17 @@ H_k=sum_{j=1}^k j^(-1) mod p. Then p|A_n iff (-1)^k k! = 1 mod p.
 Under this condition C=((-1)^k k!-1)/p is an integer. The product
 of complementary factors is
 
-$$ T=\prod_{j=1}^k(p-j)\equiv (-1)^k k!(1-pH_k)
- \equiv 1+p(C-H_k)\pmod{p^2}. $$
+$$
+T=\prod_{j=1}^k(p-j)\equiv (-1)^k k!(1-pH_k)
+ \equiv 1+p(C-H_k)\pmod{p^2}.
+$$
 
 Use n! T=(p-1)!=pW-1, and write n!=p(A_n/p)-1. Comparing the digit
 at p proves
 
-$$ A_n/p\equiv W+C-H_k\pmod p. $$
+$$
+A_n/p\equiv W+C-H_k\pmod p.
+$$
 
 When n and k are odd, C=-A_k/p; hence
 A_n/p+A_k/p = W-H_k mod p, and double divisibility of both forces
@@ -294,7 +320,9 @@ all constants should be rechecked before promotion). In the notation
 of that theorem, choose p=2, D=1, log A_i=log q_i, and
 B=max(3,f_1,...,f_r). It yields the proposed inequality
 
-$$ n-s_2(n) < C_r (\log P)^r \log(\max(3,n)), $$
+$$
+n-s_2(n) < C_r (\log P)^r \log(\max(3,n)),
+$$
 
 with C_r effectively dependent on r. For fixed r this implies
 P>=exp(c_r(n/log n)^(1/r)) eventually for a positive c_r.

@@ -56,7 +56,7 @@ checker uses the positive series for $-\log(1-z)$, the original residual
 expression, and integration of the cost in two pieces. Their gap intervals
 agree and prove strict lower bounds $14/10^6$ and $20/10^6$. The referee
 also obtains positive margins using rational midpoint and trapezoid sums
-for $\int 1/x\,dx$, without a logarithm series.
+for $\int 1/x\thinspace dx$, without a logarithm series.
 
 The seven regression tests compare those distinct formulations, compare
 series bounds with convex quadrature, reject unsupported lower densities

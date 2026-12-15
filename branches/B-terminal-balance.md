@@ -14,16 +14,20 @@ $A>0.29$ be the absolute constant of
 
 **Plain statement:** Under the assumptions above, fix
 $0<\tau<A/\varphi(d)$. Let $B\mid N$ with
+
 $$
- \limsup_{n\to\infty}\frac{\log B}{\sqrt n}
+\limsup_{n\to\infty}\frac{\log B}{\sqrt n}
        < A/\varphi(d)-\tau,\qquad h=e^{-\tau\sqrt n}.
 $$
+
 For every sufficiently large $n$ and every unit $w\bmod B$
 there are coprime splits $DE=N$ attaining the two sharp
 limits (1) of B8.132 and satisfying
+
 $$
- E-D\equiv w\bmod B,\qquad h<\log(E/D)<2h,\qquad E-D>1.
+E-D\equiv w\bmod B,\qquad h<\log(E/D)<2h,\qquad E-D>1.
 $$
+
 One may instead prescribe the multiplicative target $\Phi$
 modulo $B$. In either case the logarithm of the number of
 such splits is at least $(1-o(1))n\log L/L^2$, with uniform
@@ -53,9 +57,11 @@ Use its mean $\mu\sim2n/L$ and deviation $\sigma\sim2\sqrt n$.
 Apply B8.132 with **modulus one**, $\xi=1/2$ and
 $A_n=3n/L$, choosing $s=-\mu$. Thus all of $\mathcal P$
 lie in $D$, the limits (1) there hold, and
+
 $$
- 0\le\log(E/D)+\mu\le n^{b/4},\qquad b=1-1/(2\rho).
+0\le\log(E/D)+\mu\le n^{b/4},\qquad b=1-1/(2\rho).
 $$
+
 Here the notation $D,E$ refers first to the split before
 the final changes. The strict upper bound on $\log B/\sqrt n$
 allows a fixed $a<A/\varphi(d)$ as in I4.35 throughout.
@@ -76,11 +82,10 @@ $\gg_d n/L$ primes in $(n/2,n]$ of class $r$, prime to $B$,
 by the fixed progression prime number theorem used in B8.115.
 None belongs to $\mathcal P$. If one is in $D$, move one
 such prime to $E$. If all are in $E$, move
-$\operatorname{ord}_d(r)-1$ of them to $D$. Either choice
+$\operatorname{ord} _ d(r)-1$ of them to $D$. Either choice
 gives net multiplier in the $u$ coordinate congruent to $r$.
 When $r=1$ no such moves are needed. The remaining product
-required therefore lies in $G=\ker((\mathbb Z/B)^\times\to
-(\mathbb Z/d)^\times)$. These moves change the logarithmic
+required therefore lies in $G=\ker((\mathbb Z/B)^\times\to (\mathbb Z/d)^\times)$. These moves change the logarithmic
 ratio by $O_d(L)$.
 
 **Hitting the interval.** Write $l_0$ for the log ratio after
@@ -104,9 +109,11 @@ $\log B\sim\sqrt n/32$. Since $1/16<0.29/4$, take $w=1$
 to obtain simultaneously the leading minimum
 $k_S(D)\sim\rho X/\log X$ from B8.84–86, a relative error of
 order $\exp(-\sqrt n/32)$ and
+
 $$
- E-D\equiv1\bmod q\qquad(1\le q\le\sqrt n/32).
+E-D\equiv1\bmod q\qquad(1\le q\le\sqrt n/32).
 $$
+
 Even all these tests together permit a growing absolute gap.
 For unconditional comparisons see [B8.133](B-sharp-balance.md)
 and [B8.147](B-quotient-tuning.md).

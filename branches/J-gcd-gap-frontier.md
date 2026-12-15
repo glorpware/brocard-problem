@@ -36,8 +36,8 @@ Let $R_n=\prod_{p\le n}p$ and $\vartheta(n)=\log R_n$, with all products over
 primes. For a positive integer $z$, write
 
 $$
-r_n(z)=\prod_{\substack{p\mid z\\p>n}}p,\qquad
-s_n(z)=\prod_{\substack{p>n\\v_p(z)=1}}p,\qquad
+r_n(z)=\prod_{\substack{p\mid z\cr p>n}}p,\qquad
+s_n(z)=\prod_{\substack{p>n\cr v_p(z)=1}}p,\qquad
 \ell_n(z)=\prod_{p>n}p^{v_p(z)}.
 $$
 
@@ -69,7 +69,7 @@ Lean statement E1.2. It is the bound already implicit in the written J7.1 proof.
 triple of height $H/g$. All primes at most $n$ cost one factor $R_n$ in its
 radical. Put $Q=r_n(m)$. Every prime of $Q$ is absent from $F$ and $g$, so
 $Q^k\mid X/g$, giving $Q\le(H/g)^{1/k}$. The radical of the normalized triple
-is at most $R_nQ(D/g)$. Applying abc and taking its $a$th power gives
+is at most $R_nQ(D/g)$. Applying abc and taking its $a$-th power gives
 $(H/g)^{a-1/k}\le C^aR_n(D/g)$, which rearranges to (1). The Lean proof
 checks the divisibility and gcd normalization, the abc application, and the
 real-power rearrangement.
@@ -138,10 +138,10 @@ $$
 0\le\gamma L-k\log h<k\vartheta(n)=o(L). \tag{5}
 $$
 
-The quotient $Y$ is not a $k$th power, because $F$ is not. A prime in
+The quotient $Y$ is not a $k$-th power, because $F$ is not. A prime in
 $(n/2,n]$ has valuation one in $F$ and zero in $h$, so $Y>n/2$ for $n\ge2$.
 Consequently both rounded quotients are positive and have ratio to $Y^{1/k}$
-tending to one uniformly. Factoring the difference of $k$th powers gives
+tending to one uniformly. Factoring the difference of $k$-th powers gives
 
 $$
 0<D_-\le k hF^{1-1/k},\qquad
@@ -281,9 +281,9 @@ absence of large primes, or a radical equal to one. The
 
 ### J8.6 The least gap with a prescribed radical budget
 
-**Plain statement:** Fix $k\ge2$ and $0<\rho\le1$. Let $A^+_{k,\rho}(n)$
+**Plain statement:** Fix $k\ge2$ and $0<\rho\le1$. Let $A^+ _ {k,\rho}(n)$
 be the least positive gap $D=m^k-F$ satisfying
-$\operatorname{rad}(D)\le D^\rho$; define $A^-_{k,\rho}(n)$ with
+$\operatorname{rad}(D)\le D^\rho$; define $A^- _ {k,\rho}(n)$ with
 $D=F-m^k>0$ and $m\ge1$. Both admissible sets are nonempty for all sufficiently
 large $n$, unconditionally. Under ordinary abc,
 

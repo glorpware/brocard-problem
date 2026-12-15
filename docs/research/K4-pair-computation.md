@@ -6,7 +6,7 @@ the quantitative K4.10 theorem is not needed to certify the counts.
 
 ## Exact question and index convention
 
-For integer bases $b\in\{2,3\}$, use the same eight exact rational
+For integer bases $b\in\lbrace2,3\rbrace$, use the same eight exact rational
 tolerances as K4.4:
 
 $$
@@ -18,7 +18,7 @@ Write
 
 $$
 E_b(n,d)\iff\exists j\in\mathbb Z_{\ge0}:
-|b^j-n!|\le d\,n!.
+|b^j-n!|\le d\thinspace n!.
 $$
 
 The new event at starting index $n$ is

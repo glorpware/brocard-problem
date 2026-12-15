@@ -15,44 +15,44 @@ logarithmic prime support in `branches/A-dyadic-squarefree.md`.
 Let `s>=1` be fixed, put `q=2^s` and `A=2^(s-1)`, and encode the increasing
 dyadic parity profile of a prime by
 
-\[
+$$
 r_s(p;n)=\sum_{i=0}^{s-1}
   \bigl(v_p((2^i n)!)\bmod2\bigr)2^{s-1-i}.
-\]
+$$
 
 The smallest factorial supplies the most significant bit. For
 `0<=r<q`, define the mass of its complete prime-power blocks in `n!` by
 
-\[
+$$
 B_{s,r}(n;a,b)=
-\sum_{\substack{n^a<p\le n^b\\r_s(p;n)=r}}
+\sum_{\substack{n^a<p\le n^b\cr r_s(p;n)=r}}
 v_p(n!)\log p,
 \qquad 0\le a\le b\le1.
 \tag{1}
-\]
+$$
 
 All prime sums are over primes, and logarithms are natural. Write
 `F_n=log(n!)`, with `n>=2` when dividing by `F_n`.
 
 **Fixed-scale block-mass theorem.** For every fixed positive integer `s`,
 
-\[
-\sup_{\substack{0\le r<2^s\\0\le a\le b\le1}}
+$$
+\sup_{\substack{0\le r<2^s\cr0\le a\le b\le1}}
 \left|
 \frac{B_{s,r}(n;a,b)}{F_n}-\frac{b-a}{2^s}
 \right|\longrightarrow0
 \qquad(n\longrightarrow\infty).
 \tag{2}
-\]
+$$
 
 In particular,
 
-\[
-\sum_{\substack{p\le n\\r_s(p;n)=r}}
+$$
+\sum_{\substack{p\le n\cr r_s(p;n)=r}}
 v_p(n!)\log p
 =\left(2^{-s}+o_s(1)\right)\log(n!).
 \tag{3}
-\]
+$$
 
 The restriction to fixed `s` is part of the theorem. No numerical onset or
 rate uniform in `s` is extracted. The endpoint uniformity in (2) is obtained
@@ -68,16 +68,16 @@ die reine und angewandte Mathematik **430** (1992), 1--20,
 Conventions (printed p. 2). Let `r` be a positive integer, `h_1,...,h_r` real
 numbers and `j_1,...,j_r` positive integers with
 
-\[
+$$
 h=h_1\ge1,\qquad H=\max_i|h_i|,\qquad
 1\le j=j_1<j_2<\cdots<j_r\le J,
-\]
+$$
 
 and put
 
-\[
+$$
 \Lambda(X,Y)=\left(\frac{\log X}{\log Y}\right)^2.
-\]
+$$
 
 All explicit and implicit constants may depend only on `J`, and `c` denotes a
 positive constant whose value may change from one line to the next.
@@ -85,14 +85,14 @@ positive constant whose value may change from one line to the next.
 **Theorem 2 (printed p. 13).** Let `2<=N<=x^(1/j)`. Then, with
 `e(t)=exp(2 pi i t)`,
 
-\[
+$$
 \sum_{p\le N}
 e\left(x\left(\frac{h_1}{p^{j_1}}+\cdots+\frac{h_r}{p^{j_r}}\right)\right)
 \ll\left(
 N^{1-c\Lambda(N,xH)}+N^{(j+2)/2}x^{-1/2}+N^{5/6}H^2
 \right)(\log xH)^{4J}.
 \tag{4}
-\]
+$$
 
 The conventions and the theorem statement were read in the primary paper
 ([scan](https://d-nb.info/1211032906/34)) on 2026-12-09. No numerical value
@@ -111,17 +111,17 @@ therefore stands or falls with the statement (4).
 
 Fix an integer `J>=1` and real endpoints satisfying
 
-\[
+$$
 \frac1{J+1}<a<b<\frac1J.                                    \tag{5}
-\]
+$$
 
 Set `x=n/2`. For all sufficiently large `n`, and every prime
 `n^a<p<=n^b`,
 
-\[
+$$
 p^{J+1}>An,\qquad p^J<n.
 \tag{6}
-\]
+$$
 
 For the first inequality it suffices that
 `n^((J+1)a-1)>A`; for the second use `bJ<1`. Therefore all the factorials
@@ -130,31 +130,31 @@ formula on this band.
 
 Put
 
-\[
-z_j=\{x/p^j\},\qquad d_j=\lfloor qz_j\rfloor
+$$
+z_j=\lbrace x/p^j\rbrace,\qquad d_j=\lfloor qz_j\rfloor
 \quad(1\le j\le J).
-\]
+$$
 
 For `0<=i<s`, integer parts of `x/p^j` disappear modulo two after
 multiplication by `2^(i+1)`, so
 
-\[
+$$
 \begin{aligned}
 v_p((2^i n)!)\bmod2
 &=\sum_{j=1}^J\lfloor 2^{i+1}z_j\rfloor\pmod2\\
 &=\sum_{j=1}^J
   \left\lfloor\frac{d_j}{2^{s-1-i}}\right\rfloor\pmod2.
 \end{aligned}                                               \tag{7}
-\]
+$$
 
 The second equality is exact on every interval
 `[d_j/q,(d_j+1)/q)`, including its lower endpoint. Hence the encoded profile
 is the bitwise exclusive-or
 
-\[
+$$
 r_s(p;n)=d_1\mathbin{\mathrm{xor}}\cdots
                  \mathbin{\mathrm{xor}}d_J.                 \tag{8}
-\]
+$$
 
 This is not ordinary addition modulo `q`. In particular, single-coordinate
 equidistribution of `v_p(n!) modulo q` alone would not justify (8) or the
@@ -165,9 +165,9 @@ profile `r`, exactly `q^(J-1)` boxes have the exclusive-or in (8) equal to
 `r`: the first `J-1` labels are arbitrary and the last is uniquely
 determined. Their union, denoted `U_r`, has Lebesgue measure
 
-\[
+$$
 \operatorname{vol}(U_r)=1/q.                                 \tag{9}
-\]
+$$
 
 No stochastic independence assumption about actual primes is made here.
 Equation (9) is a finite combinatorial count of the grid boxes; Section 4
@@ -182,11 +182,11 @@ For any fixed nonzero integer frequency vector `h=(h_1,...,h_J)`, delete
 zero coordinates and, if necessary, conjugate to make the first remaining
 coefficient positive. Theorem 2 applies to
 
-\[
+$$
 \sum_{p\le P}
 e\left(x\sum_{j=1}^J\frac{h_j}{p^j}\right),
 \qquad e(t)=\exp(2\pi it).
-\]
+$$
 
 On the fixed band, `H=max|h_j|` is constant. If `j_0` is
 the first nonzero coordinate, then `j_0<=J`; our band also satisfies
@@ -194,11 +194,11 @@ the first nonzero coordinate, then `j_0<=J`; our band also satisfies
 a fixed power saving because `Lambda(P,xH)>=a^2/4` eventually. The
 second, divided by `P`, is bounded using `j_0<=J`:
 
-\[
+$$
 P^{j_0/2}(n/2)^{-1/2}
 \le P^{J/2}(n/2)^{-1/2}
-\le\sqrt2\,n^{(bJ-1)/2},                                     \tag{10}
-\]
+\le\sqrt2\thinspace n^{(bJ-1)/2},                                     \tag{10}
+$$
 
 which has a fixed power saving, and the additional
 `P^(5/6)H^2` term has a fixed power saving as well. Since `P` lies between
@@ -210,12 +210,12 @@ for some `delta_h>0`, uniformly for `n^a<=P<=n^b`.
 One can now work directly with the desired reciprocal-log weights and
 avoid any separate lower bound for `pi(P)`. Partial summation gives
 
-\[
+$$
 \sum_{n^a<p\le n^b}\frac{\log p}{p}
  e\left(\frac n2\sum_{j=1}^J\frac{h_j}{p^j}\right)
 =O_h(n^{-a\delta_h}\log n).
 \tag{11}
-\]
+$$
 
 The partial summation uses the exponential-sum bound only at cutoffs inside
 the band. No valuation identity is assumed outside the band (5).
@@ -235,12 +235,12 @@ integral gap between the upper and lower approximations can be made
 arbitrarily small. The approximations and their finitely many frequencies
 are chosen before `n` tends to infinity. By (8) and (9) this proves
 
-\[
-\sum_{\substack{n^a<p\le n^b\\r_s(p;n)=r}}
+$$
+\sum_{\substack{n^a<p\le n^b\cr r_s(p;n)=r}}
 \frac{\log p}{p}
 =\left(\frac{b-a}{q}+o(1)\right)\log n.
 \tag{12}
-\]
+$$
 
 There are only the fixed number `q` of profiles, so (12) is uniform in `r`
 for fixed `s`. This argument needs the published exponential-sum theorem and
@@ -252,15 +252,15 @@ estimate. It is not a new proof of the underlying exponential-sum estimate.
 The elementary estimates needed to pass from (12) to the
 factorial weight are recorded explicitly. Legendre's formula implies
 
-\[
+$$
 \frac np-1\le v_p(n!)\le\frac n{p-1},\qquad
 \left|v_p(n!)-\frac np\right|
 \le1+\frac n{p(p-1)}.
-\]
+$$
 
 Consequently, for **every** subset `S` of the primes up to `n`,
 
-\[
+$$
 \left|
 \sum_{p\in S}v_p(n!)\log p
 -n\sum_{p\in S}\frac{\log p}{p}
@@ -268,7 +268,7 @@ Consequently, for **every** subset `S` of the primes up to `n`,
 \le\theta(n)
 +n\sum_{m=2}^{\infty}\frac{\log m}{m(m-1)}
 =O(n).                                                      \tag{13}
-\]
+$$
 
 Here `theta(n)=O(n)` is sufficient; it follows, for example, from Rosser
 and Schoenfeld's Theorem 9 used in the companion support note. The
@@ -278,10 +278,10 @@ convergent series has an absolute sum. Crucially, (13) is one global
 Applying (13) to the full factorization of `n!` and using
 `log(n!)=n log n+O(n)` gives the elementary prime Mertens estimate
 
-\[
+$$
 \sum_{p\le y}\frac{\log p}{p}=\log y+O(1)
 \quad(y\ge1),                                               \tag{14}
-\]
+$$
 
 first for integer `y`, then for real `y` by taking its integer part.
 The estimate for `log(n!)` follows already by comparing the sum of
@@ -292,20 +292,20 @@ hypothesis.
 Combining (12), (13), and `F_n=n log n+O(n)` proves, on every fixed band
 (5),
 
-\[
+$$
 \frac{B_{s,r}(n;a,b)}{F_n}
 \longrightarrow\frac{b-a}{q}.                               \tag{15}
-\]
+$$
 
 ## 6. Removing the power-band boundaries
 
 From (13) and (14), the mass of **all** primes in any power interval is
 
-\[
+$$
 \frac1{F_n}\sum_{n^u<p\le n^v}v_p(n!)\log p
 =(v-u)+O(1/\log n)
 \quad(0\le u\le v\le1),                                    \tag{16}
-\]
+$$
 
 with an absolute error constant independent of the endpoints. This
 estimate controls discarded primes without imposing a profile condition.
@@ -320,9 +320,9 @@ number of intervals and their endpoints depend on `eta`, but not on `n`.
 Apply (15) on this finite collection. By (16), the total unselected mass
 of the discarded prime ranges is at most
 
-\[
+$$
 \bigl(\eta+o_{\eta}(1)\bigr)F_n.
-\]
+$$
 
 The mass selected by any one profile is no larger. Any endpoints can be
 assigned using intervals open on the left and closed on the right.
@@ -343,9 +343,9 @@ uniform as the number of omitted-band boundaries tends to infinity.
 
 For each fixed `s,r`, write
 
-\[
+$$
 H_{n,r}(t)=\frac{B_{s,r}(n;0,t)}{F_n},\qquad0\le t\le1.
-\]
+$$
 
 The preceding argument proves `H_(n,r)(t)->t/q` for each fixed `t`.
 Each `H_(n,r)` is nondecreasing. To make convergence uniform, fix an
@@ -353,17 +353,17 @@ integer grid of mesh `1/m`. For a point between two successive grid
 points, monotonicity traps `H_(n,r)(t)` between the endpoint values;
 the limiting values differ by `1/(mq)`. Thus
 
-\[
+$$
 \limsup_{n\to\infty}
 \sup_{0\le t\le1}|H_{n,r}(t)-t/q|\le1/(mq).
-\]
+$$
 
 Let `m` tend to infinity. There are only the fixed finite number `q`
 of profiles, so the convergence is uniform in `r` as well. Finally,
 
-\[
+$$
 B_{s,r}(n;a,b)/F_n=H_{n,r}(b)-H_{n,r}(a),
-\]
+$$
 
 which proves (2). This final monotonicity argument makes no assertion
 about a growing value of `s`.
@@ -376,14 +376,14 @@ use anything below.
 Sander's Theorem 3 on printed p. 14 gives a joint fractional-part estimate.
 For fixed integer `J>=1`, `2<=P<=x^(1/J)`, and `0<sigma_j<=1`, let
 
-\[
+$$
 D(\boldsymbol\sigma;P,x)
-=\#\{p\le P:\{x/p^j\}<\sigma_j\quad(1\le j\le J)\}.
-\]
+=\operatorname{card}\lbrace p\le P:\lbrace x/p^j\rbrace<\sigma_j\quad(1\le j\le J)\rbrace.
+$$
 
 For every positive `epsilon`,
 
-\[
+$$
 D(\boldsymbol\sigma;P,x)
 =\left(\prod_{j=1}^J\sigma_j\right)\pi(P)
 +O\left(
@@ -391,7 +391,7 @@ D(\boldsymbol\sigma;P,x)
 +P^{(J+2)/2+\epsilon}x^{-1/2}\right)(\log x)^{4J}
 \right).
 \tag{17}
-\]
+$$
 
 The theorem statement on p. 14 was read in the primary paper on 2026-12-09.
 All constants are allowed to depend on the fixed `J`, `epsilon`, and the
@@ -417,17 +417,17 @@ source. Thus the rational grid of Section 3 has no unassigned boundary points.
 **Counting on one fixed band.** For an arbitrary cutoff `P`, define the
 auxiliary count
 
-\[
-N_r(P;x)=\#\{p\le P:(\{x/p\},\ldots,\{x/p^J\})\in U_r\}.
-\]
+$$
+N_r(P;x)=\operatorname{card}\lbrace p\le P:(\lbrace x/p\rbrace,\ldots,\lbrace x/p^J\rbrace)\in U_r\rbrace.
+$$
 
 Granting (17), there is a positive `delta`, with constants depending on the
 fixed `s,J,a,b`, such that
 
-\[
+$$
 N_r(P;n/2)=\frac1q\pi(P)+O_{s,J,a,b}(P^{1-\delta})
 \tag{18}
-\]
+$$
 
 uniformly for `n^a<=P<=n^b` and `0<=r<q`, as `n` grows.
 
@@ -436,10 +436,10 @@ For large `n`, the source hypothesis `P<=(n/2)^(1/J)` holds because
 `b(J+2epsilon)<1`. The first error term of (17), divided by `P`, has a
 fixed power saving. The second relative error satisfies
 
-\[
+$$
 P^{J/2+\epsilon}(n/2)^{-1/2}
-\le\sqrt2\,n^{(b(J+2\epsilon)-1)/2},                         \tag{19}
-\]
+\le\sqrt2\thinspace n^{(b(J+2\epsilon)-1)/2},                         \tag{19}
+$$
 
 which also has a fixed power saving. Since `P` lies between fixed powers
 of `n`, the powers of `log n` can be absorbed by decreasing a positive
@@ -456,14 +456,14 @@ is being assumed outside the band (5).
 **Partial summation.** Let `g(t)=log(t)/t`. Applying partial summation to
 (18) on `Y=n^a`, `Z=n^b` gives
 
-\[
+$$
 \begin{split}
-\sum_{\substack{Y<p\le Z\\r_s(p;n)=r}}\frac{\log p}{p}
+\sum_{\substack{Y<p\le Z\cr r_s(p;n)=r}}\frac{\log p}{p}
 &=\frac1q\sum_{Y<p\le Z}\frac{\log p}{p}
 +O_{s,J,a,b}(Y^{-\delta}\log Y)\\
 &=\frac{b-a}{q}\log n+O_{s,J,a,b}(1).
 \end{split}                                                \tag{20}
-\]
+$$
 
 For the discrepancy term, the endpoint products are bounded by
 `O(Y^(-delta) log Y)`; the integral is bounded by a constant times

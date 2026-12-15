@@ -3,17 +3,20 @@
 Use the definitions in the [support guide](B-valuation-support.md).
 Fix a selector of fraction $\rho>1/2$, including possibly all
 cells, and a real $x\ge0$. Write
+
 $$
- N=n!/4,\quad b=1-1/(2\rho),\quad X=c n^b,\quad
+N=n!/4,\quad b=1-1/(2\rho),\quad X=c n^b,\quad
  c=\exp((\kappa+1/2)/\rho),\quad L=\log n,\quad M=\log L.
 $$
+
 The reference factor $V$ contains the selected blocks above $X$
 and $U=N/V$. For a coprime split $DE=N$ put
 $a=\gcd(U,E)$, $z=\gcd(V,D)$ and
 $\Delta_n=k_S(D)/(\rho X/\log X)-1$.
 The sharp exchange limits of [B8.86](B-valuation-support.md) are
+
 $$
- \frac{\log(az)}n\to2x,\qquad
+\frac{\log(az)}n\to2x,\qquad
  \Delta_n\to2\cosh(x/\rho)-2. \tag{1}
 $$
 
@@ -25,10 +28,12 @@ is at most $n^{b/32}$. For any $A_n\ge0$ with $A_n=o(n)$ and
 any fixed $0<\xi<1$, one can first fix the sides of all primes
 $\xi n\le p\le n$, then for **any** real $|s|\le A_n$ complete a
 split satisfying (1) and
+
 $$
- B\mid D,\qquad E\equiv1\bmod B,\qquad
+B\mid D,\qquad E\equiv1\bmod B,\qquad
  0\le\log(E/D)-s\le n^{b/4}.
 $$
+
 Among the fixed primes all unselected ones lie in $D$ and all
 but at most $n^{b/32}$ selected ones lie in $E$. The limits in
 (1) hold uniformly over the allowed targets.
@@ -95,15 +100,19 @@ At the last band $1-\alpha+b/32=5b/32<b/4$, as required.
 require $\log B=o(L^2/M)$. Put $\lambda=1$ if $\rho<1$
 and $\lambda=b=1/2$ if $\rho=1$. For each fixed
 $0<\tau<\lambda/\sqrt{32\cdot133.66}$ write
+
 $$
- h=\exp(-\tau L^{5/2}/M^{3/2}).
+h=\exp(-\tau L^{5/2}/M^{3/2}).
 $$
+
 For every sufficiently large $n$ there are coprime splits $DE=N$
 attaining (1) with
+
 $$
- B\mid D,\quad E\equiv1\bmod B,\quad
+B\mid D,\quad E\equiv1\bmod B,\quad
  h<\log(E/D)<2h,\quad E-D>1. \tag{2}
 $$
+
 The limits are uniform in a family whose size has logarithm at least
 $(1-o(1))n M/L^2$ for $\rho<1$, or
 $(1/2-o(1))\sqrt n/L$ for $\rho=1$.
@@ -128,9 +137,11 @@ There are $\asymp n/L$ by the fixed progression prime number
 theorem [used in JVR (6.5)](../docs/research/web-joint-valuation-residue-support.md).
 They have $e_p=l$ for all large $n$. If $\rho=1$, instead take
 $l=1$ and primes in $(.6n,.9n]$. Set
+
 $$
- K=n^\lambda/L^2,\qquad A_n=3lKL=o(n).
+K=n^\lambda/L^2,\qquad A_n=3lKL=o(n).
 $$
+
 Take $\xi>0$ smaller than the lower endpoint of the chosen
 scaled band. Use B8.132 to fix all the large primes with this
 allowance $A_n$. For $\rho<1$ the entire chosen set lies in
@@ -148,9 +159,11 @@ primes, the random product $W$, and the mean and deviation
 $\mu,\sigma$ there. Put $\varepsilon=1$ if moving from $D$
 to $E$, and $-1$ otherwise. Since $\mu\sim2lKL$, B8.132
 can now target $s=-\varepsilon\mu$. Before the moves let
+
 $$
- r=\log(E/D)+\varepsilon\mu,\qquad 0\le r\le n^{b/4}.
+r=\log(E/D)+\varepsilon\mu,\qquad 0\le r\le n^{b/4}.
 $$
+
 After moving the indicated blocks the log ratio is
 $r+\varepsilon(S-\mu)$ with $S=2\log W$. Thus request
 $W\equiv1\bmod B$ and use (3) of I4.26 at center

@@ -26,10 +26,10 @@ vector with prescribed Taylor order and height H. With the exact
 parameters and nonzero-active-vector hypothesis in Section 2 of the
 proof, at one of h prescribed reciprocal points the necessary inequality is
 
-\[
- 1\le2H r^{2K}n^{d+KB}\bigl(tE+x(2T/n)^m\bigr),
+$$
+1\le2H r^{2K}n^{d+KB}\bigl(tE+x(2T/n)^m\bigr),
  \qquad K=\left\lfloor\frac{\delta-1+\binom t2(B-1)}h\right\rfloor+t-1.
-\]
+$$
 
 Proof idea: Subtract the imposed origin multiplicity from the degree
 of a nonzero normalized Wronskian. At one reciprocal, its multiplicity
@@ -54,9 +54,9 @@ Proof idea: The factorial identities supply exact simultaneous
 approximants with E<=n^(B+1)/x. Choose d=floor(343n/1000) and
 delta=ceil(d/(5B)). Retaining all rank and denominator costs gives
 
-\[
- 1\le 3n^{-31n/20000}+n^{-3n/5000}<1,
-\]
+$$
+1\le 3n^{-31n/20000}+n^{-3n/5000}<1,
+$$
 
 a contradiction throughout the stated range. This improves the
 repository's unreviewed exponent-96 cutoff; qualitative fixed-window

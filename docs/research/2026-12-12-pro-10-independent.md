@@ -15,81 +15,87 @@
 
 ## 1. Strongest result and its exact scope
 
-Write \(F_n=n!\) and \(A_n=n!+1\). A **Brown index** is a positive integer \(n\) for which \(A_n\) is an integer square. For \(j\ge1\), let \(p_j(n)\) be the \(j\)-th prime strictly greater than \(n\). An integer is **locally square at \(p\)** if it has a square root in the ring \(\mathbb Z_p\) of \(p\)-adic integers. For a positive integer, this implies solvability of the square congruence at every power of \(p\).
+Write $F_n=n!$ and $A_n=n!+1$. A **Brown index** is a positive integer $n$ for which $A_n$ is an integer square. For $j\ge1$, let $p_j(n)$ be the $j$-th prime strictly greater than $n$. An integer is **locally square at $p$** if it has a square root in the ring $\mathbb Z_p$ of $p$-adic integers. For a positive integer, this implies solvability of the square congruence at every power of $p$.
 
 ### PRO-10-L13. Growing prime depth, simultaneously for fixed affine families
 
-**Strongest unconditional candidate theorem; AI deduction pending independent human review.** Write \(\log_1x=\log x\) and \(\log_{j+1}x=\log(\log_jx)\), on sufficiently large positive arguments. There is an **absolute** constant \(c>0\) with the following property.
+**Strongest unconditional candidate theorem; AI deduction pending independent human review.** Write $\log_1x=\log x$ and $\log_{j+1}x=\log(\log_jx)$, on sufficiently large positive arguments. There is an **absolute** constant $c>0$ with the following property.
 
-For every fixed finite nonempty family \(\mathcal F\subset\mathbb Z_{>0}^2\) of pairs \((s,a)\), and every fixed \(\eta>0\), there is \(X_0(\mathcal F,\eta)\) such that, for every real \(X\ge X_0(\mathcal F,\eta)\), at least
-\[
-X\exp\!\left[-(\log_2X)^{1+\eta}\right]
+For every fixed finite nonempty family $\mathcal F\subset\mathbb Z_{>0}^2$ of pairs $(s,a)$, and every fixed $\eta>0$, there is $X_0(\mathcal F,\eta)$ such that, for every real $X\ge X_0(\mathcal F,\eta)$, at least
+
+$$
+X\exp\negthinspace\left[-(\log_2X)^{1+\eta}\right]
 \tag{M1}
-\]
-integers \(n\in[X/4,X]\) satisfy all of the following:
-\[
-s\,n!+a^2\notin\mathbb Z^2
+$$
+
+integers $n\in[X/4,X]$ satisfy all of the following:
+
+$$
+s\thinspace n!+a^2\notin\mathbb Z^2
 \quad\text{for every }(s,a)\in\mathcal F;
 \tag{M2}
-\]
-\[
-J(n):=\left\lfloor c\,\frac{\log_3n}{\log_4n}\right\rfloor\ge1,
+$$
+
+$$
+J(n):=\left\lfloor c\thinspace\frac{\log_3n}{\log_4n}\right\rfloor\ge1,
 \qquad p_{J(n)}(n)\le n+\log_2n;
 \tag{M3}
-\]
-\[
-s\,n!+a^2\in(\mathbb Z_p)^2
+$$
+
+$$
+s\thinspace n!+a^2\in(\mathbb Z_p)^2
 \quad\text{for every }(s,a)\in\mathcal F
 \text{ and every prime }p\le p_{J(n)}(n).
 \tag{M4}
-\]
-All values in (M2) are positive. The constant \(c\) is independent of the family and \(\eta\); the onset may depend on both. No numerical value of \(c\) or numerical onset is asserted. The count is \(X^{1-o(1)}\), which does not mean positive density.
+$$
 
-For Brocard, take \(\mathcal F=\{(1,1)\}\). Infinitely many genuine factorial nonsquares survive every prime-power test based on the first \(J(n)\) exterior prime bases. Since \(J(n)\to\infty\), this extends the checkpoint's fixed-\(K\) obstruction. The proof uses square offsets indexed by divisors of a primorial; it does not use a Weil character bound. Its non-elementary inputs are the published uniform prime-distribution and clustering results [FGKMT18; May16, Theorem 3.1], and the unconditional polynomial-factorial counting bound [BPZ23, Theorem 1.1].
+All values in (M2) are positive. The constant $c$ is independent of the family and $\eta$; the onset may depend on both. No numerical value of $c$ or numerical onset is asserted. The count is $X^{1-o(1)}$, which does not mean positive density.
 
-**Scope.** The proof does not establish finiteness or classification of Brown indices. It controls every prime through \(p_{J(n)}(n)\), and does not assert local squareness at every prime through the potentially larger endpoint \(n+\log_2n\). It does not exclude larger prime sets, other global identities, or congruences coupled to a bound on one common integer root. Section 4.8 gives the full proof, including the actual distribution hypotheses and the exceptional-conductor argument.
+For Brocard, take $\mathcal F=\lbrace(1,1)\rbrace$. Infinitely many genuine factorial nonsquares survive every prime-power test based on the first $J(n)$ exterior prime bases. Since $J(n)\to\infty$, this extends the checkpoint's fixed $K$ obstruction. The proof uses square offsets indexed by divisors of a primorial; it does not use a Weil character bound. Its non-elementary inputs are the published uniform prime-distribution and clustering results [FGKMT18; May16, Theorem 3.1], and the unconditional polynomial-factorial counting bound [BPZ23, Theorem 1.1].
 
-Two further precise results delimit the construction. PRO-10-L10 proves that for a fixed finite affine family \(s_jn!+c_j\), \(s_j>0,c_j\in\mathbb Z\), an infinite family of simultaneous nonsquare local survivors exists **if and only if every \(c_j\) is a positive nonzero square**. PRO-10-L15 proves that the order \(\log_3n/\log_4n\) for the parameter \(\log k\) cannot be improved within the exact divisor packing while retaining a fixed polylogarithmic bound for its modulus. The latter is a limitation of this construction and its stated clustering guarantee, not an upper bound on the actual prime count.
+**Scope.** The proof does not establish finiteness or classification of Brown indices. It controls every prime through $p_{J(n)}(n)$, and does not assert local squareness at every prime through the potentially larger endpoint $n+\log_2n$. It does not exclude larger prime sets, other global identities, or congruences coupled to a bound on one common integer root. Section 4.8 gives the full proof, including the actual distribution hypotheses and the exceptional-conductor argument.
+
+Two further precise results delimit the construction. PRO-10-L10 proves that for a fixed finite affine family $s_jn!+c_j$, $s_j>0,c_j\in\mathbb Z$, an infinite family of simultaneous nonsquare local survivors exists **if and only if every $c_j$ is a positive nonzero square**. PRO-10-L15 proves that the order $\log_3n/\log_4n$ for the parameter $\log k$ cannot be improved within the exact divisor packing while retaining a fixed polylogarithmic bound for its modulus. The latter is a limitation of this construction and its stated clustering guarantee, not an upper bound on the actual prime count.
 
 ### PRO-10-L1. Fixed-depth checkpoint theorem
 
-**Unconditional candidate theorem.** For every integer \(K\ge1\), there are infinitely many integers \(n\ge4\) such that
+**Unconditional candidate theorem.** For every integer $K\ge1$, there are infinitely many integers $n\ge4$ such that
 
-\[
- A_n\notin\mathbb Z^2,
+$$
+A_n\notin\mathbb Z^2,
  \qquad
  A_n\in(\mathbb Z_p)^2
  \quad\text{for every prime }p\le p_K(n).
  \tag{1}
-\]
+$$
 
-Consequently, for each such \(n\) and every positive integer \(M\) whose prime divisors are at most \(p_K(n)\), the congruence
+Consequently, for each such $n$ and every positive integer $M$ whose prime divisors are at most $p_K(n)$, the congruence
 
-\[
- x^2\equiv n!+1\pmod M
+$$
+x^2\equiv n!+1\pmod M
  \tag{2}
-\]
+$$
 
-is soluble. There is no restriction on the exponents in \(M\).
+is soluble. There is no restriction on the exponents in $M$.
 
-More precisely, for each fixed \(K\) there exist an integer \(k_K\ge K\), a positive integer \(H_K\), and constants \(c_K>0\) and \(X_K\), such that for every real \(X\ge X_K\),
+More precisely, for each fixed $K$ there exist an integer $k_K\ge K$, a positive integer $H_K$, and constants $c_K>0$ and $X_K$, such that for every real $X\ge X_K$,
 
-\[
+$$
 \begin{split}
-\#\{4\le n\le X:\;& A_n\notin\mathbb Z^2,\quad
+\operatorname{card}\lbrace4\le n\le X:\mkern5mu& A_n\notin\mathbb Z^2,\quad
  p_K(n)\le n+H_K,\\
  &A_n\in(\mathbb Z_p)^2
- \text{ for every prime }p\le n+H_K\}
+ \text{ for every prime }p\le n+H_K\rbrace
  \ \ge\ c_K\frac{X}{(\log X)^{k_K}} .
 \end{split}
 \tag{3}
-\]
+$$
 
 The constants in this assertion are not numerically evaluated. The cited form of the prime-cluster theorem has ineffective implied constants. No effective onset is claimed.
 
-**What this changes for Brocard.** A proposal to exclude every sufficiently large non-Brown index merely by finding a local square obstruction among the first \(K\) primes after \(n\), for one absolute \(K\), cannot work. Increasing the tested powers of those same primes does not repair it. The theorem concerns genuine factorial values, not just integers sharing a factorial's small-prime valuations.
+**What this changes for Brocard.** A proposal to exclude every sufficiently large non-Brown index merely by finding a local square obstruction among the first $K$ primes after $n$, for one absolute $K$, cannot work. Increasing the tested powers of those same primes does not repair it. The theorem concerns genuine factorial values, not just integers sharing a factorial's small-prime valuations.
 
-**What it does not change.** This does not prove that the Brown indices are exactly \(4,5,7\), or even that there are only finitely many. PRO-10-L1 alone does not obstruct a prescribed growing number of prime bases. PRO-10-L13 supplies one explicit growth order, while methods using more prime bases, another witness rule, or a bound on one common integer root remain outside these statements. In particular, a congruence root need not lie near \(\sqrt{n!}\).
+**What it does not change.** This does not prove that the Brown indices are exactly $4,5,7$, or even that there are only finitely many. PRO-10-L1 alone does not obstruct a prescribed growing number of prime bases. PRO-10-L13 supplies one explicit growth order, while methods using more prime bases, another witness rule, or a bound on one common integer root remain outside these statements. In particular, a congruence root need not lie near $\sqrt{n!}$.
 
 The original fixed-depth proof is preserved in Sections 3–4.6. Its three non-elementary inputs are a standard finite-field character-sum bound, Maynard's theorem on prime values of admissible linear forms, and the published power-saving bound of Bui–Pratt–Zaharescu for the number of Brown indices. Both the checkpoint theorem and its continuation assume neither abc nor a Riemann hypothesis nor any announced result.
 
@@ -99,11 +105,11 @@ The following predictions were written to a scratch record before the optional r
 
 | Route | Object forced by one solution | Initial prediction | Outcome |
 |---|---|---|---|
-| Prime-power allocation | Coprime consecutive factors \(a=(m-1)/2\), \(a+1=(m+1)/2\), with \(a(a+1)=n!/4\) | The exact factorial valuation signature might eventually make every allocation incompatible with difference one. | Exact capacity inequalities survive. The asymptotic support bound recovered here is already R4.7 in the base. Local valuations and orientations alone admit explicit nonfactorial controls. |
-| Quadratic unit | For \(n!=Ds^2\), the norm-one unit \(m+s\sqrt D\) | Smoothness and valuations of \(s\) might force a uniform restriction on the unit exponent. | No uniform exponent bound was proved. The known \(n=7\) solution is already an iterated unit: \(71+12\sqrt{35}=(6+\sqrt{35})^2\). The field and prescribed coefficient vary with \(n\). |
-| Exterior prime tests | For prime \(p=n+r+1\), a square represented by the Wilson complement \(r!(r!+(-1)^{r+1})\) modulo \(p\) | A fixed finite family of offsets or sufficiently many fixed local tests might exclude every large index. | The fixed-offset prediction fails. After finding this substantially covered by the base, the investigation changed to the first \(K\) actual exterior primes. The checkpoint failure theorem is PRO-10-L1; the continuation strengthens it to PRO-10-L13 using explicit square offsets. |
-| Factorial dynamics | \((n+h)!+1=R_h(n)m^2-(R_h(n)-1)\), where \(R_h(n)=\prod_{i=1}^h(n+i)\) | Square gaps could forbid a later solution when \(R_h(n)\) is square or close to square. | An exact square-multiplier restriction survives. For nonsquare multipliers, Pell orbits give controls, including two square identities and the exact small-prime valuation signature of \(9!\). |
-| Small-radical geometry | An \(S\)-unit equation and a Frey-type curve from consecutive factors | A global height bound might outrun factorial growth. | A theorem for fixed \(S\) does not give the needed uniform statement as \(S=\{p:p\le n\}\) grows. No unconditional height bound closing that gap was obtained. |
+| Prime-power allocation | Coprime consecutive factors $a=(m-1)/2$, $a+1=(m+1)/2$, with $a(a+1)=n!/4$ | The exact factorial valuation signature might eventually make every allocation incompatible with difference one. | Exact capacity inequalities survive. The asymptotic support bound recovered here is already R4.7 in the base. Local valuations and orientations alone admit explicit nonfactorial controls. |
+| Quadratic unit | For $n!=Ds^2$, the norm-one unit $m+s\sqrt D$ | Smoothness and valuations of $s$ might force a uniform restriction on the unit exponent. | No uniform exponent bound was proved. The known $n=7$ solution is already an iterated unit: $71+12\sqrt{35}=(6+\sqrt{35})^2$. The field and prescribed coefficient vary with $n$. |
+| Exterior prime tests | For prime $p=n+r+1$, a square represented by the Wilson complement $r!(r!+(-1)^{r+1})$ modulo $p$ | A fixed finite family of offsets or sufficiently many fixed local tests might exclude every large index. | The fixed-offset prediction fails. After finding this substantially covered by the base, the investigation changed to the first $K$ actual exterior primes. The checkpoint failure theorem is PRO-10-L1; the continuation strengthens it to PRO-10-L13 using explicit square offsets. |
+| Factorial dynamics | $(n+h)!+1=R_h(n)m^2-(R_h(n)-1)$, where $R_h(n)=\prod_{i=1}^h(n+i)$ | Square gaps could forbid a later solution when $R_h(n)$ is square or close to square. | An exact square-multiplier restriction survives. For nonsquare multipliers, Pell orbits give controls, including two square identities and the exact small-prime valuation signature of $9!$. |
+| Small-radical geometry | An $S$-unit equation and a Frey-type curve from consecutive factors | A global height bound might outrun factorial growth. | A theorem for fixed $S$ does not give the needed uniform statement as $S=\lbrace p:p\le n\rbrace$ grows. No unconditional height bound closing that gap was obtained. |
 
 ### Why routes one and three were selected
 
@@ -122,20 +128,20 @@ The investigation did not stop after the first plausible idea. It first tested e
 
 The three known pairs are recovered exactly:
 
-\[
+$$
 4!+1=25=5^2,\qquad
 5!+1=121=11^2,\qquad
 7!+1=5041=71^2.
-\]
+$$
 
 For neighboring nonsolutions,
 
-\[
+$$
 26^2<6!+1=721<27^2,\qquad
 200^2<8!+1=40321<201^2.
-\]
+$$
 
-For \(n=1,2,3\), the values are \(2,3,7\), none square. Section 9 includes complete exact programs recovering the classification through 100 and an independent prime-block classification through 50. These small replays are controls, not an extension of the published search frontier.
+For $n=1,2,3$, the values are $2,3,7$, none square. Section 9 includes complete exact programs recovering the classification through 100 and an independent prime-block classification through 50. These small replays are controls, not an extension of the published search frontier.
 
 ## 3. Checkable lemmas used in the main proof
 
@@ -143,270 +149,270 @@ All square symbols in this section are Legendre symbols at odd primes, with valu
 
 ### PRO-10-L2. Every factorial prime is locally harmless
 
-For every \(n\ge4\), \(A_n=n!+1\) is a square in \(\mathbb Z_p\) for every prime \(p\le n\).
+For every $n\ge4$, $A_n=n!+1$ is a square in $\mathbb Z_p$ for every prime $p\le n$.
 
-**Proof.** If \(p\) is odd, \(A_n\equiv1\pmod p\). The roots \(1,-1\) are simple: their derivatives under \(x^2-A_n\) are units modulo \(p\). Explicitly, from a root \(x_j\bmod p^j\), choose \(t\bmod p\) satisfying
+**Proof.** If $p$ is odd, $A_n\equiv1\pmod p$. The roots $1,-1$ are simple: their derivatives under $x^2-A_n$ are units modulo $p$. Explicitly, from a root $x_j\bmod p^j$, choose $t\bmod p$ satisfying
 
-\[
+$$
 2x_jt\equiv\frac{A_n-x_j^2}{p^j}\pmod p.
-\]
+$$
 
-Then \(x_{j+1}=x_j+tp^j\) is a compatible root at the next precision.
+Then $x_{j+1}=x_j+tp^j$ is a compatible root at the next precision.
 
-At \(2\), \(8\mid n!\), so \(A_n\equiv1\pmod8\). If an odd \(x_j\) satisfies \(x_j^2\equiv A_n\pmod{2^j}\), with \(j\ge3\), changing \(x_j\) to \(x_j+t2^{j-1}\), \(t\in\{0,1\}\), changes its square modulo \(2^{j+1}\) by \(t2^j\). Choose the bit \(t\) that gives a root at precision \(j+1\). The successive corrections tend to zero \(2\)-adically; the resulting Cauchy sequence has square \(A_n\).
+At $2$, $8\mid n!$, so $A_n\equiv1\pmod8$. If an odd $x_j$ satisfies $x_j^2\equiv A_n\pmod{2^j}$, with $j\ge3$, changing $x_j$ to $x_j+t2^{j-1}$, $t\in\lbrace0,1\rbrace$, changes its square modulo $2^{j+1}$ by $t2^j$. Choose the bit $t$ that gives a root at precision $j+1$. The successive corrections tend to zero $2$-adically; the resulting Cauchy sequence has square $A_n$.
 
-The Chinese remainder theorem combines roots for any finite list of prime powers. Thus every modulus supported on primes at most \(n\) admits a root. \(\square\)
+The Chinese remainder theorem combines roots for any finite list of prime powers. Thus every modulus supported on primes at most $n$ admits a root. $\square$
 
 This recovers the base's B1.2. The elementary proof is included to avoid dependence on its local review status.
 
 ### PRO-10-L3. Wilson's exact complementary identity
 
-If \(p=n+r+1\) is prime, with \(n\ge0\) and \(r\ge0\), then
+If $p=n+r+1$ is prime, with $n\ge0$ and $r\ge0$, then
 
-\[
+$$
 (r!)^2(n!+1)
  \equiv r!\bigl(r!+(-1)^{r+1}\bigr)\pmod p.
 \tag{4}
-\]
+$$
 
-Since \(r<p\), \(r!\) is invertible modulo \(p\); the two sides in (4) have the same quadratic-residue status as \(n!+1\).
+Since $r<p$, $r!$ is invertible modulo $p$; the two sides in (4) have the same quadratic-residue status as $n!+1$.
 
-**Proof.** The final \(r\) factors in \((p-1)!\) are congruent to \((-1)^r r!\). Wilson's theorem gives
+**Proof.** The final $r$ factors in $(p-1)!$ are congruent to $(-1)^r r!$. Wilson's theorem gives
 
-\[
+$$
 n!(-1)^r r!\equiv-1\pmod p,
 \qquad
 n!r!\equiv(-1)^{r+1}\pmod p.
-\]
+$$
 
-Multiply \(n!+1\) by \((r!)^2\). \(\square\)
+Multiply $n!+1$ by $(r!)^2$. $\square$
 
-At \(r=0\) the right-hand side is zero. At an even offset \(h=p-n\), \(r=h-1\) is odd and the right-hand side is \(r!(r!+1)\).
+At $r=0$ the right-hand side is zero. At an even offset $h=p-n$, $r=h-1$ is odd and the right-hand side is $r!(r!+1)$.
 
-**Cancellation control.** Replacing the right-hand side by its squarefree part is legitimate only if the removed square factor is a unit modulo \(p\). For \(n=5,p=11,r=5\), the integer is \(120\cdot121=30\cdot22^2\). It is zero modulo 11. Cancelling \(22^2\) would be invalid and would wrongly reject the known solution. The main construction explicitly prevents this zero case.
+**Cancellation control.** Replacing the right-hand side by its squarefree part is legitimate only if the removed square factor is a unit modulo $p$. For $n=5,p=11,r=5$, the integer is $120\cdot121=30\cdot22^2$. It is zero modulo 11. Cancelling $22^2$ would be invalid and would wrongly reject the known solution. The main construction explicitly prevents this zero case.
 
 ### PRO-10-L4. A common translate of finitely many nonzero quadratic residues
 
-Let \(\ell\) be an odd prime, and let \(c_1,\ldots,c_k\) be pairwise distinct modulo \(\ell\). Let \(T\) count the residues \(t\bmod\ell\) such that every \(t+c_i\) is a nonzero quadratic residue. Then
+Let $\ell$ be an odd prime, and let $c_1,\ldots,c_k$ be pairwise distinct modulo $\ell$. Let $T$ count the residues $t\bmod\ell$ such that every $t+c_i$ is a nonzero quadratic residue. Then
 
-\[
+$$
 T\ge
 \frac{\ell}{2^k}
 -\left(\frac{k}{2}-1+2^{-k}\right)\sqrt\ell
 -\frac{k}{2}.
 \tag{5}
-\]
+$$
 
-In particular, \(T>0\) if
+In particular, $T>0$ if
 
-\[
+$$
 \ell>(2^{k+2}k)^2.
 \tag{6}
-\]
+$$
 
-**Proof from the standard Weil bound.** Extend the quadratic character \(\chi\) by \(\chi(0)=0\), and sum
+**Proof from the standard Weil bound.** Extend the quadratic character $\chi$ by $\chi(0)=0$, and sum
 
-\[
+$$
 U=\sum_{t\bmod\ell}\prod_{i=1}^k(1+\chi(t+c_i)).
-\]
+$$
 
-The empty subset in the product expansion contributes \(\ell\). A nonempty subset of size \(s\) contributes a character sum of a polynomial with \(s\) distinct simple roots. Such a polynomial is not a constant times a square. The Weil bound gives absolute value at most \((s-1)\sqrt\ell\). Hence
+The empty subset in the product expansion contributes $\ell$. A nonempty subset of size $s$ contributes a character sum of a polynomial with $s$ distinct simple roots. Such a polynomial is not a constant times a square. The Weil bound gives absolute value at most $(s-1)\sqrt\ell$. Hence
 
-\[
+$$
 U\ge\ell-
 \bigl(k2^{k-1}-2^k+1\bigr)\sqrt\ell.
-\]
+$$
 
-At a point counted by \(T\), the product is \(2^k\). Away from the zeros of the factors, every other point contributes zero. There are exactly \(k\) zero locations; each contributes at most \(2^{k-1}\). Therefore \(U\le 2^kT+k2^{k-1}\), which proves (5).
+At a point counted by $T$, the product is $2^k$. Away from the zeros of the factors, every other point contributes zero. There are exactly $k$ zero locations; each contributes at most $2^{k-1}$. Therefore $U\le 2^kT+k2^{k-1}$, which proves (5).
 
 For (6), the right-hand side of (5) is at least
 
-\[
+$$
 \frac{\ell}{2^k}-\frac{k}{2}\sqrt\ell-\frac{k}{2}.
-\]
+$$
 
-Writing \(s=\sqrt\ell>2^{k+2}k\), its first term is greater than \(4ks\); this exceeds the remaining two terms. \(\square\)
+Writing $s=\sqrt\ell>2^{k+2}k$, its first term is greater than $4ks$; this exceeds the remaining two terms. $\square$
 
-The precise Weil input is stated in Even-Zohar–Farber–Mead [EFA22], Appendix A, Theorem A.1. Their Lemma 6.6 directly gives the also-sufficient lower bound \(\ell/2^k-(k-1)\sqrt\ell-k/2\). The above short character expansion records the specialized proof used here. No independence heuristic replaces this estimate.
+The precise Weil input is stated in Even-Zohar–Farber–Mead [EFA22], Appendix A, Theorem A.1. Their Lemma 6.6 directly gives the also-sufficient lower bound $\ell/2^k-(k-1)\sqrt\ell-k/2$. The above short character expansion records the specialized proof used here. No independence heuristic replaces this estimate.
 
 ### Published input M: many primes among admissible linear forms
 
 A finite set of distinct integer linear forms is **admissible** when no prime divides the product of their values for every integer argument.
 
-Maynard [May16, Theorem 3.4, p. 1520], with the target number of primes \(K\), \(\epsilon=1/100\), and interval length \(y=x\), has this consequence:
+Maynard [May16, Theorem 3.4, p. 1520], with the target number of primes $K$, $\epsilon=1/100$, and interval length $y=x$, has this consequence:
 
-> There is an integer \(k=k_K\) such that every fixed admissible \(k\)-tuple of positive integer linear forms \(L_i(t)=a_it+b_i\) has at least \(K\) prime values for \(\gg x/(\log x)^k\) integers \(t\in[x,2x]\), once \(x\) is sufficiently large.
+> There is an integer $k=k_K$ such that every fixed admissible $k$-tuple of positive integer linear forms $L_i(t)=a_it+b_i$ has at least $K$ prime values for $\gg x/(\log x)^k$ integers $t\in[x,2x]$, once $x$ is sufficiently large.
 
-This is a paraphrased specialization, not a prime-tuples conjecture. The coefficient conditions in the published statement are \(a_i\ll(\log x)^{1/\epsilon}\), \(b_i\ll x\); any fixed coefficients meet them eventually. The paper notes on p. 1521 that these lower-bound constants are not effective as stated.
+This is a paraphrased specialization, not a prime-tuples conjecture. The coefficient conditions in the published statement are $a_i\ll(\log x)^{1/\epsilon}$, $b_i\ll x$; any fixed coefficients meet them eventually. The paper notes on p. 1521 that these lower-bound constants are not effective as stated.
 
 ### Published input B: Brown indices are sparse enough for subtraction
 
-Bui–Pratt–Zaharescu [BPZ23, Theorem 1.1, arXiv p. 2], applied to \(P(u)=u^2-1\) and \(s=1\), gives
+Bui–Pratt–Zaharescu [BPZ23, Theorem 1.1, arXiv p. 2], applied to $P(u)=u^2-1$ and $s=1$, gives
 
-\[
-B(Y):=\#\{n\le Y:n!+1\text{ is a square}\}
+$$
+B(Y):=\operatorname{card}\lbrace n\le Y:n!+1\text{ is a square}\rbrace
  \ll Y^{33/34}.
 \tag{7}
-\]
+$$
 
 The theorem's original formulation counts indices in a dyadic interval; summing these bounds gives (7). The paper also explicitly states this cumulative consequence. Only this unconditional exponent below one is needed.
 
 ## 4. Proof of PRO-10-L1
 
-The order of quantifiers is essential: fix \(K\), and then all parameters constructed below, **before** allowing the counting variable \(x\) to tend to infinity.
+The order of quantifiers is essential: fix $K$, and then all parameters constructed below, **before** allowing the counting variable $x$ to tend to infinity.
 
 ### 4.1 Choose a well-spaced tuple
 
-Take \(k=k_K\) from input M and set
+Take $k=k_K$ from input M and set
 
-\[
+$$
 z=(2^{k+2}k)^2,\qquad
 P=8z!,\qquad
 h_i=iP\ (1\le i\le k),\qquad H=kP.
 \tag{8}
-\]
+$$
 
-All \(h_i\) are divisible by 8. Every prime at most \(z\) divides \(P\), and no prime greater than \(z\) divides \(P\). The size of these fixed integers is irrelevant to existence; no efficient numerical construction is claimed.
+All $h_i$ are divisible by 8. Every prime at most $z$ divides $P$, and no prime greater than $z$ divides $P$. The size of these fixed integers is irrelevant to existence; no efficient numerical construction is claimed.
 
 Put
 
-\[
+$$
 r_i=h_i-1,\qquad
 C_i=r_i!(r_i!+1).
 \tag{9}
-\]
+$$
 
-The notation \(C_i\) here is local to this proof and does not denote a Catalan number. Every \(r_i\) is odd. Let \(S\) be the finite set of odd prime divisors of \(\prod_i C_i\). It includes every odd prime at most \(z\), since \(r_1=P-1>z\).
+The notation $C_i$ here is local to this proof and does not denote a Catalan number. Every $r_i$ is odd. Let $S$ be the finite set of odd prime divisors of $\prod_i C_i$. It includes every odd prime at most $z$, since $r_1=P-1>z$.
 
 ### 4.2 Make each selected prime a passing prime
 
-For each \(\ell\in S\), choose a residue \(b_\ell\bmod\ell\) for which all
+For each $\ell\in S$, choose a residue $b_\ell\bmod\ell$ for which all
 
-\[
+$$
 b_\ell+h_1,\ldots,b_\ell+h_k
-\]
+$$
 
-are nonzero quadratic residues modulo \(\ell\).
+are nonzero quadratic residues modulo $\ell$.
 
-If \(\ell\le z\), choose \(b_\ell=1\); all shifts vanish modulo \(\ell\). If \(\ell>z\), the shifts are distinct modulo \(\ell\): \(P\) is a unit and \(0<|i-j|<k<\ell\). PRO-10-L4 therefore supplies a suitable \(b_\ell\).
+If $\ell\le z$, choose $b_\ell=1$; all shifts vanish modulo $\ell$. If $\ell>z$, the shifts are distinct modulo $\ell$: $P$ is a unit and $0<|i-j|<k<\ell$. PRO-10-L4 therefore supplies a suitable $b_\ell$.
 
-Combine these choices and \(n\equiv1\pmod8\) by CRT. This gives a class modulo
+Combine these choices and $n\equiv1\pmod8$ by CRT. This gives a class modulo
 
-\[
+$$
 Q_0=8\prod_{\ell\in S}\ell.
 \tag{10}
-\]
+$$
 
-If \(p=n+h_i\) is prime for an \(n\) in that class, then \(p\equiv1\pmod8\). For every odd \(\ell\mid C_i\), the condition makes \(p\bmod\ell\) a nonzero square. In particular \(p\ne\ell\). Quadratic reciprocity now gives
+If $p=n+h_i$ is prime for an $n$ in that class, then $p\equiv1\pmod8$. For every odd $\ell\mid C_i$, the condition makes $p\bmod\ell$ a nonzero square. In particular $p\ne\ell$. Quadratic reciprocity now gives
 
-\[
+$$
 \left(\frac{\ell}{p}\right)
 =\left(\frac{p}{\ell}\right)=1,
 \qquad
 \left(\frac{2}{p}\right)=1.
-\]
+$$
 
-Factoring \(C_i\) into primes proves
+Factoring $C_i$ into primes proves
 
-\[
+$$
 p\nmid C_i,\qquad
 \left(\frac{C_i}{p}\right)=1.
 \tag{11}
-\]
+$$
 
-Wilson's identity, with odd \(r_i\), yields
+Wilson's identity, with odd $r_i$, yields
 
-\[
+$$
 (r_i!)^2(n!+1)\equiv C_i\pmod p.
-\]
+$$
 
-Thus \(n!+1\) is a **nonzero** square modulo \(p\). A simple-root lift makes it square in \(\mathbb Z_p\). This verifies both the character condition and the all-power condition.
+Thus $n!+1$ is a **nonzero** square modulo $p$. A simple-root lift makes it square in $\mathbb Z_p$. This verifies both the character condition and the all-power condition.
 
 ### 4.3 Prevent unselected primes from intervening
 
 For every integer
 
-\[
-j\in\{1,\ldots,H\}\setminus\{h_1,\ldots,h_k\},
-\]
+$$
+j\in\lbrace1,\ldots,H\rbrace\setminus\lbrace h_1,\ldots,h_k\rbrace,
+$$
 
-choose a distinct auxiliary prime \(q_j>H\) that does not divide \(Q_0\). Infinitely many primes exist, so the required finite list exists. Impose
+choose a distinct auxiliary prime $q_j>H$ that does not divide $Q_0$. Infinitely many primes exist, so the required finite list exists. Impose
 
-\[
+$$
 n\equiv-j\pmod{q_j}.
 \tag{12}
-\]
+$$
 
 The moduli are pairwise coprime. CRT gives a final progression
 
-\[
+$$
 n=b+Qt,\qquad
 Q=Q_0\prod_j q_j,\qquad 0\le b<Q.
 \tag{13}
-\]
+$$
 
-For every sufficiently large positive \(t\), each unselected \(n+j\) is a multiple of \(q_j\) strictly greater than \(q_j\), and is therefore composite. There is no inference of compositeness from divisibility alone at the exceptional value \(n+j=q_j\); that finite initial range is discarded.
+For every sufficiently large positive $t$, each unselected $n+j$ is a multiple of $q_j$ strictly greater than $q_j$, and is therefore composite. There is no inference of compositeness from divisibility alone at the exceptional value $n+j=q_j$; that finite initial range is discarded.
 
 Every selected constant term remains nonzero modulo every auxiliary prime, because
 
-\[
+$$
 b+h_i\equiv h_i-j\pmod{q_j},
 \qquad
 0<|h_i-j|<q_j.
 \tag{14}
-\]
+$$
 
 ### 4.4 Check admissibility before using Maynard
 
 Consider
 
-\[
+$$
 L_i(t)=Qt+b+h_i,\qquad 1\le i\le k.
 \tag{15}
-\]
+$$
 
 These forms are distinct, with positive coefficients.
 
-For a prime \(\ell\mid Q\), every \(L_i(t)\) is nonzero modulo \(\ell\): this follows from the odd-prime residue conditions, the condition modulo 8, or (14). Thus no such prime is a fixed divisor of the product.
+For a prime $\ell\mid Q$, every $L_i(t)$ is nonzero modulo $\ell$: this follows from the odd-prime residue conditions, the condition modulo 8, or (14). Thus no such prime is a fixed divisor of the product.
 
-Every prime at most \(k\) divides \(Q_0\), because \(k<z\). If \(\ell\nmid Q\), it follows that \(\ell>k\). Each \(L_i\) has one root modulo \(\ell\); at most \(k<\ell\) residue classes are forbidden. Some class avoids all roots. This proves admissibility for every prime.
+Every prime at most $k$ divides $Q_0$, because $k<z$. If $\ell\nmid Q$, it follows that $\ell>k$. Each $L_i$ has one root modulo $\ell$; at most $k<\ell$ residue classes are forbidden. Some class avoids all roots. This proves admissibility for every prime.
 
-It is not necessary that \(b\) be coprime to \(Q\). The required facts are \(\gcd(Q,b+h_i)=1\) for the individual forms and absence of a fixed prime divisor of their product. Both have been checked.
+It is not necessary that $b$ be coprime to $Q$. The required facts are $\gcd(Q,b+h_i)=1$ for the individual forms and absence of a fixed prime divisor of their product. Both have been checked.
 
 ### 4.5 Obtain actual prime clusters and local squares
 
-Input M now supplies at least \(c\,x/(\log x)^k\) integers \(t\in[x,2x]\) for which at least \(K\) values in (15) are prime, for some fixed \(c>0\) and all sufficiently large \(x\).
+Input M now supplies at least $c\thinspace x/(\log x)^k$ integers $t\in[x,2x]$ for which at least $K$ values in (15) are prime, for some fixed $c>0$ and all sufficiently large $x$.
 
-All primes in \((n,n+H]\) must be selected values, by (12), and all selected prime values pass at every power, by (11). There are at least \(K\) of them. Therefore
+All primes in $(n,n+H]$ must be selected values, by (12), and all selected prime values pass at every power, by (11). There are at least $K$ of them. Therefore
 
-\[
+$$
 p_K(n)\le n+H,
-\]
+$$
 
-and \(n!+1\) is a square in \(\mathbb Z_p\) for every prime \(n<p\le n+H\). PRO-10-L2 handles all primes \(p\le n\).
+and $n!+1$ is a square in $\mathbb Z_p$ for every prime $n<p\le n+H$. PRO-10-L2 handles all primes $p\le n$.
 
-This step establishes that the passing primes include the **first** \(K\) exterior primes. Finding \(K\) passing primes somewhere farther away would not have sufficed.
+This step establishes that the passing primes include the **first** $K$ exterior primes. Finding $K$ passing primes somewhere farther away would not have sufficed.
 
 ### 4.6 Remove actual squares using a quantitative bound
 
-Some constructed indices could in principle be Brown indices. Their number for \(t\in[x,2x]\) is at most
+Some constructed indices could in principle be Brown indices. Their number for $t\in[x,2x]$ is at most
 
-\[
+$$
 B(b+2Qx)\ll (b+2Qx)^{33/34}
  =O_{Q,b}(x^{33/34}).
-\]
+$$
 
-Since \(Q,b,k\) were fixed before this limit,
+Since $Q,b,k$ were fixed before this limit,
 
-\[
+$$
 \frac{x^{33/34}}{x/(\log x)^k}
  =\frac{(\log x)^k}{x^{1/34}}\longrightarrow0.
 \tag{16}
-\]
+$$
 
-After removing every Brown index, at least \(c\,x/(2(\log x)^k)\) constructed indices remain, for all sufficiently large \(x\). They are genuine nonsolutions and have all the asserted local roots.
+After removing every Brown index, at least $c\thinspace x/(2(\log x)^k)$ constructed indices remain, for all sufficiently large $x$. They are genuine nonsolutions and have all the asserted local roots.
 
-For a cumulative bound up to \(X\), take \(x=(X-b)/(2Q)\). Then \(b+Qt\le X\) for \(t\le2x\), and \(x\) is a fixed positive multiple of \(X\), asymptotically. Absorbing the fixed constants proves (3). Finally CRT gives (2). \(\square\)
+For a cumulative bound up to $X$, take $x=(X-b)/(2Q)$. Then $b+Qt\le X$ for $t\le2x$, and $x$ is a fixed positive multiple of $X$, asymptotically. Absorbing the fixed constants proves (3). Finally CRT gives (2). $\square$
 
 **Why the subtraction is valid.** Merely knowing that Brown indices have density zero would not suffice: the prime-cluster family also has density zero under the lower bound used here. A merely infinite prime-cluster family would not suffice either. The comparison (16), between a power-saving upper bound and a logarithmic-loss lower bound, is the precise quantitative bridge.
 
@@ -414,100 +420,100 @@ For a cumulative bound up to \(X\), take \(x=(X-b)/(2Q)\). Then \(b+Qt\le X\) fo
 
 #### PRO-10-L10. Sharp finite affine-family classification
 
-For an integer \(K\ge1\), let \(p_K(n)\) be the \(K\)-th prime strictly greater than \(n\). Fix a finite nonempty family of integer pairs \(\mathcal F=\{(s_j,c_j):1\le j\le J\}\), with every \(s_j>0\).
+For an integer $K\ge1$, let $p_K(n)$ be the $K$-th prime strictly greater than $n$. Fix a finite nonempty family of integer pairs $\mathcal F=\lbrace(s_j,c_j):1\le j\le J\rbrace$, with every $s_j>0$.
 
-There are infinitely many \(n\ge4\) such that **every** \(s_jn!+c_j\) is a positive integer nonsquare and a square in \(\mathbb Z_p\) for **every** prime \(p\le p_K(n)\), if and only if every \(c_j\) is a nonzero positive integer square.
+There are infinitely many $n\ge4$ such that **every** $s_jn!+c_j$ is a positive integer nonsquare and a square in $\mathbb Z_p$ for **every** prime $p\le p_K(n)$, if and only if every $c_j$ is a nonzero positive integer square.
 
-The sufficient direction is quantitative, with a window independent of the family. For every \(K\ge1\) there are positive integers \(k_K,H_K\), chosen before \(\mathcal F\), such that for every finite family with \(c_j=a_j^2\), \(a_j>0\), there exist \(d_{K,\mathcal F}>0\) and \(X_{K,\mathcal F}\) for which at least
+The sufficient direction is quantitative, with a window independent of the family. For every $K\ge1$ there are positive integers $k_K,H_K$, chosen before $\mathcal F$, such that for every finite family with $c_j=a_j^2$, $a_j>0$, there exist $d_{K,\mathcal F}>0$ and $X_{K,\mathcal F}$ for which at least
 
-\[
+$$
 d_{K,\mathcal F}\frac{X}{(\log X)^{k_K}}
-\]
+$$
 
-integers \(n\le X\) satisfy the preceding conclusion, have at least \(K\) primes in \((n,n+H_K]\), and pass all the local tests at every prime through \(n+H_K\). The exact quantifier order is
+integers $n\le X$ satisfy the preceding conclusion, have at least $K$ primes in $(n,n+H_K]$, and pass all the local tests at every prime through $n+H_K$. The exact quantifier order is
 
-\[
+$$
 \forall K\ \exists(k_K,H_K)\ \forall\mathcal F\ \exists(d_{K,\mathcal F},X_{K,\mathcal F})\ \forall X\ge X_{K,\mathcal F}.
-\]
+$$
 
 The CRT modulus, density constant, and onset may depend on the family. No numerical onset is inferred.
 
-**Necessity.** Consider one member \((s,c)\) with a prohibited constant. Infinitely many integer indices are unbounded.
+**Necessity.** Consider one member $(s,c)$ with a prohibited constant. Infinitely many integer indices are unbounded.
 
-If \(c\ne0\) and \(|c|\) is not a square, some prime \(p\) has an odd exponent \(e=v_p(c)\). For all sufficiently large \(n\), \(v_p(sn!)>e\), so \(v_p(sn!+c)=e\) is odd. This is incompatible with a square in \(\mathbb Z_p\), and eventually \(p\le n\).
+If $c\ne0$ and $|c|$ is not a square, some prime $p$ has an odd exponent $e=v_p(c)$. For all sufficiently large $n$, $v_p(sn!)>e$, so $v_p(sn!+c)=e$ is odd. This is incompatible with a square in $\mathbb Z_p$, and eventually $p\le n$.
 
-If \(c=-a^2\), with \(a>0\), put \(e=v_3(a)\). Eventually \(v_3(sn!)\ge2e+1\). Dividing \(sn!-a^2\) by \(3^{2e}\) gives a unit congruent to \(-(a/3^e)^2\equiv2\pmod3\), a nonresidue. Thus the original value is not a square in \(\mathbb Z_3\), at a prime at most \(n\).
+If $c=-a^2$, with $a>0$, put $e=v_3(a)$. Eventually $v_3(sn!)\ge2e+1$. Dividing $sn!-a^2$ by $3^{2e}$ gives a unit congruent to $-(a/3^e)^2\equiv2\pmod3$, a nonresidue. Thus the original value is not a square in $\mathbb Z_3$, at a prime at most $n$.
 
-If \(c=0\), let \(P^+(s)\) be the largest prime divisor of \(s\), with \(P^+(1)=1\). For \(n\ge P^+(s)\), every prime divisor of \(sn!\) is at most \(n\). Squareness in \(\mathbb Z_p\) at these primes forces every prime exponent of this positive integer to be even. Unique factorization makes \(sn!\) an integer square, contradicting the required nonsquareness. These cases exhaust all constants except positive nonzero squares. \(\square\)
+If $c=0$, let $P^+(s)$ be the largest prime divisor of $s$, with $P^+(1)=1$. For $n\ge P^+(s)$, every prime divisor of $sn!$ is at most $n$. Squareness in $\mathbb Z_p$ at these primes forces every prime exponent of this positive integer to be even. Unique factorization makes $sn!$ an integer square, contradicting the required nonsquareness. These cases exhaust all constants except positive nonzero squares. $\square$
 
-**Sufficiency.** Fix \(K\). Choose \(k=k_K\) large enough for Maynard [May16, Theorem 3.4, p. 1520], specialized as in Section 3: every fixed admissible \(k\)-tuple of integer linear forms takes at least \(K\) prime values at \(\gg x/(\log x)^k\) arguments in \([x,2x]\), for sufficiently large \(x\). Put
+**Sufficiency.** Fix $K$. Choose $k=k_K$ large enough for Maynard [May16, Theorem 3.4, p. 1520], specialized as in Section 3: every fixed admissible $k$-tuple of integer linear forms takes at least $K$ prime values at $\gg x/(\log x)^k$ arguments in $[x,2x]$, for sufficiently large $x$. Put
 
-\[
+$$
 z=(2^{k+2}k)^2,\quad P=8z!,\quad h_i=iP\ (1\le i\le k),\quad H_K=kP.
-\]
+$$
 
-These choices are independent of the family. Now fix \(\mathcal F=\{(s_j,a_j^2)\}_{j=1}^J\).
+These choices are independent of the family. Now fix $\mathcal F=\lbrace(s_j,a_j^2)\rbrace_{j=1}^J$.
 
 First, small-prime tests are automatic eventually for this finite family. An explicit sufficient onset is
 
-\[
-N_0(\mathcal F)=\max\!\left(\{4\}\cup\{p(2v_p(a_j)+3):1\le j\le J,\ p\mid2a_j\}\right).
-\]
+$$
+N_0(\mathcal F)=\max\negthinspace\left(\lbrace4\rbrace\cup\lbrace p(2v_p(a_j)+3):1\le j\le J,\ p\mid2a_j\rbrace\right).
+$$
 
-For \(n\ge N_0(\mathcal F)\) and \(p\mid2a_j\),
+For $n\ge N_0(\mathcal F)$ and $p\mid2a_j$,
 
-\[
+$$
 v_p(s_jn!)\ge v_p(n!)\ge\lfloor n/p\rfloor\ge2v_p(a_j)+3.
-\]
+$$
 
-Hence \(s_jn!+a_j^2=a_j^2(1+s_jn!/a_j^2)\) is a square in \(\mathbb Z_p\): the parenthesized factor belongs to \(1+p\mathbb Z_p\) at odd \(p\), and to \(1+8\mathbb Z_2\) at 2. At an odd prime \(p\le n\) with \(p\nmid a_j\), the root \(a_j\bmod p\) is nonzero and lifts by the simple-root argument. This covers all primes at most \(n\). The bound \(N_0\) is not asserted minimal.
+Hence $s_jn!+a_j^2=a_j^2(1+s_jn!/a_j^2)$ is a square in $\mathbb Z_p$: the parenthesized factor belongs to $1+p\mathbb Z_p$ at odd $p$, and to $1+8\mathbb Z_2$ at 2. At an odd prime $p\le n$ with $p\nmid a_j$, the root $a_j\bmod p$ is nonzero and lifts by the simple-root argument. This covers all primes at most $n$. The bound $N_0$ is not asserted minimal.
 
-Write \(r_i=h_i-1\), which is odd. Wilson's theorem gives, whenever \(p=n+h_i\) is prime,
+Write $r_i=h_i-1$, which is odd. Wilson's theorem gives, whenever $p=n+h_i$ is prime,
 
-\[
+$$
 (r_i!)^2(s_jn!+a_j^2)\equiv C_{ij}:=r_i!\bigl(a_j^2r_i!+s_j\bigr)\pmod p.
 \tag{L10.1}
-\]
+$$
 
-Let \(S\) be the finite set of odd prime divisors of all the positive integers \(C_{ij}\). At each \(\ell\in S\), choose \(b_\ell\) for which every \(b_\ell+h_i\) is a nonzero quadratic residue modulo \(\ell\). If \(\ell\le z\), take \(b_\ell=1\), since \(\ell\mid P\). If \(\ell>z\), the shifts are distinct modulo \(\ell\): here \(P\) is a unit and \(0<|i-i'|<k<\ell\). PRO-10-L4 supplies the desired translate. Its lower bound
+Let $S$ be the finite set of odd prime divisors of all the positive integers $C_{ij}$. At each $\ell\in S$, choose $b_\ell$ for which every $b_\ell+h_i$ is a nonzero quadratic residue modulo $\ell$. If $\ell\le z$, take $b_\ell=1$, since $\ell\mid P$. If $\ell>z$, the shifts are distinct modulo $\ell$: here $P$ is a unit and $0<|i-i'|<k<\ell$. PRO-10-L4 supplies the desired translate. Its lower bound
 
-\[
+$$
 \frac{\ell}{2^k}-\left(\frac{k}{2}-1+2^{-k}\right)\sqrt\ell-\frac{k}{2}>0
-\]
+$$
 
-holds for the chosen \(z\). The number of expressions changes only the finite set \(S\), not the number \(k\) of translate constraints at a single \(\ell\).
+holds for the chosen $z$. The number of expressions changes only the finite set $S$, not the number $k$ of translate constraints at a single $\ell$.
 
-Impose \(n\equiv1\pmod8\) and \(n\equiv b_\ell\pmod\ell\) for every \(\ell\in S\). Write \(Q_0=8\prod_{\ell\in S}\ell\). Every selected prime \(p=n+h_i\) is \(1\bmod8\), is a quadratic residue modulo every \(\ell\in S\), and divides none of the \(C_{uv}\). Quadratic reciprocity gives \((C_{ij}/p)=1\) for every \(j\); the factors of 2 also have positive symbol since \(p\equiv1\pmod8\). Since \(r_i<p\), \(r_i!\) is invertible modulo \(p\). Equation (L10.1) makes each expression a nonzero square modulo \(p\), hence a square in \(\mathbb Z_p\). No singular residue or nonunit cancellation occurs in this construction.
+Impose $n\equiv1\pmod8$ and $n\equiv b_\ell\pmod\ell$ for every $\ell\in S$. Write $Q_0=8\prod_{\ell\in S}\ell$. Every selected prime $p=n+h_i$ is $1\bmod8$, is a quadratic residue modulo every $\ell\in S$, and divides none of the $C_{uv}$. Quadratic reciprocity gives $(C_{ij}/p)=1$ for every $j$; the factors of 2 also have positive symbol since $p\equiv1\pmod8$. Since $r_i<p$, $r_i!$ is invertible modulo $p$. Equation (L10.1) makes each expression a nonzero square modulo $p$, hence a square in $\mathbb Z_p$. No singular residue or nonunit cancellation occurs in this construction.
 
-For each integer \(u\in[1,H_K]\setminus\{h_1,\ldots,h_k\}\), choose a distinct auxiliary prime \(q_u>H_K\), with \(q_u\nmid Q_0\), and impose \(n\equiv-u\pmod{q_u}\). Once \(n\) is large enough, every \(n+u\) is composite, while \(n+h_i\equiv h_i-u\not\equiv0\pmod{q_u}\). Combine all congruences as \(n\equiv b\pmod Q\), with \(0\le b<Q\).
+For each integer $u\in[1,H_K]\setminus\lbrace h_1,\ldots,h_k\rbrace$, choose a distinct auxiliary prime $q_u>H_K$, with $q_u\nmid Q_0$, and impose $n\equiv-u\pmod{q_u}$. Once $n$ is large enough, every $n+u$ is composite, while $n+h_i\equiv h_i-u\not\equiv0\pmod{q_u}$. Combine all congruences as $n\equiv b\pmod Q$, with $0\le b<Q$.
 
-The forms \(L_i(t)=Qt+b+h_i\) are admissible. Every selected form is nonzero modulo every prime divisor of \(Q\). For a prime \(q\nmid Q\), we have \(q>k\), since every odd prime at most \(k\) divides \(r_1!\), hence \(Q\), and 2 divides \(Q\). The forms exclude at most \(k<q\) arguments modulo \(q\). Thus no prime divides their product at every argument.
+The forms $L_i(t)=Qt+b+h_i$ are admissible. Every selected form is nonzero modulo every prime divisor of $Q$. For a prime $q\nmid Q$, we have $q>k$, since every odd prime at most $k$ divides $r_1!$, hence $Q$, and 2 divides $Q$. The forms exclude at most $k<q$ arguments modulo $q$. Thus no prime divides their product at every argument.
 
-Maynard's theorem yields \(\gg x/(\log x)^k\) values \(t\in[x,2x]\) with at least \(K\) selected prime values. All intervening unselected offsets are composite. Every prime in \((n,n+H_K]\) therefore passes all local tests. The small-prime argument covers \(p\le n\) after finitely many indices are discarded.
+Maynard's theorem yields $\gg x/(\log x)^k$ values $t\in[x,2x]$ with at least $K$ selected prime values. All intervening unselected offsets are composite. Every prime in $(n,n+H_K]$ therefore passes all local tests. The small-prime argument covers $p\le n$ after finitely many indices are discarded.
 
-For each \(j\), the exceptional event that \(s_jn!+a_j^2\) is globally square is exactly \(s_jn!=m^2-a_j^2\). Bui--Pratt--Zaharescu [BPZ23, Theorem 1.1, arXiv p. 2], with fixed \(s=s_j\ne0\) and \(P(m)=m^2-a_j^2\), bounds its indices \(n\le Y\) by \(O_{s_j,a_j}(Y^{33/34})\), after dyadic summation. The theorem explicitly allows fixed nonzero \(s\); no rational-coefficient polynomial is being substituted. A finite union has the same exponent. Since \(n\ll Qx\) and \(Q\) is fixed,
+For each $j$, the exceptional event that $s_jn!+a_j^2$ is globally square is exactly $s_jn!=m^2-a_j^2$. Bui--Pratt--Zaharescu [BPZ23, Theorem 1.1, arXiv p. 2], with fixed $s=s_j\ne0$ and $P(m)=m^2-a_j^2$, bounds its indices $n\le Y$ by $O_{s_j,a_j}(Y^{33/34})$, after dyadic summation. The theorem explicitly allows fixed nonzero $s$; no rational-coefficient polynomial is being substituted. A finite union has the same exponent. Since $n\ll Qx$ and $Q$ is fixed,
 
-\[
-O_{\mathcal F,Q}(x^{33/34})=o\!\left(\frac{x}{(\log x)^k}\right).
-\]
+$$
+O_{\mathcal F,Q}(x^{33/34})=o\negthinspace\left(\frac{x}{(\log x)^k}\right).
+$$
 
-Removing that union leaves a positive proportion in the stated counting scale. Passing from \(t\) to \(n=b+Qt\), using a fixed-scale interval below any sufficiently large \(X\), gives the cumulative bound with exponent \(k_K=k\). Only the density constant and onset change. \(\square\)
+Removing that union leaves a positive proportion in the stated counting scale. Passing from $t$ to $n=b+Qt$, using a fixed-scale interval below any sufficiently large $X$, gives the cumulative bound with exponent $k_K=k$. Only the density constant and onset change. $\square$
 
 #### Scope and hostile endpoint checks
 
-The one-expression family \((s,c)=(1,1)\) recovers PRO-10-L1. Families with additional expressions do not automatically supply necessary conditions for a Brown index; a separate implication would be needed before those expressions could reject a putative solution of the original equation. This theorem concerns simultaneous local square behavior, not arbitrary systems involving shared root variables.
+The one-expression family $(s,c)=(1,1)$ recovers PRO-10-L1. Families with additional expressions do not automatically supply necessary conditions for a Brown index; a separate implication would be needed before those expressions could reject a putative solution of the original equation. This theorem concerns simultaneous local square behavior, not arbitrary systems involving shared root variables.
 
-The finite family is fixed before the counting variable tends to infinity. The proof gives no uniform control for a family growing with \(n\). It uses neither ordinary abc, GRH, nor an announced result, and does not replace the BPZ subtraction by a designated prime obstruction.
+The finite family is fixed before the counting variable tends to infinity. The proof gives no uniform control for a family growing with $n$. It uses neither ordinary abc, GRH, nor an announced result, and does not replace the BPZ subtraction by a designated prime obstruction.
 
-The zero-constant exclusion is eventual. At \(n=4,s=1446,c=0\), the value is \(144\cdot241\), a positive nonsquare, but it is a square in \(\mathbb Z_2,\mathbb Z_3,\mathbb Z_5\): 241 is \(1\bmod8\) and \(1\bmod3,5\). These are all primes through the first exterior prime 5. This finite exception does not contradict necessity, since the argument begins once \(n\ge P^+(s)=241\).
+The zero-constant exclusion is eventual. At $n=4,s=1446,c=0$, the value is $144\cdot241$, a positive nonsquare, but it is a square in $\mathbb Z_2,\mathbb Z_3,\mathbb Z_5$: 241 is $1\bmod8$ and $1\bmod3,5$. These are all primes through the first exterior prime 5. This finite exception does not contradict necessity, since the argument begins once $n\ge P^+(s)=241$.
 
-The sufficient direction also needs an onset for small primes. The four values \(4!+4=28\), \(5!+4=124\), \(6!+4=724\), and \(7!+4=5044\) all fail to be squares in \(\mathbb Z_2\). The explicit bound \(N_0\) equals 10 for \((s,c)\in\{(1,1),(1,4),(2,1)\}\); already \(8!+4=40324\) passes at 2.
+The sufficient direction also needs an onset for small primes. The four values $4!+4=28$, $5!+4=124$, $6!+4=724$, and $7!+4=5044$ all fail to be squares in $\mathbb Z_2$. The explicit bound $N_0$ equals 10 for $(s,c)\in\lbrace(1,1),(1,4),(2,1)\rbrace$; already $8!+4=40324$ passes at 2.
 
 #### Exact finite example and singular controls
 
-At \(n=241\), the three expressions \(n!+1,n!+4,2n!+1\) are globally nonsquare and square in every \(\mathbb Z_p\) for \(p\le263\). Their first three exterior primes are 251,257,263. In the listed order of expressions, the residue triples are:
+At $n=241$, the three expressions $n!+1,n!+4,2n!+1$ are globally nonsquare and square in every $\mathbb Z_p$ for $p\le263$. Their first three exterior primes are 251,257,263. In the listed order of expressions, the residue triples are:
 
-| prime | \(n!+1\) | \(n!+4\) | \(2n!+1\) |
+| prime | $n!+1$ | $n!+4$ | $2n!+1$ |
 |---:|---:|---:|---:|
 | 251 | 20 | 23 | 39 |
 | 257 | 95 | 98 | 189 |
@@ -515,32 +521,34 @@ At \(n=241\), the three expressions \(n!+1,n!+4,2n!+1\) are globally nonsquare a
 
 Every entry is a nonzero square. At 269 the first and third expressions have nonresidues 179 and 88; at 271 the second has the nonresidue 191. These also certify all three nonsquares independently of integer-square-root decisions. The elementary local-saturation argument handles every prime at most 241.
 
-Singular controls distinguish passing a prime modulus from passing every power. For \((n,p)=(23,47)\),
+Singular controls distinguish passing a prime modulus from passing every power. For $(n,p)=(23,47)$,
 
-\[
+$$
 v_{47}(23!+1)=2,\quad (23!+1)/47^2\equiv19\pmod{47},\quad (19/47)=-1.
-\]
+$$
 
-For \((n,p)=(562,563)\),
+For $(n,p)=(562,563)$,
 
-\[
+$$
 v_{563}(562!+1)=2,\quad (562!+1)/563^2\equiv290\pmod{563},\quad (290/563)=-1.
-\]
+$$
 
-Both values have the root zero modulo \(p^2\), but no root modulo \(p^3\). Even valuation alone is insufficient. By contrast, at \((n,p)=(12,13)\) the valuation is 2 and the unit residue is 4, so the value passes every power of 13 while remaining a global nonsquare. The program below checks these distinctions without cancelling a nonunit square factor.
+Both values have the root zero modulo $p^2$, but no root modulo $p^3$. Even valuation alone is insufficient. By contrast, at $(n,p)=(12,13)$ the valuation is 2 and the unit residue is 4, so the value passes every power of 13 while remaining a global nonsquare. The program below checks these distinctions without cancelling a nonunit square factor.
 
 
 #### PRO-10-L11. A growing family cannot be substituted for a fixed family
 
-For every \(n\ge2\), the family
-\[
-\{s n!+1:1\le s\le n+1\}
-\]
-has a member which is a quadratic nonresidue at the first prime \(p>n\). Indeed, \(n!\) is a unit modulo \(p\). If \(n+1=p\), these \(p\) values run over all residues modulo \(p\), so some are nonresidues. Otherwise the \(n+1<p\) values are distinct. Bertrand's postulate gives \(p<2n\), so the total number \((p+1)/2\) of square residues including zero is at most \(n\). They cannot contain all \(n+1\) values. Thus some member fails already modulo \(p\). \(\square\)
+For every $n\ge2$, the family
 
-This exact control prevents a quantifier error: uniformity of \(H_K\) over all fixed finite families in PRO-10-L10 does not permit the family itself to grow with \(n\). The coefficients here satisfy the positive-square-constant requirement, but the family is not fixed.
+$$
+\lbrace s n!+1:1\le s\le n+1\rbrace
+$$
 
-The square-divisor construction in PRO-10-L12 also proves the sufficient direction of PRO-10-L10 without a character-sum input. Choose \(y\) fixed and large enough that its tuple has at least the number of forms required by the fixed-\(K\) Maynard theorem, and apply that theorem to a fixed subset of the forms. Every other selected prime still passes, and every unselected offset is blocked. The earlier proof is retained to make the development of the idea visible.
+has a member which is a quadratic nonresidue at the first prime $p>n$. Indeed, $n!$ is a unit modulo $p$. If $n+1=p$, these $p$ values run over all residues modulo $p$, so some are nonresidues. Otherwise the $n+1<p$ values are distinct. Bertrand's postulate gives $p<2n$, so the total number $(p+1)/2$ of square residues including zero is at most $n$. They cannot contain all $n+1$ values. Thus some member fails already modulo $p$. $\square$
+
+This exact control prevents a quantifier error: uniformity of $H_K$ over all fixed finite families in PRO-10-L10 does not permit the family itself to grow with $n$. The coefficients here satisfy the positive-square-constant requirement, but the family is not fixed.
+
+The square-divisor construction in PRO-10-L12 also proves the sufficient direction of PRO-10-L10 without a character-sum input. Choose $y$ fixed and large enough that its tuple has at least the number of forms required by the fixed $K$ Maynard theorem, and apply that theorem to a fixed subset of the forms. Every other selected prime still passes, and every unselected offset is blocked. The earlier proof is retained to make the development of the idea visible.
 
 ### 4.8 Growing depth from square offsets — proof of PRO-10-L13
 
@@ -548,28 +556,35 @@ The earlier proof used a large spacing and a character bound to find compatible 
 
 #### PRO-10-L12. A square-divisor tuple and a controlled modulus
 
-Fix an integer \(y\ge3\), and put
-\[
+Fix an integer $y\ge3$, and put
+
+$$
 W=\prod_{p\le y}p,\quad
-\mathcal D=\{d:d\mid W/2,\ d>0\},\quad
+\mathcal D=\lbrace d:d\mid W/2,\ d>0\rbrace,\quad
 k=2^{\pi(y)-1},\quad
 h_d=(2Wd)^2,\quad H=\max_{d\in\mathcal D}h_d=W^4.
 \tag{U1}
-\]
-The offsets are distinct and divisible by 16. Every prime factor of \(2Wd\) is at most \(y\), and every prime at most \(y\) divides \(h_d\). Moreover,
-\[
+$$
+
+The offsets are distinct and divisible by 16. Every prime factor of $2Wd$ is at most $y$, and every prime at most $y$ divides $h_d$. Moreover,
+
+$$
 k\le W/2<H-1.
-\]
-Let \(\mathcal F\) be a fixed finite nonempty family of pairs \((s,a)\) of positive integers. Write
-\[
+$$
+
+Let $\mathcal F$ be a fixed finite nonempty family of pairs $(s,a)$ of positive integers. Write
+
+$$
 r_d=h_d-1,\qquad
 C_{d;s,a}=r_d!\bigl(a^2r_d!+s\bigr),\qquad
 D=\prod_{d\in\mathcal D}\prod_{(s,a)\in\mathcal F}C_{d;s,a}.
-\]
-All \(r_d\) are odd and all these constants are positive.
+$$
 
-At every odd prime \(\ell\mid D\), impose
-\[
+All $r_d$ are odd and all these constants are positive.
+
+At every odd prime $\ell\mid D$, impose
+
+$$
 n\equiv
 \begin{cases}
 1\pmod\ell,&\ell\le y,\\
@@ -577,576 +592,659 @@ n\equiv
 \end{cases}
 \qquad n\equiv1\pmod8.
 \tag{U2}
-\]
-For \(\ell\le y\), every selected \(n+h_d\) is 1 modulo \(\ell\). For \(\ell>y\), every selected \(n+h_d\) is the nonzero square \((2Wd)^2\) modulo \(\ell\). Thus a selected prime \(p=n+h_d\) is 1 modulo 8, divides none of the constants \(C_{u;s,a}\), and is a nonzero quadratic residue modulo every odd prime dividing them. Quadratic reciprocity gives
-\[
+$$
+
+For $\ell\le y$, every selected $n+h_d$ is 1 modulo $\ell$. For $\ell>y$, every selected $n+h_d$ is the nonzero square $(2Wd)^2$ modulo $\ell$. Thus a selected prime $p=n+h_d$ is 1 modulo 8, divides none of the constants $C_{u;s,a}$, and is a nonzero quadratic residue modulo every odd prime dividing them. Quadratic reciprocity gives
+
+$$
 (C_{d;s,a}/p)=1.
-\]
+$$
+
 Wilson's identity gives
-\[
+
+$$
 (r_d!)^2(s n!+a^2)\equiv C_{d;s,a}\pmod p.
-\]
-Since \(r_d<p\), the multiplier is a unit. Each panel value is therefore a nonzero square modulo \(p\), and is square in \(\mathbb Z_p\) by simple-root lifting. This argument uses no Weil bound and does not require the selected prime to exceed every prime dividing \(D\): its nonzero residue conditions already exclude equality with any of them.
+$$
+
+Since $r_d<p$, the multiplier is a unit. Each panel value is therefore a nonzero square modulo $p$, and is square in $\mathbb Z_p$ by simple-root lifting. This argument uses no Weil bound and does not require the selected prime to exceed every prime dividing $D$: its nonzero residue conditions already exclude equality with any of them.
 
 Let
-\[
-Q_0=8\prod_{\substack{\ell\mid D\\ \ell\ {\rm odd\ prime}}}\ell .
-\]
-For each unselected integer \(u\in[1,H]\setminus\{h_d:d\in\mathcal D\}\), choose a different prime \(q_u>D\), and impose \(n\equiv-u\pmod{q_u}\). Since \(D\) contains \((H-1)!\), it exceeds \(H\). Thus these primes are outside \(Q_0\) and exceed every offset. Bertrand's postulate lets us choose them from distinct intervals
-\[
+
+$$
+Q_0=8\prod_{\substack{\ell\mid D\cr \ell\ {\rm odd\ prime}}}\ell .
+$$
+
+For each unselected integer $u\in[1,H]\setminus\lbrace h_d:d\in\mathcal D\rbrace$, choose a different prime $q_u>D$, and impose $n\equiv-u\pmod{q_u}$. Since $D$ contains $(H-1)!$, it exceeds $H$. Thus these primes are outside $Q_0$ and exceed every offset. Bertrand's postulate lets us choose them from distinct intervals
+
+$$
 (2^vD,2^{v+1}D),\qquad 0\le v<H.
-\]
-Each is at most \(2^HD\). Combining all conditions gives
-\[
+$$
+
+Each is at most $2^HD$. Combining all conditions gives
+
+$$
 n=b+Qt,\quad 0\le b<Q,\quad Q=Q_0\prod_u q_u.
 \tag{U3}
-\]
-The odd part of \(Q\) is squarefree and \(v_2(Q)=3\).
+$$
 
-For every prime dividing \(Q\), every selected form \(Qt+b+h_d\) is nonzero modulo that prime. At a blocking prime this follows from \(0<|h_d-u|<q_u\). The maximal selected offset is exactly \(H\); hence \((H-1)!\mid D\). In particular all primes at most \(k\) divide \(Q\). Any prime outside \(Q\) exceeds \(k\), and at most \(k\) root classes are forbidden. This proves admissibility of all the selected linear forms.
+The odd part of $Q$ is squarefree and $v_2(Q)=3$.
 
-Also \(Q>H\). Indeed, an odd prime between \(H/2\) and \(H\), supplied by Bertrand, divides \(Q_0\), which contains the additional factor 8. Therefore \(b+h_d<2Q\). For \(t\ge1\), every unselected \(n+u\) is a multiple of \(q_u\) greater than \(q_u\), so is composite. Every prime in \((n,n+H]\) is consequently selected.
+For every prime dividing $Q$, every selected form $Qt+b+h_d$ is nonzero modulo that prime. At a blocking prime this follows from $0<|h_d-u|<q_u$. The maximal selected offset is exactly $H$; hence $(H-1)!\mid D$. In particular all primes at most $k$ divide $Q$. Any prime outside $Q$ exceeds $k$, and at most $k$ root classes are forbidden. This proves admissibility of all the selected linear forms.
 
-For the fixed family there is a constant \(A_{\mathcal F}>0\) such that
-\[
+Also $Q>H$. Indeed, an odd prime between $H/2$ and $H$, supplied by Bertrand, divides $Q_0$, which contains the additional factor 8. Therefore $b+h_d<2Q$. For $t\ge1$, every unselected $n+u$ is a multiple of $q_u$ greater than $q_u$, so is composite. Every prime in $(n,n+H]$ is consequently selected.
+
+For the fixed family there is a constant $A_{\mathcal F}>0$ such that
+
+$$
 \log D\le A_{\mathcal F}kH\log H,
-\]
-because \(C_{d;s,a}\le(a^2+s)H^{2H}\). For sufficiently large \(H\), depending on the family, \(A_{\mathcal F}\log H\le H\). Hence
-\[
+$$
+
+because $C_{d;s,a}\le(a^2+s)H^{2H}$. For sufficiently large $H$, depending on the family, $A_{\mathcal F}\log H\le H$. Hence
+
+$$
 \log Q\le\log8+(H+1)\log D+H^2\log2
 \le8kH^3.
-\]
-Writing \(\vartheta(y)=\sum_{p\le y}\log p=\log W\), we obtain
-\[
+$$
+
+Writing $\vartheta(y)=\sum_{p\le y}\log p=\log W$, we obtain
+
+$$
 \boxed{\log\log Q\le\log8+\log k+3\log H
 \le\log8+13\vartheta(y).}
 \tag{U4}
-\]
-The coefficient 8 and the last bound are independent of the family; the onset may depend on it. This proves the tuple and modulus claims. \(\square\)
+$$
+
+The coefficient 8 and the last bound are independent of the family; the onset may depend on it. This proves the tuple and modulus claims. $\square$
 
 #### 4.8.1 Elementary estimates for the tuple
 
-For every integer \(m\ge2\), each prime in \((\lceil m/2\rceil,m]\) divides the central binomial coefficient, so
-\[
-\vartheta(m)\le\vartheta(\lceil m/2\rceil)+m\log2.
-\]
-Strong induction gives \(\vartheta(m)\le4m\): the induction step is bounded by \(2m+2+m\log2\le4m\). The case \(m=1\) starts it.
+For every integer $m\ge2$, each prime in $(\lceil m/2\rceil,m]$ divides the central binomial coefficient, so
 
-For a lower prime-count bound, take \(m=\lfloor y/2\rfloor\). The central binomial coefficient is at least \(4^m/(2m+1)\). Legendre's formula shows that its valuation at a prime \(p\) is a sum of zero-or-one contributions, one for each power of \(p\) at most \(2m\). Thus each prime contributes at most \(\log(2m)\) to its logarithm, and
-\[
+$$
+\vartheta(m)\le\vartheta(\lceil m/2\rceil)+m\log2.
+$$
+
+Strong induction gives $\vartheta(m)\le4m$: the induction step is bounded by $2m+2+m\log2\le4m$. The case $m=1$ starts it.
+
+For a lower prime-count bound, take $m=\lfloor y/2\rfloor$. The central binomial coefficient is at least $4^m/(2m+1)$. Legendre's formula shows that its valuation at a prime $p$ is a sum of zero-or-one contributions, one for each power of $p$ at most $2m$. Thus each prime contributes at most $\log(2m)$ to its logarithm, and
+
+$$
 \pi(y)\log y\ge2m\log2-\log(2m+1).
-\]
+$$
+
 Consequently, eventually,
-\[
+
+$$
 \pi(y)\ge\frac{\log2}{2}\frac{y}{\log y}.
 \tag{U5}
-\]
-For the upper bound, split at \(\sqrt y\):
-\[
+$$
+
+For the upper bound, split at $\sqrt y$:
+
+$$
 \pi(y)\le\pi(\sqrt y)+\frac{2\vartheta(y)}{\log y}
 \le\sqrt y+\frac{8y}{\log y}
 =O(y/\log y).
 \tag{U6}
-\]
-Therefore \(\log k\asymp y/\log y\), with absolute constants. These packing estimates require no prime number theorem.
+$$
+
+Therefore $\log k\asymp y/\log y$, with absolute constants. These packing estimates require no prime number theorem.
 
 #### 4.8.2 Choose the dimension before the counting interval
 
-For sufficiently large \(X\), in the order shown, choose
-\[
+For sufficiently large $X$, in the order shown, choose
+
+$$
 y=\left\lfloor\frac{\log_3X}{1000}\right\rfloor,\quad
 W,\mathcal D,k,H,D,Q,b\ \text{as above},\quad
 T=\left\lfloor\frac{X}{3Q}\right\rfloor.
 \tag{U7}
-\]
-There is no circular dependence: \(T\) is chosen last. By (U4),
-\[
+$$
+
+There is no circular dependence: $T$ is chosen last. By (U4),
+
+$$
 \log\log Q\le53y,\quad
 \log Q\le(\log_2X)^{53/1000}=o(\log_2X),\quad
 H\le(\log_2X)^{16/1000}.
 \tag{U8}
-\]
-Thus \(\log T\sim\log X\), and eventually
-\[
+$$
+
+Thus $\log T\sim\log X$, and eventually
+
+$$
 Q\le\sqrt{\log T},\quad b+h_d<2Q<T,\quad
 k\le(\log T)^{1/5}.
 \tag{U9}
-\]
-For the last inequality, even the crude bound \(k\le\exp(4y)\) suffices. The sharper (U6) gives
-\[
+$$
+
+For the last inequality, even the crude bound $k\le\exp(4y)$ suffices. The sharper (U6) gives
+
+$$
 \log k=O(\log_3X/\log_4X),\qquad k=(\log_2X)^{o(1)}.
 \tag{U10}
-\]
+$$
 
 #### 4.8.3 Exclude the exceptional character without changing the base progression
 
-The new primary input is Ford–Green–Konyagin–Maynard–Tao [FGKMT18], Lemmas 7.1–7.2, Corollary 6, and equations (7.2)–(7.3), arXiv pp. 32–33. Their Lemma 7.2 verifies the distribution hypotheses for growing tuples with \(k\le(\log T)^{1/5}\), leading coefficients at most \(\log T\), and offsets at most \(T\log^2T\), when the leading coefficients avoid one exceptional prime. The following modification to its proof ensures that our prescribed leading coefficient \(Q\) avoids that prime.
+The new primary input is Ford–Green–Konyagin–Maynard–Tao [FGKMT18], Lemmas 7.1–7.2, Corollary 6, and equations (7.2)–(7.3), arXiv pp. 32–33. Their Lemma 7.2 verifies the distribution hypotheses for growing tuples with $k\le(\log T)^{1/5}$, leading coefficients at most $\log T$, and offsets at most $T\log^2T$, when the leading coefficients avoid one exceptional prime. The following modification to its proof ensures that our prescribed leading coefficient $Q$ avoids that prime.
 
-Let \(r\le R=\exp(c_1\sqrt{\log T})\) be the conductor of the possible exceptional primitive quadratic character in their Landau–Page argument. If it is absent, set \(B=1\). If it is present, its real zero \(\beta\) satisfies \(1-\beta\ll(\log T)^{-1/2}\). The effective bound quoted in the proof of their Lemma 7.1 is
-\[
+Let $r\le R=\exp(c_1\sqrt{\log T})$ be the conductor of the possible exceptional primitive quadratic character in their Landau–Page argument. If it is absent, set $B=1$. If it is present, its real zero $\beta$ satisfies $1-\beta\ll(\log T)^{-1/2}$. The effective bound quoted in the proof of their Lemma 7.1 is
+
+$$
 1-\beta\gg r^{-1/2}(\log r)^{-2}\gg r^{-3/4}.
-\]
-The second inequality follows from \((\log r)^2\ll r^{1/4}\). Hence
-\[
+$$
+
+The second inequality follows from $(\log r)^2\ll r^{1/4}$. Hence
+
+$$
 r\gg(\log T)^{2/3}>Q
-\]
-eventually. A primitive quadratic conductor has squarefree odd part and 2-adic valuation at most 3. If all prime divisors of \(r\) divided \(Q\), then \(r\mid Q\), because \(v_2(Q)=3\). That contradicts \(r>Q\). Choose a prime
-\[
+$$
+
+eventually. A primitive quadratic conductor has squarefree odd part and 2-adic valuation at most 3. If all prime divisors of $r$ divided $Q$, then $r\mid Q$, because $v_2(Q)=3$. That contradicts $r>Q$. Choose a prime
+
+$$
 B\mid r,\quad B\nmid Q.
 \tag{U11}
-\]
-It satisfies \(B\le R\le T\) and \(\varphi(B)/B\ge1/2\).
+$$
 
-Every character induced from the exceptional primitive character has modulus divisible by \(r\), and hence by \(B\). Thus every modulus coprime to this chosen \(B\) excludes that character and all its induced characters. The same zero-free region and absolute constants used in FGKMT equations (7.2)–(7.3) survive this choice. Their distribution proof uses this exclusion, not the lower bound for the largest prime divisor in Corollary 6. In particular it applies to every modulus \(Qd\) with \((d,B)=1\).
+It satisfies $B\le R\le T$ and $\varphi(B)/B\ge1/2$.
 
-The adjective "largest" cannot be silently retained: \(r=385\), \(Q=88\) is a control with \(r>Q\) whose largest prime divisor 11 divides \(Q\). The missing factors 5 or 7 are suitable for the divisibility argument. No exceptional zero for conductor 385 is asserted. This is the main analytic specialization a human reviewer should check.
+Every character induced from the exceptional primitive character has modulus divisible by $r$, and hence by $B$. Thus every modulus coprime to this chosen $B$ excludes that character and all its induced characters. The same zero-free region and absolute constants used in FGKMT equations (7.2)–(7.3) survive this choice. Their distribution proof uses this exclusion, not the lower bound for the largest prime divisor in Corollary 6. In particular it applies to every modulus $Qd$ with $(d,B)=1$.
+
+The adjective "largest" cannot be silently retained: $r=385$, $Q=88$ is a control with $r>Q$ whose largest prime divisor 11 divides $Q$. The missing factors 5 or 7 are suitable for the divisibility argument. No exceptional zero for conductor 385 is asserted. This is the main analytic specialization a human reviewer should check.
 
 #### 4.8.4 State and verify the actual distribution and density hypotheses
 
-Put \(\mathcal T=[T,2T)\cap\mathbb Z\), \(L_i(t)=Qt+b+h_i\), and define
-\[
-M(d,a)=\#\{t\in\mathcal T:t\equiv a\pmod d\},\quad
-N_i=\#\{t\in\mathcal T:L_i(t)\text{ prime}\},
-\]
-\[
-N_i(d,a)=\#\{t\in\mathcal T:t\equiv a\pmod d,\ L_i(t)\text{ prime}\}.
-\]
-In this specialization Maynard's Hypothesis 1, with \(\theta=1/3\), requires
-\[
+Put $\mathcal T=[T,2T)\cap\mathbb Z$, $L_i(t)=Qt+b+h_i$, and define
+
+$$
+M(d,a)=\operatorname{card}\lbrace t\in\mathcal T:t\equiv a\pmod d\rbrace,\quad
+N_i=\operatorname{card}\lbrace t\in\mathcal T:L_i(t)\text{ prime}\rbrace,
+$$
+
+$$
+N_i(d,a)=\operatorname{card}\lbrace t\in\mathcal T:t\equiv a\pmod d,\ L_i(t)\text{ prime}\rbrace.
+$$
+
+In this specialization Maynard's Hypothesis 1, with $\theta=1/3$, requires
+
+$$
 \sum_{d\le T^{1/3}}\max_{a\bmod d}|M(d,a)-T/d|
 \ll \frac{T}{(\log T)^{100k^2}},
 \tag{U12}
-\]
-\[
-\sum_{\substack{d\le T^{1/3}\\(d,B)=1}}
-\max_{\substack{a\bmod d\\(Qa+b+h_i,d)=1}}
+$$
+
+$$
+\sum_{\substack{d\le T^{1/3}\cr(d,B)=1}}
+\max_{\substack{a\bmod d\cr(Qa+b+h_i,d)=1}}
 \left|N_i(d,a)-N_i\frac{\varphi(Q)}{\varphi(Qd)}\right|
 \ll\frac{N_i}{(\log T)^{100k^2}},
 \tag{U13}
-\]
-and \(M(d,a)\le2T/d\) for \(d<T^{1/3}\). The normalization is \(\varphi(Qd)/\varphi(Q)\); replacing it by \(\varphi(d)\) when \((Q,d)>1\) would be incorrect.
+$$
+
+and $M(d,a)\le2T/d$ for $d<T^{1/3}$. The normalization is $\varphi(Qd)/\varphi(Q)$; replacing it by $\varphi(d)$ when $(Q,d)>1$ would be incorrect.
 
 > **Integration caution about (U14).** Equation (7.2) in the cited preprint
 > bounds a sum at each fixed endpoint. A sum of separate suprema needs
 > an additional argument. See the [distribution audit](2026-12-12-affine-prime-tests.md#audit-of-the-original-distribution-step)
 > for a proof with common endpoints. The original argument follows for comparison.
 
-Each integer-count discrepancy is at most 1, proving (U12) and the concentration bound in the required range. For primes, FGKMT (7.2) bounds the primitive-character average for each small conductor by \(T\exp(-3c_0\sqrt{\log T})\). Summing over at most \(\exp(2c_0\sqrt{\log T})\) conductors in (7.3), and absorbing a factor \(\log T\) by decreasing \(c_0\), gives an error
-\[
+Each integer-count discrepancy is at most 1, proving (U12) and the concentration bound in the required range. For primes, FGKMT (7.2) bounds the primitive-character average for each small conductor by $T\exp(-3c_0\sqrt{\log T})$. Summing over at most $\exp(2c_0\sqrt{\log T})$ conductors in (7.3), and absorbing a factor $\log T$ by decreasing $c_0$, gives an error
+
+$$
 O\bigl(T\exp(-c_2\sqrt{\log T})\bigr).
 \tag{U14}
-\]
-This holds uniformly for the relevant moduli coprime to \(B\) and for endpoints at most \(T\log^4T\). The chosen coefficient \(Q\) and all moduli \(Qd\), \(d\le T^{1/3}\), lie within their range: choose \(\epsilon=1/12\) in FGKMT (7.3), since \(Qd\le T^{1/3}\sqrt{\log T}<T^{5/12}\) eventually.
+$$
 
-Density must be checked separately. Apply the same estimate at modulus \(Q\), using \((Q,B)=1\), and apply the ordinary prime number theorem to the two endpoints of the prime interval. Uniformly in \(i\),
-\[
+This holds uniformly for the relevant moduli coprime to $B$ and for endpoints at most $T\log^4T$. The chosen coefficient $Q$ and all moduli $Qd$, $d\le T^{1/3}$, lie within their range: choose $\epsilon=1/12$ in FGKMT (7.3), since $Qd\le T^{1/3}\sqrt{\log T}<T^{5/12}$ eventually.
+
+Density must be checked separately. Apply the same estimate at modulus $Q$, using $(Q,B)=1$, and apply the ordinary prime number theorem to the two endpoints of the prime interval. Uniformly in $i$,
+
+$$
 N_i=(1+o(1))\frac{QT}{\varphi(Q)\log(QT)}.
 \tag{U15}
-\]
-The endpoints are at most \(3QT\le T\log^4T\), and (U14) is negligible compared with this main term. In particular \(N_i\ge T/(2\log T)\) eventually.
+$$
+
+The endpoints are at most $3QT\le T\log^4T$, and (U14) is negligible compared with this main term. In particular $N_i\ge T/(2\log T)$ eventually.
 
 For completeness, passage from the absolute prime error to (U13) costs at most
-\(\sum_{d\le T^{1/3}}\varphi(Q)/\varphi(Qd)\ll\log T\).
-Indeed \(\varphi(Qd)\ge\varphi(Q)\varphi(d)\), and
-\[
+$\sum_{d\le T^{1/3}}\varphi(Q)/\varphi(Qd)\ll\log T$.
+Indeed $\varphi(Qd)\ge\varphi(Q)\varphi(d)$, and
+
+$$
 \sum_{d\le Y}\frac1{\varphi(d)}
 \le (1+\log Y)\prod_p\left(1+\frac1{p(p-1)}\right)\ll\log(2Y).
-\]
-The Euler-product inequality follows by expanding \(d/\varphi(d)=\sum_{e\mid d}\mu^2(e)/\varphi(e)\). The product converges. Finally,
-\[
+$$
+
+The Euler-product inequality follows by expanding $d/\varphi(d)=\sum_{e\mid d}\mu^2(e)/\varphi(e)$. The product converges. Finally,
+
+$$
 100k^2\log\log T
 \le100(\log T)^{2/5}\log\log T
 =o(\sqrt{\log T}),
-\]
+$$
+
 so (U14) dominates the denominator required in (U13), uniformly. This supplies all distribution hypotheses with absolute constants.
 
 By (U15), the density expression in Maynard's Theorem 3.1 satisfies
-\[
+
+$$
 \frac1k\frac{\varphi(B)}B
 \sum_{i=1}^k\frac{\varphi(Q)}Q N_i
-\ge \frac14\,\frac{T}{\log T}
+\ge \frac14\thinspace\frac{T}{\log T}
 \tag{U16}
-\]
-eventually. Set \(\delta=1/4\); then \(\delta>1/\log k\) once \(k\) is large. With \(\alpha=1\), the coefficients and \(B\) are at most \(T\), and all remaining hypotheses hold.
+$$
+
+eventually. Set $\delta=1/4$; then $\delta>1/\log k$ once $k$ is large. With $\alpha=1$, the coefficients and $B$ are at most $T$, and all remaining hypotheses hold.
 
 #### 4.8.5 Apply the uniform cluster theorem and subtract actual squares
 
-Maynard [May16, Theorem 3.1, pp. 1518–1519] now gives absolute constants \(d_0,C_M>0\) such that at least
-\[
-d_0\,\frac{T}{(\log T)^k\exp(C_Mk)}
+Maynard [May16, Theorem 3.1, pp. 1518–1519] now gives absolute constants $d_0,C_M>0$ such that at least
+
+$$
+d_0\thinspace\frac{T}{(\log T)^k\exp(C_Mk)}
 \tag{U17}
-\]
-parameters \(t\in[T,2T)\) have at least \((4C_M)^{-1}\log k\) selected prime values. Here the theorem gives a constant multiple of \(\log k\) primes; it does not assert that all \(k\) forms are prime.
+$$
 
-The injective map \(n=b+Qt\) lands in \([X/4,X]\) for sufficiently large \(X\), because \(T=\lfloor X/(3Q)\rfloor\) and \(Q=o(X)\). All primes in \((n,n+H]\) are selected and pass all the panel's local tests. The small-prime lifting proof of PRO-10-L10 covers every \(p\le n\), after its fixed onset.
+parameters $t\in[T,2T)$ have at least $(4C_M)^{-1}\log k$ selected prime values. Here the theorem gives a constant multiple of $\log k$ primes; it does not assert that all $k$ forms are prime.
 
-By (U5) and (U7), \(\log k\gg\log_3X/\log_4X\). The function \(\log_3n/\log_4n\) is increasing eventually. Thus one absolute \(c>0\), independent of the panel and \(\eta\), makes the selected-prime count at least
-\[
-J(n)=\left\lfloor c\,\frac{\log_3n}{\log_4n}\right\rfloor.
-\]
-Also (U8) implies \(H\le\log_2n\) uniformly for \(n\ge X/4\), eventually. This proves the first-exterior-prime and width assertions. It does not assert passing primes between \(n+H\) and \(n+\log_2n\).
+The injective map $n=b+Qt$ lands in $[X/4,X]$ for sufficiently large $X$, because $T=\lfloor X/(3Q)\rfloor$ and $Q=o(X)$. All primes in $(n,n+H]$ are selected and pass all the panel's local tests. The small-prime lifting proof of PRO-10-L10 covers every $p\le n$, after its fixed onset.
 
-Since \(T\ge X/(4Q)\) eventually, (U17) gives at least
-\[
+By (U5) and (U7), $\log k\gg\log_3X/\log_4X$. The function $\log_3n/\log_4n$ is increasing eventually. Thus one absolute $c>0$, independent of the panel and $\eta$, makes the selected-prime count at least
+
+$$
+J(n)=\left\lfloor c\thinspace\frac{\log_3n}{\log_4n}\right\rfloor.
+$$
+
+Also (U8) implies $H\le\log_2n$ uniformly for $n\ge X/4$, eventually. This proves the first-exterior-prime and width assertions. It does not assert passing primes between $n+H$ and $n+\log_2n$.
+
+Since $T\ge X/(4Q)$ eventually, (U17) gives at least
+
+$$
 \frac{d_0}{4}\frac{X}{Q(\log X)^k\exp(C_Mk)}
 \tag{U18}
-\]
-constructed indices. Write \(L=\log_2X\). By (U8) and (U10), the logarithm of the denominator relative to \(X\) is
-\[
-\log(4/d_0)+\log Q+kL+C_Mk=L^{1+o(1)}.
-\]
-For each fixed \(\eta>0\), it is at most \(\tfrac12L^{1+\eta}\) eventually. Hence (U18) is at least \(X\exp(-\tfrac12L^{1+\eta})\).
+$$
 
-For each fixed pair \((s,a)\), a global square is exactly the equation \(s n!=m^2-a^2\). Apply [BPZ23, Theorem 1.1] directly with its allowed fixed nonzero multiplier \(s\) and the integer polynomial \(P(m)=m^2-a^2\). A finite union over \(\mathcal F\) has at most \(O_{\mathcal F}(X^{33/34})\) indices. This is negligible relative to the constructed count, since
-\[
+constructed indices. Write $L=\log_2X$. By (U8) and (U10), the logarithm of the denominator relative to $X$ is
+
+$$
+\log(4/d_0)+\log Q+kL+C_Mk=L^{1+o(1)}.
+$$
+
+For each fixed $\eta>0$, it is at most $\tfrac12L^{1+\eta}$ eventually. Hence (U18) is at least $X\exp(-\tfrac12L^{1+\eta})$.
+
+For each fixed pair $(s,a)$, a global square is exactly the equation $s n!=m^2-a^2$. Apply [BPZ23, Theorem 1.1] directly with its allowed fixed nonzero multiplier $s$ and the integer polynomial $P(m)=m^2-a^2$. A finite union over $\mathcal F$ has at most $O_{\mathcal F}(X^{33/34})$ indices. This is negligible relative to the constructed count, since
+
+$$
 \frac{X^{33/34}}{X\exp(-\tfrac12L^{1+\eta})}
 =\exp\left(\tfrac12L^{1+\eta}-\tfrac1{34}\log X\right)\longrightarrow0.
-\]
+$$
+
 After removal, at least
-\[
+
+$$
 \tfrac12 X\exp(-\tfrac12L^{1+\eta})
 \ge X\exp(-L^{1+\eta})
-\]
-indices remain, eventually. All panel values are positive nonsquares and have the asserted local roots. This proves PRO-10-L13 with onset depending on \(\mathcal F,\eta\), and universal \(c\). \(\square\)
+$$
+
+indices remain, eventually. All panel values are positive nonsquares and have the asserted local roots. This proves PRO-10-L13 with onset depending on $\mathcal F,\eta$, and universal $c$. $\square$
 
 #### 4.8.6 What changed during the continuation
 
-The first uniform attempt kept the original arbitrary-shift tuple. Its modulus estimate \(\log\log Q\le e^{7k}\) allowed only \(k=\lfloor\log_4X/100\rfloor\), giving depth proportional to \(\log_5n\). An attempted faster rate with that tuple left both the coefficient range and the exceptional-conductor control unverified. The square-divisor tuple changes the mathematical assumption on the offsets, reducing the bound to \(\log\log Q=O(y)\) while \(\log k\asymp y/\log y\). It therefore improves the rate and removes the character-sum input from the strongest theorem.
+The first uniform attempt kept the original arbitrary-shift tuple. Its modulus estimate $\log\log Q\le e^{7k}$ allowed only $k=\lfloor\log_4X/100\rfloor$, giving depth proportional to $\log_5n$. An attempted faster rate with that tuple left both the coefficient range and the exceptional-conductor control unverified. The square-divisor tuple changes the mathematical assumption on the offsets, reducing the bound to $\log\log Q=O(y)$ while $\log k\asymp y/\log y$. It therefore improves the rate and removes the character-sum input from the strongest theorem.
 
-Fixed-\(K\) quantifiers alone could never justify this improvement. For any prescribed integer-valued \(g(n)\to\infty\), the toy predicate \(K\le\lfloor\sqrt{g(n)}\rfloor\) holds eventually for each fixed \(K\), but fails at \(K=g(n)\) eventually. The uniform estimates (U9)–(U16) provide the additional information.
+Fixed $K$ quantifiers alone could never justify this improvement. For any prescribed integer-valued $g(n)\to\infty$, the toy predicate $K\le\lfloor\sqrt{g(n)}\rfloor$ holds eventually for each fixed $K$, but fails at $K=g(n)$ eventually. The uniform estimates (U9)–(U16) provide the additional information.
 
-The actual large-\(X\) modulus was not built computationally. The finite tuple checks in Appendix E test the explicit residue mechanism, not the analytic theorem or its onset.
+The actual large $X$ modulus was not built computationally. The finite tuple checks in Appendix E test the explicit residue mechanism, not the analytic theorem or its onset.
 
 ### 4.9 PRO-10-L15. Matching order within this exact divisor packing
 
-**Unconditional candidate restriction on the method.** For every fixed \(A>0\), there are constants \(C_A,T_A>0\) such that the following holds for every \(T\ge T_A\). Let \(y\ge3\), \(W=\prod_{p\le y}p\), \(H=W^4\), and \(k=2^{\pi(y)-1}\). If \(Q\) is divisible by every prime at most \(H-1\) and \(Q\le(\log T)^A\), then
-\[
-\log k\le C_A\,\frac{\log_3T}{\log_4T}.
-\tag{U19}
-\]
+**Unconditional candidate restriction on the method.** For every fixed $A>0$, there are constants $C_A,T_A>0$ such that the following holds for every $T\ge T_A$. Let $y\ge3$, $W=\prod_{p\le y}p$, $H=W^4$, and $k=2^{\pi(y)-1}$. If $Q$ is divisible by every prime at most $H-1$ and $Q\le(\log T)^A$, then
 
-**Proof.** From (U5) and \(\pi(\sqrt z)\le\sqrt z\),
-\[
+$$
+\log k\le C_A\thinspace\frac{\log_3T}{\log_4T}.
+\tag{U19}
+$$
+
+**Proof.** From (U5) and $\pi(\sqrt z)\le\sqrt z$,
+
+$$
 \vartheta(z)\ge\frac{\log z}{2}\bigl(\pi(z)-\pi(\sqrt z)\bigr)
 \ge\frac{\log2}{4}z-\tfrac12\sqrt z\log z
 \ge\frac{\log2}{8}z
-\]
-eventually. Thus \(\vartheta(z)\gg z\). Divisibility gives
-\[
+$$
+
+eventually. Thus $\vartheta(z)\gg z$. Divisibility gives
+
+$$
 A\log_2T\ge\log Q\ge\vartheta(H-1)\gg H,
-\]
-with bounded \(H\) absorbed by increasing the constant. Hence \(H\ll_A\log_2T\) and
-\[
+$$
+
+with bounded $H$ absorbed by increasing the constant. Hence $H\ll_A\log_2T$ and
+
+$$
 4\vartheta(y)=\log H\le\log_3T+O_A(1).
-\]
-The lower bound for \(\vartheta(y)\) yields \(y\ll_A\log_3T\). By (U6),
-\(\log k\ll y/\log y\ll_A\log_3T/\log_4T\), using monotonicity of \(u/\log u\) for \(u>e\) and handling bounded \(y\) separately. \(\square\)
+$$
 
-Our \(Q\) contains the required primes because the largest Wilson complement contains \((H-1)!\). Its construction attains the order in (U19), since \(\log T\sim\log X\). Consequently, merely optimizing \(y\) in this exact packing cannot increase the order of the number of primes supplied by the particular Maynard lower bound, which is proportional to \(\log k\).
+The lower bound for $\vartheta(y)$ yields $y\ll_A\log_3T$. By (U6),
+$\log k\ll y/\log y\ll_A\log_3T/\log_4T$, using monotonicity of $u/\log u$ for $u>e$ and handling bounded $y$ separately. $\square$
 
-This is not a bound on the actual number of primes among the forms. It does not cover a different tuple, omitted support primes, a stronger clustering result, or an exponent \(A=A(T)\). The hypothesis that \(A\) is fixed is essential.
+Our $Q$ contains the required primes because the largest Wilson complement contains $(H-1)!$. Its construction attains the order in (U19), since $\log T\sim\log X$. Consequently, merely optimizing $y$ in this exact packing cannot increase the order of the number of primes supplied by the particular Maynard lower bound, which is proportional to $\log k$.
+
+This is not a bound on the actual number of primes among the forms. It does not cover a different tuple, omitted support primes, a stronger clustering result, or an exponent $A=A(T)$. The hypothesis that $A$ is fixed is essential.
 
 
 ## 5. Earlier local route and explicit examples
 
 ### PRO-10-L5. An exact endpoint obstruction after any fixed prime-free buffer
 
-For every fixed integer \(H\ge1\), there are infinitely many \(n\ge4\) such that \(n+1,\ldots,n+H\) are composite, \(p=n+H+1\) is prime, and
+For every fixed integer $H\ge1$, there are infinitely many $n\ge4$ such that $n+1,\ldots,n+H$ are composite, $p=n+H+1$ is prime, and
 
-\[
+$$
 \left(\frac{n!+1}{p}\right)=-1.
 \tag{17}
-\]
+$$
 
-Thus \(p\) is the smallest prime at which \(n!+1\) fails to be locally square.
+Thus $p$ is the smallest prime at which $n!+1$ fails to be locally square.
 
-**Proof.** Put \(f=H!\) and \(W=f(f+(-1)^{H+1})\). If \(H\) is odd, \(f^2<W<(f+1)^2\); if \(H\) is even, \(H\ge2\) and \((f-1)^2<W<f^2\). Thus \(W\) is a positive nonsquare. Write \(W=du^2\), \(d>1\) squarefree.
+**Proof.** Put $f=H!$ and $W=f(f+(-1)^{H+1})$. If $H$ is odd, $f^2<W<(f+1)^2$; if $H$ is even, $H\ge2$ and $(f-1)^2<W<f^2$. Thus $W$ is a positive nonsquare. Write $W=du^2$, $d>1$ squarefree.
 
-There is a reduced residue class of odd primes on which \((d/p)=-1\). An explicit construction uses quadratic reciprocity: if \(d=2\), use \(p\equiv5\pmod8\); otherwise choose one odd prime divisor of \(d\), prescribe a nonresidue there, prescribe nonzero quadratic residues at the other odd prime divisors, and prescribe \(p\equiv1\pmod8\). CRT gives the class.
+There is a reduced residue class of odd primes on which $(d/p)=-1$. An explicit construction uses quadratic reciprocity: if $d=2$, use $p\equiv5\pmod8$; otherwise choose one odd prime divisor of $d$, prescribe a nonresidue there, prescribe nonzero quadratic residues at the other odd prime divisors, and prescribe $p\equiv1\pmod8$. CRT gives the class.
 
-Choose distinct auxiliary primes \(q_j>H\), \(1\le j\le H\), avoiding that character modulus, and impose \(p\equiv j\pmod{q_j}\). Each imposed residue is nonzero. The combined class is reduced, so Dirichlet's theorem [Dir37] supplies infinitely many primes \(p\) in it. Discard the finitely many primes not exceeding all the needed constants, including \(W\) and the auxiliary primes plus \(H\). Then \(p-j\) is composite for every \(j\le H\), and \((W/p)=-1\). Set \(n=p-H-1\) and use (4). All smaller primes are at most \(n\), so PRO-10-L2 completes the assertion. \(\square\)
+Choose distinct auxiliary primes $q_j>H$, $1\le j\le H$, avoiding that character modulus, and impose $p\equiv j\pmod{q_j}$. Each imposed residue is nonzero. The combined class is reduced, so Dirichlet's theorem [Dir37] supplies infinitely many primes $p$ in it. Discard the finitely many primes not exceeding all the needed constants, including $W$ and the auxiliary primes plus $H$. Then $p-j$ is composite for every $j\le H$, and $(W/p)=-1$. Set $n=p-H-1$ and use (4). All smaller primes are at most $n$, so PRO-10-L2 completes the assertion. $\square$
 
-For \(H=0\), the conclusion that no bounded additive window suffices follows from the \(H=1\) construction; the formula \(W=0!(0!-1)=0\) must not be used as a nonsquare.
+For $H=0$, the conclusion that no bounded additive window suffices follows from the $H=1$ construction; the formula $W=0!(0!-1)=0$ must not be used as a nonsquare.
 
-This result alone does not address the first \(K\) actual primes, because its buffer contains no primes. That is why the technique was changed in Section 4.
+This result alone does not address the first $K$ actual primes, because its buffer contains no primes. That is why the technique was changed in Section 4.
 
 ### A simple first-prime passing family
 
-For every prime \(p\equiv1\pmod8\), \(p\ge17\), put \(n=p-2\). The first prime above \(n\) is \(p\), and Wilson gives
+For every prime $p\equiv1\pmod8$, $p\ge17$, put $n=p-2$. The first prime above $n$ is $p$, and Wilson gives
 
-\[
+$$
 n!+1\equiv2\pmod p.
-\]
+$$
 
-The residue is a nonzero square since \(p\equiv1\pmod8\). The prime number theorem in the fixed class modulo 8 supplies \(\asymp X/\log X\) such candidates up to \(X\). Removing \(O(X^{33/34})\) Brown indices proves that infinitely many are genuine nonsolutions. Section 4 generalizes the conclusion to any fixed number of actual exterior primes without assuming a prime-pairs conjecture.
+The residue is a nonzero square since $p\equiv1\pmod8$. The prime number theorem in the fixed class modulo 8 supplies $\asymp X/\log X$ such candidates up to $X$. Removing $O(X^{33/34})$ Brown indices proves that infinitely many are genuine nonsolutions. Section 4 generalizes the conclusion to any fixed number of actual exterior primes without assuming a prime-pairs conjecture.
 
-### Five consecutive exterior primes can already pass at \(n=15\)
+### Five consecutive exterior primes can already pass at $n=15$
 
 Here
 
-\[
+$$
 A_{15}=1307674368001.
-\]
+$$
 
-| Exterior prime \(p\) | \(A_{15}\bmod p\) | Legendre symbol |
+| Exterior prime $p$ | $A_{15}\bmod p$ | Legendre symbol |
 |---:|---:|---:|
-| 17 | 2 | \(+1\) |
-| 19 | 17 | \(+1\) |
-| 23 | 9 | \(+1\) |
-| 29 | 7 | \(+1\) |
-| 31 | 2 | \(+1\) |
-| 37 | 19 | \(-1\) |
+| 17 | 2 | $+1$ |
+| 19 | 17 | $+1$ |
+| 23 | 9 | $+1$ |
+| 29 | 7 | $+1$ |
+| 31 | 2 | $+1$ |
+| 37 | 19 | $-1$ |
 
-All five positive residues lift to every prime power. The last row proves nonsquareness. Together with PRO-10-L2, this is a completely explicit instance of (1) with \(K=5\). Both the factorial residue calculation and the quadratic-residue decisions were checked by two methods in Appendix B.
+All five positive residues lift to every prime power. The last row proves nonsquareness. Together with PRO-10-L2, this is a completely explicit instance of (1) with $K=5$. Both the factorial residue calculation and the quadratic-residue decisions were checked by two methods in Appendix B.
 
 ## 6. The factorization route: a surviving restriction and decisive controls
 
 ### PRO-10-L6. Exact block capacity
 
-At a solution with \(n\ge4\), \(m\) is odd and
+At a solution with $n\ge4$, $m$ is odd and
 
-\[
+$$
 N=\frac{n!}{4}=a(a+1),\qquad a=\frac{m-1}{2}.
 \tag{18}
-\]
+$$
 
-The factors are coprime. For each prime \(p\le n\), the complete block
+The factors are coprime. For each prime $p\le n$, the complete block
 
-\[
+$$
 b_p=p^{v_p(N)}
-\]
+$$
 
-belongs wholly to one factor. Sort the blocks by numerical size as \(b_1\ge\cdots\ge b_{\pi(n)}\), and put \(h=\lfloor\sqrt N\rfloor\). If \(b_1\cdots b_j<h\), each factor at a solution needs more than \(j\) distinct prime divisors.
+belongs wholly to one factor. Sort the blocks by numerical size as $b_1\ge\cdots\ge b_{\pi(n)}$, and put $h=\lfloor\sqrt N\rfloor$. If $b_1\cdots b_j<h$, each factor at a solution needs more than $j$ distinct prime divisors.
 
-**Proof.** At a solution \(a^2<N<(a+1)^2\), so \(a=h\). A product of at most \(j\) blocks is at most the product of the \(j\) largest blocks. \(\square\)
+**Proof.** At a solution $a^2<N<(a+1)^2$, so $a=h$. A product of at most $j$ blocks is at most the product of the $j$ largest blocks. $\square$
 
-The even factor must contain the entire 2-block; the odd factor must omit it. Applying the same maximum-product argument with that block forced or forbidden can strengthen the count. At \(n=6\), the three blocks are \(9,5,4\), and both factors would need at least two blocks, impossible. At \(n=8\), the blocks are \(32,9,7,5\); the even factor needs at least two, while the odd factor needs at least three, again impossible with four available blocks.
+The even factor must contain the entire 2-block; the odd factor must omit it. Applying the same maximum-product argument with that block forced or forbidden can strengthen the count. At $n=6$, the three blocks are $9,5,4$, and both factors would need at least two blocks, impossible. At $n=8$, the blocks are $32,9,7,5$; the even factor needs at least two, while the odd factor needs at least three, again impossible with four available blocks.
 
 An independently recovered asymptotic version is
 
-\[
-\forall\varepsilon>0\ \exists n_0(\varepsilon)\
+$$
+\forall\varepsilon>0\ \exists n_0(\varepsilon)\space
 \forall\text{ Brown }n\ge n_0(\varepsilon):
 \quad
-\min\{\omega(a),\omega(a+1)\}
+\min\lbrace\omega(a),\omega(a+1)\rbrace
  \ge
 \left(2e^{\gamma-1/2}-\varepsilon\right)
 \frac{\sqrt n}{\log n}.
 \tag{19}
-\]
+$$
 
-To see it, if \(t=\omega(d)\) and \(d\in\{a,a+1\}\), Legendre's formula and the decrease of \(\log x/(x-1)\) give
+To see it, if $t=\omega(d)$ and $d\in\lbrace a,a+1\rbrace$, Legendre's formula and the decrease of $\log x/(x-1)$ give
 
-\[
+$$
 \frac{\log d}{n}
  \le\sum_{j=1}^t\frac{\log p_j}{p_j-1}
  =\log p_t-\gamma+o(1).
-\]
+$$
 
-The prime-sum identity is unconditional; see [DF08, equations (3.1), (3.6)–(3.8) and the discussion preceding (4.2)]. Integral bounds on \(\log(n!)\) give
+The prime-sum identity is unconditional; see [DF08, equations (3.1), (3.6)–(3.8) and the discussion preceding (4.2)]. Integral bounds on $\log(n!)$ give
 
-\[
+$$
 \log d=\tfrac12 n\log n-\tfrac12n+O(\log n).
-\]
+$$
 
-The preceding inequality forces \(t\to\infty\) along any unbounded hypothetical sequence of Brown indices, so the prime-sum asymptotic is applicable. It follows that \(p_t\ge(e^{\gamma-1/2}-o(1))\sqrt n\); the prime number theorem gives (19). This is an implication at every sufficiently large hypothetical solution, not an assumption that such a sequence exists. The coefficient is \(2e^{\gamma-1/2}=2.1605500573\ldots\), and no numerical \(n_0\) is inferred.
+The preceding inequality forces $t\to\infty$ along any unbounded hypothetical sequence of Brown indices, so the prime-sum asymptotic is applicable. It follows that $p_t\ge(e^{\gamma-1/2}-o(1))\sqrt n$; the prime number theorem gives (19). This is an implication at every sufficiently large hypothetical solution, not an assumption that such a sequence exists. The coefficient is $2e^{\gamma-1/2}=2.1605500573\ldots$, and no numerical $n_0$ is inferred.
 
-**Comparison and limit.** These results coincide with R4.6–R4.8 in the supplied base. They were not promoted as a new result. Their lower bounds remain much smaller than the available \(\pi(n)\) primes, so they do not contradict a large balanced allocation.
+**Comparison and limit.** These results coincide with R4.6–R4.8 in the supplied base. They were not promoted as a new result. Their lower bounds remain much smaller than the available $\pi(n)$ primes, so they do not contradict a large balanced allocation.
 
 ### PRO-10-L7. Catalan controls preserve arbitrarily deep factorial data
 
-Let \(n\ge4\), \(F=n!\), and \(N=F/4\). Define Catalan numbers by
+Let $n\ge4$, $F=n!$, and $N=F/4$. Define Catalan numbers by
 
-\[
+$$
 C_0=1,\qquad C_{j+1}=\sum_{i=0}^j C_iC_{j-i}.
-\]
+$$
 
-For an even integer \(r\ge0\), set
+For an even integer $r\ge0$, set
 
-\[
+$$
 T_r=\sum_{j=0}^r(-1)^jC_jN^j,\qquad
 M_r=1+2NT_r,\qquad
 G_r=M_r^2-1.
-\]
+$$
 
 Then
 
-\[
+$$
 G_r>F,\qquad
 G_r\equiv F\pmod{FN^{r+1}},\qquad
 v_p(G_r)=v_p(F)\quad(p\le n).
 \tag{20}
-\]
+$$
 
-Every prime divisor of \(G_r/F\) exceeds \(n\), and \(G_r\) is not a factorial of any index.
+Every prime divisor of $G_r/F$ exceeds $n$, and $G_r$ is not a factorial of any index.
 
-**Proof.** The Catalan recurrence cancels every coefficient of degrees \(1,\ldots,r\) in \(T_r+NT_r^2-1\). Hence
+**Proof.** The Catalan recurrence cancels every coefficient of degrees $1,\ldots,r$ in $T_r+NT_r^2-1$. Hence
 
-\[
+$$
 T_r+NT_r^2\equiv1\pmod{N^{r+1}}.
-\]
+$$
 
-For \(r=2s\),
+For $r=2s$,
 
-\[
+$$
 T_r=1+\sum_{j=1}^s
 N^{2j-1}(C_{2j}N-C_{2j-1})\ge1,
-\]
+$$
 
-because Catalan numbers are nondecreasing and \(N\ge6\). Expanding the square,
+because Catalan numbers are nondecreasing and $N\ge6$. Expanding the square,
 
-\[
+$$
 G_r=FQ_r,\qquad Q_r=T_r+NT_r^2\ge N+1,
 \quad Q_r\equiv1\pmod{N^{r+1}}.
-\]
+$$
 
-The primes dividing \(N\) are exactly those dividing \(F\), so \(\gcd(Q_r,F)=1\). This proves the valuation statements. Since \(N>n\), \(G_r>(n+1)!\). If \(G_r=k!\), then \(k\ge n+2\), and at least one of \(n+1,n+2\) increases the 2-adic valuation beyond that of \(n!\), a contradiction. \(\square\)
+The primes dividing $N$ are exactly those dividing $F$, so $\gcd(Q_r,F)=1$. This proves the valuation statements. Since $N>n$, $G_r>(n+1)!$. If $G_r=k!$, then $k\ge n+2$, and at least one of $n+1,n+2$ increases the 2-adic valuation beyond that of $n!$, a contradiction. $\square$
 
-For example, at \(n=4\), \(r=0\) gives \(G=168\) and \(G+1=13^2\); \(r=2\) gives \(G=648024\) and \(G+1=805^2\). Both preserve the exact valuations at 2 and 3. The second agrees with \(24\) modulo \(24\cdot6^3\).
+For example, at $n=4$, $r=0$ gives $G=168$ and $G+1=13^2$; $r=2$ gives $G=648024$ and $G+1=805^2$. Both preserve the exact valuations at 2 and 3. The second agrees with $24$ modulo $24\cdot6^3$.
 
-As \(r\) increases through even integers, (20) matches arbitrarily many \(p\)-adic digits at every prime at most \(n\). It does not match the factorial's real size.
+As $r$ increases through even integers, (20) matches arbitrarily many $p$-adic digits at every prime at most $n$. It does not match the factorial's real size.
 
 ### Every local orientation remains possible
 
-Fix signs \(\epsilon_p\in\{1,-1\}\) independently for all primes \(p\le n\), and put \(L=FN^{r+1}\). Solve by CRT
+Fix signs $\epsilon_p\in\lbrace1,-1\rbrace$ independently for all primes $p\le n$, and put $L=FN^{r+1}$. Solve by CRT
 
-\[
+$$
 M\equiv\epsilon_p M_r\pmod{p^{v_p(L)}}.
-\]
+$$
 
-Every sufficiently large positive representative satisfies \(M^2-1=FQ\) with \(Q\equiv1\pmod{N^{r+1}}\) and \(\gcd(Q,F)=1\). At odd \(p\), the sign selects the neighbor containing the full factorial block. Since \(M_r\equiv1\pmod4\), the dyadic sign selects which normalized neighbor contains \(2^{v_2(F)-2}\).
+Every sufficiently large positive representative satisfies $M^2-1=FQ$ with $Q\equiv1\pmod{N^{r+1}}$ and $\gcd(Q,F)=1$. At odd $p$, the sign selects the neighbor containing the full factorial block. Since $M_r\equiv1\pmod4$, the dyadic sign selects which normalized neighbor contains $2^{v_2(F)-2}$.
 
-Thus local orientations, their prime counts, and arbitrary finite local precision can coexist with an unwanted rough cofactor \(Q>1\). The missing condition is exact support or exact height. The basic cofactor phenomenon is already R2.4 and the arbitrary-orientation phenomenon R1.41 in the base; the Catalan formula is an explicit realization, with no priority claim.
+Thus local orientations, their prime counts, and arbitrary finite local precision can coexist with an unwanted rough cofactor $Q>1$. The missing condition is exact support or exact height. The basic cofactor phenomenon is already R2.4 and the arbitrary-orientation phenomenon R1.41 in the base; the Catalan formula is an explicit realization, with no priority claim.
 
 ### PRO-10-L14. All Catalan truncation orders and polynomial degree optimality
 
-The even-order restriction in PRO-10-L7 is unnecessary if the signed root is replaced by its absolute value. Let \(n\ge4\), \(F=n!\), \(N=F/4\), and \(C_j\) be the Catalan numbers. For every integer \(r\ge0\), put
-\[
+The even-order restriction in PRO-10-L7 is unnecessary if the signed root is replaced by its absolute value. Let $n\ge4$, $F=n!$, $N=F/4$, and $C_j$ be the Catalan numbers. For every integer $r\ge0$, put
+
+$$
 T_r(N)=\sum_{j=0}^r(-1)^jC_jN^j,\quad
 M_r=|1+2NT_r(N)|,\quad
 Q_r=T_r(N)+NT_r(N)^2,\quad G_r=M_r^2-1.
-\]
+$$
+
 Then
-\[
+
+$$
 G_r=FQ_r,\quad Q_r\equiv1\pmod{N^{r+1}},\quad
 Q_r\ge N+1,\quad \gcd(Q_r,F)=1,
-\]
-and \(G_r\) is not any factorial. In particular every prime \(p\le n\) has \(v_p(G_r)=v_p(F)\).
+$$
 
-**Proof.** The Catalan recurrence gives the congruence and the square expansion gives \(G_r=FQ_r\). For even \(r\), pair each negative odd term with its following positive even term; monotonicity of the Catalan numbers and \(N\ge6\) give \(T_r\ge1\), hence \(Q_r\ge N+1\). For odd \(r\), pair each even term with its following negative term; \(T_r\le1-N\). Writing \(u=-T_r\ge N-1\), one has
-\[
+and $G_r$ is not any factorial. In particular every prime $p\le n$ has $v_p(G_r)=v_p(F)$.
+
+**Proof.** The Catalan recurrence gives the congruence and the square expansion gives $G_r=FQ_r$. For even $r$, pair each negative odd term with its following positive even term; monotonicity of the Catalan numbers and $N\ge6$ give $T_r\ge1$, hence $Q_r\ge N+1$. For odd $r$, pair each even term with its following negative term; $T_r\le1-N$. Writing $u=-T_r\ge N-1$, one has
+
+$$
 Q_r=Nu^2-u\ge N(N-1)^2-(N-1)=N^3-2N^2+1\ge N+1.
-\]
-The congruence makes \(Q_r\) coprime to \(N\), hence to \(F\), which has the same prime support. Since \(N>n\), \(G_r\ge F(N+1)>(n+1)!\). If \(G_r=k!\), then \(k\ge n+2\), so one of \(n+1,n+2\) increases its 2-adic valuation beyond that of \(n!\), a contradiction. \(\square\)
+$$
 
-There is also a precise restriction on polynomial versions of this control. If \(X(T)\in\mathbb Q[T]\), \(X(0)=\pm1\), and
-\[
+The congruence makes $Q_r$ coprime to $N$, hence to $F$, which has the same prime support. Since $N>n$, $G_r\ge F(N+1)>(n+1)!$. If $G_r=k!$, then $k\ge n+2$, so one of $n+1,n+2$ increases its 2-adic valuation beyond that of $n!$, a contradiction. $\square$
+
+There is also a precise restriction on polynomial versions of this control. If $X(T)\in\mathbb Q[T]$, $X(0)=\pm1$, and
+
+$$
 X(T)^2\equiv1+4T\pmod{T^{r+2}},
-\]
-then \(\deg X\ge r+1\). At equality the only possibilities are
-\[
-X(T)=\pm\left(1+2T\sum_{j=0}^r(-1)^jC_jT^j\right).
-\]
-Indeed, after choosing \(X(0)=1\), the coefficient at degree \(d\) determines \(2x_d\) uniquely from preceding coefficients. Through degree \(r+1\) these coefficients are \(2(-1)^jC_j\), all nonzero. Thus the degree bound and equality classification follow. Also \(\deg((X^2-1)/(4T))=2\deg X-1\ge2r+1\).
+$$
 
-This is polynomial degree optimality, not a factorial lower bound or an optimality statement for arbitrary CRT choices. The hypotheses matter: \(N=2,r=1\) gives \(Q_r=1\), and \(N=3,r=1\) gives \(G_r=120=5!\). Appendix F provides the exact tests and their limits.
+then $\deg X\ge r+1$. At equality the only possibilities are
+
+$$
+X(T)=\pm\left(1+2T\sum_{j=0}^r(-1)^jC_jT^j\right).
+$$
+
+Indeed, after choosing $X(0)=1$, the coefficient at degree $d$ determines $2x_d$ uniquely from preceding coefficients. Through degree $r+1$ these coefficients are $2(-1)^jC_j$, all nonzero. Thus the degree bound and equality classification follow. Also $\deg((X^2-1)/(4T))=2\deg X-1\ge2r+1$.
+
+This is polynomial degree optimality, not a factorial lower bound or an optimality statement for arbitrary CRT choices. The hypotheses matter: $N=2,r=1$ gives $Q_r=1$, and $N=3,r=1$ gives $G_r=120=5!$. Appendix F provides the exact tests and their limits.
 
 
 ## 7. A substantive alternate route: factorial dynamics
 
 ### PRO-10-L8. Square multipliers restrict a pair of solutions
 
-Suppose \(q\ge2\), \(F\ge0\), and \(X,Y>0\) are integers with
+Suppose $q\ge2$, $F\ge0$, and $X,Y>0$ are integers with
 
-\[
+$$
 F+1=Y^2,\qquad q^2F+1=X^2.
-\]
+$$
 
-Then \(Y\le q/2\), and hence \(F\le q^2/4-1\).
+Then $Y\le q/2$, and hence $F\le q^2/4-1$.
 
-**Proof.** One has \(X^2=q^2Y^2-(q^2-1)<q^2Y^2\), so \(X\le qY-1\). Comparison of squares gives
+**Proof.** One has $X^2=q^2Y^2-(q^2-1)<q^2Y^2$, so $X\le qY-1$. Comparison of squares gives
 
-\[
+$$
 q^2Y^2-q^2+1\le q^2Y^2-2qY+1,
-\]
+$$
 
-hence \(2qY\le q^2\). \(\square\)
+hence $2qY\le q^2$. $\square$
 
-If \(n+1=q^2\), this excludes \(n\) and \(n+1\) from both being Brown indices, because \(n!>q^2/4-1\) for \(n\ge3\). It excludes the pair, not either index alone.
+If $n+1=q^2$, this excludes $n$ and $n+1$ from both being Brown indices, because $n!>q^2/4-1$ for $n\ge3$. It excludes the pair, not either index alone.
 
-For nonsquare \(R>1\), the situation changes. If \(u>1\) is an integral norm-one unit in \(\mathbb Z[\sqrt R]\), then for every modulus \(B\), some positive power satisfies \(u^h\equiv1\pmod B\), since its residue lies in a finite group of units. The orbit
+For nonsquare $R>1$, the situation changes. If $u>1$ is an integral norm-one unit in $\mathbb Z[\sqrt R]$, then for every modulus $B$, some positive power satisfies $u^h\equiv1\pmod B$, since its residue lies in a finite group of units. The orbit
 
-\[
+$$
 X_j+Y_j\sqrt R=(1+\sqrt R)u^{hj}
-\]
+$$
 
-has norm \(1-R\), with \(X_j,Y_j\equiv1\pmod B\). Thus
+has norm $1-R$, with $X_j,Y_j\equiv1\pmod B$. Thus
 
-\[
+$$
 F_j=Y_j^2-1,\qquad
 F_j+1=Y_j^2,\qquad
 RF_j+1=X_j^2,\qquad B\mid F_j.
-\]
+$$
 
-These \(F_j\) become arbitrarily large. Taking \(R=n+1\) and \(B=n!\) shows why divisibility and the exact adjacent multiplier do not replace \(F=n!\).
+These $F_j$ become arbitrarily large. Taking $R=n+1$ and $B=n!$ shows why divisibility and the exact adjacent multiplier do not replace $F=n!$.
 
-### PRO-10-L9. An exact-valuation Pell control at \(n=9\)
+### PRO-10-L9. An exact-valuation Pell control at $n=9$
 
 Put
 
-\[
+$$
 N=9!=362880,\quad M=210N=76204800,\quad u=19+6\sqrt{10}.
-\]
+$$
 
-For \(j\ge0\), define
+For $j\ge0$, define
 
-\[
+$$
 k_j=4320+1814400j,\qquad
 u^{k_j}=t_j+s_j\sqrt{10},
-\]
+$$
 
-\[
+$$
 Y_j=t_j+s_j,\qquad X_j=t_j+10s_j,\qquad F_j=Y_j^2-1.
-\]
+$$
 
 Then
 
-\[
+$$
 F_j>N,\qquad F_j+1=Y_j^2,\qquad10F_j+1=X_j^2,
 \tag{21}
-\]
+$$
 
 and
 
-\[
+$$
 (v_2(F_j),v_3(F_j),v_5(F_j),v_7(F_j))=(7,4,1,1),
 \tag{22}
-\]
+$$
 
-exactly the signature of \(9!\) at every prime at most 9.
+exactly the signature of $9!$ at every prime at most 9.
 
-**Proof and certificate.** The norm of \(u\) is 1. Multiplication by \(1+\sqrt{10}\) gives norm \(-9\), proving (21). The exact modular computations in Appendix C certify
+**Proof and certificate.** The norm of $u$ is 1. Multiplication by $1+\sqrt{10}$ gives norm $-9$, proving (21). The exact modular computations in Appendix C certify
 
-\[
+$$
 u^{4320}\equiv1+28486080\sqrt{10}\pmod M,
-\]
+$$
 
-\[
+$$
 u^{8640}\equiv1\pmod N,\qquad
 u^{1814400}\equiv1\pmod M.
-\]
+$$
 
-The last identity also follows by raising the preceding one to the 210th power: \(210N\mid N^2\). Consequently
+The last identity also follows by raising the preceding one to the 210th power: $210N\mid N^2$. Consequently
 
-\[
+$$
 F_j\equiv56972160=157N\pmod{210N}.
-\]
+$$
 
-Since \(\gcd(157,210)=1\), all valuations in (22) are exact. For exponent 2 one has \(t=721,s=228,Y=949\), hence \(Y^2-1=900600>N\); all coordinates increase at later positive powers. This proves \(F_j>N\). \(\square\)
+Since $\gcd(157,210)=1$, all valuations in (22) are exact. For exponent 2 one has $t=721,s=228,Y=949$, hence $Y^2-1=900600>N$; all coordinates increase at later positive powers. This proves $F_j>N$. $\square$
 
-The controls have extra primes greater than 9. They are an infinite family of values at the fixed index 9, not an infinite family of factorial indices. Therefore this example alone would not refute an eventual theorem explicitly restricted to \(n>9\). The main theorem has the required unbounded-index quantifier.
+The controls have extra primes greater than 9. They are an infinite family of values at the fixed index 9, not an infinite family of factorial indices. Therefore this example alone would not refute an eventual theorem explicitly restricted to $n>9$. The main theorem has the required unbounded-index quantifier.
 
-At the square-multiplier control \(n=8,R=9\), \((3Y-X)(3Y+X)=8\) has only the positive solution \(X=Y=1\), which gives \(F=0\). Appendix C checks this endpoint by complete factor-pair enumeration.
+At the square-multiplier control $n=8,R=9$, $(3Y-X)(3Y+X)=8$ has only the positive solution $X=Y=1$, which gives $F=0$. Appendix C checks this endpoint by complete factor-pair enumeration.
 
 ## 8. Comparison with existing work and status of dependencies
 
@@ -1164,25 +1262,25 @@ The SQL was loaded into an in-memory SQLite database. Relevant claim statements,
 
 | Closest base result | Status recorded in claims.sql | Relationship to this manuscript |
 |---|---|---|
-| B1.2: all powers of primes at most \(n\) admit roots | derived | Exactly the local-saturation lemma recovered as PRO-10-L2. |
+| B1.2: all powers of primes at most $n$ admit roots | derived | Exactly the local-saturation lemma recovered as PRO-10-L2. |
 | B3: Wilson complement identity | formalized | Reconstructed in PRO-10-L3; its Lean build was not rerun here. |
-| B3.6: most nonsolutions survive sublogarithmic additive windows | derived | Already establishes a strong additive-window barrier. Such a window may contain no exterior prime; it does not itself establish survival at the first \(K\) actual exterior primes. |
+| B3.6: most nonsolutions survive sublogarithmic additive windows | derived | Already establishes a strong additive-window barrier. Such a window may contain no exterior prime; it does not itself establish survival at the first $K$ actual exterior primes. |
 | B3.9: fixed-offset witness counts | derived | Counts witnessed indices asymptotically; does not provide pointwise coverage. |
-| B3.18: \(n=12,15,23\) survive all moduli supported through \(2n\) | derived | Finite all-power counterexamples. PRO-10-L1 gives an unbounded family for each fixed number of consecutive exterior prime bases. It does not establish infinitely many survivors through \(2n\). |
+| B3.18: $n=12,15,23$ survive all moduli supported through $2n$ | derived | Finite all-power counterexamples. PRO-10-L1 gives an unbounded family for each fixed number of consecutive exterior prime bases. It does not establish infinitely many survivors through $2n$. |
 | R2.4 and R1.41: coprime cofactors and arbitrary local orientations | formalized / derived | The explicit Catalan controls recover and elaborate the same obstruction. |
 | R4.6–R4.8: exact and asymptotic support capacity | derived | The surviving factor-support restriction is already present, with the same leading coefficient. |
 | C5.1: factorial-value counting bound | published | The main proof uses the primary BPZ paper directly, not the stronger local counting claims. |
 | B3.11: individual nonresidue witness under Dirichlet GRH | derived, conditional | Begins with nonsquareness. It cannot establish that premise or classify Brown indices. It is not an input here. |
 
-The scope and proofs behind B1.2, B3.6, B3.9, B3.18, R2.4, R4.6–R4.8, and R1.41 were actually read. Recorded “formalized” statuses are repository reports, not a fresh local verification. A targeted search of the base's claim statements did not locate the first-\(K\) prime-cluster construction. That is a description of this comparison, not a priority claim.
+The scope and proofs behind B1.2, B3.6, B3.9, B3.18, R2.4, R4.6–R4.8, and R1.41 were actually read. Recorded “formalized” statuses are repository reports, not a fresh local verification. A targeted search of the base's claim statements did not locate the first $K$ prime-cluster construction. That is a description of this comparison, not a priority claim.
 
 The repository already defeated the first additive-window idea. The next unresolved implication attacked here was the distinction between an interval without primes and a fixed number of actual prime bases. The Maynard/character construction addresses that distinction.
 
 ### 8.2 Closest published context
 
-Pomerance–Shparlinski [PS09, §1.1] define an \(x\)-pseudosquare as a positive nonsquare that is \(1\bmod8\) and a nonzero quadratic residue modulo every odd prime at most \(x\). In this language, PRO-10-L1 constructs infinitely many factorial-form \(p_K(n)\)-pseudosquares, with the stronger all-power conclusion following from nonzero roots.
+Pomerance–Shparlinski [PS09, §1.1] define an $x$-pseudosquare as a positive nonsquare that is $1\bmod8$ and a nonzero quadratic residue modulo every odd prime at most $x$. In this language, PRO-10-L1 constructs infinitely many factorial-form $p_K(n)$-pseudosquares, with the stronger all-power conclusion following from nonzero roots.
 
-Their equidistribution theorem concerns unrestricted integers in intervals. It cannot be applied directly to the thin sequence \(n!+1\). The factorial-specific construction and the quantitative removal of Brown indices are needed.
+Their equidistribution theorem concerns unrestricted integers in intervals. It cannot be applied directly to the thin sequence $n!+1$. The factorial-specific construction and the quantitative removal of Brown indices are needed.
 
 Maynard's theorem supplies the actual primes after congruences are fixed. The finite-field bound supplies compatible quadratic signs. BPZ ensures that the resulting thin family cannot consist predominantly of genuine squares. These roles are distinct; none is replaced by a heuristic about “random factorials.”
 
@@ -1222,22 +1320,22 @@ The replay commands for the extracted files in a fresh scratch directory are:
 - python3 pro10_square_offsets.py
 - python3 pro10_catalan_extension.py
 
-The source of the mathematically relevant large-\(K\) CRT/Maynard construction is the proof, not a numerical experiment. Neither of the asymptotic constructions had its enormous factorial constants or final modulus constructed computationally. The small square-offset residue mechanism was tested separately. No finite experiment is described as verifying Maynard's theorem or the infinite claim.
+The source of the mathematically relevant large $K$ CRT/Maynard construction is the proof, not a numerical experiment. Neither of the asymptotic constructions had its enormous factorial constants or final modulus constructed computationally. The small square-offset residue mechanism was tested separately. No finite experiment is described as verifying Maynard's theorem or the infinite claim.
 
 | Experiment | Exact input range | Independent methods and limits |
 |---|---|---|
-| Known solutions and nearby controls | \(1\le n\le100\); separate block enumeration \(4\le n\le50\) | Integer square root versus integer binary-search root through 100. Whole prime-power subsets independently recover the classification through 50. The square-root methods share exact factorial inputs; block reconstruction supplies an additional check through 50. |
+| Known solutions and nearby controls | $1\le n\le100$; separate block enumeration $4\le n\le50$ | Integer square root versus integer binary-search root through 100. Whole prime-power subsets independently recover the classification through 50. The square-root methods share exact factorial inputs; block reconstruction supplies an additional check through 50. |
 | Prime generation | Integers through 5000 | Eratosthenes versus trial division |
-| Wilson identity | Every pair \(4\le n<p\le101\), \(p\) prime: 1060 pairs | Exact factorial/Euler criterion versus modular factorial multiplication/exhaustive square residues |
-| First exterior primes at \(n=15\) | All exterior primes through 37 | Both local methods agree; nonzero roots imply all powers by the proved lifting lemma |
-| Simple first-prime family | \(17\le p\le200\), \(p\equiv1\pmod8\) | Independent square decisions and residue decisions; all eight sampled \(p-2\) are nonsolutions |
-| Simultaneous residue patterns | \(k=1,2,3,4\); displayed exact primes | Euler symbols versus explicit square sets. Integer upper bounds for square roots verify rational lower enclosures. Small-prime controls deliberately fail. |
+| Wilson identity | Every pair $4\le n<p\le101$, $p$ prime: 1060 pairs | Exact factorial/Euler criterion versus modular factorial multiplication/exhaustive square residues |
+| First exterior primes at $n=15$ | All exterior primes through 37 | Both local methods agree; nonzero roots imply all powers by the proved lifting lemma |
+| Simple first-prime family | $17\le p\le200$, $p\equiv1\pmod8$ | Independent square decisions and residue decisions; all eight sampled $p-2$ are nonsolutions |
+| Simultaneous residue patterns | $k=1,2,3,4$; displayed exact primes | Euler symbols versus explicit square sets. Integer upper bounds for square roots verify rational lower enclosures. Small-prime controls deliberately fail. |
 | Block capacities | The eleven indices displayed in Appendix A | Exact arithmetic, single capacity implementation. These table entries are **not** claimed independently cross-checked. |
-| Catalan controls | \(n=4,5,6,7,8\), \(r=0,2\) | Exact congruence, gcd and valuation checks. Single implementation, **not** a two-method finite certificate. General result has a written proof. |
-| Pell control | Exponents 4320, 8640, 1814400; fixed \(n=9\) | Linear modular recurrence versus full-integer binary matrix power for the primary control; exact modular period checks. Complete factor-pair enumeration at \(n=8\). |
-| Affine panel | \(4\le n\le1200\); three expressions; first six exterior primes | 21,546 local decisions by full-integer/Euler versus modular-factorial/enumerated-square methods; 3,591 global square decisions by integer square root versus Newton iteration. Singular cases retained. |
-| Square-divisor offsets | \(y=2,3,5,7,11,13\); primes through 1000 | 10,521 Euler/enumeration residue checks; independent prime and divisor lists; 63 dyadic checks. No gigantic complementary factorial evaluated. |
-| Catalan extension | \(r=0,\ldots,40\) for coefficients; \(n=4,\ldots,40,\ r=0,\ldots,20\) for 777 controls | Two independent coefficient recursions agree. Numerical control generation has one implementation and is not labeled a two-method certificate. |
+| Catalan controls | $n=4,5,6,7,8$, $r=0,2$ | Exact congruence, gcd and valuation checks. Single implementation, **not** a two-method finite certificate. General result has a written proof. |
+| Pell control | Exponents 4320, 8640, 1814400; fixed $n=9$ | Linear modular recurrence versus full-integer binary matrix power for the primary control; exact modular period checks. Complete factor-pair enumeration at $n=8$. |
+| Affine panel | $4\le n\le1200$; three expressions; first six exterior primes | 21,546 local decisions by full-integer/Euler versus modular-factorial/enumerated-square methods; 3,591 global square decisions by integer square root versus Newton iteration. Singular cases retained. |
+| Square-divisor offsets | $y=2,3,5,7,11,13$; primes through 1000 | 10,521 Euler/enumeration residue checks; independent prime and divisor lists; 63 dyadic checks. No gigantic complementary factorial evaluated. |
+| Catalan extension | $r=0,\ldots,40$ for coefficients; $n=4,\ldots,40,\ r=0,\ldots,20$ for 777 controls | Two independent coefficient recursions agree. Numerical control generation has one implementation and is not labeled a two-method certificate. |
 
 All six Python programs completed with exit code zero in the final replay. Complete observed outputs accompany their code. No floating-point value decides primality, squarehood, a congruence, or a valuation.
 
@@ -1247,19 +1345,19 @@ All six Python programs completed with exit code zero in the final replay. Compl
 
 **Is the CRT class secretly inadmissible?** It is essential to check every prime, including the auxiliary compositeness primes. For a prime dividing the final modulus every selected constant is nonzero; for any other prime there are fewer forbidden roots than residue classes. The proof does not assume that a random CRT class is admissible.
 
-**Could simultaneous square requirements be incompatible at small primes?** Yes. For example, modulo 3 no translate of \(\{0,1\}\) consists entirely of nonzero squares. In the checkpoint proof, the spacing \(P=8z!\) makes all selected shifts equal at every small prime, and the large-prime existence theorem is used only beyond its proven threshold. The continuation instead uses the explicit two cases in (U2); Appendix E checks both and their failure controls. Appendix B preserves the earlier arbitrary-shift failures.
+**Could simultaneous square requirements be incompatible at small primes?** Yes. For example, modulo 3 no translate of $\lbrace0,1\rbrace$ consists entirely of nonzero squares. In the checkpoint proof, the spacing $P=8z!$ makes all selected shifts equal at every small prime, and the large-prime existence theorem is used only beyond its proven threshold. The continuation instead uses the explicit two cases in (U2); Appendix E checks both and their failure controls. Appendix B preserves the earlier arbitrary-shift failures.
 
-**Could the factorial complement have a zero residue?** The construction tests nonzero square residues modulo every prime divisor of every \(C_i\), not just of their squarefree parts. It therefore prevents the selected prime from dividing the complement constant. The known \(n=5,p=11\) cancellation trap is preserved in the diagnostic range.
+**Could the factorial complement have a zero residue?** The construction tests nonzero square residues modulo every prime divisor of every $C_i$, not just of their squarefree parts. It therefore prevents the selected prime from dividing the complement constant. The known $n=5,p=11$ cancellation trap is preserved in the diagnostic range.
 
-**Are there untested primes before the selected ones?** Every unselected offset through \(H\) is forced composite. Without that step the argument would only find passing primes somewhere above \(n\), which would not prove the stated theorem.
+**Are there untested primes before the selected ones?** Every unselected offset through $H$ is forced composite. Without that step the argument would only find passing primes somewhere above $n$, which would not prove the stated theorem.
 
 **Does divisibility really imply compositeness?** Only after the forced multiple exceeds its auxiliary divisor. The finite initial exceptions are discarded explicitly.
 
-**Does the proof use a prime-tuples conjecture?** No. It asks for at least \(K\) primes among a sufficiently large admissible \(k\)-tuple. It does not ask all selected forms to be prime. The quantitative published Maynard theorem supplies precisely what is used.
+**Does the proof use a prime-tuples conjecture?** No. It asks for at least $K$ primes among a sufficiently large admissible $k$-tuple. It does not ask all selected forms to be prime. The quantitative published Maynard theorem supplies precisely what is used.
 
-**Can a density-zero exceptional set contain the whole family?** It could if only density zero were known. Equation (16) uses a strict power saving to rule that out. Mere infinitude or an \(o(X)\) Brown bound would not justify this step.
+**Can a density-zero exceptional set contain the whole family?** It could if only density zero were known. Equation (16) uses a strict power saving to rule that out. Mere infinitude or an $o(X)$ Brown bound would not justify this step.
 
-**Have limits been exchanged?** The checkpoint fixes \(K,k,z,P,H,Q,b\) before its limit. The continuation instead chooses the growing tuple by (U7), proves uniform coefficient and distribution bounds, and checks density separately. Fixed-\(K\) quantifiers alone would not give the growing-depth theorem.
+**Have limits been exchanged?** The checkpoint fixes $K,k,z,P,H,Q,b$ before its limit. The continuation instead chooses the growing tuple by (U7), proves uniform coefficient and distribution bounds, and checks density separately. Fixed $K$ quantifiers alone would not give the growing-depth theorem.
 
 **Has a numerical cutoff been extracted from an ineffective theorem?** No. The fixed-target theorem has ineffective constants as cited. The continuation uses an effective zero-free input, but no complete numerical onset or value of the depth constant has been evaluated. The finite computations are not joined to an asserted verified tail.
 
@@ -1275,9 +1373,9 @@ These are internal AI reviews, not human peer review, and do not justify promoti
 
 ### 10.3 The first gap in a classification attempt
 
-The original classification would require an obstruction for each remaining individual index. The proof above supplies no such obstruction. It instead proves that the following prospective lemma is false for every fixed \(K\):
+The original classification would require an obstruction for each remaining individual index. The proof above supplies no such obstruction. It instead proves that the following prospective lemma is false for every fixed $K$:
 
-> Every sufficiently large nonsolution has a local square obstruction at one of the first \(K\) exterior primes.
+> Every sufficiently large nonsolution has a local square obstruction at one of the first $K$ exterior primes.
 
 A bound for a witness prime **assuming nonsquareness** would only control certification cost. It would not prove nonsquareness at a hypothetical Brown index. This implication must never be reversed.
 
@@ -1285,17 +1383,17 @@ The factor route has a different first gap: controlling the complete factorial p
 
 ### 10.4 Next lemmas to test
 
-The continuation resolves a slower, specified version of the original growing-depth question: \(J(n)\) has order \(\log_3n/\log_4n\), not the initially suggested order \(\log_2n\). PRO-10-L15 proves a matching order restriction within the exact divisor packing and a fixed polylogarithmic coefficient range.
+The continuation resolves a slower, specified version of the original growing-depth question: $J(n)$ has order $\log_3n/\log_4n$, not the initially suggested order $\log_2n$. PRO-10-L15 proves a matching order restriction within the exact divisor packing and a fixed polylogarithmic coefficient range.
 
-The next concrete lemma to test is therefore a different packing or distribution statement: can one construct admissible passing offsets with \(\log k\gg\log_3X\) while retaining the necessary uniform prime density, either by reducing the support modulus or by handling a larger base modulus even when an exceptional conductor divides it? Increasing \(y\) in the current construction alone cannot supply that improvement. Such a result would strengthen a limitation on local certification; it would still not prove the Brocard classification.
+The next concrete lemma to test is therefore a different packing or distribution statement: can one construct admissible passing offsets with $\log k\gg\log_3X$ while retaining the necessary uniform prime density, either by reducing the support modulus or by handling a larger base modulus even when an exceptional conductor divides it? Increasing $y$ in the current construction alone cannot supply that improvement. Such a result would strengthen a limitation on local certification; it would still not prove the Brocard classification.
 
-For progress toward classification, the next useful positive statement must retain real-size information. To specify a target without the trivial root \(m=1\) of \(m^2\equiv1\pmod{n!}\), put \(N=n!/4\) and
+For progress toward classification, the next useful positive statement must retain real-size information. To specify a target without the trivial root $m=1$ of $m^2\equiv1\pmod{n!}$, put $N=n!/4$ and
 
-\[
-\rho_n=\min\{a\ge1:N\mid a(a+1)\}.
-\]
+$$
+\rho_n=\min\lbrace a\ge1:N\mid a(a+1)\rbrace.
+$$
 
-For \(n\ge4\), a Brown index is equivalent to \(\rho_n\le\lfloor\sqrt N\rfloor\): within that interval, \(0<a(a+1)\le N+\sqrt N<2N\), so a positive multiple of \(N\) must equal \(N\). Thus a precise target is \(\rho_n>\lfloor\sqrt N\rfloor\) for every \(n\ge8\). This is an exact restatement and an obligation for a new estimate, not an additional proved restriction. A useful estimate must apply to the particular index of a hypothetical solution, not merely to almost all indices or to a randomized allocation. The base's proof tree makes this same distinction; this manuscript supplies a stronger reason not to discard that height information.
+For $n\ge4$, a Brown index is equivalent to $\rho_n\le\lfloor\sqrt N\rfloor$: within that interval, $0<a(a+1)\le N+\sqrt N<2N$, so a positive multiple of $N$ must equal $N$. Thus a precise target is $\rho_n>\lfloor\sqrt N\rfloor$ for every $n\ge8$. This is an exact restatement and an obligation for a new estimate, not an additional proved restriction. A useful estimate must apply to the particular index of a hypothetical solution, not merely to almost all indices or to a randomized allocation. The base's proof tree makes this same distinction; this manuscript supplies a stronger reason not to discard that height information.
 
 ## 11. Provenance, access, and delivery record
 
@@ -1738,9 +1836,9 @@ n=8 positive-F controls = 0
 
 ## Appendix D. Exact simultaneous affine-family checks
 
-The executed standard-library Python program scans exactly \(4\le n\le1200\), the three pairs \((s,a)=(1,1),(1,2),(2,1)\), and exactly the first six exterior primes for each \(n\). Method A computes each full integer, divides out the exact prime valuation, and uses Euler's criterion. Method B uses factorial products modulo successively increasing prime powers, finds the valuation from the first nonzero residue, and decides unit squareness by enumerating actual squares. Its local decisions do not use full factorial values. A prime sieve is compared with independent trial division. Global square decisions use `math.isqrt` and independent Newton iteration, with separately computed factorial values.
+The executed standard-library Python program scans exactly $4\le n\le1200$, the three pairs $(s,a)=(1,1),(1,2),(2,1)$, and exactly the first six exterior primes for each $n$. Method A computes each full integer, divides out the exact prime valuation, and uses Euler's criterion. Method B uses factorial products modulo successively increasing prime powers, finds the valuation from the first nonzero residue, and decides unit squareness by enumerating actual squares. Its local decisions do not use full factorial values. A prime sieve is compared with independent trial division. Global square decisions use `math.isqrt` and independent Newton iteration, with separately computed factorial values.
 
-All 21,546 local decisions and all 3,591 global square decisions agreed. For \(10\le n\le1200\), the counts with simultaneous initial exterior pass depth 0,1,2,3 were respectively 1088,89,13,1; none had depth at least 4. The unique depth-3 case was 241. This is a finite observation, not an asymptotic distribution claim. All singular cases were retained: among 460 singular expression/prime pairs, 454 had odd valuation and failed; the six even-valuation cases included four passes and two failures. The output lists all six, avoiding any convention that a zero residue automatically passes at every power.
+All 21,546 local decisions and all 3,591 global square decisions agreed. For $10\le n\le1200$, the counts with simultaneous initial exterior pass depth 0,1,2,3 were respectively 1088,89,13,1; none had depth at least 4. The unique depth-3 case was 241. This is a finite observation, not an asymptotic distribution claim. All singular cases were retained: among 460 singular expression/prime pairs, 454 had odd valuation and failed; the six even-valuation cases included four passes and two failures. The output lists all six, avoiding any convention that a zero residue automatically passes at every power.
 
 The known solutions are recovered for the original form, and the shifted and multiplied expressions supply independently different controls. The finite zero-constant example is tested separately. The reported counts cover only the stated principal scan; endpoint controls are additional assertions. No floating-point arithmetic is used for any decision.
 
@@ -2037,7 +2135,7 @@ zero-constant finite exception: (4, 1446, 0) value: 34704 local squares: [(2, Tr
 
 ## Appendix E. Exact checks of the square-divisor offsets
 
-The input is \(y\in\{2,3,5,7,11,13\}\) and primes through 1000. Offset lists are independently generated by subset products and direct divisor enumeration, primes by Eratosthenes and trial division, and nonzero-square decisions by Euler's criterion and enumeration of actual squares. The 10,521 local decisions and 63 dyadic checks passed. This experiment does not construct the huge complementary factorials, factor their product, or verify an analytic onset.
+The input is $y\in\lbrace2,3,5,7,11,13\rbrace$ and primes through 1000. Offset lists are independently generated by subset products and direct divisor enumeration, primes by Eratosthenes and trial division, and nonzero-square decisions by Euler's criterion and enumeration of actual squares. The 10,521 local decisions and 63 dyadic checks passed. This experiment does not construct the huge complementary factorials, factor their product, or verify an analytic onset.
 
 Three controls deliberately violate a hypothesis: an extra prime factor in a divisor gives zero modulo that prime; removing the common primorial gives a nonresidue; omitting the extra factor 2 gives 5 modulo 8. Complete code and observed output follow.
 
@@ -2143,9 +2241,9 @@ negative controls: extra support -> 0 ; missing common prime -> 2 ; missing fact
 
 ## Appendix F. Catalan extension and coefficient checks
 
-The coefficient test uses \(r=0,\ldots,40\), comparing Catalan convolution with an independent rational recursion for the formal square root. The numerical controls use \(n=4,\ldots,40\) and \(r=0,\ldots,20\), giving 777 cases, including 370 odd orders. Their identity, congruence, coprimality, height and factorial exclusion are checked exactly. The coefficient result is cross-checked by two constructions; the numerical family uses one implementation and is not labeled an independent two-method certificate.
+The coefficient test uses $r=0,\ldots,40$, comparing Catalan convolution with an independent rational recursion for the formal square root. The numerical controls use $n=4,\ldots,40$ and $r=0,\ldots,20$, giving 777 cases, including 370 odd orders. Their identity, congruence, coprimality, height and factorial exclusion are checked exactly. The coefficient result is cross-checked by two constructions; the numerical family uses one implementation and is not labeled an independent two-method certificate.
 
-The \(N=2\) and \(N=3\) controls demonstrate failures when the factorial hypotheses are weakened. An initial test harness accidentally used an integer right-hand side followed by division by 2, creating floating point, and failed the coefficient comparison. Replacing it by Fraction corrected the harness. Only the exact version below supplies the reported evidence; no floating-point comparison is used for a mathematical decision in it.
+The $N=2$ and $N=3$ controls demonstrate failures when the factorial hypotheses are weakened. An initial test harness accidentally used an integer right-hand side followed by division by 2, creating floating point, and failed the coefficient comparison. Replacing it by Fraction corrected the harness. Only the exact version below supplies the reported evidence; no floating-point comparison is used for a mathematical decision in it.
 
 ```bash
 python3 pro10_catalan_extension.py

@@ -67,7 +67,10 @@ E6.7 gives h(x(rQ))=log(a_r^2)=kappa*r^2+O(1) with 3<kappa<4.
 E6.11 gives lambda_p log p=O(p) at split primes, O(p^2) at inert primes,
 and log R_n >= (5/12)log(n!)+(5/12)n log log n-O(n).
 The doubling formula in E6.1 gives the exact integer identity
-$$b_{2r}=2a_rb_rc_rd_r.$$
+
+$$
+b_{2r}=2a_rb_rc_rd_r.
+$$
 
 ## A. Perfect powers are completely excluded (unconditional)
 
@@ -108,17 +111,27 @@ to all primitive tuples uses E6.1.
 For every good prime p dividing a_u c_u d_u, coprimality gives p not
 dividing b_u, while p divides b_{2u}. By E6.2, rho_p divides 2u but
 not u. Thus
-$$v_2(\rho_p)=1+v_2(u).$$
+
+$$
+v_2(\rho_p)=1+v_2(u).
+$$
+
 In particular p>=2 rho_p >= 2^(v_2(u)+2).
 
 Fix n>=4 and r with n! | b_r. Put
-$$s=v_2(r),\qquad h=\lfloor\log_2(n/2)\rfloor,\qquad L=s-h.$$
+
+$$
+s=v_2(r),\qquad h=\lfloor\log_2(n/2)\rfloor,\qquad L=s-h.
+$$
+
 From the dyadic law s>=v_2(n!)-1 >= floor(n/2) because n>=4.
 For m=floor(n/2)>=2, 2^m>m+1/2>=n/2; the first inequality follows
 by induction from m=2. Hence s>h and L>=1. Iterated doubling gives
+
 $$
 b_r=2^L b_{r/2^L}\prod_{j=1}^L a_{r/2^j}c_{r/2^j}d_{r/2^j}.
 $$
+
 Each layer is odd and coprime to the denominator at its half-index.
 All layers are mutually coprime: every earlier (smaller-index) layer
 divides the denominator at the next larger layer's index, by the
@@ -132,11 +145,13 @@ By A and Darmon–Merel, each triple a,c,d in every layer has a prime
 with exponent not divisible by k. Such a prime contributes at least
 p>=2^(i+1) to pf_k(b_r/n!). Distinct layers give distinct primes.
 Therefore
+
 $$
-\omega(\operatorname{pf}_k(b_r/n!))\ge L,\qquad
-\boxed{\operatorname{pf}_k(b_r/n!)\ge
+\omega(\operatorname{pf} _ k(b_r/n!))\ge L,\qquad
+\boxed{\operatorname{pf} _ k(b_r/n!)\ge
 2^{(s-h)(s+h+3)/2}.}
 $$
+
 This holds for all n>=4, all admissible r, and all integer k>=2 at
 once, without abc. In particular b_r/n! is never one or a perfect
 power. The exponent in the displayed bound is increasing in s>=h,
@@ -179,7 +194,11 @@ If rho_p is odd, p cannot divide any of the three factors.
 If rho_p=2m, there is a unique nonzero T_p=(mQ mod p).
 The condition rQ=T_p modulo p is equivalent to m|r and r/m odd.
 For such r, E6.2 and the doubling factorization give exactly
-$$v_p(F_{T_p}(r))=v_p(b_{2r})=\lambda_p+v_p(r/m).$$
+
+$$
+v_p(F_{T_p}(r))=v_p(b_{2r})=\lambda_p+v_p(r/m).
+$$
+
 Every other numerator component has valuation zero. At indices
 rho_p|r, only b_r has a positive valuation. At primes 2,3 all three
 numerator components are units, with the denominator valuations
@@ -212,59 +231,74 @@ For T=O or a nonzero 2-torsion point, the canonical x-height of rQ+T
 is kappa*r^2 because torsion translation preserves canonical height.
 The naive x-height differs from this by a bounded amount. The exact
 translation formula
-$$x(S+(e,0))=e+\frac{(e-e')(e-e'')}{x(S)-e}$$
+
+$$
+x(S+(e,0))=e+\frac{(e-e')(e-e'')}{x(S)-e}
+$$
+
 follows from the slope addition formula; no point considered is torsion.
 For our tuples the three reduced coordinates are
+
 $$
 x(rQ+(0,0))=-36b_r^2/a_r^2,\quad
 x(rQ+(6,0))=6d_r^2/c_r^2,\quad
 x(rQ+(-6,0))=-6c_r^2/d_r^2.
 $$
+
 These fractions are reduced by the proved coprimality including 6.
 The denominator of each x-coordinate is the square of its corresponding
 component. For a reduced rational x=A/B, the identity
 h(x)-log max(1,|x|)=log B is exact. Apply the fixed-place Siegel estimate
 at infinity to the four sequences. This proves unconditionally
+
 $$
 \log a_r\sim\log b_r\sim\log c_r\sim\log d_r
 \sim (\kappa/2)r^2.
 \tag{D1}
 $$
+
 In particular the height asymptotic for b_r in the round-three draft
 does not require abc. No numerical onset is claimed.
 
 Define the full primitive denominator mass at r and the three
 torsion-resolved masses at rank 2r:
+
 $$
 G_r=\prod_{\rho_p=r}p^{\lambda_p},\qquad
-G_{r,T}=\prod_{\substack{p\ge5,\ \rho_p=2r\\\overline{rQ}=T}}
+G_{r,T}=\prod_{\substack{p\ge5,\ \rho_p=2r\cr\overline{rQ}=T}}
 p^{\lambda_p}.
 $$
+
 These products are finite: their factors divide b_r or F_T(r)
 respectively. E6.2 yields
 log b_r=sum_{j|r}log G_j+xi_r with 0<=xi_r<=log r.
 For the three components C gives
+
 $$
 \log F_T(r)=
-\sum_{\substack{j\mid r\\r/j\ {\rm odd}}}\log G_{j,T}+\xi_{r,T},
+\sum_{\substack{j\mid r\cr r/j\ {\rm odd}}}\log G_{j,T}+\xi_{r,T},
 \qquad 0\le \xi_{r,T}\le\log r.
 $$
+
 The extra term sums v_p(r/j) log p over the relevant primes and is
 bounded by log r because each individual contribution is at most
 v_p(r) log p and each prime is counted only once.
 
 Ordinary Möbius inversion for b and inversion over odd divisors for
 F_T, together with (D1), yield
+
 $$
 \boxed{\log G_r=(\kappa/2)J_2(r)+o(r^2),}
 \tag{D2}
 $$
+
 $$
 \boxed{\log G_{r,T}=(\kappa/2)r^2
-\prod_{\substack{\ell\mid r\\\ell\text{ odd prime}}}(1-\ell^{-2})
+\prod_{\substack{\ell\mid r\cr\ell\text{ odd prime}}}(1-\ell^{-2})
 +o(r^2).}
 \tag{D3}
 $$
+
 Here J_2(r)=r^2 prod_{ell|r}(1-ell^-2). For the error inversion,
 if |E(j)|<=epsilon*j^2 beyond a fixed cutoff, the sum of absolute
 errors over divisors of r is at most epsilon*zeta(2)*r^2 plus a fixed
@@ -286,10 +320,12 @@ direction. Fix an integer rank m>=1. For each split good p with rho_p=m,
 choose one prime ideal of K=Q(i) above p and reduce there. In the
 Euclidean ring O_K=Z[i], the annihilator of Qbar is an ideal I_p=(alpha).
 By E6.11,
+
 $$
 (m)\subseteq I_p,\quad
-N(I_p)=\#(\mathbb Z[i]\overline Q)\le \#E(\mathbb F_p)/4<p.
+N(I_p)=\operatorname{card}(\mathbb Z[i]\overline Q)\le \operatorname{card}E(\mathbb F_p)/4<p.
 $$
+
 Also E6.11 proves the unit-formal-endomorphism comparison
 v_mathfrak_p(x([alpha]Q))=-2 lambda_p. The absolute x-height has
 normalization 1/[K:Q]=1/2, so the chosen place contributes exactly
@@ -301,10 +337,12 @@ I; different generators differ by Gaussian units and have the same
 norm. The same point [alpha]Q works for all these places. They are
 distinct places, and all height contributions are nonnegative. By the
 uniform height bound from E6.11,
+
 $$
-\sum_{\substack{p\ {\rm split}\\\rho_p=m,\ I_p=I}}
+\sum_{\substack{p\ {\rm split}\cr\rho_p=m,\ I_p=I}}
 \lambda_p\log p\le h(x([\alpha]Q))\le\kappa N(I)+C_K.
 $$
+
 This aggregation is essential; multiplying a separate bound at each
 prime would lose the gain.
 
@@ -312,12 +350,14 @@ There are at most tau(m)^2 ideals containing (m). Indeed for each
 rational prime power ell^e||m, the number of ideal exponent choices
 is (e+1)^2 if split, e+1 if inert, and 2e+1<=(e+1)^2 if ramified.
 It follows for every X>=1 that
+
 $$
 \boxed{\sum_{\substack{p\ {\rm split\ good}\\
 \rho_p=m,\ N(I_p)\le X}}\lambda_p\log p
 \le(\kappa X+C_K)\tau(m)^2.}
 \tag{E1}
 $$
+
 In particular this bounds the contribution of p<=X because N(I_p)<p.
 This argument uses no abc or prime-order distribution conjecture.
 
@@ -325,10 +365,12 @@ Apply (E1) with m=2r to the a-labeled mass G_{r,(0,0)}. By C all its
 primes split, and by D3 its log is bounded below by a positive constant
 times r^2 for all sufficiently large r. Thus if Y_r is its largest
 primitive prime,
+
 $$
 Y_r\gg r^2/\tau(2r)^2=r^{2-o(1)}\quad\text{as a lower bound}.
 \tag{E2}
 $$
+
 More precisely, for every fixed epsilon>0, the contribution of primes
 p<=r^(2-epsilon), or of ideals N(I)<=r^(2-epsilon), is o(r^2):
 use the standard elementary divisor bound tau(m)=O_delta(m^delta)
@@ -344,17 +386,21 @@ If n!|b_r and n>=4, r is even and a_{r/2} divides b_r. Its primitive
 prime at rank r from (E2) exceeds n for sufficiently large n (since
 r>=R_n and the earlier unconditional bounds grow much faster than n).
 Therefore, uniformly over admissible r,
+
 $$
 P^+(b_r/n!)\ge r^{2-\epsilon}
 $$
+
 eventually for every epsilon>0, absorbing the factor 2 from r/2
 by starting with a smaller epsilon. Combining E6.11 with this
 conclusion yields the unconditional statement: for every epsilon>0,
 all sufficiently large n and all admissible r,
+
 $$
 \boxed{P^+(b_r/n!)>(n!)^{5/6-\epsilon}.}
 \tag{E3}
 $$
+
 Here P^+ denotes largest prime factor. The identified prime is split
 and primitive at rank r, though its exponent is not known to be one.
 The bound is asymptotic; there is no numerical onset. The ideal sum
@@ -369,10 +415,12 @@ For a primitive tuple, 36b^4+c^2d^2=a^4 is a coprime triple because
 gcd(a,6b)=1. Its radical is at most 6 rad(a)rad(b)rad(c)rad(d).
 Since b,c<a and d<sqrt(2)*a, we have
 log(abcd)<=4 log a + log sqrt(2). Consequently abc yields
+
 $$
-0\le\sum_{f\in\{a,b,c,d\}}\log(f/\operatorname{rad}(f))
+0\le\sum_{f\in\lbrace a,b,c,d\rbrace}\log(f/\operatorname{rad}(f))
 \le\frac{4\epsilon}{1+\epsilon}\log a+O_\epsilon(1).
 $$
+
 Let epsilon decrease to zero after r goes to infinity. Each repeated
 prime mass is o(r^2), using log a=O(r^2). At exponents e>=2, e<=2(e-1),
 so the log contribution of all prime powers with exponent >=2 is
@@ -390,7 +438,11 @@ t<= (Y+1+2sqrt(Y))/(4m) = O(Y/m). At an inert prime p+1=4mt,
 giving at most one p per t. At a split prime write p=u^2+v^2.
 The trace is twice one signed coordinate, so after choosing that
 coordinate as u,
-$$\#E(\mathbb F_p)=(u-1)^2+v^2=4mt.$$
+
+$$
+\operatorname{card}E(\mathbb F_p)=(u-1)^2+v^2=4mt.
+$$
+
 The trace possibilities (indeed a more precise formula) and the
 inert trace zero were inspected in [Walsh, Theorem 2.1 and §2,
 pp.185–186](https://ami.uni-eszterhazy.hu/uploads/papers/finalpdf/AMI_55_from184to188.pdf).
@@ -400,10 +452,12 @@ at most one p through p=(u-1+1)^2+v^2. The number of ordered signed
 representations of N is at most 4 tau(N), by Gaussian factorization
 (equivalently the classical two-square representation formula).
 Because 4mt=O(Y), the divisor estimate above gives, uniformly in m,
+
 $$
 A_m(Y)\ll_\eta (Y/m+1)Y^\eta
 \qquad(\eta>0).
 $$
+
 After absorbing the log Y factor in a slightly larger exponent,
 the same bound applies to the sum of log p at these primes.
 
@@ -421,11 +475,13 @@ For n!|b_r, a simple primitive prime of b_r at rank r and
 p>r^(3-delta) exceeds n and remains of valuation one in b_r/n!.
 By E6.11, for every fixed epsilon>0, under ordinary abc and for all
 sufficiently large n uniformly over admissible r, there exists a prime
+
 $$
 \boxed{p>(n!)^{5/4-\epsilon},\qquad
 v_p(b_r/n!)=1,\quad \rho_p=r.}
 \tag{F1}
 $$
+
 Choose delta small enough compared with epsilon so that
 (3-delta)*(5/12)>5/4-epsilon, and absorb the lower-order error.
 For epsilon<1/4 this prime is even greater than n! for large n.
@@ -443,18 +499,22 @@ infinity as n grows (j>=2^h). For each j, the three primes are
 distinct by coprimality, and different j give different ranks.
 All have rank dividing r, and are above n because
 p>=2 rho_p>=2^(t+1)>n. Thus unconditionally, uniformly for large n,
+
 $$
 \boxed{\omega_{>n}(b_r/n!)\ge3(s-h)\tau(u).}
 \tag{G1}
 $$
+
 For each of a_r,c_r,d_r, apply D3 instead at indices j=2^s d for d|u.
 The ratio r/j is odd, so C shows that each corresponding primitive
 prime divides the corresponding component at r. Again they are all
 distinct, and p>=2 rho_p>=2^(s+2)>n. This gives
+
 $$
 \omega_{>n}(a_r),\ \omega_{>n}(c_r),\ \omega_{>n}(d_r)\ge\tau(u).
 \tag{G2}
 $$
+
 In fact every prime of a_r,c_r,d_r is above n for these r, since its
 rank has 2-adic valuation s+1 by C.
 

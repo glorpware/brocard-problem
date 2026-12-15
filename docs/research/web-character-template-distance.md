@@ -52,86 +52,103 @@ or announced unproved result is needed. Every modulus below is fixed.
 ## 1. Principal results
 
 All logarithms are natural. A Brown index is an integer n for which
-\(n!+1=m^2\) with m a positive integer. For n at least four set
-\[
+$n!+1=m^2$ with m a positive integer. For n at least four set
+
+$$
 N=N_n=\frac{n!}{4},\qquad
 a=\frac{m-1}{2},\quad b=\frac{m+1}{2}.
-\]
-Then \(ab=N\), \(b-a=1\), and \(\gcd(a,b)=1\). Every complete prime-power
-block \(p^{e_p}\), where \(e_p=v_p(N)\), belongs to exactly one neighbor.
+$$
+
+Then $ab=N$, $b-a=1$, and $\gcd(a,b)=1$. Every complete prime-power
+block $p^{e_p}$, where $e_p=v_p(N)$, belongs to exactly one neighbor.
 
 For a positive integer d define
-\[
+
+$$
 I_3(d)=\prod_{p\equiv2\pmod3}p^{v_p(d)},\qquad
 J_3(d)=\prod_{p\equiv5\pmod6}p^{v_p(d)},\qquad
 I_8(d)=\prod_{p\equiv3,5\pmod8}p^{v_p(d)}.                 \tag{1}
-\]
+$$
+
 Empty products are one. These are products of **full prime powers**;
 they are not radicals or squarefree parts.
 
 ### Theorem A: simultaneous residue-class support
 
-There exists an integer \(n_0\) such that for every Brown index
-\(n\ge n_0\), and each \(d\in\{a,b\}\),
-\[
+There exists an integer $n_0$ such that for every Brown index
+$n\ge n_0$, and each $d\in\lbrace a,b\rbrace$,
+
+$$
 \boxed{I_3(d)>e^{n/6},\qquad I_8(d)>e^{n/500}.}          \tag{2}
-\]
-Every prime in \(I_8(d)\) is odd. Thus the second restriction forces
+$$
+
+Every prime in $I_8(d)$ is odd. Thus the second restriction forces
 a substantial odd-prime contribution on **both** sides, independently
 of the location of the dyadic block.
 
-If o is the odd neighbor, then \(J_3(o)=I_3(o)>e^{n/6}\).
+If o is the odd neighbor, then $J_3(o)=I_3(o)>e^{n/6}$.
 Let u be the neighbor not divisible by three, and put
-\[
+
+$$
 c_0=\frac16-\frac12\log\frac43>0.
-\]
-Then, after increasing \(n_0\) if needed,
-\[
+$$
+
+Then, after increasing $n_0$ if needed,
+
+$$
 \boxed{J_3(u)>e^{c_0n}.}                               \tag{3}
-\]
+$$
+
 If o is also not divisible by three, the sharper bound is
-\[
+
+$$
 \boxed{J_3(o)>
  \exp\left(\left(\frac16+\frac{\log3}{2}\right)n\right).} \tag{4}
-\]
+$$
 
-The threshold \(n_0\) is existential in this manuscript. The constants in
+The threshold $n_0$ is existential in this manuscript. The constants in
 the exponents are explicit; this is not an explicit excluded range.
 
 ### Theorem B: distance from a fixed character template
 
-Let \(\chi\) be a fixed nonprincipal real Dirichlet character modulo q.
-Extend it to signs \(t(p)\in\{-1,1\}\) on all primes by choosing signs
-\(\tau_p\) at \(p\mid q\). Define
-\[
+Let $\chi$ be a fixed nonprincipal real Dirichlet character modulo q.
+Extend it to signs $t(p)\in\lbrace-1,1\rbrace$ on all primes by choosing signs
+$\tau_p$ at $p\mid q$. Define
+
+$$
 K_t=
 -\frac{L'(1,\chi)}{L(1,\chi)}
 -2\sum_{\chi(p)=-1}\frac{\log p}{p^2-1}
 +\sum_{p\mid q}\tau_p\frac{\log p}{p-1}.                 \tag{5}
-\]
+$$
+
 The correction sum is absolutely convergent.
 
-Orient a unitary split \(N=uv\) by assigning sign \(+1\) to blocks in u
-and \(-1\) to blocks in v. Let \(W_t(u,v;n)\) be the sum of
-\(e_p\log p\) over the blocks where this assignment differs from t.
-For Brown neighbors and every fixed \(A>0\),
-\[
+Orient a unitary split $N=uv$ by assigning sign $+1$ to blocks in u
+and $-1$ to blocks in v. Let $W_t(u,v;n)$ be the sum of
+$e_p\log p$ over the blocks where this assignment differs from t.
+For Brown neighbors and every fixed $A>0$,
+
+$$
 \boxed{
 W_t(u,v;n)\ge\frac{|K_t|}{2}n
 -O_{t,A}\left(\frac{n}{(\log n)^A}\right).
 }                                                        \tag{6}
-\]
-Both orientations are allowed. A nonzero \(K_t\) excludes the exact
+$$
+
+Both orientations are allowed. A nonzero $K_t$ excludes the exact
 template, and all perturbations with weight below its threshold, eventually.
 
 ### Theorem C: the distance threshold is sharp under relaxed balance
 
-If \(K_t\ne0\), there is a fixed integer r such that for every sufficiently
-large integer n there exists a unitary split \(N_n=uv\) with
-\[
+If $K_t\ne0$, there is a fixed integer r such that for every sufficiently
+large integer n there exists a unitary split $N_n=uv$ with
+
+$$
 |\log(u/v)|\le2(r-1)\log n,\qquad
 W_t(u,v;n)=\left(\frac{|K_t|}{2}+o(1)\right)n.            \tag{7}
-\]
+$$
+
 This is a proved existence construction, not an experiment. No adjacency
 is claimed for the constructed factors. It identifies why the specified
 relaxed balance alone cannot improve (6).
@@ -139,132 +156,160 @@ relaxed balance alone cannot improve (6).
 ## 2. The analytic input and the factorial mean
 
 The external analytic input is the classical prime number theorem in
-**fixed** arithmetic progressions. For fixed q and \((c,q)=1\),
-\[
+**fixed** arithmetic progressions. For fixed q and $(c,q)=1$,
+
+$$
 \psi(x;q,c)=\frac{x}{\varphi(q)}
-+O_q\!\left(xe^{-c_q\sqrt{\log x}}\right),\qquad c_q>0.  \tag{8}
-\]
++O_q\negthinspace\left(xe^{-c_q\sqrt{\log x}}\right),\qquad c_q>0.  \tag{8}
+$$
+
 A source with this precise fixed-modulus scope is [LR, Section 2, p. 2].
-In particular any fixed power of \(\log x\) can replace the exponential
+In particular any fixed power of $\log x$ can replace the exponential
 saving, with constants depending on q and that power. No statement
 uniform in a growing modulus is used.
 
 ### Lemma 2.1: signed factorial mean with a controlled floor error
 
-For every fixed nonprincipal Dirichlet character \(\chi\), real or
+For every fixed nonprincipal Dirichlet character $\chi$, real or
 complex, the increasing-prime sum
-\[
+
+$$
 \kappa_\chi=\sum_p\frac{\chi(p)\log p}{p-1}              \tag{9}
-\]
-converges, and for every fixed \(A>0\),
-\[
+$$
+
+converges, and for every fixed $A>0$,
+
+$$
 \sum_{p\le n}\chi(p)v_p(n!)\log p
 =\kappa_\chi n+
 O_{\chi,A}\left(\frac{n}{(\log n)^A}\right).             \tag{10}
-\]
+$$
 
 **Proof.** Define
-\[
+
+$$
 g(d)=
 \begin{cases}
 \chi(p)\log p,&d=p^j,\ j\ge1,\\
 0,&\text{otherwise},
 \end{cases}
 \qquad G(x)=\sum_{d\le x}g(d).
-\]
-The coefficient is \(\chi(p)\), not \(\chi(p)^j\).
+$$
+
+The coefficient is $\chi(p)$, not $\chi(p)^j$.
 By character orthogonality and (8), the summatory function of
-\(\chi(d)\Lambda(d)\) is \(O_{\chi,B}(x/(\log x)^B)\)
+$\chi(d)\Lambda(d)$ is $O_{\chi,B}(x/(\log x)^B)$
 for every fixed B. Its difference from G is supported on proper
 prime powers and has size
-\[
+
+$$
 O\left(\sum_{j\ge2}\vartheta(x^{1/j})\right)
 =O(\sqrt x\log x).
-\]
+$$
+
 Chebyshev's bound therefore gives, for every fixed B,
-\[
+
+$$
 G(x)\ll_{\chi,B}\frac{x}{(\log x)^B},\qquad
 \sum_{d\le x}|g(d)|\le\psi(x)\ll x.                    \tag{11}
-\]
-Partial summation, with \(B>1\), yields convergence and the tail bound
-\[
+$$
+
+Partial summation, with $B>1$, yields convergence and the tail bound
+
+$$
 \sum_{d>y}\frac{g(d)}d
-=-\frac{G(y)}y+\int_y^\infty\frac{G(t)}{t^2}\,dt
+=-\frac{G(y)}y+\int_y^\infty\frac{G(t)}{t^2}\thinspace dt
 \ll_{\chi,B}(\log y)^{1-B}.                            \tag{12}
-\]
+$$
+
 The proper-prime-power terms are absolutely summable, so this limit
 is precisely (9). This justifies the grouping of the conditionally
 convergent prime contribution.
 
 Legendre's formula gives the exact divisor sum
-\[
+
+$$
 S_\chi(n):=\sum_p\chi(p)v_p(n!)\log p
 =\sum_{d\le n}g(d)\left\lfloor\frac nd\right\rfloor.     \tag{13}
-\]
-Fix A, put \(y=n/(\log n)^A\) and \(k_0=\lfloor n/y\rfloor\).
-For large n, \(y\ge3\). Splitting at y and expanding the remaining
+$$
+
+Fix A, put $y=n/(\log n)^A$ and $k_0=\lfloor n/y\rfloor$.
+For large n, $y\ge3$. Splitting at y and expanding the remaining
 floor as a count gives
-\[
+
+$$
 S_\chi(n)=
 \sum_{d\le y}g(d)\left\lfloor\frac nd\right\rfloor
 +\sum_{k\le k_0}\bigl(G(n/k)-G(y)\bigr).                \tag{14}
-\]
-A term with \(n/k=y\) vanishes, so real cutoff endpoints cause no
+$$
+
+A term with $n/k=y$ vanishes, so real cutoff endpoints cause no
 problem. Equations (11)--(12) make the first term
-\[
+
+$$
 n\kappa_\chi+
 O_{\chi,B}\left(\frac{n}{(\log y)^{B-1}}\right)+O(y).
-\]
+$$
+
 The second has absolute value at most
-\[
+
+$$
 O_{\chi,B}\left(
  \frac{n(1+\log k_0)}{(\log y)^B}\right),
-\]
-because \(n/k\ge y\) and \(k_0y\le n\).
-Now \(\log y\sim\log n\); choose \(B=A+2\).
-All errors are \(O_{\chi,A}(n/(\log n)^A)\).
-This proves (10). \(\square\)
+$$
 
-Simply replacing every floor in (13) by \(n/d\) would leave an
-\(O(n)\) error and would not identify the drift. The split in (14)
+because $n/k\ge y$ and $k_0y\le n$.
+Now $\log y\sim\log n$; choose $B=A+2$.
+All errors are $O_{\chi,A}(n/(\log n)^A)$.
+This proves (10). $\square$
+
+Simply replacing every floor in (13) by $n/d$ would leave an
+$O(n)$ error and would not identify the drift. The split in (14)
 is an essential part of the proof.
 
 ### Lemma 2.2: Euler correction and normalization
 
 For a real nonprincipal character,
-\[
+
+$$
 \kappa_\chi=
 -\frac{L'(1,\chi)}{L(1,\chi)}
 -2\sum_{\chi(p)=-1}\frac{\log p}{p^2-1}.               \tag{15}
-\]
-Moreover, for the extended template t and \(N=n!/4\),
-\[
+$$
+
+Moreover, for the extended template t and $N=n!/4$,
+
+$$
 T_t(n):=\sum_{p\le n}t(p)e_p\log p
 =K_t n+O_{t,A}\left(\frac{n}{(\log n)^A}\right).        \tag{16}
-\]
+$$
 
-**Proof.** For real \(s>1\), the Euler logarithmic derivative is
-\[
+**Proof.** For real $s>1$, the Euler logarithmic derivative is
+
+$$
 -\frac{L'(s,\chi)}{L(s,\chi)}
 =\sum_{p,j\ge1}\frac{\chi(p)^j\log p}{p^{js}}.
-\]
-At a prime of character value \(-1\), replacing \(\chi(p)^j\)
-by \(\chi(p)\) subtracts
-\(2\log p/(p^{2s}-1)\); at all other primes it changes nothing.
-The correction converges absolutely down to \(s=1\). Equation (12)
+$$
+
+At a prime of character value $-1$, replacing $\chi(p)^j$
+by $\chi(p)$ subtracts
+$2\log p/(p^{2s}-1)$; at all other primes it changes nothing.
+The correction converges absolutely down to $s=1$. Equation (12)
 justifies taking the Abel limit of the remaining convergent series.
-The classical nonvanishing \(L(1,\chi)\ne0\) then gives (15).
+The classical nonvanishing $L(1,\chi)\ne0$ then gives (15).
 For the characters used below positivity is also shown directly.
 
 The exact normalization identity is
-\[
+
+$$
 T_t(n)=S_\chi(n)+
  \sum_{p\mid q}\tau_pv_p(n!)\log p-2t(2)\log2.          \tag{17}
-\]
+$$
+
 For each fixed prime p, Legendre's digit formula gives
-\(v_p(n!)=n/(p-1)+O_p(\log n)\).
+$v_p(n!)=n/(p-1)+O_p(\log n)$.
 Insert (10) into (17). The finitely many digit errors and the constant
-dyadic subtraction are absorbed by the error in (16). \(\square\)
+dyadic subtraction are absorbed by the error in (16). $\square$
 
 ## 3. The transfer from a drift to both neighbors
 
@@ -272,298 +317,364 @@ Here is a general capacity statement used twice.
 
 ### Lemma 3.1: a prime class heavier than half the factorial
 
-Let \(\mathcal P\) be a fixed set of primes and define its component
-\[
-P(n)=\prod_{\substack{p\le n\\p\in\mathcal P}}p^{e_p},
+Let $\mathcal P$ be a fixed set of primes and define its component
+
+$$
+P(n)=\prod_{\substack{p\le n\cr p\in\mathcal P}}p^{e_p},
 \qquad Q(n)=N/P(n).
-\]
+$$
+
 Suppose
-\[
+
+$$
 \log(P(n)/Q(n))=\Delta n+
  O_A\left(\frac{n}{(\log n)^A}\right),\qquad\Delta>0.   \tag{18}
-\]
-For Brown neighbors \(ab=N\), write \(P(d)\) and \(Q(d)\) for the
+$$
+
+For Brown neighbors $ab=N$, write $P(d)$ and $Q(d)$ for the
 corresponding components of a divisor d. For either ordered choice
-\((u,v)=(a,b)\) or \((b,a)\),
-\[
+$(u,v)=(a,b)$ or $(b,a)$,
+
+$$
 \boxed{
 \log P(u)=\log Q(v)+\frac{\Delta}{2}n
 +O_A\left(\frac{n}{(\log n)^A}\right)
 +\frac12\log(u/v).
 }                                                       \tag{19}
-\]
-In particular, for every fixed \(c<\Delta/2\), both \(P(a),P(b)>e^{cn}\)
+$$
+
+In particular, for every fixed $c<\Delta/2$, both $P(a),P(b)>e^{cn}$
 at all sufficiently large Brown indices.
 
-**Proof.** The exact identities \(P(a)P(b)=P(n)\) and
-\(Q(a)Q(b)=Q(n)\) imply
-\[
+**Proof.** The exact identities $P(a)P(b)=P(n)$ and
+$Q(a)Q(b)=Q(n)$ imply
+
+$$
 \log P(u)-\log Q(v)
 =\log P(n)-\log v
 =\frac12\log(P(n)/Q(n))+\frac12\log(u/v).
-\]
-Apply (18), use \(\log Q(v)\ge0\), and note
-\[
-|\log(u/v)|=\log(1+1/a)\le1/a.
-\]
-This proves the assertion. \(\square\)
+$$
 
-The argument works more generally whenever \(|\log(u/v)|=o(n)\).
+Apply (18), use $\log Q(v)\ge0$, and note
+
+$$
+|\log(u/v)|=\log(1+1/a)\le1/a.
+$$
+
+This proves the assertion. $\square$
+
+The argument works more generally whenever $|\log(u/v)|=o(n)$.
 Consequently its conclusion uses much less than adjacency. This is a
 limitation, not an extra exclusion theorem.
 
 ## 4. Modulo three: a strictly positive drift with no numerical evaluation
 
-Let \(\chi=\chi_{-3}\), with values \(+1,-1,0\) in the classes
-\(1,2,0\bmod3\), and define
-\[
+Let $\chi=\chi_{-3}$, with values $+1,-1,0$ in the classes
+$1,2,0\bmod3$, and define
+
+$$
 S_3=\sum_{p\equiv2\pmod3}\frac{\log p}{p^2-1},\qquad
 \Delta_3=\frac{L'(1,\chi)}{L(1,\chi)}+2S_3-\frac{\log3}{2}.
                                                                \tag{20}
-\]
+$$
+
 We will prove
-\[
+
+$$
 \boxed{
 \Delta_3>
-c_*:=\frac{\log5}{5}+\frac1{12}\log\frac{1280}{729}
->\frac13.
+c_\ast:=\frac{\log5}{5}+\frac1{12}\log\frac{1280}{729}
+\gt\frac13.
 }                                                               \tag{21}
-\]
+$$
 
 ### Lemma 4.1: an elementary logarithmic-derivative bound
 
-\[
+$$
 0<L(1,\chi)<\frac23,\qquad
 \frac{L'(1,\chi)}{L(1,\chi)}>\frac{\log5}{5}.             \tag{22}
-\]
+$$
 
 **Proof.** The paired series
-\[
+
+$$
 L(s,\chi)=\sum_{k\ge0}
  \bigl((3k+1)^{-s}-(3k+2)^{-s}\bigr)
-\]
-and its derivative converge locally uniformly on real \(s>0\):
-on a compact interval with \(s\ge\alpha>0\), paired terms and their
+$$
+
+and its derivative converge locally uniformly on real $s>0$:
+on a compact interval with $s\ge\alpha>0$, paired terms and their
 derivatives are respectively
-\(O(k^{-1-\alpha})\) and
-\(O((1+\log k)k^{-1-\alpha})\), by the mean value theorem.
+$O(k^{-1-\alpha})$ and
+$O((1+\log k)k^{-1-\alpha})$, by the mean value theorem.
 Termwise differentiation at one is valid.
 
-Put \(f(x)=\log x/x\) and \(g(x)=(\log x-1)/x^2=-f'(x)\).
-The function g is positive and strictly decreasing for \(x\ge5\).
-Indeed \(g'(x)=(3-2\log x)/x^3\), and
-\[
+Put $f(x)=\log x/x$ and $g(x)=(\log x-1)/x^2=-f'(x)$.
+The function g is positive and strictly decreasing for $x\ge5$.
+Indeed $g'(x)=(3-2\log x)/x^3$, and
+
+$$
 \log5=2\sum_{j\ge0}\frac{(2/3)^{2j+1}}{2j+1}
->\frac43+\frac{16}{81}=\frac{124}{81}>\frac32.
-\]
+\gt\frac43+\frac{16}{81}=\frac{124}{81}>\frac32.
+$$
+
 Regrouping consecutive derivative terms, with a vanishing endpoint
 term, gives
-\[
+
+$$
 L'(1,\chi)
 =f(2)-f(4)+\sum_{k\ge0}(f(5+3k)-f(7+3k))
-=\sum_{k\ge0}\int_{5+3k}^{7+3k}g(x)\,dx.
-\]
+=\sum_{k\ge0}\int_{5+3k}^{7+3k}g(x)\thinspace dx.
+$$
+
 The first two units of a length-three interval contain more than
 two thirds of the integral of a positive strictly decreasing function.
 Thus
-\[
-L'(1,\chi)>\frac23\int_5^\infty g(x)\,dx
+
+$$
+L'(1,\chi)>\frac23\int_5^\infty g(x)\thinspace dx
 =\frac{2\log5}{15}.                                   \tag{23}
-\]
+$$
+
 For the denominator,
-\[
+
+$$
 L(1,\chi)=\frac12+
  \sum_{k\ge1}\int_{3k+1}^{3k+2}\frac{dx}{x^2}.
-\]
+$$
+
 Each selected interval is the last third of
-\([3k-1,3k+2]\); these larger intervals partition \([2,\infty)\).
-Since \(x^{-2}\) strictly decreases,
-\[
-0<L(1,\chi)<\frac12+\frac13\int_2^\infty x^{-2}\,dx
+$[3k-1,3k+2]$; these larger intervals partition $[2,\infty)$.
+Since $x^{-2}$ strictly decreases,
+
+$$
+0<L(1,\chi)<\frac12+\frac13\int_2^\infty x^{-2}\thinspace dx
 =\frac23.
-\]
-Combine this with (23). \(\square\)
+$$
+
+Combine this with (23). $\square$
 
 Keep only the positive Euler terms at the primes two and five:
-\[
+
+$$
 2S_3\ge\frac{2\log2}{3}+\frac{\log5}{12}.
-\]
+$$
+
 Together with (22), this proves the first inequality in (21).
 For the second, use
-\[
+
+$$
 \frac{1280}{729}>\frac32,\qquad
 \log\frac32=2\sum_{j\ge0}\frac{(1/5)^{2j+1}}{2j+1}>\frac25.
-\]
-Then \(c_*>3/10+1/30=1/3\).
+$$
+
+Then $c_\ast>3/10+1/30=1/3$.
 These are exact analytic inequalities, not evaluations of an infinite
 prime sum.
 
 ### The factorial bias and Theorem A modulo three
 
-Take \(\mathcal P_3=\{p:p\equiv2\bmod3\}\). The sign which is negative
-on \(\mathcal P_3\) and positive elsewhere is \(\chi_{-3}\) extended
+Take $\mathcal P_3=\lbrace p:p\equiv2\bmod3\rbrace$. The sign which is negative
+on $\mathcal P_3$ and positive elsewhere is $\chi_{-3}$ extended
 positively at three. Equations (15)--(17) give
-\[
+
+$$
 \log\frac{I_3(N)}{N/I_3(N)}
 =\Delta_3 n+
 O_A\left(\frac{n}{(\log n)^A}\right).                  \tag{24}
-\]
+$$
+
 The constant normalization at two is already included in (17).
-Apply Lemma 3.1 and the strict inequality \(\Delta_3/2>1/6\).
+Apply Lemma 3.1 and the strict inequality $\Delta_3/2>1/6$.
 This proves the first assertion of (2).
 
-If \(3\nmid u\), all of the three-power block is in its opposite
-neighbor v, and that block is in \(Q(v)\) in (19). Therefore
-\[
+If $3\nmid u$, all of the three-power block is in its opposite
+neighbor v, and that block is in $Q(v)$ in (19). Therefore
+
+$$
 \log I_3(u)\ge
  \left(\frac{\Delta_3}{2}+\frac{\log3}{2}\right)n
  +O_A\left(\frac{n}{(\log n)^A}\right).                \tag{25}
-\]
-Removing a possible dyadic block subtracts at most \(n\log2\).
+$$
+
+Removing a possible dyadic block subtracts at most $n\log2$.
 Thus
-\[
+
+$$
 \log J_3(u)\ge
  \left(\frac{\Delta_3}{2}-\frac12\log\frac43\right)n
  +O_A\left(\frac{n}{(\log n)^A}\right).
-\]
-Since \(\log(4/3)<1/3\), (3) follows with the stated positive \(c_0\).
+$$
+
+Since $\log(4/3)<1/3$, (3) follows with the stated positive $c_0$.
 For the odd neighbor no dyadic subtraction is required. Equations
 (2) and (25) then give (4) and the assertion preceding (3).
 
 A compact placement summary, where E and O are the even and odd
 neighbors, is:
 
-| Placement | Forced odd \(5\bmod6\) contribution, eventually |
+| Placement | Forced odd $5\bmod6$ contribution, eventually |
 | --- | --- |
-| \(3\mid E\) | \(J_3(O)>\exp((1/6+(\log3)/2)n)\) |
-| \(3\mid O\) | \(J_3(O)>e^{n/6}\) and \(J_3(E)>e^{c_0n}\) |
+| $3\mid E$ | $J_3(O)>\exp((1/6+(\log3)/2)n)$ |
+| $3\mid O$ | $J_3(O)>e^{n/6}$ and $J_3(E)>e^{c_0n}$ |
 
 ### Corollary 4.2: a restricted count of prime divisors
 
-If \(3\nmid O\), then O has at least three distinct prime divisors
+If $3\nmid O$, then O has at least three distinct prime divisors
 congruent to five modulo six, eventually.
 
 **Proof.** If it had at most two, monotonicity of
-\(\log x/(x-1)\) and Legendre's bound give
-\[
+$\log x/(x-1)$ and Legendre's bound give
+
+$$
 \log J_3(O)\le n\left(\frac{\log5}{4}
                          +\frac{\log11}{10}\right)<\frac{2n}{3}.
-\]
-On the other hand (4) exceeds \(2n/3\), because \(\log3>1\).
-For exact elementary bounds, \(8/3<e<3\), and
-\((8/3)^5>125>121\), imply
-\(\log5<5/3\), \(\log11<5/2\), and \(\log3>1\).
+$$
+
+On the other hand (4) exceeds $2n/3$, because $\log3>1$.
+For exact elementary bounds, $8/3<e<3$, and
+$(8/3)^5>125>121$, imply
+$\log5<5/3$, $\log11<5/2$, and $\log3>1$.
 The bounds for e follow from its positive series, with a geometric
-upper bound on its tail. \(\square\)
+upper bound on its tail. $\square$
 
 ## 5. Modulo eight: odd-prime mass on both sides
 
-Let \(\chi=\chi_8\) take values \(+1\) at \(1,7\bmod8\),
-\(-1\) at \(3,5\bmod8\), and zero on even integers. Put
-\[
+Let $\chi=\chi_8$ take values $+1$ at $1,7\bmod8$,
+$-1$ at $3,5\bmod8$, and zero on even integers. Put
+
+$$
 S_8=\sum_{p\equiv3,5\pmod8}\frac{\log p}{p^2-1},\qquad
 \Delta_8=\frac{L'(1,\chi)}{L(1,\chi)}+2S_8-\log2.
                                                                \tag{26}
-\]
+$$
+
 We prove the exact lower bound
-\[
+
+$$
 \boxed{\Delta_8>\frac{121}{25200}.}                    \tag{27}
-\]
+$$
 
 The generating function of the periodic character gives
-\[
-L(1,\chi)=\int_0^1\frac{1-x^2-x^4+x^6}{1-x^8}\,dx
-=\int_0^1\frac{1-x^2}{1+x^4}\,dx.
-\]
-Integration first up to a radius less than one and Abel convergence
-justify the identity. Since \(0<(1-x^2)/(1+x^4)<1-x^2\)
-for \(0<x<1\),
-\[
-0<L(1,\chi)<\frac23.                                  \tag{28}
-\]
 
-Again write \(f(x)=\log x/x\). It strictly decreases for \(x\ge3\).
+$$
+L(1,\chi)=\int_0^1\frac{1-x^2-x^4+x^6}{1-x^8}\thinspace dx
+=\int_0^1\frac{1-x^2}{1+x^4}\thinspace dx.
+$$
+
+Integration first up to a radius less than one and Abel convergence
+justify the identity. Since $0<(1-x^2)/(1+x^4)<1-x^2$
+for $0<x<1$,
+
+$$
+0<L(1,\chi)<\frac23.                                  \tag{28}
+$$
+
+Again write $f(x)=\log x/x$. It strictly decreases for $x\ge3$.
 The derivative series grouped in consecutive pairs is
-\[
+
+$$
 L'(1,\chi)=b_0-b_1+b_2-b_3+\cdots,\qquad
 b_k=f(4k+3)+f(4k+5).
-\]
-The \(b_k\) strictly decrease to zero. Termwise differentiation is
+$$
+
+The $b_k$ strictly decrease to zero. Termwise differentiation is
 justified by grouping full periods, as in Lemma 4.1. Thus
-\[
+
+$$
 L'(1,\chi)>b_0-b_1
 =\frac{\log3}{9}+\frac{\log5}{5}-\frac{\log7}{7}
 =:B>0.
-\]
+$$
+
 Using (28),
-\[
+
+$$
 \frac{L'(1,\chi)}{L(1,\chi)}
->\frac{\log3}{6}+\frac{3\log5}{10}-\frac{3\log7}{14}.
-\]
-The four inert primes \(3,5,11,13\) contribute
-\[
+\gt\frac{\log3}{6}+\frac{3\log5}{10}-\frac{3\log7}{14}.
+$$
+
+The four inert primes $3,5,11,13$ contribute
+
+$$
 2S_8\ge\frac{\log3}{4}+\frac{\log5}{12}
               +\frac{\log11}{60}+\frac{\log13}{84}.
-\]
+$$
+
 Consequently
-\[
+
+$$
 \Delta_8>
 \frac5{12}\log3+\frac{23}{60}\log5-\frac3{14}\log7
 +\frac1{60}\log11+\frac1{84}\log13-\log2.               \tag{29}
-\]
+$$
 
 For completeness, a rational certificate for the sign of (29) follows.
 It uses only finite exact inequalities:
-\[
+
+$$
 \log3>\frac{13}{12},\quad \log5>\frac85,\quad
 \log7<2,\quad\log11>\frac73,\quad\log13>\frac52,\quad
 \log2<\frac7{10}.                                      \tag{30}
-\]
+$$
+
 First, the exponential series gives
-\[
+
+$$
 e<1+1+\frac12+\frac16+\frac1{24}\sum_{j\ge0}5^{-j}
 =\frac{87}{32}<\frac{11}{4}.
-\]
-For \(0<x<1\), \(e^x<1/(1-x)\). Hence
-\(e^{13/12}<(11/4)(12/11)=3\).
-Also \(e^2<(87/32)^2<37/5\), since \(37845<37888\).
-It follows that \(e^8<(37/5)^4<5^5\), since
-\(37^4=1874161<1953125=5^9\). These prove the first two
-lower bounds in (30). The positive series for \(e^2\) gives
-\[
+$$
+
+For $0<x<1$, $e^x<1/(1-x)$. Hence
+$e^{13/12}<(11/4)(12/11)=3$.
+Also $e^2<(87/32)^2<37/5$, since $37845<37888$.
+It follows that $e^8<(37/5)^4<5^5$, since
+$37^4=1874161<1953125=5^9$. These prove the first two
+lower bounds in (30). The positive series for $e^2$ gives
+
+$$
 e^2>1+2+2+\frac43+\frac23=7.
-\]
+$$
+
 Further,
-\[
+
+$$
 e^7<(11/4)^7<11^3
  \quad(14641=11^4<16384=4^7),
-\]
-\[
+$$
+
+$$
 e^5<(11/4)^5<13^2
- \quad(161051=11^5<173056=13^2\,4^5).
-\]
+ \quad(161051=11^5<173056=13^2\thinspace4^5).
+$$
+
 Finally,
-\(e^{7/10}>1+7/10+(7/10)^2/2+(7/10)^3/6
-=12013/6000>2\).
+$e^{7/10}>1+7/10+(7/10)^2/2+(7/10)^3/6 =12013/6000>2$.
 This verifies every inequality in (30). Substitution in (29) gives
-\[
+
+$$
 \Delta_8>
 \frac{65}{144}+\frac{46}{75}-\frac37
  +\frac7{180}+\frac5{168}-\frac7{10}
 =\frac{121}{25200}.
-\]
+$$
+
 No decimal value of an L-function or prime sum was used.
 
-The template positive at two and equal to \(\chi_8\) at odd primes
-has drift \(-\Delta_8\). Consequently
-\[
+The template positive at two and equal to $\chi_8$ at odd primes
+has drift $-\Delta_8$. Consequently
+
+$$
 \log\frac{I_8(N)}{N/I_8(N)}
 =\Delta_8n+O_A\left(\frac{n}{(\log n)^A}\right).
-\]
+$$
+
 Apply Lemma 3.1 and
-\[
+
+$$
 \frac{\Delta_8}{2}>\frac{121}{50400}>\frac1{500}.
-\]
+$$
+
 This proves the second assertion in (2).
 
 ## 6. Why the Euler constants appear
@@ -571,33 +682,39 @@ This proves the second assertion in (2).
 The two reduced residue classes modulo three each have relative density
 one half among primes. That leading fact does not decide the balance of the factorial
 components. A small prime contributes about
-\(n\log p/(p-1)\) to the logarithm of its factorial block, so the
+$n\log p/(p-1)$ to the logarithm of its factorial block, so the
 second term has size n and can have a persistent sign.
 
 For coprime c,q, let
-\[
+
+$$
 Z_{q,c}(s)=\prod_{p\equiv c\pmod q}(1-p^{-s})^{-1},
 \qquad
 \gamma(q,c)=\lim_{s\downarrow1}
- \left(\frac{Z'_{q,c}(s)}{Z_{q,c}(s)}
+ \left(\frac{Z' _ {q,c}(s)}{Z_{q,c}(s)}
                          +\frac{1}{\varphi(q)(s-1)}\right).
-\]
+$$
+
 These Euler constants are studied in [LM], including the formulas for
 modulus three in Section 4.3. Euler-factor comparison gives
-\[
+
+$$
 \kappa_{\chi_{-3}}=\gamma(3,2)-\gamma(3,1),\qquad
 \gamma(3,1)+\gamma(3,2)=\gamma+\frac{\log3}{2}.
-\]
+$$
+
 Thus
-\[
+
+$$
 \boxed{\Delta_3=\gamma-2\gamma(3,2).}                  \tag{31}
-\]
-Here \(\gamma\) is Euler's constant. This is an exact identification;
+$$
+
+Here $\gamma$ is Euler's constant. This is an exact identification;
 none of the numerical tables in [LM] is needed.
 
 The relevant prime classes also have a quadratic-field interpretation:
-\(2\bmod3\) primes are inert in \(\mathbb Q(\sqrt{-3})\);
-\(3,5\bmod8\) primes are inert in \(\mathbb Q(\sqrt2)\).
+$2\bmod3$ primes are inert in $\mathbb Q(\sqrt{-3})$;
+$3,5\bmod8$ primes are inert in $\mathbb Q(\sqrt2)$.
 The present restriction is on their **total factorial prime-power mass**.
 It does not assert that a neighbor fails to be a norm: the parity of
 individual inert valuations is a separate condition.
@@ -610,100 +727,119 @@ underlying Euler-product identities.
 
 ## 7. General template distance and prime counts
 
-Let \(\varepsilon(p)=+1\) on the complete blocks of u and \(-1\) on
+Let $\varepsilon(p)=+1$ on the complete blocks of u and $-1$ on
 those of v. The exact identity is
-\[
+
+$$
 \log(u/v)
 =T_t(n)-2\sum_{\varepsilon(p)\ne t(p)}t(p)e_p\log p.
-\]
+$$
+
 By the triangle inequality,
-\[
+
+$$
 2W_t(u,v;n)\ge|T_t(n)-\log(u/v)|.
-\]
+$$
+
 Use (16) and the Brown estimate
-\(|\log(u/v)|\le1/a\). This proves Theorem B.
+$|\log(u/v)|\le1/a$. This proves Theorem B.
 
 More generally, suppose a required prime-block product has logarithm
-at least \(dn-o(n)\), where d is positive, and every prime in the
-product exceeds a real \(Y\ge2\). The function
-\(\lambda(x)=\log x/(x-1)\) strictly decreases for \(x>1\), since
-\(\log x>1-1/x\). Legendre's inequality gives
-\[
+at least $dn-o(n)$, where d is positive, and every prime in the
+product exceeds a real $Y\ge2$. The function
+$\lambda(x)=\log x/(x-1)$ strictly decreases for $x>1$, since
+$\log x>1-1/x$. Legendre's inequality gives
+
+$$
 e_p\log p\le\frac{n\log p}{p-1}
 \le\frac{n\log Y}{Y-1}.
-\]
+$$
+
 Hence its number of distinct prime divisors is at least
-\[
-\boxed{(d-o(1))\,\frac{Y-1}{\log Y}.}                 \tag{32}
-\]
-The inequality is valid for a moving \(Y=Y(n)\), provided the stated
-roughness premise holds. Applied to (6), take \(d=|K_t|/2\).
+
+$$
+\boxed{(d-o(1))\thinspace\frac{Y-1}{\log Y}.}                 \tag{32}
+$$
+
+The inequality is valid for a moving $Y=Y(n)$, provided the stated
+roughness premise holds. Applied to (6), take $d=|K_t|/2$.
 Applied to Theorem A, use any strictly smaller constant than the
 proved drift half. Without roughness, a fixed small prime can supply
 linear logarithmic mass; no growing support follows automatically.
 
 If a fixed finite set F of prime signs is flipped in t, the new drift is
-\[
+
+$$
 K_{t,F}=K_t-2\sum_{p\in F}t(p)\frac{\log p}{p-1}.        \tag{33}
-\]
+$$
+
 An eventual exclusion of that modified template requires nonvanishing
-of this new constant. It is not licensed by nonvanishing of \(K_t\).
+of this new constant. It is not licensed by nonvanishing of $K_t$.
 
 ## 8. Sharpness under relaxed balance: proof of Theorem C
 
-Fix t with \(K_t\ne0\), and choose a fixed integer \(r\ge2\) such that
-\[
+Fix t with $K_t\ne0$, and choose a fixed integer $r\ge2$ such that
+
+$$
 H_r-1>|K_t|,\qquad H_r=\sum_{j=1}^r\frac1j.
-\]
+$$
+
 This is possible because the harmonic sums diverge.
 
-For large n, primes in \((n/r,n]\) avoid the fixed modulus primes
-and satisfy \(p^2>n\), so
-\(e_p=\lfloor n/p\rfloor\le r-1\).
+For large n, primes in $(n/r,n]$ avoid the fixed modulus primes
+and satisfy $p^2>n$, so
+$e_p=\lfloor n/p\rfloor\le r-1$.
 The two signs of a nonprincipal real character occupy equal numbers
 of reduced residue classes. Thus fixed-modulus PNT gives
-\[
+
+$$
 \begin{aligned}
 \sum_{\substack{n/r<p\le n\\
        t(p)=\operatorname{sgn}(K_t)}} e_p\log p
 &=\frac n2\sum_{j=1}^{r-1}
  j\left(\frac1j-\frac1{j+1}\right)+o(n)\\
-&=\frac n2(H_r-1)+o(n)>\frac{|T_t(n)|}{2}.             \tag{34}
+&=\frac n2(H_r-1)+o(n)>\frac{|T_t(n)|}{2}.
 \end{aligned}
-\]
+\tag{34}
+$$
+
 There are only finitely many bands, since r is fixed.
 
 Start with the unitary split prescribed by t. Flip blocks of the sign
-\(\operatorname{sgn}(K_t)\) from the band in (34), until their cumulative
-logarithmic weight first reaches \(|T_t(n)|/2\).
-The sign of \(T_t(n)\) equals that of \(K_t\) eventually.
-Every flipped block has weight at most \((r-1)\log n\), so the overshoot
+$\operatorname{sgn}(K_t)$ from the band in (34), until their cumulative
+logarithmic weight first reaches $|T_t(n)|/2$.
+The sign of $T_t(n)$ equals that of $K_t$ eventually.
+Every flipped block has weight at most $(r-1)\log n$, so the overshoot
 is at most that amount. The resulting split satisfies
-\[
+
+$$
 |\log(u/v)|\le2(r-1)\log n,\qquad
 W_t=\frac{|T_t(n)|}{2}+O_r(\log n).
-\]
+$$
+
 Together with (16), this is (7). The construction flips only primes
-above \(n/r\), so it also uses only \(O_r(n/\log n)\) changed primes.
+above $n/r$, so it also uses only $O_r(n/\log n)$ changed primes.
 
 This construction respects the full factorial exponents and unitarity.
 It preserves the constant in (6) sharply under the relaxed balance
-condition. The factors have ratio at most \(n^{2(r-1)}\); they are
+condition. The factors have ratio at most $n^{2(r-1)}$; they are
 not claimed to be adjacent. Actual Brown neighbors require
-\(|\log(u/v)|\) of order \(N^{-1/2}\), which is much smaller than
+$|\log(u/v)|$ of order $N^{-1/2}$, which is much smaller than
 the allowed logarithmic error here.
 
 For clarity, the obstruction also applies to a proposed uniform upper-distance
 lemma using any **fixed finite family** of templates. The general triangle
 inequality in Section 7 applies to the relaxed splits just constructed.
-Since their logarithmic imbalance is \(O(\log n)=o(n)\), it gives
-\[
+Since their logarithmic imbalance is $O(\log n)=o(n)$, it gives
+
+$$
 W_t(u,v;n)\ge |K_t|n/2-o(n)
-\]
+$$
+
 simultaneously for every t in that family and for both orientations; take
 the maximum of the finitely many error constants. Thus none of those
-splits satisfies an upper threshold \((|K_t|/2-\eta)n\) with a fixed
-positive \(\eta\). This asserts simultaneous lower bounds, not simultaneous
+splits satisfies an upper threshold $(|K_t|/2-\eta)n$ with a fixed
+positive $\eta$. This asserts simultaneous lower bounds, not simultaneous
 sharpness for every template.
 
 ## 9. First gap, next lemma, and scope of the narrowing
@@ -723,21 +859,21 @@ balance alone do not provide the missing improvement.
 
 A precise **sufficient next lemma**, currently open, is:
 
-> There exist a finite family \(\mathcal T\) of fixed nonzero-drift
-> character templates, a real \(\eta>0\), and an integer \(n_1\), such
-> that for every Brown index \(n\ge n_1\), one orientation of its
+> There exist a finite family $\mathcal T$ of fixed nonzero-drift
+> character templates, a real $\eta>0$, and an integer $n_1$, such
+> that for every Brown index $n\ge n_1$, one orientation of its
 > normalized neighbors satisfies
-> \[
-> W_t(u,v;n)\le\left(\frac{|K_t|}{2}-\eta\right)n
-> \]
-> for some \(t\in\mathcal T\).
+>
+> $$W_t(u,v;n)\le\left(\frac{|K_t|}{2}-\eta\right)n$$
+>
+> for some $t\in\mathcal T$.
 
 Theorem B would contradict this lemma and prove eventual nonexistence.
 No derivation of the lemma is supplied; it would have to use additional
 arithmetic, such as the exact gap one, beyond the relaxed hypotheses
 of Theorem C. To finish by combining this asymptotic argument with finite verification,
 an explicit onset and coverage of the remaining finite interval would
-still be needed to classify the solutions as exactly \(4,5,7\).
+still be needed to classify the solutions as exactly $4,5,7$.
 
 A separate next task is to make the threshold in Theorem A explicit
 from suitable fixed-modulus prime-counting error constants. This would
@@ -748,8 +884,8 @@ all indices beyond that threshold.
 
 - The mean proof retains the floor error and justifies the conditionally
   convergent prime sum; pointwise Legendre asymptotics alone do not suffice.
-- The Euler correction uses \(\chi(p)\) on every factorial layer, whereas
-  the L-function uses \(\chi(p)^j\). Omitting the correction changes the result.
+- The Euler correction uses $\chi(p)$ on every factorial layer, whereas
+  the L-function uses $\chi(p)^j$. Omitting the correction changes the result.
 - Equation (17) includes the factor four exactly before asymptotic absorption.
 - The signs at ramified primes are explicit; no prime dividing the modulus
   is assigned an undefined character sign.
@@ -847,10 +983,12 @@ not a new general packing principle.
 
 For a fixed template t of Section 1 there exists c_t>0 such that, writing
 L=log n,
-\[
+
+$$
 T_t(n)=K_t n+O_t(n\exp(-c_t\sqrt L)).
 \tag{35}
-\]
+$$
+
 The same conclusion holds after any fixed finite modification of t,
 with the drift changed by (33).
 
@@ -868,13 +1006,15 @@ have errors O(log n), as do fixed finite flips. These prove (35). No
 uniformity in a varying modulus or varying set of fixed flips is asserted.
 
 For later use, Legendre's digit formula also gives uniformly for p<=n
-\[
+
+$$
 0\le\lambda_p-\frac{v_p(N_n)\log p}{n}
 \le\frac{\log n+\log p+2\log2}{n},
 \qquad
 \lambda_p=\frac{\log p}{p-1}.
 \tag{36}
-\]
+$$
+
 Indeed the base-p digit sum is at most (p-1)(1+log n/log p), and
 normalizing by four subtracts two powers at p=2. All lambda_p are positive,
 decrease with p and tend to zero.
@@ -884,16 +1024,20 @@ decrease with p and tend to zero.
 For an orientation of a Brown split let F_n be the set of mismatched
 prime signs relative to t. For every fixed integer k>=0, at most one
 finite set F with |F|<=k satisfies
-\[
+
+$$
 \sum_{p\in F}t(p)\lambda_p=K_t/2. \tag{37}
-\]
+$$
+
 If none exists, all sufficiently large Brown indices, in both orientations,
 have more than k mismatches. If F exists, for every fixed Y containing
 F, all sufficiently large Brown splits with <=k mismatches satisfy
-\[
+
+$$
 F_n\cap[2,Y]=F.
 \tag{38}
-\]
+$$
+
 Here [2,Y] in a prime-set identity means the primes in that interval.
 If |F|=k this forces F_n=F. The threshold can depend on k,t,Y.
 
@@ -911,11 +1055,13 @@ are restricted by membership of any specified finite list of primes.
 
 The exact log-ratio identity in Section 7 and (35)--(36) give at any
 Brown split with |F_n|<=k
-\[
+
+$$
 \sum_{p\in F_n}t(p)\lambda_p
 =K_t/2+O_{t,k}(\exp(-c_t'\sqrt{\log n})),
 \tag{39}
-\]
+$$
+
 for some c_t'>0. We used the bounded number of Legendre errors and
 the fact that |log(u/v)|<=1/a. In any unbounded sequence of such
 splits, the compactness argument makes the limiting finite set satisfy
@@ -938,13 +1084,16 @@ Assume (37) holds for F, |F|<=k. Put s=k-|F|. By (38), for all large
 qualifying n, F is contained in F_n, and the residual set H_n=F_n\F
 has size <=s. If s>=1 and H_n is nonempty, there is a constant C>0
 depending only on t,F,k such that
-\[
+
+$$
 \max H_n>C(\log n)^{1/(2s)}. \tag{40}
-\]
+$$
+
 If all residual signs t(p), p in H_n, are equal, then for some c'>0
-\[
+
+$$
 \min H_n>\exp(c'\sqrt{\log n}). \tag{41}
-\]
+$$
 
 Proof. Subtract (37) from (39). The nonzero residual sum has absolute
 value <=O(exp(-c_t' sqrt(L))). If all its primes are <=Y, let
@@ -952,9 +1101,11 @@ D=product_{p in H_n}(p-1)<=Y^s. Multiplying the sum by D gives log(U/V)
 for distinct positive integers U,V, by unique factorization. Both
 are <=exp(D s log2) because each lambda_p<=log2. By integration of 1/x,
 |log(U/V)|>=1/max(U,V). Thus the residual sum is at least
-\[
-Y^{-s}\exp(-s\log2\,Y^s)
-\]
+
+$$
+Y^{-s}\exp(-s\log2\thinspace Y^s)
+$$
+
 in absolute value. Taking Y=C L^{1/(2s)}, with C sufficiently small
 that s log2 C^s<c_t'/2, contradicts (39) eventually. For equal signs
 each summand is bounded by the absolute residual sum. If a prime is
@@ -970,10 +1121,12 @@ hypothesis. An empty residual set needs no escape bound.
 
 For the precise modulo-three template of Section 4 (positive at three)
 one has
-\[
+
+$$
 \boxed{\quad \frac{\log11}{10}<\frac{\Delta_3}{2}
                     <\frac{\log5}{4}.\quad} \tag{42}
-\]
+$$
+
 Thus at sufficiently large Brown indices neither orientation can
 differ from that template at at most one prime.
 
@@ -983,32 +1136,39 @@ an L-function, no prime search and no Brown computation.
 For the paired series in Lemma 4.1, retain the first three terms and
 bound the remaining integrals by one third of the integral on
 [8,infinity). This gives
-\[
+
+$$
 \frac{11}{20}<L(1,\chi_{-3})<
 \frac12+\frac1{20}+\frac1{56}+\frac1{24}
 =\frac{64}{105}.
-\]
+$$
+
 The lower bound keeps the first two positive terms. Write f(x)=log x/x
 and g(x)=(log x-1)/x^2, as before. In the derivative formula, retain
 the first integral over [5,7] exactly and view every subsequent
 selected interval [8+3j,10+3j] as the last two thirds of
 [7+3j,10+3j]. The decreasing g gives
-\[
+
+$$
 \frac{2\log5}{15}<L'(1,\chi_{-3})
 <f(5)-f(7)+\frac23 f(7)=f(5)-f(7)/3.
-\]
+$$
+
 Consequently the logarithmic derivative exceeds (7/32) log5.
 
 The following rational bounds suffice for the lower comparison:
-\[
+
+$$
 \log2>69/100,\quad \log5>8/5,\quad
 \log3<11/10,\quad\log11<12/5,\quad
 \log17>14/5,
-\]
-\[
+$$
+
+$$
 \log23,\log29>3,\quad
 \log41,\log47,\log53>7/2,\quad\log59>4.
-\]
+$$
+
 For explicit checks: log2>56/81 by its positive atanh series;
 log5>8/5 was proved in (30). The first six terms (orders 0--5)
 of exp(11/10) sum to 36015101/12000000>3.
@@ -1028,12 +1188,14 @@ In the positive Euler sum 2 S_3 keep the explicit prime terms
 (by trial divisibility by 2,3,5,7 as needed). This is just a finite
 analytic lower certificate for a convergent positive series.
 From (20),
-\[
+
+$$
 \Delta_3-\frac{\log11}{5}>
 \frac{29}{96}\log5+\frac23\log2-\frac12\log3
 -\frac{11}{60}\log11
 +\sum_{p=17,23,29,41,47,53,59}\frac{2\log p}{p^2-1}.
-\]
+$$
+
 The first four terms together exceed
 29/60+23/50-11/20-11/25=-7/150.
 The seven last terms respectively exceed
@@ -1050,17 +1212,21 @@ The function h(x)=log x/(x^2-1) decreases for x>=5, by
 differentiation. The sum over the progression from 11 onward is
 bounded by (1/6) integral_5^infinity h(x) dx. Since
 h(x)<=(25/24)log x/x^2 for x>=5, we obtain
-\[
+
+$$
 2S_3\le \frac{2\log2}{3}+\frac{\log5}{12}
  +\frac{25}{72}\frac{\log5+1}{5}
 <\frac7{15}+\frac5{36}+\frac5{27}.
-\]
+$$
+
 Here log2<7/10 and log5<5/3 as proved earlier. Also log3>1.
 Therefore
-\[
+
+$$
 \Delta_3<\frac{10}{21}+\frac7{15}+\frac5{36}+\frac5{27}
 -\frac12<\frac45<\frac{\log5}{2}.
-\]
+$$
+
 For instance the four positive rational terms are less than
 48/100,47/100,14/100,19/100 respectively, proving the middle
 inequality. This completes (42).
@@ -1089,10 +1255,12 @@ proved in Corollary 4.2. If both are absent and at most four such
 primes occur, the capacity is at most
 n(lambda_11+lambda_17+lambda_23+lambda_29).
 Using e>8/3 gives log17<3 and log23,log29<4. Hence
-\[
+
+$$
 \lambda_{17}+\lambda_{23}+\lambda_{29}
 <3/16+2/11+1/7<13/24<(\log3)/2
-\]
+$$
+
 by (30). Thus (42) and the refined lower bound contradict the
 capacity. This proves the claimed five-prime restriction.
 
@@ -1104,12 +1272,14 @@ side, so the odd neighbor o is on the negative side. For n>=8,
 v_2(N_n)>=3; adjacency implies o=+1 or -1 modulo 8. Both have
 chi_8 value +1. Thus with F_n the mismatched primes, we have the
 exact syndrome
-\[
-\sum_{\substack{p\in F_n\\p\equiv3,5\ (8)}}v_p(n!)
+
+$$
+\sum_{\substack{p\in F_n\cr p\equiv3,5\ (8)}}v_p(n!)
 \equiv Q(n)\pmod2,\qquad
 (-1)^{Q(n)}=\chi_8(U_2(n)),
 \tag{43}
-\]
+$$
+
 where U_2(n)=n!/2^{v_2(n!)} is the odd factorial unit.
 
 Indeed the odd neighbor contains precisely the negatively signed
@@ -1124,9 +1294,11 @@ blocks cannot pay for an odd value of Q(n).
 
 Write n=sum_{j>=0} b_j 2^j with b_j in {0,1} and finitely
 many nonzero bits. Then in F_2
-\[
+
+$$
 Q(n)=\sum_{j\ge2}b_j+b_0b_1+\sum_{j\ge0}b_jb_{j+2}. \tag{44}
-\]
+$$
+
 On every aligned dyadic interval of length 2^l (integer l>=1),
 the difference between the counts of Q=0 and Q=1 has absolute
 value at most 2^{ceil(l/2)}. In particular Q=1 has natural
@@ -1160,9 +1332,11 @@ for l=1. Therefore its rank r is 2 floor(l/2).
 
 For completeness let P be this quadratic polynomial and
 S=sum_{x in F_2^l}(-1)^{P(x)}. Squaring and setting y=x+h,
-\[
+
+$$
 |S|^2=\sum_h\sum_x(-1)^{P(x+h)+P(x)}.
-\]
+$$
+
 The inner sum vanishes unless h is in the kernel of the polar
 form, since its exponent then has a nonzero linear part in x;
 otherwise its absolute value is 2^l. There are 2^{l-r} kernel
@@ -1204,9 +1378,11 @@ mismatches from the same template (at their respective factorials),
 then the weight of disagreeing blocks of n!/4 is at most W_n+W_m:
 each disagreement is a mismatch from the common template on at
 least one index and w_p(n)<=w_p(m). We get the exact inequality
-\[
+
+$$
 \boxed{2M_n-M_m\le 2(W_n+W_m)+\log5.} \tag{45}
-\]
+$$
+
 Indeed the agreeing product has logarithm at least M_n-W_n-W_m,
 and 2 log m_m=log(4 exp(M_m)+1)<=M_m+log5.
 This is the exact-gap divisibility mechanism of C8.1, applied to
@@ -1217,16 +1393,20 @@ Orientations need not have been chosen consistently by parity.
 
 For a fixed template t and C>=0 let B_{t,C}(X) count Brown indices
 i<=X admitting an orientation with W_i<=Ci. Then
-\[
+
+$$
 \limsup_{X\to\infty}\frac{B_{t,C}(X)}{\log X}
 \le\frac1{\log2}. \tag{46}
-\]
+$$
+
 For any fixed 0<=alpha<1/4 define B_{t,alpha}^{rel}(X) by
 W_i<=alpha M_i. Then
-\[
+
+$$
 \limsup_{X\to\infty}\frac{B_{t,\alpha}^{rel}(X)}{\log X}
 \le\frac{1}{\log((1-\alpha)/(1/2+\alpha))}. \tag{47}
-\]
+$$
+
 Both conclusions permit any fixed finite collection of templates,
 with the corresponding sum of upper bounds. In particular each
 fixed bound on the number of flips satisfies (46), by
@@ -1264,14 +1444,18 @@ the common dyadic coordinate or valuation-band direction.
 Fix any function f on primes with real values in [-1,1], constants
 c>0 and beta>=0. Count Brown indices i<=X where, in one (equivalently
 either, after absolute values) orientation,
-\[
+
+$$
 \left|\sum_{p\le i} f(p)s_i(p)w_p(i)\right|
 \ge c(\log i)^{-\beta} M_i. \tag{48}
-\]
+$$
+
 Their number is
-\[
+
+$$
 O_{c,\beta}((1+\log X)^{1+4\beta}). \tag{49}
-\]
+$$
+
 The constant is uniform in the chosen f. At beta=0 the count is
 O_c(log X); for beta<1/2 it improves the general cubic logarithmic
 bound on this restricted family. It is not an improvement for
@@ -1294,18 +1478,22 @@ v_i=(sqrt(w_p(N))s_i(p))_{p<=N},
 z=(sqrt(w_p(N))f(p))_{p<=N}. Their squared norms are M and
 <=M respectively. Removing the added weight from the full
 projection loses at most D, hence
-\[
+
+$$
 \langle v_i,z\rangle\ge\rho M-D\ge(7/8)\rho M.
-\]
+$$
+
 By the two divisibility bounds of Section 14, now at anchor N,
 distinct rows have inner product <=D+log5. For the stated
 rho, rho^2 M tends to infinity, so eventually D+log5<=rho^2M/4.
 For k qualifying rows in the block, Cauchy--Schwarz gives
-\[
+
+$$
 k^2(49/64)\rho^2 M
-\le\left\|\sum_i v_i\right\|^2
+\le\left\Vert\sum_i v_i\right\Vert^2
 \le kM+k(k-1)\rho^2 M/4.
-\]
+$$
+
 If z=0 there are no such rows, and k=0 is harmless.
 Otherwise this implies k<2/rho^2. The shell therefore contains
 O(rho^{-4}) qualifying indices. Summing over Y=2^j up to X
@@ -1421,11 +1609,13 @@ scopes remain distinct. No new branch, shared-index or registry edits.
 
 We use M_n=log(n!/4), lambda_p=log p/(p-1), w_p(n)=v_p(n!/4)log p.
 For a positive divisor u of N_n=n!/4 define
-\[
+
+$$
 P(u)=\prod_{p\in\mathcal P}p^{v_p(u)},\qquad
 Q(u)=u/P(u),\qquad
-\omega_{\mathcal P}(u)=\#\{p\mid u:p\in\mathcal P\}.
-\]
+\omega_{\mathcal P}(u)=\operatorname{card}\lbrace p\mid u:p\in\mathcal P\rbrace.
+$$
+
 Let the prime set P consist of a fixed union of reduced residue classes
 modulo q, with optional fixed finite modifications. Its density among
 primes is d (the number of selected reduced classes divided by phi(q)).
@@ -1436,13 +1626,15 @@ prime two assigned by a finite modification.
 ### Lemma 17.1: the same constant in the factorial and harmonic means
 
 For some real kappa=kappa_P,
-\[
+
+$$
 \begin{aligned}
 \log P(N_n)&=d M_n+\kappa n+o(n),\\
-\sum_{\substack{p\le x\\p\in\mathcal P}}\lambda_p
+\sum_{\substack{p\le x\cr p\in\mathcal P}}\lambda_p
  &=d\log x-d\gamma+\kappa+o(1).
 \end{aligned} \tag{50}
-\]
+$$
+
 Here gamma is Euler's constant. These are pointwise asymptotics, not
 statistical assertions about n.
 
@@ -1452,9 +1644,11 @@ nonprincipal Dirichlet characters by character orthogonality. Lemma 2.1
 applies to each complex character. Each exceptional-prime contribution
 to the factorial mean has limit (after division by n) equal to its
 coefficient times lambda_p. Hence
-\[
+
+$$
 \kappa=\lim_{x\to\infty}\sum_{p\le x}(1_{\mathcal P}(p)-d)\lambda_p
-\]
+$$
+
 exists and gives the first formula (50), with the normalization by four
 affecting it by only O(1).
 
@@ -1471,10 +1665,12 @@ gives -zeta'(1+h)/zeta(1+h)=1/h-gamma+o(1), so c=-gamma.
 The omitted higher powers when one replaces A(x) by
 sum_{p<=x}log p/(p-1) have total o(1): they are a tail of the absolutely
 convergent sum over p^j with j>=2 of log p/p^j. Thus
-\[
+
+$$
 \sum_{p\le x}\lambda_p=\log x-\gamma+o(1).
 \tag{51}
-\]
+$$
+
 Combining the defining convergent sum for kappa and (51) gives the second
 formula (50). This also establishes both statements for the full prime
 set, including its finite modifications. The established PNT input
@@ -1487,14 +1683,16 @@ Euler constant is used.
 Assume d>1/2 and put alpha=1-1/(2d), so 0<alpha<=1/2. Let S be any fixed
 finite set of primes, not necessarily contained in P. At every sufficiently
 large Brown index, either neighbor u with gcd(u,product(S))=1 satisfies
-\[
+
+$$
 \boxed{\quad
-\omega_{\mathcal P}(u)\ \ge\
+\omega_{\mathcal P}(u)\ \ge\space
 \left(\frac{d}{\alpha}
-       \exp\!\left(\gamma-\alpha+\frac{W(S)}d\right)-o(1)\right)
+       \exp\negthinspace\left(\gamma-\alpha+\frac{W(S)}d\right)-o(1)\right)
   \frac{n^\alpha}{\log n}.
 \quad} \tag{52}
-\]
+$$
+
 The statement means that for each epsilon>0 all qualifying n beyond
 a threshold satisfy the bound with epsilon in place of o(1).
 The threshold can depend on q, P, S and epsilon. In particular S empty
@@ -1502,34 +1700,42 @@ gives the stated bound simultaneously for both neighbors.
 
 Proof. Let v be the opposite neighbor. Adjacency gives
 log v=M_n/2+O(N_n^(-1/2)). The prime-component identity
-\[
+
+$$
 \log P(u)=\log P(N_n)-\log v+\log Q(v)
-\]
+$$
+
 is exact. Every prime in S belongs with its whole block to v for n
 large, so
-\[
-\frac{\log P(u)}n\ \ge\
+
+$$
+\frac{\log P(u)}n\ \ge\space
 (d-1/2)(\log n-1)+\kappa+W(S\setminus\mathcal P)+o(1).
 \tag{53}
-\]
+$$
+
 We used Stirling, M_n=n(log n-1)+O(log n), and (36) for fixed primes.
 The lower bound diverges because d>1/2.
 
 Write r_1<r_2<... for all primes in P outside S. If k=omega_P(u),
 Legendre's inequality and decreasing lambda_p give
-\[
+
+$$
 \frac{\log P(u)}n
 \le \sum_{i=1}^k\lambda_{r_i}
 =d\log r_k-d\gamma+\kappa-W(S\cap\mathcal P)+o(1).
 \tag{54}
-\]
+$$
+
 The asymptotic is applicable because (53) forces k to tend to infinity
 along any unbounded sequence of qualifying indices. Subtracting (54)
 from (53) cancels kappa exactly and gives
-\[
+
+$$
 \log r_k\ \ge\ \alpha\log n+\gamma-\alpha+W(S)/d+o(1).
 \tag{55}
-\]
+$$
+
 If C=exp(gamma-alpha+W(S)/d), then for each fixed 0<eta<C,
 r_k>=(C-eta)n^alpha eventually. By the PNT in fixed progressions,
 the number of allowed primes up to that cutoff is
@@ -1557,16 +1763,20 @@ address that case. One cannot set alpha=0 in (52).
 Let q>=2 be fixed, h=phi(q), and for a neighbor u arrange the h counts
 of distinct prime divisors in the reduced residue classes in decreasing
 order k_1>=...>=k_h. For each integer j with 1<=j and j-1<h/2 put
-\[
+
+$$
 d_j=(h-j+1)/h,\qquad \alpha_j=1-\frac1{2d_j}.
-\]
+$$
+
 If u avoids S as in Theorem 17.2, then
-\[
+
+$$
 k_j\ge
 \left(\frac{\exp(\gamma-\alpha_j+W(S)/d_j)}
                  {h\alpha_j}-o(1)\right)
 \frac{n^{\alpha_j}}{\log n}. \tag{56}
-\]
+$$
+
 Indeed the bottom h-j+1 classes form a prime family of density d_j,
 whose support count in u is at most (h-j+1)k_j. Apply (52).
 Although the bottom classes can depend on u and n, there are finitely
@@ -1583,11 +1793,13 @@ modulo fixed q except for finitely many primes. If its majority sign
 occupies a fraction d>1/2 of the reduced classes, then in either
 orientation every sufficiently large Brown split differs from t at
 at least
-\[
+
+$$
 \left(\frac{d}{\alpha}\exp(\gamma-\alpha)-o(1)\right)
 \frac{n^\alpha}{\log n}
 \tag{57}
-\]
+$$
+
 distinct prime blocks, alpha=1-1/(2d). For the majority-sign prime
 family take the neighbor assigned the opposite sign. Each of its
 prime divisors in that family is a mismatch, so (52) applies.
@@ -1610,16 +1822,18 @@ is in S or T; alternatively assign the remaining primes of B to T,
 which does not change the constant in (52). For every sufficiently
 large n, there are positive coprime integers u,v with uv=N_n,
 having the prescribed placements, such that
-\[
+
+$$
 \begin{aligned}
 \omega_{\mathcal P}(u)
  &=\left(\frac{d}{\alpha}
-          \exp\!\left(\gamma-\alpha+\frac{W(S)}d\right)+o(1)\right)
+          \exp\negthinspace\left(\gamma-\alpha+\frac{W(S)}d\right)+o(1)\right)
        \frac{n^\alpha}{\log n},\\
 |\log(u/v)|&=O_{\mathcal P,S,T,B}(n^{1-\alpha}\log n),\\
 v-u&\equiv1\pmod B,\qquad |v-u|>1.
 \end{aligned} \tag{58}
-\]
+$$
+
 Thus the leading constant of (52) is sharp for exact factorial blocks,
 unitarity, any fixed congruence modulus, prescribed finite placements,
 and logarithmic imbalance o(n). No claim of sharpness for actual
@@ -1629,20 +1843,24 @@ Proof. First assign all Q-primes to u except for S; then assign to u
 a growing prefix of P-primes outside S in increasing prime order,
 leaving the rest in v. Let C=exp(gamma-alpha+W(S)/d) as in (55).
 The additional logarithmic weight required to reach M_n/2 is
-\[
+
+$$
 M_n/2-\log Q(N_n)+\sum_{p\in S\setminus\mathcal P}w_p(n)
 =n[(d-1/2)(\log n-1)+\kappa+W(S\setminus\mathcal P)+o(1)].
 \tag{59}
-\]
+$$
+
 This is positive for n large and smaller than the entire available
 P-weight. It is exactly the target from (53).
 
 For each fixed c>0 and y=c n^alpha, the permitted prefix has weight
-\[
-\sum_{\substack{p\le y\\ p\in\mathcal P\setminus S}} w_p(n)
+
+$$
+\sum_{\substack{p\le y\cr p\in\mathcal P\setminus S}} w_p(n)
 =n[d\log y-d\gamma+\kappa-W(S\cap\mathcal P)+o(1)].
 \tag{60}
-\]
+$$
+
 Indeed (36) bounds the total floor/digit error by
 O(pi(y)log n)=o(n), since alpha<=1/2, and (50) supplies the
 prime harmonic sum. Compare (59) with (60) at y=(C-eta)n^alpha
@@ -1660,9 +1878,11 @@ For large n each full prime block at any prime dividing B
 is divisible by that prime's entire power in B. Let B_u,B_v be
 the coprime factors of B supported on primes currently in u,v,
 respectively. CRT supplies a unit h modulo B satisfying
-\[
+
+$$
 h\equiv v\pmod{B_u},\qquad h\equiv-u^{-1}\pmod{B_v}.
-\]
+$$
+
 The inverses exist, and modulus-one conditions are vacuous.
 Replacing u by u times a rational multiplier with unit residue h
 modulo B, and v by v divided by that multiplier, while retaining
@@ -1718,14 +1938,16 @@ and assume 1<r=j/n<=2-epsilon. Put beta=1-r/2.
 ### Theorem 19.1
 
 Uniformly over such pairs and both orientations, as n grows,
-\[
+
+$$
 \boxed{\quad
 \min(k_{\rm same},k_{\rm diff})
 \ge
 \left(\frac{\exp(\gamma-\beta)r^{-r/2}}{\beta}-o(1)\right)
 \frac{n^\beta}{\log n}.
 \quad} \tag{61}
-\]
+$$
+
 In particular no reorientation can make the two sign rows differ
 on fewer than this many primes.
 
@@ -1736,18 +1958,22 @@ m_j^2=j!+1. These are the exact C8.1 intersections, already used
 in Section 14. Since the two block products multiply to N_n,
 each has log weight at least M_n-log m_j. Stirling gives, uniformly
 on 1<r<=2-epsilon,
-\[
+
+$$
 (M_n-\log m_j)/n
 =\beta\log n-\beta-(r/2)\log r+o(1).
-\]
+$$
+
 For either block product with k distinct primes its logarithm
 divided by n is at most the sum of lambda_p over the k smallest
 primes, by Legendre and monotonicity. The lower bound above
 forces k to infinity uniformly since beta>=epsilon/2.
 Using (51), its largest possible prefix prime p_k satisfies
-\[
+
+$$
 \log p_k\ge\beta\log n+\gamma-\beta-(r/2)\log r+o(1).
-\]
+$$
+
 PNT at the resulting lower cutoff gives (61). Uniformity follows
 from beta bounded away from zero and r in a compact interval:
 the cutoffs tend to infinity uniformly, and their logarithms
@@ -1761,9 +1987,11 @@ the number of changed prime positions rather than only weighted
 distances. If n and j both have at most O(n^theta) and O(j^theta)
 mismatches from a common template, for fixed theta<1/2, then
 successive such indices have
-\[
+
+$$
 j/n\ge 2(1-\theta)-o(1). \tag{62}
-\]
+$$
+
 Otherwise take a fixed positive gap below 2(1-theta), so beta
 exceeds theta by a fixed positive amount, and apply (61):
 the Hamming distance on the anchor primes is at most the sum of
@@ -1785,14 +2013,18 @@ power of two. Let t(p) be any signs on the primes through 2Y,
 common to all indices of the shell. Let K=K(Y)>=0 be a bound
 on the number of mismatched primes at every qualifying i, in some
 orientation (chosen once for that i). Set
-\[
+
+$$
 y=\max(2,K\log(2Y)),\qquad R=\log(Y/y).
-\]
+$$
+
 There exist absolute constants R_0,Y_0,C>0 such that for Y>=Y_0
 and R>=R_0 the number of qualifying Brown indices is at most
-\[
+
+$$
 \boxed{\quad C\left(\frac{\log(2Y)}{R}\right)^2.\quad} \tag{63}
-\]
+$$
+
 In particular the hypothesis holds eventually whenever K=o(Y/log Y).
 The template may change from shell to shell; it must be shared
 within each shell.
@@ -1801,9 +2033,11 @@ Proof. Partition the shell into consecutive integer blocks with
 maximum difference of indices H=floor(YR/(64 log(2Y))); the last
 may be shorter. Their number is at most 1+64 log(2Y)/R. At a
 block anchor N>=Y let M=M_N and let
-\[
-T_*=\sum_{y<p\le N} w_p(N).
-\]
+
+$$
+T_\ast=\sum_{y<p\le N} w_p(N).
+$$
+
 By (51) and Legendre, sum_{p<=y} w_p(N)<=N(log y+C_1)
 with an absolute constant C_1 (also for small y). Stirling therefore
 gives T_*>=N(R-C_2), with another absolute constant C_2.
@@ -1814,9 +2048,11 @@ In the real vector space of anchor primes put
 v_i(p)=sqrt(w_p(N))s_i(p), and z(p)=sqrt(w_p(N))t(p)
 for p>y, zero otherwise. The total anchor weight of mismatched
 tail primes is at most
-\[
+
+$$
 K\frac{2N\log(2Y)}y\le2N,
-\]
+$$
+
 using p-1>=p/2 for p>=2; if K=0 the weight is zero.
 Thus <v_i,z>>=T_*-4N>=T_*/2 and ||z||^2=T_*.
 The template direction is normalized only on the aligned tail,
@@ -1828,10 +2064,12 @@ With R and Y large enough,
 D+log5<=YR/32<=T_*/16.
 If k qualifying rows occur in the block, Cauchy--Schwarz and
 the pair bound give
-\[
-k^2T_*/4\le \left\|\sum_i v_i\right\|^2
-\le kM+k(k-1)T_*/16 .
-\]
+
+$$
+k^2T_\ast/4\le \left\Vert\sum_i v_i\right\Vert^2
+\le kM+k(k-1)T_\ast/16 .
+$$
+
 For k>0, rearrangement yields k<=16M/(3T_*).
 The empty case is trivial. As M<=N log(2Y), k=O(log(2Y)/R).
 Multiplying by the bound for the number of blocks proves (63).
@@ -1844,18 +2082,20 @@ For an arbitrary common template (even shell-dependent), count
 indices through X whose sign assignment differs from the template
 on at most k(n) prime positions in some orientation. The
 following consequences of (63) are unconditional:
-\[
+
+$$
 \begin{array}{c|c}
 \text{Allowed Hamming radius } k(n)&\text{Upper count through }X\\
 \hline
 O(n^\theta),\ 0\le\theta<1 & O(\log X)\\
-O(\pi(n)\exp(-c(\log n)^\delta)),\
+O(\pi(n)\exp(-c(\log n)^\delta)),\space
        c>0,\ 0<\delta\le1 & O((\log X)^{3-2\delta})\\
 O(\pi(n)/(\log n)^c),\ c>0 &
  O((\log X)^3/(\log\log X)^2)\\
 o(\pi(n)) & o((\log X)^3).
 \end{array} \tag{64}
-\]
+$$
+
 Each first-three-line bound is asymptotic, with constants depending
 on the stated parameters and Hamming-radius constants. Finite
 initial shells are absorbed in the bound. For the final line,
@@ -1903,11 +2143,13 @@ For distinct primes p_1<...<p_r, signs epsilon_i in {-1,1},
 and l_i=1+log p_i, define S_j=sum_{i<=j}epsilon_i lambda_{p_i}.
 For each fixed s>=1 there is a constant C_s such that whenever
 1<=j<=r<=s,
-\[
+
+$$
 S_j\ne0,\qquad
 |S_j|\ge \exp(-C_s l_j\prod_{i=1}^j l_i).
 \tag{65}
-\]
+$$
+
 Proof. Let D_j=product_{i<=j}(p_i-1), and set
 b_i=epsilon_i D_j/(p_i-1), a nonzero rational integer.
 Then D_j S_j=log(prod p_i^{b_i}), nonzero by unique
@@ -1917,9 +2159,11 @@ degree one, positive numbers p_i of absolute log height log p_i,
 B=max|b_i|<=D_j, A_i=log p_i>=0.16. The nonzero multiplicative
 form is prod p_i^{b_i}-1. Its logarithmic absolute value is
 bounded below by
-\[
--1.4\,30^{j+3}j^{4.5}(1+\log D_j)\prod_{i=1}^j\log p_i .
-\]
+
+$$
+-1.4\thinspace30^{j+3}j^{4.5}(1+\log D_j)\prod_{i=1}^j\log p_i .
+$$
+
 If |D_j S_j|<=1, its exponential minus one has absolute value
 at most e D_j |S_j|, by the mean value theorem. Divide by e D_j.
 If |D_j S_j|>1 the elementary lower bound 1/D_j already
@@ -1934,17 +2178,21 @@ Fix t and k as in Theorem 11.2, and suppose its unique correction
 F exists with |F|<=k. Put s=k-|F|. For s>=1 there is c>0 such
 that at every sufficiently large Brown index with <=k mismatches
 and H_n=F_n\F nonempty,
-\[
+
+$$
 \boxed{\quad
-\min H_n>\exp\!\left(c(\log n)^{1/(2F_{2s})}\right).
+\min H_n>\exp\negthinspace\left(c(\log n)^{1/(2F_{2s})}\right).
 \quad} \tag{66}
-\]
+$$
+
 Here F_j denotes the Fibonacci number (F_1=F_2=1), not
 the finite prime set F. If s<=2 the stronger bound
-\[
+
+$$
 \min H_n>\exp(c\sqrt{\log n})
 \tag{67}
-\]
+$$
+
 holds for all choices of signs. The constants and the unspecified
 onset may depend on t,F,k. The conclusion concerns the smallest
 residual prime, not just the largest.
@@ -1958,18 +2206,22 @@ signs. Let j_0 be the first j such that |S_j|<=2 eta_n; it
 exists because the full sum has absolute value <=eta_n.
 
 For each j<j_0, the triangle inequality yields
-\[
+
+$$
 |S_j|/2<|S_j|-\eta_n\le
 \left|\sum_{i>j}\epsilon_i\lambda_{p_i}\right|
 \le s\lambda_{p_{j+1}} .
-\]
+$$
+
 Since lambda_p<=C exp(-(1+log p)/2) for an absolute C
 (use lambda_p<=2 log p/p and the boundedness of
 log p/sqrt p), (65) implies
-\[
+
+$$
 l_{j+1}\le C_s' l_j\prod_{i=1}^j l_i .
 \tag{68}
-\]
+$$
+
 For j=1 the exact single-term lower bound instead gives
 l_2<=C_s' l_1, if j_0>1.
 
@@ -1982,11 +2234,13 @@ l_i<=C_s'' l_1^{a_i} for every i<=j_0. If j_0=1 the exact
 single-term lower bound and |S_1|<=2 eta_n already imply
 l_1>>sqrt(log n). Otherwise apply (65) at j_0 to the bound
 |S_{j_0}|<=2 eta_n. It gives
-\[
+
+$$
 \sqrt{\log n}\ll_{t,F,k} l_{j_0}\prod_{i\le j_0}l_i
 \ll_{t,F,k} l_1^{F_{2j_0}}
 \le O_{t,F,k}(l_1^{F_{2s}}).
-\]
+$$
+
 The additive constant in log(2 eta_n) is absorbed for large n.
 As l_1=1+log p_1, this proves (66) with a slightly smaller c.
 
@@ -1995,11 +2249,13 @@ at least lambda_{p_1}. If r=2 and the signs disagree, monotonicity
 gives |S_2|=lambda_{p_1}-lambda_{p_2}>=lambda_{p_1}-lambda_{p_1+1}
 where lambda(x)=log x/(x-1) is defined for real x>1.
 Differentiating and integrating on [p_1,p_1+1] gives
-\[
+
+$$
 \lambda_{p_1}-\lambda_{p_1+1}
-=\int_{p_1}^{p_1+1}\frac{\log x-1+1/x}{(x-1)^2}\,dx
+=\int_{p_1}^{p_1+1}\frac{\log x-1+1/x}{(x-1)^2}\thinspace dx
 \ge\frac{\log2-1/2}{p_1^2}.
-\]
+$$
+
 The numerator is increasing on x>=2 and its value there is
 positive. The residual upper bound then forces
 log p_1>>sqrt(log n), proving (67). This last case needs no
@@ -2114,11 +2370,13 @@ The following points were rechecked before delivery.
 For an unbalanced periodic template the first obstruction
 is now polynomial Hamming distance (57). For a balanced
 template the first missing arithmetic lemma remains
-\[
+
+$$
 K_t/2\notin
-\{\sum_{p\in F} t(p)\lambda_p:F\text{ finite}\}.
+\lbrace\sum_{p\in F} t(p)\lambda_p:F\text{ finite}\rbrace.
 \tag{69}
-\]
+$$
+
 Only particular small finite sets have been excluded in
 Section 12; neither (65) nor any argument about independence
 of prime logarithms proves (69). Even a proof of (69) would

@@ -17,9 +17,11 @@ for every prime $p\le n$.
 
 **Proof idea:** Put $A=n!+1$. For an odd $p\le n$, the roots $\pm1$ modulo $p$
 are simple. Given $x_j^2\equiv A\pmod {p^j}$, choose $t\pmod p$ such that
+
 $$
- 2x_jt\equiv\frac{A-x_j^2}{p^j}\pmod p.
+2x_jt\equiv\frac{A-x_j^2}{p^j}\pmod p.
 $$
+
 The coefficient is invertible, so $x_{j+1}=x_j+t p^j$ is a compatible root at the
 next precision. At 2, $A\equiv1\pmod8$. For $j\ge3$, changing an odd root by
 $0$ or $2^{j-1}$ preserves its square modulo $2^j$ and selects the required next
@@ -90,15 +92,19 @@ $p\mid m$. Write $m=pw$ and cancel $p^2$ from both sides and the modulus. Then
 $w^2\equiv u\pmod p$, a contradiction.
 
 The two factorial examples are
+
 $$
- 23!+1\equiv19\cdot47^2\pmod {47^3},\qquad
+23!+1\equiv19\cdot47^2\pmod {47^3},\qquad
  19^{23}\equiv-1\pmod {47},
 $$
+
 and
+
 $$
- 562!+1\equiv290\cdot563^2\pmod {563^3},\qquad
+562!+1\equiv290\cdot563^2\pmod {563^3},\qquad
  290^{281}\equiv-1\pmod {563}.
 $$
+
 Both numbers therefore pass the square of the displayed prime and fail its cube.
 The second example is also a Wilson-prime case: $p=n+1=563$.
 
@@ -136,22 +142,28 @@ table for primes in $(n,2n]$:
 | 23 | 43 | 11 | 21 |
 
 Every nonzero root is simple and lifts. In the one zero case,
+
 $$
- 12!+1=13^2\cdot2\,834\,329,\qquad2\,834\,329\equiv4\pmod {13}.
+12!+1=13^2\cdot2\thinspace834\thinspace329,\qquad2\thinspace834\thinspace329\equiv4\pmod {13}.
 $$
+
 Thus B3.17 also gives roots at every power of 13. Chinese remaindering proves
 the assertion for every allowed composite modulus.
 
 Nonsquareness is certified by primes outside the permitted support:
+
 $$
- 12!+1\equiv17\pmod {29},\qquad17^{14}\equiv-1\pmod {29},
+12!+1\equiv17\pmod {29},\qquad17^{14}\equiv-1\pmod {29},
 $$
+
 $$
- 15!+1\equiv19\pmod {37},\qquad19^{18}\equiv-1\pmod {37},
+15!+1\equiv19\pmod {37},\qquad19^{18}\equiv-1\pmod {37},
 $$
+
 $$
- 23!+1\equiv39\pmod {59},\qquad39^{29}\equiv-1\pmod {59}.
+23!+1\equiv39\pmod {59},\qquad39^{29}\equiv-1\pmod {59}.
 $$
+
 These examples disprove the assertion quantified over **all** $n\ge8$. They do not decide an
 eventual version with an independently justified larger cutoff.
 
@@ -195,10 +207,12 @@ under Python's `-O` option.
 ## Cancellation and quantifier controls
 
 The exact Wilson expression is
+
 $$
- t^2(n!+1)\equiv t\bigl(t+(-1)^k\bigr)\pmod p,
+t^2(n!+1)\equiv t\bigl(t+(-1)^k\bigr)\pmod p,
  \quad p=n+k,\quad t=(k-1)!.
 $$
+
 Replacing its right side by a squarefree representative is valid only when the
 removed square factor is invertible modulo $p$. At $k=6$, the expression is
 $120\cdot121=30\cdot22^2$. Cancelling the last square at $p=11$ would falsely

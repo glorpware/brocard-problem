@@ -15,9 +15,9 @@ Call a positive integer j a Brocard index if j!+1 is an integer square.
 **Theorem.** Let 0 < beta1 < beta2 be even integers and put B=beta2-1.
 For every integer
 
-\[
-                 n\ge (16B)^{64B},                         \tag{1}
-\]
+$$
+n\ge (16B)^{64B},                         \tag{1}
+$$
 
 the three integers n, n-beta1, n-beta2 cannot all be Brocard indices.
 
@@ -62,24 +62,24 @@ priority claim follows from the targeted literature search.
 Let r>=2 and t>=2 be integers, and choose integers
 0=J0<J1<...<J(t-1)=B. Define
 
-\[
- Q_J(z)=\prod_{j=1}^J(1-jz),\quad f_J(z)=Q_J(z)^{-1/r},
+$$
+Q_J(z)=\prod_{j=1}^J(1-jz),\quad f_J(z)=Q_J(z)^{-1/r},
  \quad T=2r^2B,
-\]
+$$
 
 using the branches with f_J(0)=1. Let d>=1 and
 t-1<=m<t(d+1) be integers, and set
 
-\[
- \delta=t(d+1)-m,\quad
+$$
+\delta=t(d+1)-m,\quad
  A=\frac{m(m-1)-td(d+1)}2,\quad C=t(d+1)2^B+1.
-\]
+$$
 
 Suppose an integer X>=1 satisfies
 
-\[
-                     X^\delta>C^mT^A,\qquad H=r^{2d}CX.   \tag{2}
-\]
+$$
+X^\delta>C^mT^A,\qquad H=r^{2d}CX.   \tag{2}
+$$
 
 There is one nonzero integral polynomial vector P=(P_i), with degrees
 at most d, such that R=sum_i P_i f_(J_i) has order at least m at zero,
@@ -90,17 +90,17 @@ For any integer h>=1 and any h distinct integers n_j>4T, this same vector has at
 point alpha=1/n, with n among the n_j, at which the following assertion
 holds. Put
 
-\[
- K=\left\lfloor\frac{\delta-1+\binom t2(B-1)}h\right\rfloor+t-1.
-\]
+$$
+K=\left\lfloor\frac{\delta-1+\binom t2(B-1)}h\right\rfloor+t-1.
+$$
 
 For any integers x>=1 and p_i with p_0=x, define
 E=max_i |p_i-x f_(J_i)(alpha)|. If the p_i on the active components
 of P form a nonzero vector, then
 
-\[
- 1\le 2H r^{2K} n^{d+KB}\bigl(tE+x(2T/n)^m\bigr).        \tag{3}
-\]
+$$
+1\le 2H r^{2K} n^{d+KB}\bigl(tE+x(2T/n)^m\bigr).        \tag{3}
+$$
 
 For a family of approximants, positivity of every p_i at every candidate
 point suffices. The point is selected by the fixed form and the rank
@@ -111,10 +111,10 @@ only h=1 and positive p_i are needed.
 
 For g_J(w)=f_J(r^2w), each factor has coefficient
 
-\[
- [w^k](1-r^2jw)^{-1/r}
+$$
+[w^k\rbrack(1-r^2jw)^{-1/r}
  =j^k r^k\frac{\prod_{u=0}^{k-1}(1+ru)}{k!}\in\mathbb Z.
-\]
+$$
 
 Indeed, for a prime p dividing r the factor r^k supplies at least
 v_p(k!) powers of p. If p does not divide r, every residue class
@@ -122,10 +122,10 @@ solving 1+ru=0 mod p^a occurs at least floor(k/p^a) times in
 0<=u<k. Summing over a clears the p-part of k!. This proof includes
 composite r. Positivity and composition counting give
 
-\[
- 0\le [w^v]g_J\le (r^2B)^v {v+J-1\choose J-1}
+$$
+0\le [w^v]g_J\le (r^2B)^v {v+J-1\choose J-1}
                       \le 2^B T^v
-\]
+$$
 
 for J>=1; g_0=1 satisfies the same bound separately.
 
@@ -137,9 +137,9 @@ nonnegative integer at most (C-1)X T^v, and its count including
 zero is at most C X T^v. Hypothesis (2) gives a strict collision.
 Subtract two arrays and call the resulting polynomials U_i. Define
 
-\[
-                  P_i(z)=r^{2d}U_i(z/r^2).
-\]
+$$
+P_i(z)=r^{2d}U_i(z/r^2).
+$$
 
 Since k<=d, the coefficient rescaling r^(2(d-k)) preserves integrality.
 Convolution bounds every component and their sum by H T^v; the factor
@@ -148,10 +148,10 @@ of R vanish. No row-independence or full-support assumption is used.
 
 If A>0, one may take X=floor((C^m T^A)^(1/delta))+1. Then
 
-\[
- \log H\le 2d\log r+\log C+\log2+
+$$
+\log H\le 2d\log r+\log C+\log2+
                     \frac{m\log C+A\log T}{\delta}.       \tag{4}
-\]
+$$
 
 The unrestricted version requires the positive part of the last
 fraction. Only A>0 will be used for the explicit theorem.
@@ -169,19 +169,19 @@ Wronskian W is nonzero, and R is not identically zero.
 
 Put S=s(s-1)/2. The polynomial
 
-\[
-               D(z)=r^S Q_B(z)^S W(z)/\prod_i f_(J_i)(z)
-\]
+$$
+D(z)=r^S Q_B(z)^S W(z)/\prod_i f_(J_i)(z)
+$$
 
 where the product runs over active indices, is nonzero, integral,
 and of degree at most sd+S(B-1). For clarity,
 the normalized derivative numerator
 A_k=r^k Q_B^k h_i^(k)/f_(J_i) satisfies
 
-\[
- A_{k+1}=rQ_B A_k'
+$$
+A_{k+1}=rQ_B A_k'
  +(rQ_B f_(J_i)'/f_(J_i)-rkQ_B')A_k.
-\]
+$$
 
 Thus A_k is integral of degree at most d+k(B-1), proving the
 determinant claim. Replace one column of W by the sum of the active
@@ -190,10 +190,10 @@ has order at least m-s+1 at zero. This is nonnegative since
 m>=t-1>=s-1. Therefore the total multiplicity at nonzero regular
 points is at most
 
-\[
- sd+S(B-1)-m+s-1
+$$
+sd+S(B-1)-m+s-1
        \le \delta-1+\binom t2(B-1).                       \tag{5}
-\]
+$$
 
 At a regular point alpha where D has multiplicity a, derivative rows
 0 through a+s-1 have rank s. Otherwise a nonzero constant combination
@@ -207,16 +207,16 @@ gives the asserted row bound K at some point.
 
 Use normalized Hasse derivatives
 
-\[
- A_{i,k}(z)=Q_B(z)^k\frac{(P_i f_(J_i))^{(k)}(z)}{k! f_(J_i)(z)}.
-\]
+$$
+A_{i,k}(z)=Q_B(z)^k\frac{(P_i f_(J_i))^{(k)}(z)}{k! f_(J_i)(z)}.
+$$
 
 Extracting the coefficient of u^k in
 
-\[
- P_i(z+u)\prod_{j\le J_i}
+$$
+P_i(z+u)\prod_{j\le J_i}
           \left(1-\frac{ju}{1-jz}\right)^{-1/r}
-\]
+$$
 
 shows r^(2k) A_(i,k) is an integer polynomial of degree at most
 d+k(B-1). A polynomial derivative of order v contributes degree
@@ -225,9 +225,9 @@ Clearing Q_B^k leaves degree at most d-v+kB-(k-v).
 The same coefficient integrality used above clears the rational
 binomial coefficients. Hence
 
-\[
-                  Z=r^{2K}n^{d+K(B-1)}                  \tag{6}
-\]
+$$
+Z=r^{2K}n^{d+K(B-1)}                  \tag{6}
+$$
 
 is a common integer denominator at alpha=1/n for all k<=K.
 The row and column normalizations preserve rank. A nonzero active
@@ -238,11 +238,11 @@ On the disk |z-alpha|<=1/n, one has |z|<=2/n and 2T/n<1/2.
 The series are analytic there. Coefficient bounds and Cauchy's
 estimate give
 
-\[
- |A_{i,k}(alpha)|\le2Hn^k,\qquad
+$$
+|A_{i,k}(alpha)|\le2Hn^k,\qquad
  |\sum_i A_{i,k}(alpha)f_(J_i)(alpha)|
           \le2Hn^k(2T/n)^m.
-\]
+$$
 
 Here 0<Q_B(alpha)<=1 and f_J(alpha)>=1, so the normalization
 only decreases these upper bounds. Substitute p_i=x f_i+error,
@@ -258,19 +258,19 @@ J_i=beta_i-1, p_0=x, p_i=n^(beta_i/2)x_i. The p_i are positive
 integers because the gaps are even. With
 F_i=n!/(n-beta_i)!, one has the exact identities
 
-\[
- f_(J_i)(1/n)^2=n^{beta_i}/F_i,
-\]
+$$
+f_(J_i)(1/n)^2=n^{beta_i}/F_i,
+$$
 
-\[
- p_i^2-x^2 f_(J_i)(1/n)^2=n^{beta_i}(1-F_i^{-1}).
-\]
+$$
+p_i^2-x^2 f_(J_i)(1/n)^2=n^{beta_i}(1-F_i^{-1}).
+$$
 
 Divide by p_i+x f_(J_i)(1/n)>=x to obtain
 
-\[
-                E\le n^{B+1}/x.                         \tag{7}
-\]
+$$
+E\le n^{B+1}/x.                         \tag{7}
+$$
 
 No asymptotic error is used in this reduction. The positivity also
 settles the nonzero-active-vector hypothesis of (3).
@@ -279,12 +279,12 @@ settles the nonzero-active-vector hypothesis of (3).
 
 Put L=log n and choose
 
-\[
- r=2,\quad t=3,\quad T=8B,\quad
+$$
+r=2,\quad t=3,\quad T=8B,\quad
  d=\lfloor343n/1000\rfloor,\quad
  \delta=\lceil d/(5B)\rceil,\quad m=3(d+1)-\delta.
                                                                \tag{8}
-\]
+$$
 
 The original first test used d=floor(17n/50); the final choice (8)
 balances the two error terms after conservative rational rounding.
@@ -293,27 +293,27 @@ balances the two error terms after conservative rational rounding.
 
 Because B>=3 and n>=(16B)^(64B),
 
-\[
- L\ge64B\log(16B)>576,\qquad n\ge(16B)^8>10^6.
-\]
+$$
+L\ge64B\log(16B)>576,\qquad n\ge(16B)^8>10^6.
+$$
 
 For the strict logarithmic inequality use log48>3, which follows
 from e<3. Also
 
-\[
- \frac{342n}{1000}\le d\le\frac{343n}{1000},\qquad
+$$
+\frac{342n}{1000}\le d\le\frac{343n}{1000},\qquad
  d\ge10000B^2,\qquad B+1\le n/10000.                    \tag{9}
-\]
+$$
 
 The floor loss is at most one and n>=1000. The other bounds follow
 already from n>=(16B)^8: 16^8 B^6>=30000 and
 16^8 B^8>=10000(B+1) for B>=3. In particular d>=90000.
 We have d+1<=n, n>4T, 2<=m<3(d+1), and
 
-\[
- m\ge(44/15)d,\qquad m/\delta\le16B,\qquad
+$$
+m\ge(44/15)d,\qquad m/\delta\le16B,\qquad
                     0<A\le3(d+1)^2.                    \tag{10}
-\]
+$$
 
 Indeed delta<=d/(5B)+1 and B>=3 prove the lower bound on m;
 delta>=d/(5B) and d>=15 prove m/delta<=16B.
@@ -323,17 +323,17 @@ m<=3d+2 in the defining quadratic expression.
 Since C<=4n2^B and log4+B log2<L, one has log C<=2L.
 Choose X as in (4). Substituting (9)–(10) into (4) gives
 
-\[
- \frac{\log H}{dL}
+$$
+\frac{\log H}{dL}
  <\frac{2}{L}+\frac{2(1+16B)}d+\frac1{dL}
                          +\frac{15}{64}(1+1/d)^2
-\]
+$$
 
-\[
- \le\frac1{288}+\frac{49}{45000}
+$$
+\le\frac1{288}+\frac{49}{45000}
        +\frac1{90000\cdot576}+\frac{15}{64}\frac{1001}{1000}
  =\frac{12398599}{51840000}<\frac6{25}.                  \tag{11}
-\]
+$$
 
 For the second term, (1+16B)/B^2 decreases for B>=3; the maximum
 is attained at B=3. The square bound holds because d>=90000.
@@ -343,34 +343,34 @@ The height bound is therefore uniform in both n and B.
 
 For h=1, the lemma gives K=delta+3B-2. Thus
 
-\[
- KB\le d/5+3B^2\le(201/1000)d.                         \tag{12}
-\]
+$$
+KB\le d/5+3B^2\le(201/1000)d.                         \tag{12}
+$$
 
 Moreover K log4/(dL)<1/1000 and log2/(dL)<1/1000,
 using (9), L>576 and B>=3. Consequently
 
-\[
- \frac{\log(2H4^K n^{d+KB})}{L}
+$$
+\frac{\log(2H4^K n^{d+KB})}{L}
  <d(1+6/25+201/1000+1/1000+1/1000)
  =\frac{1443}{1000}d<\frac{29}{20}d.                   \tag{13}
-\]
+$$
 
 The decay of the remainder is bounded in the opposite direction:
 
-\[
- m\left(1-\frac{\log(2T)}L\right)
+$$
+m\left(1-\frac{\log(2T)}L\right)
  \ge\frac{44}{15}\frac{191}{192}d
  =\frac{2101}{720}d>\frac{35}{12}d.                    \tag{14}
-\]
+$$
 
 Finally the elementary factorial bounds
 n log n-n+1 <= log(n!) <= n log n yield
 
-\[
- \frac{499}{1000}n\le\frac{\log x}{L}
+$$
+\frac{499}{1000}n\le\frac{\log x}{L}
                               \le\frac{501}{1000}n.    \tag{15}
-\]
+$$
 
 For the lower bound, 1/2-1/(2L)>499/1000 since L>576;
 for the upper bound use n!+1<=2n^n and n>=1.
@@ -378,17 +378,17 @@ for the upper bound use n!+1<=2n^n and n>=1.
 Insert (7), (13), (14), (15) into (3). The first term on its
 right is at most
 
-\[
- 3n^{(29/20)d+B+1-(499/1000)n}
+$$
+3n^{(29/20)d+B+1-(499/1000)n}
                    \le3n^{-31n/20000},                 \tag{16}
-\]
+$$
 
 and the second is at most
 
-\[
- n^{(501/1000)n-(35/12-29/20)d}
+$$
+n^{(501/1000)n-(35/12-29/20)d}
                    \le n^{-3n/5000}.                   \tag{17}
-\]
+$$
 
 The exact linear inequalities follow from (9), with no decimal
 rounding. For n>=10000 both positive exponents 31n/20000 and

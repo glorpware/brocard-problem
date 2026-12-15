@@ -2,9 +2,11 @@
 
 For odd $p$ let $E_p$ be the set of $n\ge0$ for which
 $e=v_p(n!)$ is positive and even and
+
 $$
-             \left(\frac{-n!/p^e}{p}\right)=1 .
+\left(\frac{-n!/p^e}{p}\right)=1 .
 $$
+
 Here $p$ is prime and the quotient in the numerator is integral.
 These are exactly the eligible odd blocks in
 [PRO-02-L9, L17–18](2026-12-12-pro-02-fundamental-unit.md) and
@@ -15,18 +17,21 @@ for all the primes at one fixed $n$.
 
 ## 1. Two limiting profiles and the sharp threshold
 
-Write $P_p(A,H)=\#(E_p\cap[A,A+H))/H$ for nonnegative integers
+Write $P_p(A,H)=\operatorname{card}(E_p\cap[A,A+H))/H$ for nonnegative integers
 $A$ and integers $H\ge1$. For real $x>0$ define
+
 $$
-  f(x)=\operatorname{dist}(x,2\mathbb Z),\qquad
+f(x)=\operatorname{dist}(x,2\mathbb Z),\qquad
   g(x)=
   \begin{cases}
      x&0<x\le2,\\
      2-f(x)&x\ge2.
   \end{cases}
 $$
+
 For each fixed $0<\epsilon<1$ there is $c_\epsilon>0$ such that
 **uniformly in all odd primes** $p\le H^{2-\epsilon}$, with $x=H/p$,
+
 $$
 \begin{aligned}
  P_p(0,H)
@@ -37,14 +42,17 @@ $$
    &=\tfrac14-\frac{g(x)}{4x}+O_\epsilon(H^{-c_\epsilon}).
 \end{aligned}                                                    \tag{1}
 $$
+
 For instance, on the scale $p\sim H/3$ the limiting extremes are
 $1/6$ and $1/3$. For $H/2\le p\le H^{2-\epsilon}$ they are
 0 and $1/2$. Consequently for a real bound $P(H)\ge3$,
+
 $$
- \sup_{\substack{3\le p\le P(H)\\p\ {\rm prime},\ A\ge0}}
+\sup_{\substack{3\le p\le P(H)\cr p\ {\rm prime},\ A\ge0}}
          |P_p(A,H)-1/4|\ \longrightarrow\ 0
        \quad\Longleftrightarrow\quad P(H)=o(H).                   \tag{2}
 $$
+
 The equivalence is unchanged if one takes only $A=0$.
 The sufficiency follows since $g\le2$. If $P(H)\ge\delta H$ on a
 subsequence, take $0<\delta\le1$ and a prime in
@@ -64,30 +72,36 @@ partial blocks and of valuation zero.
 The only external analytic input is
 [Garaev, Luca and Shparlinski (2004), Theorem 1, preprint p. 4](https://arxiv.org/pdf/math/0403422#page=4).
 At constant polynomial and quadratic character $\chi$ it gives
+
 $$
-   \left|\sum_{j\in I}\chi(j!)\right|
+\left|\sum_{j\in I}\chi(j!)\right|
        \ll 1+|I|^{3/4}p^{1/8}(\log p)^{1/4}                      \tag{3}
 $$
+
 for any interval of consecutive integers $I\subseteq[0,p)$.
 Separate the optional $j=0$ term, since the theorem starts at 1.
 For the full digit set there exists an absolute $0<c\le1/16$ such
 that
+
 $$
-      |S_p|=\left|\sum_{j=0}^{p-1}\chi(j!)\right|\le p^{1-c}.
+|S_p|=\left|\sum_{j=0}^{p-1}\chi(j!)\right|\le p^{1-c}.
 $$
+
 Indeed (3) gives the bound with $1/16$ for all sufficiently large
 $p$. For each of the finitely many smaller primes both signs occur,
 by taking the least positive nonresidue and the preceding digit.
 Decrease $c$ once for that finite set. We specify no numerical $c$.
 
 Suppose $p\le H^{1/4}$, and take $L=\lfloor\log_p(H)/2\rfloor\ge2$.
-On a complete aligned block of length $p^L$ the last $L$ base-$p$
+On a complete aligned block of length $p^L$ the last $L$ base $p$
 digits $d_i$ are free. The parity of $e$ is a fixed bit plus
 $\sum i d_i\bmod2$. Removing factors of $p$ and using Wilson one
 digit at a time gives
+
 $$
- U(n)=n!/p^e\equiv(-1)^e\prod_i d_i!\pmod p ,
+U(n)=n!/p^e\equiv(-1)^e\prod_i d_i!\pmod p ,
 $$
+
 the product here including the fixed higher digits. Under even
 parity the character of $-U$ is a fixed sign times the product of
 the digit characters. Expand the two indicators, temporarily allowing
@@ -108,11 +122,13 @@ $U(n)\equiv(-1)^t U(t) j!\bmod p$ by the same stripping argument.
 Set $w(t)=1$ if $e(t)>0$ is even and $w(t)=-1$ otherwise. On
 every block with $w(t)=1$, (3) gives half its sampled length up
 to error. More precisely
+
 $$
-     P_p(A,H)=\frac14+
+P_p(A,H)=\frac14+
        \frac1{4H}\sum_{n=A}^{A+H-1} w(\lfloor n/p\rfloor)
           +O_\epsilon(H^{-c_\epsilon}).                         \tag{4}
 $$
+
 Indeed for $p\le H$ the at most $H/p+2$ pieces each contribute
 error $O(p^{7/8}(\log p)^{1/4})$, saving an absolute power after
 division by $H$. For $H<p\le H^{2-\epsilon}$ at most two pieces
@@ -136,9 +152,11 @@ the absolute integral is at most $f(x)$ by period two and complementation.
 At a missed alternation, split at the join into lengths $s,x-s$.
 Integrating outward, the two halves start at cell boundaries with
 the same sign. The absolute integral is
+
 $$
-       f(s)+f(x-s)\le g(x).
+f(s)+f(x-s)\le g(x).
 $$
+
 For $x\le2$ this follows from $f(s)\le s$. For $x\ge2$ use
 $1-f(s)=\operatorname{dist}(s,1+2\mathbb Z)$ and add the two
 distances, which together dominate $f(x)$. The pure alternation
@@ -172,15 +190,19 @@ There are two distinct comparisons with the rest of the project.
 Let $B_p(n)$ indicate $e_p=v_p(n!)>0$ even. Subtract the *actual*
 count of permitted parities before studying the character bias.
 For $Y\ge H\ge3$ define
+
 $$
- D_p(A,H)=P_p(A,H)-\frac1{2H}\sum_{n=A}^{A+H-1} B_p(n).
+D_p(A,H)=P_p(A,H)-\frac1{2H}\sum_{n=A}^{A+H-1} B_p(n).
 $$
+
 Uniformly over integer $A\ge0$, with an absolute $c>0$,
+
 $$
-  \sum_{2<p\le Y}\frac{\log p}{p-1}|D_p(A,H)|
+\sum_{2<p\le Y}\frac{\log p}{p-1}|D_p(A,H)|
    \ll H^{-c}+
         \frac{Y^{1/8}(\log(2Y))^{1/4}}{H^{1/4}} .               \tag{5}
 $$
+
 In particular this is $o(1)$ for $Y(\log Y)^2=o(H^2)$ even if
 the set of primes or a bounded scalar weight on each prime is
 chosen after looking at the individual sample averages. This
@@ -205,11 +227,13 @@ example, take $A\in[X,2X-H]$, $Y=2X$ and
 $H/(\sqrt X\log X)\to\infty$. Let
 $K_{\rm odd}(n)=\prod_{p>2,\ n\in E_p}p^{e_p/2}$. Keeping the integer
 valuations throughout gives
+
 $$
- \frac1H\sum_{n=A}^{A+H-1}\frac1n
+\frac1H\sum_{n=A}^{A+H-1}\frac1n
  \left(\log K_{\rm odd}(n)
        -\frac14\sum_{p>2}B_p(n)e_p\log p\right)=o(1).             \tag{6}
 $$
+
 To see this directly, each partial sum of
 $\mathbf1_{E_p}-B_p/2$ over a prefix of length at most $H$ satisfies
 the same bounds used for (5), multiplied by $H$. For small primes
@@ -233,11 +257,13 @@ set $K=K_{\rm odd}$. At seven this gives $K=6$ from $K_{\rm odd}=3$. For $W'$ of
 $W''=F/(4K^2)$. This equals $W'$ when 2 is eligible, and
 $2^{e_2-2}W'$ otherwise. Indeed for an odd prime with positive
 even exponent $-D$ and $-U$ have the same character. Then
+
 $$
-     4K^2(K^2-1)\ge F
+4K^2(K^2-1)\ge F
       \ \Longleftrightarrow\ K^2\ge W''+1
       \ \Longleftrightarrow\ F\ge4W''(W''+1).                    \tag{7}
 $$
+
 In particular every survivor is already in the exceptional set
 of B5.38. On any $Z$ consecutive indices in $[X,2X)$ for large
 $X$, the number of survivors is at most
@@ -252,18 +278,22 @@ the cyclic interval of digits of length $H$ starting at $j$ into
 ordinary pieces $I_1(j),I_2(j)$ at the boundary $p$. Allow the
 second piece to be empty. Write $S(I)=\sum_{d\in I}\chi(d!)$.
 Then the minimum is zero, attained at $A=0$, and
+
 $$
- \max_A P_p(A,H)=\frac12+
+\max_A P_p(A,H)=\frac12+
        \frac1{2H}\max_{0\le j<p}
               (|S(I_1(j))|+|S(I_2(j))|).                       \tag{8}
 $$
+
 Indeed, the block formula of §3 bounds each count by half its
 length plus half the magnitude of the digit sum, even for an
 ineligible block. Both contributions can be maximized at once.
 Take
+
 $$
-      A=b p^4+m p^2-p+j,\qquad 0\le b<p,\quad 1\le m<p.
+A=b p^4+m p^2-p+j,\qquad 0\le b<p,\quad 1\le m<p.
 $$
+
 The digits above the units digit are $(p-1,m-1,0,b)$ in increasing
 order on the first piece, $(0,m,0,b)$ on the second. Both give
 positive even valuation by the parity formula. The signs multiplying
@@ -279,9 +309,11 @@ quadratic residues in $1,\ldots,p-1$. Let $u_p,v_p$ be the
 lengths of such runs starting at 1 and ending at $p-1$ respectively,
 taking length zero if the endpoint is a nonresidue. The largest
 $H\le p$ for which (8) equals 1 is
+
 $$
-                    \max(R_p+1,u_p+v_p+2).                     \tag{9}
+\max(R_p+1,u_p+v_p+2).                     \tag{9}
 $$
+
 Indeed $\chi(d!)$ stays constant exactly when every intervening
 multiplier is a square. Inside one ordinary piece one can take
 the run and its preceding digit. Across the boundary the last

@@ -27,6 +27,7 @@ could have denominators, whose sizes are known prime by prime.
 
 **Initial data.** All of $u,v,e,f,K,L,h,j,p,d$ are positive integers.
 The relevant relations from A4.54, A4.59 and A4.61 are
+
 $$
 \begin{aligned}
  uh&=efL-K^2,& vj&=efK+L^2,\\
@@ -36,25 +37,33 @@ $$
  K&\mid hj^4-pd^2, & L&\mid jh^4-p^2d .
 \end{aligned}                                                    \tag{1}
 $$
+
 These hypotheses alone suffice, regardless of height.
 
 **Recurrence.** Start with
+
 $$
- (C_0,D_0)=(pd,-pd),\qquad (C_1,D_1)=(pd^2,p^2d).
+(C_0,D_0)=(pd,-pd),\qquad (C_1,D_1)=(pd^2,p^2d).
 $$
+
 For $i\ge1$ put
+
 $$
- C_{i+1}=-C_iD_i^4/C_{i-1},\qquad D_{i+1}=-D_i C_i^4/D_{i-1},
+C_{i+1}=-C_iD_i^4/C_{i-1},\qquad D_{i+1}=-D_i C_i^4/D_{i-1},
 $$
+
 $$
- a_{i-1}a_{i+1}=a_i b_i^4-C_i,\qquad
+a_{i-1}a_{i+1}=a_i b_i^4-C_i,\qquad
  b_{i-1}b_{i+1}=b_i a_i^4-D_i.                              \tag{2}
 $$
+
 Stop once either coordinate vanishes. The next pair $(a_2,b_2)$ is $(A,B)$ of A4.64 when positive.
 The next relations read
+
 $$
- ha_3=AB^4+p^8d^5,\qquad jb_3=BA^4-p^5d^8.
+ha_3=AB^4+p^8d^5,\qquad jb_3=BA^4-p^5d^8.
 $$
+
 For bookkeeping put $a_{-1}=(KL^4-pd)/h$, $b_{-1}=(LK^4+pd)/j$.
 They need not be assumed integral. Equation (2) for $a,b$ now
 holds also at $i=0$.
@@ -64,15 +73,19 @@ rationals, using $+\infty$ at zero. Denote the valuations of
 $a_i,b_i,C_i,D_i$ by $x_i,y_i,c_i,d_i$, respectively. Set
 $P=v_\ell(p)$, $Q=v_\ell(d)$ and $r_i=\min(c_i,d_i)$.
 All coefficients are nonzero integers. Indeed
+
 $$
- c_0=d_0=P+Q,\quad c_1=P+2Q,\quad d_1=2P+Q,\qquad
+c_0=d_0=P+Q,\quad c_1=P+2Q,\quad d_1=2P+Q,\qquad
  c_{i+1}=c_i+4d_i-c_{i-1},\quad d_{i+1}=d_i+4c_i-d_{i-1}.
 $$
+
 For $i\ge1$ induction gives
+
 $$
- \max(c_{i-1},d_{i-1})\le r_i,\qquad
+\max(c_{i-1},d_{i-1})\le r_i,\qquad
  \max(c_i,d_i)\le2r_i,\qquad r_{i+1}\ge4r_i.                 \tag{3}
 $$
+
 The first two hold at $i=1$. They imply the third, and
 $2d_{i+1}-c_{i+1}=7c_i-2d_i+c_{i-1}-2d_{i-1}\ge r_i$,
 with the same estimate on interchanging the coefficients.
@@ -80,11 +93,13 @@ with the same estimate on interchanging the coefficients.
 For two consecutive steps take $t\ge1$ and write
 $z=a_t$, $w=b_t$, $C=C_t$, $D=D_t$. Eliminating the intermediate
 pair from (2) gives
+
 $$
- a_{t-1} b_{t-1}^4 a_{t+2}
- =w^4(wz^4-D)^4-C\,\frac{(wz^4-D)^4-D^4}{z}
+a_{t-1} b_{t-1}^4 a_{t+2}
+ =w^4(wz^4-D)^4-C\thinspace\frac{(wz^4-D)^4-D^4}{z}
        -C_{t+1}a_{t-2}.                                    \tag{4}
 $$
+
 To check this, multiply through by $z$. The constant terms cancel
 by $C_{t+1}C_{t-1}=-CD^4$ and
 $a_{t-1} b_{t-1}^4=C_{t-1}+a_{t-2}z$. The fraction on the right
@@ -96,10 +111,12 @@ each factor of valuation at least $d_t$.
 
 We prove simultaneously, for every $i\ge2$ at which the next pair
 is taken, that
+
 $$
- 2x_{i+1}\ge \min(c_i,x_i+4y_i),\qquad
+2x_{i+1}\ge \min(c_i,x_i+4y_i),\qquad
  2y_{i+1}\ge \min(d_i,y_i+4x_i).                            \tag{5}
 $$
+
 This suffices since the initial pairs through $i=2$ are integral
 by (1). We can assume $a_i b_i\ne0$ at a step using (5). If the
 output has a zero its own lower bound holds automatically.
@@ -147,14 +164,18 @@ The direct valuation of (2) subtracts at most $x_t$ from this
 minimum, proving the desired bound.
 
 If $x_t>r_t$, (3) gives $x_t>c_{t-1}$. As $x_{t-2}\ge0$,
+
 $$
- x_{t-1}+4y_{t-1}=c_{t-1}
+x_{t-1}+4y_{t-1}=c_{t-1}
 $$
+
 by (2). In (4) all three terms have valuation at least $4d_t$,
 using $d_t\le2r_t$ and $c_{t+1}\ge4d_t$. Thus
+
 $$
- x_{t+2}\ge4d_t-c_{t-1}\ge c_{t+1}/2
+x_{t+2}\ge4d_t-c_{t-1}\ge c_{t+1}/2
 $$
+
 since $4d_t\ge c_t+c_{t-1}$. Exchange the two coordinates for
 the other bound. This completes the induction, also at primes away
 from $pd$ where $r_t=0$. Every nonzero quotient has nonnegative

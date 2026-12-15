@@ -15,10 +15,11 @@ balance or adjacency. Logarithms are natural.
 where $w_i$ is the logarithm of the block. For a subset with product
 $V$ let $Z$ be the product of its $K$ heaviest blocks, or all if
 fewer, with $0\le K\le L$. With $T(s)=\sum_{i>s}w_i$,
+
 $$
- \max_V \log(V/Z^2)
- =\max\bigl(\{0\}\cup
-   \{2T(s+K)-T(s):0\le s\le L-K\}\bigr).
+\max_V \log(V/Z^2)
+ =\max\bigl(\lbrace0\rbrace\cup
+   \lbrace2T(s+K)-T(s):0\le s\le L-K\rbrace\bigr).
 $$
 
 **Proof idea:** At most $K$ chosen weights count negatively. Fix the
@@ -33,7 +34,7 @@ positively.
 
 **Proof.** The empty product gives zero. For $K=0$ use all blocks.
 A nonempty selection of at most $K$ has negative value. For a
-selection of at least $K>0$ let $j$ be the index of its $K$th
+selection of at least $K>0$ let $j$ be the index of its $K$-th
 heaviest member, breaking ties by index. All missing terms after
 $j$ can be added with positive sign. The absolute cost of the first
 $K$ members is at least the sum of the $K$ consecutive weights
@@ -47,14 +48,17 @@ $p^{e_p}$ selected by fixed residue and valuation cells as in
 [B8.81](B-valuation-support.md), with positive fraction $\rho$
 and constant $\kappa$ from JVR (6.1). For a positive integer
 budget $K$ and a scale $y$ satisfying
+
 $$
- n^\eta\le y=o(n),\qquad K\sim \rho y/\log y
+n^\eta\le y=o(n),\qquad K\sim \rho y/\log y
  \quad(0<\eta<1\ \text{fixed}),
 $$
+
 the ordered weights in B8.114 satisfy, uniformly for $s/K$ in
 any compact subinterval of $(0,\infty)$,
+
 $$
- T(s)/n=\rho\log(n/y)+\kappa-\rho\log(s/K)+o(1). \tag{1}
+T(s)/n=\rho\log(n/y)+\kappa-\rho\log(s/K)+o(1). \tag{1}
 $$
 
 **Proof idea:** The weight above a prime cutoff is known to
@@ -69,9 +73,11 @@ between sorting by prime and by block size costs $o(n)$.
 
 **Proof.** Denote by $W(x)$ the weight of selected primes above
 $x$, divided by $n$. For fixed $t>0$,
+
 $$
- W(ty)=\rho\log(n/y)+\kappa-\rho\log t+o(1).
+W(ty)=\rho\log(n/y)+\kappa-\rho\log t+o(1).
 $$
+
 Use B8.81 with exponent $\eta/2$ whenever its upper cutoff permits.
 Above that cutoff put $J=\lfloor n/(ty)\rfloor\to\infty$ and take
 the complete bands $1\le k<J$ in
@@ -108,9 +114,11 @@ of both tails give the asserted uniformity.
 
 **Plain statement:** Under B8.115 the best value of
 $\log(V/Z^2)/n$ over all subsets is
+
 $$
- \rho\log(n/y)+\kappa-\rho\log4+o(1). \tag{2}
+\rho\log(n/y)+\kappa-\rho\log4+o(1). \tag{2}
 $$
+
 Omitting the $K$ heaviest blocks and taking the rest attains
 this up to $o(1)$. Every final segment within $o(1)$ of the
 normalized optimum omits $(1+o(1))K$ blocks.
@@ -128,17 +136,21 @@ of $t/(1+t)^2$ up to a fixed positive factor and a constant.
 infinity. At $s=K$ the final segment in B8.114 gives
 $C-\rho\log4+o(1)$ after normalization, using (1) twice.
 For $0\le s\le K/10$ we have
+
 $$
- 2T(s+K)-T(s)\le2T(K)-T(\lfloor K/10\rfloor).
+2T(s+K)-T(s)\le2T(K)-T(\lfloor K/10\rfloor).
 $$
+
 After division by $n$ the right side is $C-\rho\log10+o(1)$.
 For $s\ge5K$ use $2T(s+K)-T(s)\le T(5K)$, giving at most
 $C-\rho\log5+o(1)$. A final segment shorter than $K$ has
 nonpositive value as well. In the remaining compact range (1)
 gives, uniformly at $t=s/K$,
+
 $$
- (2T(s+K)-T(s))/n=C+\rho\log(t/(1+t)^2)+o(1).
+(2T(s+K)-T(s))/n=C+\rho\log(t/(1+t)^2)+o(1).
 $$
+
 The continuous term has its unique maximum at one since
 $(1+t)^2-4t=(1-t)^2$. This proves (2) and the assertion about
 near equality. The maximum concerns the guarantee against arbitrary
@@ -148,13 +160,15 @@ placements, including ones with impossible neighbor sizes.
 
 **Plain statement:** At $N=h(h+1)$ with $h\ge1$, take any $V>1$
 dividing $N$, put $U=N/V$ and use the digit $A$ and columns of
-[B8.111](B-middle-convergent.md) at $j=\max\{i:q_i^2<V\}$.
+[B8.111](B-middle-convergent.md) at $j=\max\lbrace i:q_i^2<V\rbrace$.
 Then
+
 $$
- \log\frac{\gcd(V,h+1)}{\gcd(V,h)}
+\log\frac{\gcd(V,h+1)}{\gcd(V,h)}
    =(-1)^{j+1}\log(A/2+d/z),\qquad
  V/z^2\le A\le2V/z^2.
 $$
+
 For $U>V$ the least period after the integer
 part is at most $4+2\log z/\log\varphi$, with
 $\varphi=(1+\sqrt5)/2$.
@@ -192,11 +206,13 @@ most $K$ selected primes. Omit the $K$ heaviest selected blocks
 and let $V$ be the product of the rest, with $Z$ as in B8.114.
 For all sufficiently large such indices, write $M=V/Z^2$ and
 $R=\lfloor\sqrt N\rfloor+1$. The digit $A$ in B8.117 satisfies
+
 $$
- \frac{\log A}{n}\ge\frac{\log M}{n}
+\frac{\log A}{n}\ge\frac{\log M}{n}
  =\rho\log(n/y)+\kappa-\rho\log4+o(1),
 $$
-and depth $k=\max\{1,\lfloor\log(2R)/\log M\rfloor\}$
+
+and depth $k=\max\lbrace1,\lfloor\log(2R)/\log M\rfloor\rbrace$
 suffices for the modular method.
 
 **Proof idea:** The count bounds the smaller denominator before
@@ -218,10 +234,12 @@ by B8.117. The numerator satisfies $a=Ez/V\le RZ/V$
 since $E$ is one of the neighbors. If $\lfloor RZ/V\rfloor=0$
 there is no such split. Otherwise use that integer as bound in
 [B8.99](B-support-reconstruction.md). Indeed
+
 $$
- M^{k+1}>2R\quad\Longrightarrow\quad
+M^{k+1}>2R\quad\Longrightarrow\quad
  V^k>2(RZ/V)Z^{2k+1}.
 $$
+
 All blocks are whole prime powers so the required unitary and
 coprimality conditions hold. Equivalently take the first $k\ge1$
 with $V^{k+1}>2RZ^{2k+2}$. A power of two within a factor
@@ -238,10 +256,12 @@ and B8.115 applies. No majority of the cells is needed.
 
 **Plain statement:** Fix an integer $k\ge1$ with
 $b=1-1/(2\rho(k+1))>0$ and write
+
 $$
- C_k=\frac{\rho}{4b}
+C_k=\frac{\rho}{4b}
  \exp\left(\frac{\kappa+1/(2(k+1))}{\rho}\right).
 $$
+
 If a Brown neighbor contains at most $K$ selected primes and
 $\limsup K\log n/n^b<C_k$, then depth $k$ suffices eventually
 with a suitable subset, allowing a larger budget. If $\liminf K\log n/n^b>C_k$
@@ -258,9 +278,11 @@ Monotonicity in the budget handles strict one-sided limits.
 
 **Proof.** First use $K\sim c n^b/\log n$ with $c>0$.
 Take $y=(bc/\rho)n^b$. The best $\log M/n$ is
+
 $$
- \frac{\log n}{2(k+1)}+\kappa-\rho\log(4bc/\rho)+o(1)
+\frac{\log n}{2(k+1)}+\kappa-\rho\log(4bc/\rho)+o(1)
 $$
+
 by B8.116. By comparison of $\sum_{j=1}^n\log j$ with
 its integral, $\log(2R)/n=(\log n-1)/2+o(1)$.
 The difference after multiplying the first display of this proof

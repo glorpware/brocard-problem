@@ -14,18 +14,20 @@ For positive integers $J,m$ take $X=2^m$, $y=\log X$, $V=\lfloor X^{1/\sqrt2}\rf
 
 ### A7.24 Separation for groups and an entropy lower bound
 
-**Plain statement:** If $y\log^2 J=o(J^3)$ take $t=\lfloor c_A J^2/\log^2 J\rfloor$ for sufficiently small $c_A$ depending on $A,K$, $b=\lceil100y/t\rceil$, and any disjoint groups in $\{2,\ldots,J-1\}$ each meeting the early range of A7.23. The same separation holds after dropping at most a fraction $J^{-A}$ of arguments. Under either estimate a partition predicting the arrays with fewer than $bt/300$ wrong entries with probability $1-o(1)$ for a law with point masses at most $J^{A/2}/X$ needs entropy at least $(1-o(1))\log X$, even given information of entropy $o(\log X)$.
+**Plain statement:** If $y\log^2 J=o(J^3)$ take $t=\lfloor c_A J^2/\log^2 J\rfloor$ for sufficiently small $c_A$ depending on $A,K$, $b=\lceil100y/t\rceil$, and any disjoint groups in $\lbrace2,\ldots,J-1\rbrace$ each meeting the early range of A7.23. The same separation holds after dropping at most a fraction $J^{-A}$ of arguments. Under either estimate a partition predicting the arrays with fewer than $bt/300$ wrong entries with probability $1-o(1)$ for a law with point masses at most $J^{A/2}/X$ needs entropy at least $(1-o(1))\log X$, even given information of entropy $o(\log X)$.
 
 **Proof idea:** Discard arguments close to a floor discontinuity and approximate each sign by a short Fourier sum. Every selected group includes a low index that enforces the frequency separation despite the presence of the other digits. Use a nonnegative product with constant coefficient one that grows exponentially at close pairs of arrays. Two accurately predicted arrays in the same part cannot come from different arguments. The maximal point mass bound therefore forces the asserted entropy. The proof leaves the product of all later signs as a single observable open.
 
 ## A sharp scale for randomly sampled indices
 
 Put $L=\log X$. Take $n$ uniformly in any interval of at least $\exp(K L^{3/4})$ consecutive integers in $[X,2X)$, for sufficiently large absolute $K$. Write $E_p=v_p(n!/4)$, $b_p=E_p\log p/n$, $C_n=\log(n!/4)/n$ and $\lambda_p=\log p/(p-1)$. The A7.9 discrepancy is
+
 $$
- \mathcal D_n=\sup_{\substack{h\ge1,\ u\bmod h\\0\le a\le b\le1}}
+\mathcal D_n=\sup_{\substack{h\ge1,\ u\bmod h\cr0\le a\le b\le1}}
  \left|\frac1{C_n}\sum_{n^a<p\le n^b} b_p\mathbf1_{E_p\equiv u\bmod h}
                   -\frac{b-a}{h}\right|.
 $$
+
 The integer modulus, residue and band may depend on $n$. [Complete proof and description of the limit](../docs/research/2026-12-11-uniform-law.md).
 
 ### A7.25 Small primes and moving Fourier parameters
@@ -100,4 +102,4 @@ Use $L=\log n$, $M=\log L$, $C(LM)^{2/3}\le l=\log P\le L/M$, $J=\lfloor L/l\rfl
 
 **Plain statement:** There are integers $n_m$ with $0\le n-n_m\le2m^{J-1}$, $n_m\equiv n\bmod 2m^{\lfloor\sqrt M\rfloor}$, for which $n_m/m^i$ satisfy all tests (2)–(5) of the integer-numerator proof and have full parity $+1$ at all primes. The numerator may vary between arguments.
 
-**Proof idea:** Vary the numerator by a multiple of the indicated modulus, coupling the later base-$m$ digits to independent continuous digits. Tilt the probability by the full parity as in A7.33. To handle real frequencies, use interpolation to separate sparse near-resonances from intervals with small-denominator rational approximations. On the latter intervals use A7.34 on each residue class and sum by parts. The shared coefficient vector in the two-dilation bound matters, since $Y_1(2x)-3Y_1(3x)/2$ is integral by the prefix congruence. A finite approximation and concentration argument gives simultaneous choices.
+**Proof idea:** Vary the numerator by a multiple of the indicated modulus, coupling the later base $m$ digits to independent continuous digits. Tilt the probability by the full parity as in A7.33. To handle real frequencies, use interpolation to separate sparse near-resonances from intervals with small-denominator rational approximations. On the latter intervals use A7.34 on each residue class and sum by parts. The shared coefficient vector in the two-dilation bound matters, since $Y_1(2x)-3Y_1(3x)/2$ is integral by the prefix congruence. A finite approximation and concentration argument gives simultaneous choices.

@@ -9,10 +9,12 @@ For $n\ge4$ put $F=n!$ and $L=F+1$. A Jacobi symbol equal to $-1$ excludes a squ
 **Proof idea:** Reverse the Jacobi symbol using reciprocity and reduce the polynomial.
 
 For $u\ne0$ let $o(u)$ be the positive odd part of $|u|$. For every $P\in\mathbb Z[X,Y]$ with $P(n,F)P(n,-1)\ne0$,
+
 $$
 \left(\frac{L}{o(P(n,F))}\right)
 =\left(\frac{L}{o(P(n,-1))}\right).
 $$
+
 Both sides can be zero. Since $L\equiv1\pmod8$, quadratic reciprocity permits reversal against each odd denominator, and $(-1/L)=(2/L)=1$ restores its sign and powers of two. One now uses $P(n,F)\equiv P(n,-1)\pmod L$ and reverses again. If $P(n,-1)=0$, then $L\mid P(n,F)$; a nonzero denominator of this form has Jacobi symbol zero. This addresses a character of a composite modulus. The individual prime factors can still carry opposite nonresidue signs. [Quadratic reciprocity and its supplementary laws](https://dlmf.nist.gov/27.9)
 
 For a polynomial depending only on $F$ with fixed nonzero evaluation at $-1$, the symbol is eventually always one. For variable $n$, let $P(n,-1)=n^2+c$, $0<n^2+c<(n+1)^2$. There is at most one prime factor $q>n$, counted with multiplicity. All factors through $n$ contribute one to the symbol. Thus the quadratic probe returns $(L/q)$ if such a prime exists, or $+1$ otherwise. A value of $-1$ certifies a nonsquare through a single outside prime, with no factorization needed to compute the symbol. A value of zero identifies a divisor of $L$; excluding a square then requires checking its valuation. This gives a concrete coverage problem for a growing set of $c$ values.
@@ -26,13 +28,19 @@ For a polynomial depending only on $F$ with fixed nonzero evaluation at $-1$, th
 **Proof idea:** Factor every quadratic probe on one progression of square indices and force the larger factors to be composite.
 
 Fix $H\ge0$ and a finite set of positive integers $a$. There is an arithmetic progression of positive $s$ such that, for every sufficiently large $s$ in it, $n=2s^2$ satisfies
+
 $$
 d\mid n!\quad(1\le d\le n+H),\qquad n^2+a^4\mid n!\quad\text{for every specified }a.
 $$
-Consequently all these moduli give residue one, even before taking a character. At least $\gg_{H,\{a\}}\sqrt X$ such indices occur in $[X,2X)$. Under ordinary abc, all but finitely many are nonsolutions by E1.1. The unconditional coverage statement concerns indices, without requiring a decision on squareness.
+
+Consequently all these moduli give residue one, even before taking a character. At least $\gg_{H,\lbrace a\rbrace}\sqrt X$ such indices occur in $[X,2X)$. Under ordinary abc, all but finitely many are nonsolutions by E1.1. The unconditional coverage statement concerns indices, without requiring a decision on squareness.
 
 **Proof.** The identity
-$$n^2+a^4=(n-2as+a^2)(n+2as+a^2)$$
+
+$$
+n^2+a^4=(n-2as+a^2)(n+2as+a^2)
+$$
+
 holds for $n=2s^2$. Force every polynomial $2s^2+j$ ($1\le j\le H$) and $2s^2+2as+a^2$ to be composite by assigning each a different fixed prime divisor and using the Chinese remainder theorem. To see that suitable distinct primes exist, write one of the polynomials as $As^2+Bs+C$ with $A,C>0$. Given the product $M$ of the primes already used, its value at $s=CMt$, divided by $C$, is $1+BMt+ACM^2t^2$. For large $t$ this exceeds one and is congruent to one modulo $M$, so it has a new prime divisor. Preserve that residue class for $s$ at this prime. Large enough values in the joint progression exceed the assigned divisors.
 
 For large $s$, the smaller factor in the identity belongs to $[1,n]$ and the larger is composite and below $2n$. Each divides $n!$ because any composite $m\le2n$ divides $n!$ for $n\ge8$ (B3.5). If a prime divides both factors, it divides $4as$; if it did not divide $2a$, it would divide $s$ and hence $a^2$, a contradiction. At the finitely many primes $p\mid2a$, the product has valuation $O(\log n)$ while $v_p(n!)\ge\lfloor n/p\rfloor$. The whole product therefore divides $n!$. The composite $n+j$ also divide $n!$. Finally the progression of $s$ has fixed modulus, so counting it between $\sqrt{X/2}$ and $\sqrt X$ proves the lower bound.

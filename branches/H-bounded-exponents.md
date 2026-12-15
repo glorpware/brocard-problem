@@ -9,16 +9,20 @@ of abc and of the December announcement hypotheses.
 
 **Plain statement:** At any solution $n!+1=m^2$ with $n\ge4$, and for either
 $d=m-1$ or $d=m+1$, put
+
 $$
- K(d)=\max_{p\mid d}v_p(d),\qquad
+K(d)=\max_{p\mid d}v_p(d),\qquad
  \vartheta(n)=\sum_{p\le n}\log p.
 $$
+
 Then
+
 $$
- K(d)\ge\frac{\log(n!)-\log2}{2\vartheta(n)}
- >\frac{\log n-1-(\log2)/n}{2.03248}.
+K(d)\ge\frac{\log(n!)-\log2}{2\vartheta(n)}
+ \gt\frac{\log n-1-(\log2)/n}{2.03248}.
  \tag{1}
 $$
+
 In particular $K(d)\ge10$ for both neighbors if $n\ge10^9$. Combining this
 tail with Berndt–Galway's published search, the only positive solutions for
 which at least one of $m-1,m+1$ is 10-free are $(4,5),(5,11),(7,71)$.
@@ -27,16 +31,19 @@ Here 10-free means that no prime tenth power divides the integer.
 The same exponent-ten conclusion holds for each normalized neighbor
 $d=a,a+1$, where $a(a+1)=n!/4$, at every hypothetical solution with
 $n\ge10^9$. Its corresponding lower bound is
+
 $$
- K(d)\ge\frac{\log(n!)-3\log2}{2\vartheta(n)}
- >\frac{\log n-1-3(\log2)/n}{2.03248}.
+K(d)\ge\frac{\log(n!)-3\log2}{2\vartheta(n)}
+ \gt\frac{\log n-1-3(\log2)/n}{2.03248}.
  \tag{2}
 $$
 
 **Proof idea:** Each $d$ divides $n!$, so it is $n$-smooth and
+
 $$
- \log d=\sum_{p\mid d}v_p(d)\log p\le K(d)\vartheta(n).
+\log d=\sum_{p\mid d}v_p(d)\log p\le K(d)\vartheta(n).
 $$
+
 For $d=m-1\ge2$, $n!=d(d+2)\le2d^2$. For $d=m+1$,
 $n!=d(d-2)<d^2\le2d^2$. Thus
 $\log(n!)\le\log2+2\log d$, proving the first inequality of (1).
@@ -55,9 +62,11 @@ $\log d\ge\frac12\log(n!)-\frac32\log2$, and the same upper bound
 $\log d\le K(d)\vartheta(n)$ gives (2). The cutoff does not depend on rounding
 the displayed decimal evaluations: $\log10>23/10$ and $\log2<1$ show that for
 $n\ge10^9$ the numerator of the weaker (2) exceeds
+
 $$
- \frac{197}{10}-\frac{3}{10^9}>9\cdot2.03248.
+\frac{197}{10}-\frac{3}{10^9}>9\cdot2.03248.
 $$
+
 Hence its lower bound is already strictly greater than nine. This also certifies
 the unnormalized cutoff in (1).
 
@@ -85,8 +94,8 @@ newly kernel-verified in Lean, and the historic finite search was not rerun.
   numbers*, Illinois Journal of Mathematics 6 (1962), Theorem 9, equation (3.32),
   p. 71. [DOI](https://doi.org/10.1215/ijm/1255631807),
   [primary scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
-- B. C. Berndt and W. F. Galway, *On the Brocard–Ramanujan Diophantine Equation
-  $n!+1=m^2$*, The Ramanujan Journal 4 (2000), 41–42.
+- B. C. Berndt and W. F. Galway, *On the Brocard–Ramanujan Diophantine Equation*
+  $n!+1=m^2$, The Ramanujan Journal 4 (2000), 41–42.
   [Publisher abstract](https://link.springer.com/article/10.1023/A:1009873805276),
   [P2.1](P-problem.md).
 - A. M. Naciri, *On the Brocard–Ramanujan Equation with 7-Free Integers and Prime

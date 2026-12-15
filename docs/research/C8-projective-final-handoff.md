@@ -8,9 +8,9 @@ Base: research/chatgpt-brown-packing-20261210-r2 at fb4cb04c43ca25823d79d5507b01
 
 Let F(U,V) be a fixed homogeneous integral binary form of degree d>=2, F(1,0) nonzero, s a fixed nonzero integer. Count positive indices n<=X admitting integer m,t, t>=1, with F(m,t)=s n!. If F has just one distinct projective root, the indices form a finite set even without a height bound. Otherwise let r_* denote the largest root multiplicity and define
 
-\[
-\Delta=\min(1/r_*,2/d)-1/d=\min(1/r_*-1/d,1/d)>0.
-\]
+$$
+\Delta=\min(1/r_\ast,2/d)-1/d=\min(1/r_\ast-1/d,1/d)>0.
+$$
 
 For each fixed C>0 the count for t<=exp(Cn) remains O_{F,s,C}((1+log X)^3). For fixed 0<C<Delta the following strengthen the nonprimitive result of the preceding projective note:
 
@@ -21,12 +21,12 @@ These notations are upper bounds: O_{F,s,C,epsilon}(X^epsilon) and O_{F,s,C,epsi
 
 The separate signed-offset consequence, for each fixed epsilon>0, is
 
-\[
-\boxed{\#\{1\le n\le X:\exists m\in\mathbb Z,\
- |m^2-n!|\le n^{4\sqrt{\mathrm e}-\varepsilon}\}
+$$
+\boxed{\operatorname{card}\lbrace1\le n\le X:\exists m\in\mathbb Z,\space
+ |m^2-n!|\le n^{4\sqrt{\mathrm e}-\varepsilon}\rbrace
 =O_\varepsilon((1+\log X)^3).}
 \tag{A}
-\]
+$$
 
 This includes arbitrary signed offsets, not just squares. It completes the asymptotic character reduction envisaged in H1.18 and combines it with the moving-square count. It is not a claim that the H1.18 exponent was previously unknown.
 
@@ -38,18 +38,18 @@ For each rational prime p choose one extension of the valuation v_p to a splitti
 
 For a row (m_i,t_i) let g_i=gcd(|m_i|,t_i)>0, z_i=(m_i/g_i,t_i/g_i), h_i=v_p(g_i), e=v_p(N!) at the prime in question. Then F(z_i) is a nonzero integer of valuation at least e−d h_i since s is integral. Label r_i maximizes v_p(L_{p,r}(z_i)), ties settled consistently. Cramer's identities applied to z_i show that at most one linear form has valuation above b_p: two such values force both primitive coordinates times the coefficient determinant to have valuation strictly above b_p, contradicting a unit coordinate. Consequently
 
-\[
+$$
 v_p(L_{p,r_i}(z_i))\ge w_i/m_{r_i},
 \qquad w_i=\max(0,e-C_p-dh_i).
 \tag{1}
-\]
+$$
 
-Clipping at zero is justified by integrality. Write \(D_{ij}=m_it_j-m_jt_i\ne0\) and \(V=\prod_{i<j}|D_{ij}|\). Every pair has valuation at least h_i+h_j. For equal labels r the primitive determinant is an integral linear combination of the L-values after multiplication by a unit coefficient; hence
+Clipping at zero is justified by integrality. Write $D_{ij}=m_it_j-m_jt_i\ne0$ and $V=\prod_{i<j}|D_{ij}|$. Every pair has valuation at least h_i+h_j. For equal labels r the primitive determinant is an integral linear combination of the L-values after multiplication by a unit coefficient; hence
 
-\[
+$$
 v_p(D_{ij})\ge h_i+h_j+\min(w_i,w_j)/m_r .
 \tag{2}
-\]
+$$
 
 This does not require the labels to be rational p-adic roots or bound the number of modular roots. Fixed F, fixed s, t>0, nonzero F values and nonzero determinants are essential.
 
@@ -57,77 +57,77 @@ This does not require the labels to be rational p-adic roots or bound the number
 
 Consider K>=1 rows in a group. At an arbitrary p<=N let H_p=sum_i h_i. For real u in (0,e] let k_r(u) count rows of label r with w_i>=u, and k(u)=sum_r k_r(u). Endpoint conventions do not affect the integral. The identity min(w_i,w_j)=integral from 0 to e of the indicator that both depths are at least u gives from (2)
 
-\[
+$$
 2v_p(V)\ge 2(K-1)H_p+
 \int_0^e\left(\sum_r k_r(u)^2/m_r-\sum_r k_r(u)/m_r\right)du.
 \tag{3}
-\]
+$$
 
 The first term includes **every** pair, even different labels. Weighted Cauchy gives sum k_r²/m_r>=k²/d and sum k_r/m_r<=k<=K. Use k²>=K²−2K(K−k), and
 
-\[
+$$
 \int_0^e(K-k(u))du=\sum_i(e-w_i)\le KC_p+dH_p.
-\]
+$$
 
 Then the generic prime bound is
 
-\[
+$$
 \boxed{2v_p(V)\ge eK^2/d-eK-(2C_p/d)K^2-2H_p.}
 \tag{4}
-\]
+$$
 
 The quadratic common-divisor loss cancels. Only the linear loss -2H_p remains. This includes K=1 (empty product one).
 
 ## 4. Aligned depth bins
 
-Grouping solely by a common root label can lose the gain when h_i vary. Choose a fixed integer B>=2 with gamma=Delta−1/(dB)>0, and gamma>C for either growing-height result. For each selected p define \(\rho_i=\min(dh_i/e,1)\in[0,1]\), e>=1. Group by the joint tuple of labels and bins \(\min(B-1,\lfloor B\rho_i\rfloor)\) at each selected prime. Thus at those primes all K rows have label r and |rho_i−rho_j|<=1/B, including the last closed bin. For a prime set S there are at most (dB)^{|S|} groups.
+Grouping solely by a common root label can lose the gain when h_i vary. Choose a fixed integer B>=2 with gamma=Delta−1/(dB)>0, and gamma>C for either growing-height result. For each selected p define $\rho_i=\min(dh_i/e,1)\in[0,1]$, e>=1. Group by the joint tuple of labels and bins $\min(B-1,\lfloor B\rho_i\rfloor)$ at each selected prime. Thus at those primes all K rows have label r and |rho_i−rho_j|<=1/B, including the last closed bin. For a prime set S there are at most (dB)^{|S|} groups.
 
 For two such rows put rho=max(rho_i,rho_j). Then h_i+h_j>=e(2rho−1/B)/d and min(w_i,w_j)>=e(1−rho)−C_p, even if the right-hand side is negative. By (2),
 
-\[
+$$
 \begin{aligned}
 v_p(D_{ij})&\ge e\big((1-\rho)/m_r+2\rho/d-1/(dB)\big)-C_p/m_r\\
 &\ge e(1/d+\gamma)-C_p.
 \end{aligned}
 \tag{5}
-\]
+$$
 
 The last line uses interpolation between 1/m_r and 2/d, m_r<=r_*, and C_p>=0. Clipping is safe even if dh_i greatly exceeds e because the excess contributes to h_i+h_j. The coefficient 1/d+gamma is positive and at most one. Sum pairs and weaken the linear and constant terms:
 
-\[
+$$
 2v_p(V)\ge eK^2/d+\gamma eK^2-eK-C_pK^2.
 \tag{6}
-\]
+$$
 
 Use (6) **instead of** (4) at selected primes. In the primitive case all h_i=0; the direct same-label estimate yields (6) with gamma=1/r_*−1/d and no depth bins. For comparison, without bins, h_i=0 and h_j=e/2 at d=2 can reduce the equal-label pair lower bound from e to e/2.
 
 ## 5. Final window and global bounds
 
-Put \(M=\log N!\), \(R=\log((N+H)!/N!)\), \(L=\max_i\log t_i\), and \(G=\gamma\sum_{p\in S}v_p(N!)\log p\). Since 2/d<=1, unify the constant terms of (4),(6) as -C_pK²; also weaken (6) by subtracting 2H_p. Sum over p<=N, with nonnegative valuations of remaining primes, and use sum H_p log p<=sum_i log g_i<=KL:
+Put $M=\log N!$, $R=\log((N+H)!/N!)$, $L=\max_i\log t_i$, and $G=\gamma\sum_{p\in S}v_p(N!)\log p$. Since 2/d<=1, unify the constant terms of (4),(6) as -C_pK²; also weaken (6) by subtracting 2H_p. Sum over p<=N, with nonnegative valuations of remaining primes, and use sum H_p log p<=sum_i log g_i<=KL:
 
-\[
+$$
 2\log V\ge(M/d+G-C_F)K^2-MK-2KL .
 \tag{7}
-\]
+$$
 
-For all sufficiently large n in the stated regimes t<=(n!)^{1/d}, since log n! grows like n log n and the three height scales are o(n log n). The fixed degree-d polynomial F(U,1) grows at least as a positive constant times |U|^d outside a fixed interval; divide the equation by t^d there, or use |m|<=const*t inside the interval. Thus \(|m_i|\le C_0(n_i!)^{1/d}\) with fixed C_0 depending on F,s. The determinant bound is \(2\log V\le K(K-1)((M+R)/d+L+A)\le K^2((M+R)/d+L+A)\), where A=log(2C_0)>=0. Comparing with (7),
+For all sufficiently large n in the stated regimes t<=(n!)^{1/d}, since log n! grows like n log n and the three height scales are o(n log n). The fixed degree-d polynomial F(U,1) grows at least as a positive constant times |U|^d outside a fixed interval; divide the equation by t^d there, or use |m|<=const*t inside the interval. Thus $|m_i|\le C_0(n_i!)^{1/d}$ with fixed C_0 depending on F,s. The determinant bound is $2\log V\le K(K-1)((M+R)/d+L+A)\le K^2((M+R)/d+L+A)$, where A=log(2C_0)>=0. Comparing with (7),
 
-\[
+$$
 \boxed{K(G-C_F-R/d-L-A)\le M+2L .}
 \tag{8}
-\]
+$$
 
 This replaces the preceding window bound with loss coefficient 2d−1. Use a quotient only when its denominator is positive.
 
 Take 0<=H<=N/log(2N), so R<=N. For S all primes p<=y<=N, Legendre's digit formula gives
 
-\[
+$$
 \sum_{p\le y}v_p(N!)\log p
 \ge N\sum_{p\le y}\frac{\log p}{p-1}
 -y(\log N+\log y)
 \ge N(\log y-1)-y(\log N+\log y).
 \tag{9}
-\]
+$$
 
 Here y is an integer >=2. The second inequality bounds log(y!) above by y times the prime sum and below by the integral of log x. No PNT or Mertens theorem is needed.
 
@@ -137,11 +137,11 @@ For t<=exp(C n log log n) choose gamma>C and fix a in (C/gamma,1). Take y=floor(
 
 Cover each dyadic range [A,2A−1] with disjoint consecutive closed integer blocks of floor(A/log(2A))+1 points, truncating the last block and any last partial dyadic range at floor(X). Their actual span obeys H<=N/log(2N) by monotonicity of x/log(2x) for x>=3. Each range needs O(log A) blocks and there are O(1+log X) ranges. The direction multiplicity costs at most two. Using K=O(log N) in all cases and absorbing the fixed prefix gives respectively
 
-\[
+$$
 O((1+\log X)^3),\quad
 O((1+\log X)^3 e^{\log(dB)(\log X)^a}),\quad
 O((1+\log X)^3 e^{\log(dB)(\log\log X)^a}).
-\]
+$$
 
 The constants depend on the fixed form, multiplier, height constant, and chosen B,a. These imply the three upper bounds in section 1.
 
@@ -151,10 +151,10 @@ Let A be a nonzero signed integer that is not an integer square and suppose m² 
 
 For every eta>0 the composite-modulus Burgess–Norton bound gives a prime p with
 
-\[
+$$
 \chi_D(p)=-1,\qquad p\ll_\eta q^{1/(4\sqrt{\mathrm e})+\eta}.
 \tag{10}
-\]
+$$
 
 Source: Paul Pollack, *Bounds for the first several prime character nonresidues*, [author PDF](https://www.pollack-math.net/hudson.pdf), introduction p. 1 attributes the least-nonresidue result to Norton, Theorem 1.30; Pollack's Theorem 1.1 p. 2 gives the stronger many-nonresidue result for every nontrivial character modulo m above a threshold depending only on eta. Both pages were inspected visually. Small moduli can be absorbed in the implied constant: nonprincipality yields an integer unit of nontrivial value and a prime factor is a character nonresidue. Norton, *Numbers with Small Prime Factors, and the Least kth Power Non-Residue*, Mem. Amer. Math. Soc. 106 (1971), [DOI](https://doi.org/10.1090/memo/0106), Theorem 1.30, is cited via Pollack; Norton's full original text was not inspected. The estimate applies to composite moduli and excludes chi_D(p)=0.
 
@@ -162,10 +162,10 @@ For odd p, D_0 is a nonresidue modulo p. If p=2, chi_D(2)=-1 implies D odd, D_0�
 
 Thus e_p<=k+2, also valid for p>n. Since e_p>=floor(n/p), we obtain the quantitative necessary condition for a nonsquare offset that is a square modulo n!:
 
-\[
+$$
 n<p(k+3)\ll_\eta |D_0|^{1/(4\sqrt{\mathrm e})+\eta}(1+\log|A|).
 \tag{11}
-\]
+$$
 
 Constants are uniform in the signed offset. More sharply retain k<=log|A|/log p before weakening. For fixed 0<b<4sqrt(e) and 0<|A|<=n^b, choose eta>0 with b(1/(4sqrt(e))+eta)<1. Since |D_0|<=|A|, (11) would imply n=O_eta(n^{b(1/(4sqrt(e))+eta)}(1+b log n))=o(n), contradiction for all sufficiently large n uniformly in A. Consequently all integer A in the signed window |A|<=n^b that are squares modulo n! are nonnegative integer squares once n is sufficiently large. This supplies a complete written asymptotic derivation of the earlier H1.18 heuristic, without finite pseudosquare tables or an explicit cutoff. Negative offsets are ruled out there, but not the endpoint exponent.
 

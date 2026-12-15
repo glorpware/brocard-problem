@@ -9,7 +9,7 @@ If $n!+1=m^2$ and $n\ge4$, the two neighbours $a=(m-1)/2$ and $b=(m+1)/2$ satisf
 | Ordinary integer abc | Finitely many indices | Its usual quantifiers leave the constant at each exponent unspecified. |
 | [E1.43](../branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality) at $j=0$: the explicit rational abc inequality announced in December 2026. It has no published proof; this project assumes it. | Conditional on it, with $T=2^{90}$ and $M=2^T$, every index satisfies $n<2M/(T-96.213475204445)$. | The full comparison still passes every index up to a relative distance below $1.1\cdot10^{-77}$ of its sharper symbolic ceiling. |
 | E1.43 at $j=0$, plus a small outside-prime radical in any of $(m-3)/2,m,(m+3)/2$ | Conditional on E1.43, $n<(3M+6)/(2(T-98))$ on that subclass. | A fourth solution above this point must have three distinct primes above $n$, each occurring once or twice in its corresponding integer. |
-| Further assumption of the 2022 numerical Szpiro product inequality | $n\le26\,380\,143\,507\,842\,888\,441\,252\,793\,716$ | A finite interval remains far beyond the published search. |
+| Further assumption of the 2022 numerical Szpiro product inequality | $n\le26\thinspace380\thinspace143\thinspace507\thinspace842\thinspace888\thinspace441\thinspace252\thinspace793\thinspace716$ | A finite interval remains far beyond the published search. |
 | Further assumption of Zhou's coefficient-eight product inequality | $n\le2721$ | The local square check covers this interval. |
 | Further assumption of Baker's explicit abc conjecture | $n\le47$ (E1.35, `heuristic`: the written argument awaits a completed referee pass) | Exact square tests on the 35 surviving candidates give $4,5,7$. |
 

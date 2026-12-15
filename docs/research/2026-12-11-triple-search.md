@@ -15,10 +15,12 @@ For every $2\le B\le8192$ the two searches found exactly the same sets of candid
 ## Exhausting the extreme data
 
 Use [A4.18 and A4.24](2026-12-11-triple-restrictions.md). Refine each block into the full powers of its constituent primes with the same bits. This preserves the required equalities, since the coordinate is either $b$ or $-1/a$ at each constituent prime power. Thus exclusion on prime powers suffices. For fixed $B>1$ a triple requires
+
 $$
- G>4B,\quad C>B,\quad G<B^3,\quad
+G>4B,\quad C>B,\quad G<B^3,\quad
  G\mid1+CB^2,\quad B\mid1+CG^2
 $$
+
 with $B,G,C$ pairwise coprime. Both $h=(G-B)/C$ and $r=(B^3-h)/G$ are positive integers.
 
 **First enumeration.** Put $d=(1+CB^2)/G$. Substitution gives $hd+r=B^2$ and $Bd-1=Cr$. Since $C>B$ we have $0<r<d$ and $2\le d<B^2$. Given $d$, take $(h,r)$ by Euclidean division of $B^2$ by $d$, then compute $C=(Bd-1)/r$ and $G=B+hC$ and check the conditions above.

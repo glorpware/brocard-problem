@@ -14,9 +14,9 @@ Two transcription errors were found in the initial review copy: equation (42) om
 
 The primitive doubling formula from E6.1 gives an equality for the reduced numerator, not merely an unreduced upper bound. Since `a_r^2 > 6 b_r^2`, its logarithmic error satisfies `0 < delta_r < log 4`. Summing the recurrence gives
 
-\[
+$$
 0<\kappa r^2-h_r<\frac{\log4}{3}
-\]
+$$
 
 uniformly for every positive integer `r`. The strict upper bound follows from the strict gap in the first summand, even when the remaining infinite tail is replaced by its geometric upper bound. Canonical-height quadraticity identifies the limit at `rQ` with `kappa r^2`.
 

@@ -16,9 +16,11 @@ $U=AB$ with $A,B>1$ coprime, take the last digit of the finite
 continued fraction of $A/B$, using a last digit at least two.
 Then R3.99 says $UQ=x(x+1)$ for some positive integer $x$ exactly
 when that list contains
+
 $$
- \lambda_U(Q)=\left\lfloor\frac{\sqrt{1+4UQ}-1}{2Q}\right\rfloor .
+\lambda_U(Q)=\left\lfloor\frac{\sqrt{1+4UQ}-1}{2Q}\right\rfloor .
 $$
+
 The penultimate convergent identifies a smaller positive root
 $x$ of $U\mid x(x+1)$ and its integral multiplier $J=x(x+1)/U$.
 The last digit is $\lambda_U(J)$. The size condition separates
@@ -42,7 +44,7 @@ $M=j!/4$. A prefix fixes $r\bmod k!$ for $r^2\equiv1\bmod j!$.
 At two only the residues $\pm1$ at full prefix precision lift.
 Writing $r=2x+1$ gives $M\mid x(x+1)$. The new primes are the
 primes $p\in(k,j]$ with offsets $j-p$. In §2 the largest offset
-$d$ defines $D=d!/\gcd(4,d!)$ and $E_*=\sum_p4/(p(j-p)!)$ on
+$d$ defines $D=d!/\gcd(4,d!)$ and $E_\ast=\sum_p4/(p(j-p)!)$ on
 these primes, with $d=0$ for an empty set. In §13 use the largest
 **active** offset in a particular comparison. Replacing it by the
 full-set maximum can lose the parity of the carry.

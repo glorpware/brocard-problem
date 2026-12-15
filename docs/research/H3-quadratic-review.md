@@ -97,7 +97,7 @@ I checked that the [independent verification](../data/h3-multistep-quadratic-ver
 identifies the exact [primary certificate](../data/h3-multistep-quadratic-certificates.json)
 by SHA-256, reports both required domain sizes, and agrees with its empty
 survivor and solution lists at every target length. The total number
-of positions is $\sum_{k\in\{36,40,44,48\}}(A_k+J_k-2)=32{,}352{,}693{,}685$.
+of positions is $\sum_{k\in\lbrace36,40,44,48\rbrace}(A_k+J_k-2)=32{,}352{,}693{,}685$.
 
 I read the [C++ helper](../../scripts/variants/multistep_masks.cpp)
 and its [Python caller](../../scripts/variants/multistep_even_products.py).

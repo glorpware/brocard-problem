@@ -8,17 +8,17 @@ assertion separately from the arguments that supply its exponent ceiling.
 
 For every pair of distinct primes `5<=p<q<=100000`, test the full lattice
 
-\[
- L_{p,q}=\{(r,s)\in\mathbb Z^2:
+$$
+L_{p,q}=\lbrace(r,s)\in\mathbb Z^2:
   p^{2r}q^{2s}\equiv1\pmod{2^{96}},\quad
-  p^{2r}q^{2s}\equiv1\pmod{3^{48}}\}.
-\]
+  p^{2r}q^{2s}\equiv1\pmod{3^{48}}\rbrace.
+$$
 
 Negative exponents here mean inverses of units. The finite assertion is
 
-\[
- L_{p,q}\cap[-2^{67},2^{67}]^2=\{(0,0)\}.
-\]
+$$
+L_{p,q}\cap[-2^{67},2^{67}]^2=\lbrace(0,0)\rbrace.
+$$
 
 The powers 95 and 48 prescribed at index 100 give these square moduli.
 There are 9,590 eligible primes and 45,979,255 unordered pairs. Exponents
@@ -36,10 +36,10 @@ test for a neighbour divisible by both prescribed powers.
 [`same_side_support_lattice.cpp`](../../scripts/arithmetic/same_side_support_lattice.cpp)
 uses a sieve to enumerate the primes. It constructs the unique logarithms
 
-\[
- 25^{\lambda_2(p)}\equiv p^2\pmod{2^{96}},\quad
+$$
+25^{\lambda_2(p)}\equiv p^2\pmod{2^{96}},\quad
  4^{\lambda_3(p)}\equiv p^2\pmod{3^{48}},
-\]
+$$
 
 then verifies every reconstruction by direct modular exponentiation. Their
 orders are `m2=2^93` and `m3=3^47`. Combining the logarithms gives a single
@@ -48,10 +48,10 @@ coefficient `c_p` modulo `M=m2*m3`.
 For a pair, write `g=gcd(c_p,M)` and `d=gcd(c_q,g)`. A complete kernel
 basis is
 
-\[
- (M/g,0),\qquad(w,g/d),\qquad
+$$
+(M/g,0),\qquad(w,g/d),\qquad
  (c_p/g)w\equiv-c_q/d\pmod{M/g}.
-\]
+$$
 
 When the modulus is one, the program uses `w=0`. The determinant is
 `M/d`, the exact kernel index. This includes pairs where neither coefficient
@@ -71,17 +71,17 @@ For the binary map put `h=A-2=93`, choose
 `k=max(3,ceil(h/2))`, and set `e=2^k`, `N=2^h`. Raise each odd base to
 `d=2^(k-2)` modulo `eN`, obtaining `1+ew`. Use
 
-\[
- f_2(1+ew)=w-\frac e2w^2\pmod N.
-\]
+$$
+f_2(1+ew)=w-\frac e2w^2\pmod N.
+$$
 
 For the ternary map put `h=B-1=47`,
 `k=max(1,ceil(h/2))`, `e=3^k`, `N=3^h`, and raise each base to
 `d=2*3^(k-1)` modulo `eN`. Use
 
-\[
- f_3(1+ew)=2w-ew^2\pmod N.
-\]
+$$
+f_3(1+ew)=2w-ew^2\pmod N.
+$$
 
 The group law in the `w` coordinate is `w=x+y+exy`. Substitution in
 either polynomial leaves only error terms divisible by `e^2`, or by
@@ -93,17 +93,17 @@ At 2, the factorization `f_2(w)=w(1-ew/2)` shows that the polynomial has
 the same zero set as `w` modulo `N`, because its second factor is odd.
 LTE gives
 
-\[
- v_2(Y^d-1)=v_2(Y^2-1)+k-3.
-\]
+$$
+v_2(Y^d-1)=v_2(Y^2-1)+k-3.
+$$
 
 Consequently `f_2(Y^d)=0` modulo `2^h` holds exactly when
 `v_2(Y^2-1)>=h+3=A+1`. At 3, `f_3(w)=w(2-ew)` has the same zero set
 as `w`, and
 
-\[
- v_3(Y^d-1)=v_3(Y^2-1)+k-1,
-\]
+$$
+v_3(Y^d-1)=v_3(Y^2-1)+k-1,
+$$
 
 so vanishing is equivalent to `v_3(Y^2-1)>=h+1=B`. For `Y=1` the
 congruences are immediate. These maps therefore have exactly the intended
@@ -119,9 +119,9 @@ changing its determinant.
 
 For each final row `u`, the program verifies
 
-\[
- E(|u_1|+|u_2|)<\Delta,\qquad E=2^{67},
-\]
+$$
+E(|u_1|+|u_2|)<\Delta,\qquad E=2^{67},
+$$
 
 where `Delta` is the positive lattice determinant. A point in the exponent
 square has determinants with both rows that are multiples of `Delta` of

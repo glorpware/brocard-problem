@@ -26,7 +26,7 @@ hypothesis, but none of the arguments in this continuation needs it.
 For a positive integer $m$, let
 
 $$
-\operatorname{sf}(m)=\prod_{\substack{p\ {\rm prime}\\v_p(m)\ {\rm odd}}}p,
+\operatorname{sf}(m)=\prod_{\substack{p\ {\rm prime}\cr v_p(m)\ {\rm odd}}}p,
 \qquad D_n=\operatorname{sf}(n!).
 $$
 
@@ -60,7 +60,7 @@ For a real cutoff $0<\lambda\le A$, define the logarithmic support weight
 
 $$
 W_{s,r}(n;\lambda)=
-\sum_{\substack{p\le\lambda n\\r(\varepsilon(p;n,s))=r}}\log p.
+\sum_{\substack{p\le\lambda n\cr r(\varepsilon(p;n,s))=r}}\log p.
 \tag{1}
 $$
 
@@ -95,7 +95,7 @@ $$
 
 In particular $\theta(x)/x\to1$. We use these established bounds for a
 transparent error calculation; no claim that they are the sharpest available
-estimates is needed. The fixed-$s$ limits below need only $\theta(x)\sim x$.
+estimates is needed. The fixed $s$ limits below need only $\theta(x)\sim x$.
 
 ## 2. Exact quotient cells and the small-prime correction
 
@@ -141,7 +141,7 @@ Define the quotient-model sum
 
 $$
 Q_{s,r}(n;\lambda)=
-\sum_{\substack{k\ge1\\k\equiv r\pmod q}}
+\sum_{\substack{k\ge1\cr k\equiv r\pmod q}}
 \bigl(\theta(u_k)-\theta(\ell_k)\bigr).
 \tag{4}
 $$
@@ -164,9 +164,9 @@ $$
 \Delta_{s,r}(n;\lambda)=
 \sum_{p\le b}
 \left(
-\mathbf1_{\{r(\varepsilon(p;n,s))=r\}}
--
-\mathbf1_{\{\lfloor T/p\rfloor\equiv r\pmod q\}}
+\mathbf1_{\lbrace r(\varepsilon(p;n,s))=r\rbrace}
+{}-
+\mathbf1_{\lbrace\lfloor T/p\rfloor\equiv r\pmod q\rbrace}
 \right)\log p.
 \tag{6}
 $$
@@ -190,7 +190,7 @@ For $0<\lambda\le A$ define
 
 $$
 C_{s,r}(\lambda)=
-\sum_{\substack{k\ge1\\k\equiv r\pmod q}}
+\sum_{\substack{k\ge1\cr k\equiv r\pmod q}}
 \left(
 \min(\lambda,A/k)-\min(\lambda,A/(k+1))
 \right).
@@ -239,7 +239,7 @@ The limits concern the prime-support measure $\log p$. They do not establish
 the complete-block mass assertion A11.3, which uses
 $v_p(n!)\log p$ and a total mass of order $n\log n$. The separate
 [block-mass proof](../docs/research/A11-block-mass.md) establishes that
-fixed-$s$ assertion by a weighted Fourier argument.
+fixed $s$ assertion by a weighted Fourier argument.
 
 ### 3.2 Restricted and full formulas
 
@@ -353,7 +353,7 @@ nonnegative geometric series term by term, is
 
 $$
 A\sum_{j\ge0}\frac1{(k_0+qj)(k_0+qj+1)}
-=A\int_0^1\frac{x^{k_0-1}(1-x)}{1-x^q}\,dx.
+=A\int_0^1\frac{x^{k_0-1}(1-x)}{1-x^q}\thinspace dx.
 \tag{18}
 $$
 
@@ -489,7 +489,7 @@ For any fixed positive integer $b$, replacing $n$ by $bn$ multiplies the
 leading weight by $b$:
 
 $$
-W_{s,r}(bn;\lambda)=b\,C_{s,r}(\lambda)n+o(n).
+W_{s,r}(bn;\lambda)=b\thinspace C_{s,r}(\lambda)n+o(n).
 \tag{25}
 $$
 
@@ -509,7 +509,7 @@ $$
 |W_{s,r}(n;\lambda)-nC_{s,r}(\lambda)|
 \le{}&
 \theta(\min(\lambda n,\sqrt{An}))\\
-&+\sum_{\substack{1\le k<K\\k\equiv r\pmod q\\u_k>\ell_k}}
+&+\sum_{\substack{1\le k<K\cr k\equiv r\pmod q\cr u_k>\ell_k}}
 \bigl(E(u_k)+E(\ell_k)\bigr)\\
 &+\theta(\min(\lambda n,An/K))
 +n\min(\lambda,A/K).
@@ -571,7 +571,7 @@ Their total endpoint error is at most
 
 $$
 2\delta An
-\sum_{\substack{A\le k<AM\\k\equiv r\pmod{2A}}}\frac1k.
+\sum_{\substack{A\le k<AM\cr k\equiv r\pmod{2A}}}\frac1k.
 $$
 
 If the sum is nonempty, its first term is at most $1/A$. For subsequent
@@ -579,7 +579,7 @@ terms the decreasing-function integral bound on the arithmetic progression
 of step $2A$ gives
 
 $$
-\sum_{\substack{A\le k<AM\\k\equiv r\pmod{2A}}}\frac1k
+\sum_{\substack{A\le k<AM\cr k\equiv r\pmod{2A}}}\frac1k
 \le\frac1A+\frac{\log M}{2A}.
 $$
 
@@ -612,7 +612,7 @@ $s=s(n)$. The explicit estimate above does permit a stated growing range.
 
 $$
 \sup_{\substack{s\ge1,\ A=2^{s-1}\le
-\exp(c\sqrt{\log n})\\0\le r<2A}}
+\exp(c\sqrt{\log n})\cr0\le r<2A}}
 \left|
 \frac{W_{s,r}(n;1)}{nc_{s,r}}-1
 \right|\longrightarrow0.
@@ -685,7 +685,7 @@ tends to one. The omitted logarithmic weight is at most $Cn/M$, negligible
 relative to $nc_{s,r}$ by (17) and $A/M\to0$. The omitted prime count is at
 most $n/M$, negligible relative to $nc_{s,r}/\log n$ because
 $A\log n/M\to0$. Equation (31) now proves the uniform version of (32).
-Its fixed-$s$ case follows by restricting this uniform statement.
+Its fixed $s$ case follows by restricting this uniform statement.
 
 ## 7. The common kernel across a growing dyadic chain
 
@@ -723,8 +723,7 @@ $$
 $$
 
 Indeed
-$1/\ell^2<1/(\ell(\ell-1/q))
-\le 1/((1-1/q)\ell^2)$, and
+$1/\ell^2<1/(\ell(\ell-1/q)) \le 1/((1-1/q)\ell^2)$, and
 $\sum_{\ell\ge1}\ell^{-2}=\pi^2/6$.
 In particular
 
@@ -744,7 +743,7 @@ $$
 $$
 
 This simultaneous limit is justified by the relative uniform estimate;
-it does not follow merely by applying the fixed-$s$ theorem repeatedly.
+it does not follow merely by applying the fixed $s$ theorem repeatedly.
 
 ## 8. What these statements settle, and what they do not
 
@@ -759,7 +758,7 @@ The following limitations remain part of the mathematical statement:
 - The support arguments use $\log p$. A11.3's complete-block
   equidistribution for $v_p(n!)\log p$ is established separately in the
   [block-mass proof](../docs/research/A11-block-mass.md), for fixed $s$.
-- Fixed-$s$ limits and growing-$s$ statements are distinct. The numerical
+- Fixed $s$ limits and growing $s$ statements are distinct. The numerical
   exponent $19/40$ attached to the older A11.4 uses the separate
   [short-interval-prime proof](../docs/research/A11-growing-profiles.md) and its
   stated constants and threshold.
@@ -803,7 +802,7 @@ Replacing $v_p(n!)$ by $n/p$ costs only $O(n)$ over any prime subset;
 controlled band truncation and a monotone cumulative-distribution argument
 finish the proof. The result uses Sander (1992), Theorem 2, as published
 input; that theorem was read in the source and not re-proved. The complete
-argument, source caveat, limit order and fixed-$s$ restriction are in the
+argument, source caveat, limit order and fixed $s$ restriction are in the
 [block-mass note](../docs/research/A11-block-mass.md). This uses a different
 measure from A11.13 and is compatible with its unequal support coefficients.
 Section 10.1 shows how slowly the shares approach their limit.
@@ -872,7 +871,7 @@ Lean: `Brocard.Dyadic.factorial_profile_iff_residue`.
 ### A11.8 Realizing every profile from prime cells
 
 Plain statement: suppose each $r<2^s$ has a prime $p$ satisfying $T<p^2$
-and $(2^s+r)p\le T<(2^s+r+1)p$. Then every length-$s$ profile occurs at
+and $(2^s+r)p\le T<(2^s+r+1)p$. Then every length $s$ profile occurs at
 a prime with $T<2^{s+1}p$ and $2^sp\le T$.
 
 Proof idea: the quotient is $2^s+r$, so A11.7 supplies its profile. The
@@ -1018,7 +1017,7 @@ have odd valuation in the chosen product. See Section 4 of the
 
 Plain statement: two independent methods agree on every per-profile prime
 list for $1\le n\le300$, $1\le s\le5$, both prime universes (3,000 cases),
-and nine larger tables with $n\in\{1000,10000,100000\}$, $s\in\{2,3,5\}$,
+and nine larger tables with $n\in\lbrace1000,10000,100000\rbrace$, $s\in\lbrace2,3,5\rbrace$,
 and $p\le n$. They also agree with the quotient identity above its cutoff.
 
 Proof idea: one method uses Eratosthenes and Legendre division; the other

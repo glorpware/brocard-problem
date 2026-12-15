@@ -14,43 +14,43 @@ available, as reported by the coordinating agent.
 
 Let `4 <= N <= B` be integers and put
 
-\[
+$$
 M=N!/4,\qquad F_i=i!/4,\qquad P_i=i!/N!,\qquad P=B!/N!.
-\]
+$$
 
 For each Brown index `i` in `[N,B]`, choose the positive odd root
-\(m_i^2=i!+1\), and write
+$m_i^2=i!+1$, and write
 
-\[
+$$
 a_i=(m_i-1)/2,\quad b_i=(m_i+1)/2=a_i+1,
 \quad a_i b_i=F_i.
-\]
+$$
 
 Both signed integer roots of `u(u+1)=F_i` are
 
-\[
+$$
 u_i^+=a_i,\qquad u_i^-=-b_i.
-\]
+$$
 
 For every prime `p <= N`, let
 
-\[
-e_p=v_p(M)=v_p(N!)-2\,[p=2],\qquad q_p=p^{e_p}.
-\]
+$$
+e_p=v_p(M)=v_p(N!)-2\thinspace[p=2],\qquad q_p=p^{e_p}.
+$$
 
 Each `e_p` is positive, including `e_2 >= 1`. Since `gcd(u,u+1)=1`,
 exactly one of `q_p | u` and `q_p | u+1` holds. Define the binary row
 
-\[
+$$
 z_p(u)=1\quad\Longleftrightarrow\quad q_p\mid u.
-\]
+$$
 
 The two rows belonging to one index are coordinatewise complements, because
 `u_i^-=-u_i^+-1`. Define their selected base-block product by
 
-\[
+$$
 S(u)=\prod_{z_p(u)=1}q_p=\gcd(|u|,M).
-\]
+$$
 
 Thus `S(u)` is a unitary divisor of `M` and
 `S(-u-1)=M/S(u)`.
@@ -69,21 +69,21 @@ changing the exponents.
 
 **Lemma.** Suppose `F>0`, `R>1`, and nonzero integers `u,v` satisfy
 
-\[
+$$
 u(u+1)=F,\qquad v(v+1)=RF.
-\]
+$$
 
 Then
 
-\[
+$$
 \boxed{\gcd(u,v)^2\mid Ru-v,\qquad Ru-v\ne0.}
-\]
+$$
 
 **Proof.** Subtract the two equations to obtain
 
-\[
+$$
 Ru-v=v^2-Ru^2.
-\]
+$$
 
 Both terms on the right are divisible by `gcd(u,v)^2`. If `v=Ru`, the original
 equations give `R(R-1)u^2=0`, contrary to the assumptions. This proves both
@@ -92,16 +92,16 @@ claims, for all four possible choices of the signs of `u,v`.
 For Brown indices `i<j`, put `R=j!/i!`. The lemma applies to any of the signed
 roots at those two indices. Consequently the common selected base-block product
 
-\[
+$$
 A(u,v)=\prod_{z_p(u)=z_p(v)=1}q_p
       =\gcd(S(u),S(v))
-\]
+$$
 
 satisfies
 
-\[
+$$
 \boxed{A(u,v)^2\mid Ru-v,\qquad A(u,v)^2\le |Ru-v|.}
-\]
+$$
 
 The nonvanishing argument uses distinct indices and the quadratic equations. It
 does **not** assume that the binary rows are distinct.
@@ -126,16 +126,16 @@ immediate. For the first one, `Ra>c` follows by comparing
 
 The maximum among these four positive integers is
 
-\[
+$$
 \boxed{Rb+c=\frac{Rm_i+m_j+R-1}{2}.}
-\]
+$$
 
 Indeed `Rb+c` exceeds `Ra+d` by `R-1`, and exceeds both same-side
 expressions. Therefore every one of the four base-block intersections satisfies
 
-\[
+$$
 A^2\le Rb_i+a_j.
-\]
+$$
 
 The indices `i=4,j=5` give an exact equality in the individual bound:
 `a=2,b=3,c=5,d=6,R=5` and
@@ -150,20 +150,20 @@ each split, so it belongs to exactly one `g`.
 
 There are coprime positive integers `r,s`, with `rs=R`, such that
 
-\[
+$$
 a=g_{00}g_{01},\quad b=g_{10}g_{11},\quad
 c=r g_{00}g_{10},\quad d=s g_{01}g_{11}.
-\]
+$$
 
 Here `r` and `s` record the additional factorial valuations allocated to the
 later factors `c` and `d`. One has the stronger divisibilities
 
-\[
+$$
 \begin{aligned}
 g_{00}^2r&\mid Ra-c,&g_{01}^2s&\mid Ra+d,\\
 g_{10}^2r&\mid Rb+c,&g_{11}^2s&\mid Rb-d.
 \end{aligned}
-\]
+$$
 
 For completeness, let `g=gcd(u,v)` and let `r_v` be the additional valuation
 part of `|v|`, so `r_v=|v|/gcd(|v|,F_i)` and `r_v | R`. If `p | g`, write
@@ -175,14 +175,14 @@ are divisible by the corresponding prime power of `r_v`. Hence
 
 In particular,
 
-\[
+$$
 \begin{aligned}
 g_{00}^2&\le (Ra-c)/r=s a-c/r<s a,\\
 g_{11}^2&\le (Rb-d)/s=r b-d/s<r b,\\
 g_{01}^2&\le (Ra+d)/s=r a+d/s,\\
 g_{10}^2&\le (Rb+c)/r=s b+c/r.
 \end{aligned}
-\]
+$$
 
 For the actual pair `i=5,j=7`, one has
 `(a,b,c,d)=(5,6,35,36)`, `R=42`, `r=7`, `s=6`,
@@ -193,26 +193,26 @@ For the actual pair `i=5,j=7`, one has
 
 For any real factorial height define
 
-\[
+$$
 \alpha_k=\frac{\sqrt{k!+1}-1}{2},\qquad
 \beta_k=\frac{\sqrt{k!+1}+1}{2}.
-\]
+$$
 
 They equal `a_k,b_k` at Brown indices. For `N <= i < j <= B`,
 
-\[
+$$
 Rb_i=\frac{F_j}{a_i}\le\frac{F_B}{\alpha_N}
      =P\beta_N,
 \qquad a_j\le\alpha_B.
-\]
+$$
 
 Therefore every intersection between any chosen signed rows at distinct indices
 satisfies the completely explicit uniform bound
 
-\[
+$$
 \boxed{A^2\le P\beta_N+\alpha_B,
 \qquad A\le\left\lfloor\sqrt{P\beta_N+\alpha_B}\right\rfloor.}
-\]
+$$
 
 The square-root floor is legitimate even when the endpoints are not Brown
 indices: it is simply the integer floor of the displayed real upper bound.
@@ -220,24 +220,24 @@ At the same index, the two different signed rows have `A=1` exactly.
 
 Since `beta_N < sqrt(M)+1` and `alpha_B < sqrt(MP)`, this implies
 
-\[
+$$
 A<M^{1/4}P^{1/2}
 \sqrt{1+P^{-1/2}+M^{-1/2}},
-\]
+$$
 
 and hence
 
-\[
+$$
 \boxed{\log A\le\frac14\log M+\frac12\log P+O(1).}
-\]
+$$
 
 The absolute `O(1)` can be replaced by
 `(1/2)log(1+P^(-1/2)+M^(-1/2))`. If `B=N+H`, then
 `log P <= H log(N+H)`. In particular, for `H=o(N)`,
 
-\[
+$$
 \log A\le(1/4+o(1))\log M
-\]
+$$
 
 uniformly over the signed rows. No prime number theorem is needed for this
 deduction; the elementary growth `log(N!) ~ N log N` suffices.
@@ -250,15 +250,15 @@ product combines two quadrants and has a different, square-root scale.
 
 For signed roots `u,v` at `i<j`, set
 
-\[
+$$
 D=u-v,\qquad T=u+v+1.
-\]
+$$
 
 Then
 
-\[
+$$
 DT=F_i-F_j=-F_i(R-1).
-\]
+$$
 
 At a prime `p <= N`, exactly one of `D,T` is divisible by `p`. The
 divisible factor is `D` precisely when the two binary assignments agree:
@@ -269,17 +269,17 @@ works unchanged at `p=2`.
 
 Consequently the exact valuation of the divisible factor is
 
-\[
+$$
 v_p(F_i)+v_p(R-1).
-\]
+$$
 
 Writing `E_i(p)=v_p(i!/4)`, the enhanced products satisfy
 
-\[
+$$
 \prod_{z_p(u)=z_p(v)}p^{E_i(p)+v_p(R-1)}\mid |D|,
 \qquad
 \prod_{z_p(u)\ne z_p(v)}p^{E_i(p)+v_p(R-1)}\mid |T|.
-\]
+$$
 
 The ordinary equal-assignment product
 `Q=product_{z_p(u)=z_p(v)} q_p` therefore satisfies `Q | |D|`.
@@ -304,9 +304,7 @@ orientations, `|D|=(m_j+m_i)/2`.
 
 3. **A sufficient height condition for distinct rows.** If `B>N` and
 
-   \[
-   M>\frac{\sqrt{B!+1}+\sqrt{(B-1)!+1}}2,
-   \]
+   $$M>\frac{\sqrt{B!+1}+\sqrt{(B-1)!+1}}2,$$
 
    then all signed base rows are distinct. Equal rows would imply
    `M | u-v`. For different indices the right side bounds `|u-v|` from

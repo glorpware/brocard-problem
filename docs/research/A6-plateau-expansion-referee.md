@@ -65,9 +65,9 @@ exponents used to compare their principal powers are prime to three. Taking
 a common multiple of those exponents preserves the valuation of the
 difference from one. The identity
 
-\[
+$$
 (a+b\sqrt D)^2-1=2b\sqrt D(a+b\sqrt D)
-\]
+$$
 
 then transfers the normalized local valuation to `v3(b)=1`. This handles a
 norm-minus-one full unit without assuming its square is the original full

@@ -8,12 +8,14 @@ research/chatgpt-brown-packing-20261210-review2.
 **Independently reviewed written deductions (C5.20--C5.25).**
 The initial verified research commit
 6519db78269952e8c950922b4236dbd10d629089 establishes
-\[
+
+$$
 B(X)=O((1+\log X)^3)
-\]
-and the same cubic-log bound for every fixed \(P\in\mathbb Z[X]\) of
+$$
+
+and the same cubic-log bound for every fixed $P\in\mathbb Z[X]$ of
 degree at least two, fixed nonzero integer s, and integer witnesses
-to \(P(x)=s n!\). These are registered as derived after the two fresh
+to $P(x)=s n!$. These are registered as derived after the two fresh
 AI hostile reviews of that initial run. The counting theorems are
 not formally verified or asserted published. The original published
 benchmark checked in that run was Bui--Pratt--Zaharescu,
@@ -25,50 +27,58 @@ refereed or formalized. They use no abc, GRH or announced hypothesis.
 The final manuscript is
 [Symmetric gap packing and multiplicity-layer counting](../../branches/C-brown-symmetric-gap-packing.md).
 
-Let \(a=\log2+\frac12\log3\). For the unrestricted Brown count,
-\[
- B(X)\le \frac{\pi^2}{12a^2}(\log X)^3+O((1+\log X)^2).
-\]
+Let $a=\log2+\frac12\log3$. For the unrestricted Brown count,
+
+$$
+B(X)\le \frac{\pi^2}{12a^2}(\log X)^3+O((1+\log X)^2).
+$$
+
 The coefficient is approximately 0.5327927838355025. This halves
 the preceding continuation's coefficient, matches the independent
 r3 leading coefficient, and strengthens its stated remainder
-from order \((1+\log X)^{5/2}\) to quadratic logarithm.
+from order $(1+\log X)^{5/2}$ to quadratic logarithm.
 
 For fixed P with a repeated root and at least one simple root,
 write d for the degree and r for the number of distinct complex
-roots. With multiplicities \(m_\alpha\) of those distinct roots,
-put \(d_k=\sum_{\alpha:m_\alpha\mid k}m_\alpha\) and let
-\(\eta>0\) be the periodic mean of \(1/d_k-1/d\).
+roots. With multiplicities $m_\alpha$ of those distinct roots,
+put $d_k=\sum_{\alpha:m_\alpha\mid k}m_\alpha$ and let
+$\eta>0$ be the periodic mean of $1/d_k-1/d$.
 Then
-\[
- \limsup_{X\to\infty}
+
+$$
+\limsup_{X\to\infty}
  \frac{B_{P,s}(X)(\log\log X)^2}{(\log X)^3}
  \le \frac{\pi^2(r-1)}{24d^2\eta^2}.
-\]
+$$
+
 If P has no simple roots, a terminal prime of factorial valuation
 one excludes all sufficiently large n, as already established by
 the earlier argument. No uniformity for varying P,s is asserted.
 
-For the exact doubled-Pell quartic \(n!=4t^2(t-1)(t+1)\),
-the parameters are \(d=4,r=3,\eta=1/8\), giving
-\[
- B_{\rm dbl}(X)\le (\pi^2/3+o(1))
+For the exact doubled-Pell quartic $n!=4t^2(t-1)(t+1)$,
+the parameters are $d=4,r=3,\eta=1/8$, giving
+
+$$
+B_{\rm dbl}(X)\le (\pi^2/3+o(1))
                \frac{(\log X)^3}{(\log\log X)^2}.
-\]
+$$
+
 This reduces coefficient 16 from the previous stable-band proof
-to about 3.289868133696453, a factor \(\pi^2/48\).
+to about 3.289868133696453, a factor $\pi^2/48$.
 The order of growth is already stronger than the original
 cubic-log bound. The exact upper-square Brown subclass is
 counted, not arbitrary Pell multiples or near-solutions.
 
 The symmetric gap proof has an exact finite precursor.
 For rows of squared norm at most M, distinct-row inner products
-at most \(E+b|i-j|\), and a common direction of squared mass W
-in the weighted-sum sense of the manuscript, let \(w=W-E>0\).
+at most $E+b|i-j|$, and a common direction of squared mass W
+in the weighted-sum sense of the manuscript, let $w=W-E>0$.
 For positions in [N,U] the number of rows satisfies
-\[
- K\le \frac{\pi^2Mb}{8w^2}(U-N)+\frac{\pi^2 M}{4w}.
-\]
+
+$$
+K\le \frac{\pi^2Mb}{8w^2}(U-N)+\frac{\pi^2 M}{4w}.
+$$
+
 This is a cluster-count/spacing constraint, not a single-index
 exclusion. The nonnegative cosine taper has the optimal scalar
 translation-integrated quotient for the given distance kernel;
@@ -76,7 +86,7 @@ no optimality of the entire arithmetic method is claimed.
 
 ## 2. What changed, and why the arguments are sound
 
-The original count freezes the modulus \(N!/4\). The first
+The original count freezes the modulus $N!/4$. The first
 continuation integrates a one-sided kernel from that same
 frozen anchor. The final proof instead places all rows in a
 single Euclidean space indexed by prime-power layers, padded
@@ -85,14 +95,14 @@ necessary to compare different moduli by a genuine inner
 product. The common support of two rows comes from the earlier
 index, so the pair ceiling is proportional to their actual
 factorial gap. In the log-squared coordinate, a fixed-width
-symmetric window has a gap kernel \(c-|u-v|\), rather than
-\(c-\max(u,v)\). This kernel is the exact Gram integral of two
-step signs on an interval of length \(2c\). It may be negative;
+symmetric window has a gap kernel $c-|u-v|$, rather than
+$c-\max(u,v)$. This kernel is the exact Gram integral of two
+step signs on an interval of length $2c$. It may be negative;
 the proof uses the squared integral, not a false pointwise
 positivity assumption.
 
 The old independently reviewed short-window count bounds the
-number of active rows by \(O(\log N)\). This controls the
+number of active rows by $O(\log N)$. This controls the
 uniform error in the normalized gap and aligned projections,
 allowing it to be absorbed into a fixed additive diagonal
 budget. The weighted Cauchy--Schwarz step integrates over the
@@ -105,25 +115,25 @@ root-label vectors with multiplicity weights and zero-padded
 prime-power layers. Unique simple-root lifting of the
 underlying distinct factors supplies pair divisibility.
 The diagonal norm is bounded by the height of the squarefree
-radical, yielding \((r-1)\log(n!)/d+O_{P,s}(n)\), rather than
-the coarser \((d-1)\log(n!)/d\). At primes with exact factorial
+radical, yielding $(r-1)\log(n!)/d+O_{P,s}(n)$, rather than
+the coarser $(d-1)\log(n!)/d$. At primes with exact factorial
 valuation k constant across a shell, labels whose multiplicity
 does not divide k are unavailable. The restricted centroid
 minus the full centroid is a common direction of squared mass
-\(1/d_k-1/d\) per valuation layer.
+$1/d_k-1/d$ per valuation layer.
 
 Use wider integer shells of diameter asymptotic to
-\(N(\log\log N)^2/\log N\). Disjoint stable bands of primes
-greater than \(\sqrt{N+H}\) give total common mass
-\((\eta+o(1))N\log\log N\), still dominating the entire
+$N(\log\log N)^2/\log N$. Disjoint stable bands of primes
+greater than $\sqrt{N+H}$ give total common mass
+$(\eta+o(1))N\log\log N$, still dominating the entire
 linear bad-prime loss. The classical unconditional prime
 number theorem with error term is sufficient. The primary
 publisher text of Johnston--Yang, Corollary 1.2,
 DOI 10.1016/j.jmaa.2023.127460, was rechecked in this session;
 we use only the qualitative classical Chebyshev error form.
 The symmetric finite lemma counts the full shell. Exact
-integer steps \(N'=N+H+1\), clipped at the final shell, and
-the potential \((\log N)^3/(\log\log N)^2\) give the final
+integer steps $N'=N+H+1$, clipped at the final shell, and
+the potential $(\log N)^3/(\log\log N)^2$ give the final
 limsup coefficient.
 
 The audit checks the sign and zero-padding choices, the
@@ -161,7 +171,7 @@ parallel continuations:
   and internal/external character sieve;
 - unsuffixed at 8fd75043e968cec1a9997d425253ea92f82d19dd:
   variable-modulus positive-definite window kernel, coefficient
-  \(8/(9a^2)\) with quadratic-log remainder;
+  $8/(9a^2)$ with quadratic-log remainder;
 - exact-Pell side branch at 9bb66d2abdf7efccccdabe74ffc4e4f6a35cdc68:
   external class-number conductor criteria and the remaining
   unbounded outside-coefficient-divisor question.
@@ -273,7 +283,7 @@ The obstruction is sharp at one row: a common-direction packing
 inequality reduces to a permissible bound on that row's own
 norm. Even an infinite exponentially sparse set is compatible
 with the counting order. The repeated-root surplus is zero for
-the unrestricted polynomial \(x^2-1\). On the integer Pell
+the unrestricted polynomial $x^2-1$. On the integer Pell
 order the exact condition remains that the first positive
 norm-one unit has coefficient B=1. The n=10 coefficient 4301
 example and external-conductor tests in the parallel side

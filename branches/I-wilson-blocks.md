@@ -19,9 +19,11 @@ An unconditional consequence for a moving window is qualitative. For any integer
 **Proof idea:** For either sign, the product $U_j$ of the primes occurring exactly once in $f_j$ has $\log U_j\sim j\log j$ under ordinary abc. E1.24 covers the plus sign. For the minus sign use $1+(j!-1)=j!$. With $P_j=\prod_{q\le j}q$, abc bounds $\operatorname{rad}(f_j)$ below by $(j!/K_\varepsilon)^{1/(1+\varepsilon)}/P_j$. The repeated-prime part is at most $(f_j/\operatorname{rad}(f_j))^2$. Take the upper limit of its relative log size and then let $\varepsilon$ decrease to zero. This proves the same limit on both parity subsequences, uniformly for $J\le j<J+h$ as $J\to\infty$. [E1.24 and its formalized plus-sign version](E-conditional-abc.md)
 
 For $i<j$, a common divisor of $f_i,f_j$ divides $j!/i!-(-1)^{j-i}$. Consequently $\log\gcd(f_i,f_j)\le |j-i|\log(J+h)+\log 2$. The signed cancellation is also checked in a [standalone Lean file](../lean/DependencyArithmetic.lean), which compiles standalone with `lake env lean` (Lean 4.24.0, pinned Mathlib, 2026-12-09) and is not part of the build or the axiom audit. Every prime in $U_j$ exceeds $j$. Removing those that can divide any factorial in the block costs at most $h\log(J+h)$ in log mass. To show a nonempty subset $S$ of the $W_i$ has nonsquare product, choose a median $j\in S$. If $m$ is a median of the entire block, then
+
 $$
 \sum_{i\in S}|j-i|\le\sum_{i\in S}|m-i|\le\sum_{i=J}^{J+h-1}|m-i|=\lfloor h^2/4\rfloor.
 $$
+
 After removing primes shared with the shifted factorials of the other indices in $S$, at least $(1-c^2/4-o(1))J\log J$ remains. Thus an odd prime divides the selected product exactly once. This proves independence. If one needs a private prime for **every** row against the entire block, the maximal sum is $h(h-1)/2$, giving $c<\sqrt2$. The prime density follows as in I3.6. The threshold in $J$ is ineffective under ordinary abc; the equal-density conclusion is for each fixed block separately.
 
 ### I3.8 An unconditional 500-index family
@@ -43,8 +45,10 @@ For a smaller instance with an actual witness, the prime $1{,}449{,}673$ certifi
 ### The missing covering estimate
 
 For classification, **every index** in the residual interval needs a prime. I3.6–8 control several indices behind **one chosen prime**. The quantifier changes when the rows are read at a fixed $n$. A specific open target is to prove for each $n$ in a residual dyadic interval that
+
 $$
 \sum_{n<p\le n+D}\left(\frac{W_{p-1-n}}{p}\right)
-\;<\;\#\{p\in(n,n+D]:p\nmid W_{p-1-n}\}.
+\mkern5mu<\mkern5mu\operatorname{card}\lbrace p\in(n,n+D]:p\nmid W_{p-1-n}\rbrace.
 $$
+
 Use $W_0=0$. Unit symbols are $\pm1$, so this strict inequality is exactly the assertion of a negative symbol. A genuinely sufficient analytic leaf would be a lower bound for the right side and an independently smaller upper bound for the left, valid pointwise without assuming $n!+1$ nonsquare. The same-prime independence results can be used to design block tests and to falsify proposed independence models. They leave this different-prime estimate open. [Earlier means, pointwise GRH certificate and computing limits](B-witness-scales.md)

@@ -31,13 +31,13 @@ W_s(N)=\sum_{n=1}^N n^{-s},\qquad
 $$
 
 All weights are positive, even when $s$ is negative. There is no requirement
-that the weights decrease in the fixed-$s$ statements. Define the progression
+that the weights decrease in the fixed $s$ statements. Define the progression
 map and its Haar probability law by
 
 $$
-\Phi_r(u,v)=(u+jv\bmod1)_{j=0}^{r-1},\qquad
+\Phi_r(u,v)=(u+jv\bmod1) _ {j=0}^{r-1},\qquad
 H_r=\Phi_r(\mathbb T^2),\qquad
-\mathcal H_r=(\Phi_r)_*(du\,dv).
+\mathcal H_r=(\Phi_r) _ \ast(du\thinspace dv).
 \tag{1.2}
 $$
 
@@ -55,16 +55,16 @@ For a fixed integer Fourier vector $h=(h_0,\ldots,h_{r-1})$, put
 $$
 A=\sum_jh_j,\qquad B=\sum_jjh_j,\qquad
 t_B=\frac{2\pi B}{L},\qquad
-a_h(n)=e\!\left(\sum_jh_jx_{n+j}\right).
+a_h(n)=e\negthinspace\left(\sum_jh_jx_{n+j}\right).
 \tag{1.4}
 $$
 
 The Haar moment under convention (1.4) is
 
 $$
-\int_{H_r}e(h\cdot z)\,d\mathcal H_r(z)
-=\int_{\mathbb T^2}e(Au+Bv)\,du\,dv
-={\bf1}_{A=B=0}.
+\int_{H_r}e(h\cdot z)\thinspace d\mathcal H_r(z)
+=\int_{\mathbb T^2}e(Au+Bv)\thinspace du\thinspace dv
+={\bf1} _ {A=B=0}.
 \tag{1.5}
 $$
 
@@ -130,12 +130,7 @@ infinity.
    of a uniform circle variable $U$. Along every sequence $N_k\to\infty$
    for which $\tau_{N_k}=\log_b N_k\bmod1\to\tau$ on the circle,
 
-   $$
-   \nu_{N_k,s}^{(r)}\Longrightarrow
-   \mu_{s,\tau}^{(r)}:={\rm Law}
-   \bigl(U+j(\tau+\log_bT_s)\bmod1\bigr)_{j=0}^{r-1}.
-   \tag{2.1}
-   $$
+   $$\nu_{N_k,s}^{(r)}\Longrightarrow \mu_{s,\tau}^{(r)}:={\rm Law} \bigl(U+j(\tau+\log_bT_s)\bmod1\bigr) _ {j=0}^{r-1}. \tag{2.1}$$
 
    These are all the cluster laws. For $r=1$ they coincide with uniform
    circle measure. For $r\ge2$ they are pairwise distinct as $\tau$ varies,
@@ -144,38 +139,24 @@ infinity.
 
 2. **If $s=1$**, there is a global limit
 
-   $$
-   \nu_{N,1}^{(r)}\Longrightarrow\mathcal H_r.
-   \tag{2.2}
-   $$
+   $$\nu_{N,1}^{(r)}\Longrightarrow\mathcal H_r. \tag{2.2}$$
 
    Distinct coordinates are pairwise independent uniforms. For $r\ge3$,
    the full block is not mutually independent.
 
 3. **If $s>1$**, there is a global atomic limit
 
-   $$
-   \nu_{N,s}^{(r)}\longrightarrow
-   \nu_{\infty,s}^{(r)}=
-   \frac1{\zeta(s)}\sum_{n=1}^{\infty}n^{-s}\delta_{z_n},
-   \qquad \zeta(s)=\sum_{n=1}^{\infty}n^{-s}.
-   \tag{2.3}
-   $$
+   $$\nu_{N,s}^{(r)}\longrightarrow \nu_{\infty,s}^{(r)}= \frac1{\zeta(s)}\sum_{n=1}^{\infty}n^{-s}\delta_{z_n}, \qquad \zeta(s)=\sum_{n=1}^{\infty}n^{-s}. \tag{2.3}$$
 
    Convergence holds in total variation, with
 
-   $$
-   \sup_E|\nu_{N,s}^{(r)}(E)-\nu_{\infty,s}^{(r)}(E)|
-   \le\frac{\sum_{n>N}n^{-s}}{\zeta(s)}
-   \le\frac{N^{1-s}}{(s-1)\zeta(s)}.
-   \tag{2.4}
-   $$
+   $$\sup_E|\nu_{N,s}^{(r)}(E)-\nu_{\infty,s}^{(r)}(E)| \le\frac{\sum_{n>N}n^{-s}}{\zeta(s)} \le\frac{N^{1-s}}{(s-1)\zeta(s)}. \tag{2.4}$$
 
    In particular the limit is not a continuous equidistribution law. Its
    marginals are atomic. If $r\ge3$, it is not concentrated on $H_r$.
 
 The assertions include every fixed negative $s$. They do not assert
-uniformity of the fixed-$s<1$ error estimates as $s$ approaches one; the
+uniformity of the fixed $s<1$ error estimates as $s$ approaches one; the
 different, uniform assertion needed for that passage is Theorem 5.1 below.
 
 ### 2.1 Normalization and weighted Fourier moments for $s<1$
@@ -198,7 +179,7 @@ When $A\ne0$, summation by parts is the exact identity
 
 $$
 \sum_{n=1}^N n^{-s}a_h(n)
-=N^{-s}S_h(N)+s\int_1^N S_h(x)x^{-s-1}\,dx.
+=N^{-s}S_h(N)+s\int_1^N S_h(x)x^{-s-1}\thinspace dx.
 \tag{2.6}
 $$
 
@@ -230,9 +211,9 @@ bounded by a constant times $\sum_{n\le N}n^{-s-1}$. Also, for
 $f(x)=x^{-s+it_B}$,
 
 $$
-\left|\sum_{n=1}^N f(n)-\int_1^N f(x)\,dx\right|
-\le |f(N)|+\int_1^N|f'(x)|\,dx
-\le N^{-s}+|{-s+it_B}|\int_1^N x^{-s-1}\,dx.
+\left|\sum_{n=1}^N f(n)-\int_1^N f(x)\thinspace dx\right|
+\le |f(N)|+\int_1^N|f'(x)|\thinspace dx
+\le N^{-s}+|{-s+it_B}|\int_1^N x^{-s-1}\thinspace dx.
 \tag{2.9}
 $$
 
@@ -243,7 +224,7 @@ $f$ and includes the endpoint $n=N$.
 For $s<1$, evaluation of the integral gives
 
 $$
-\int_1^N x^{-s+it_B}\,dx
+\int_1^N x^{-s+it_B}\thinspace dx
 =\frac{N^{1-s+it_B}-1}{1-s+it_B}.
 \tag{2.10}
 $$
@@ -279,11 +260,11 @@ Every quantity in (2.8) and (2.12) tends to zero for its stated fixed range.
 ### 2.2 Identification, completeness, and nonindependence
 
 The density of $T_s$ is normalized because
-$(1-s)\int_0^1t^{-s}\,dt=1$. The Fourier moment of the proposed law (2.1)
+$(1-s)\int_0^1t^{-s}\thinspace dt=1$. The Fourier moment of the proposed law (2.1)
 is zero for $A\ne0$, by independence and uniformity of $U$. If $A=0$, it is
 
 $$
-e(B\tau)(1-s)\int_0^1t^{-s+it_B}\,dt
+e(B\tau)(1-s)\int_0^1t^{-s+it_B}\thinspace dt
 =e(B\tau)\frac{1-s}{1-s+it_B}.
 \tag{2.13}
 $$
@@ -331,8 +312,8 @@ $\mathcal H_r$. For distinct positions $j,k$, a character of their pair
 has average
 
 $$
-\int_{\mathbb T^2}e(p(u+jv)+q(u+kv))\,du\,dv
-={\bf1}_{p+q=0,\ jp+kq=0}.
+\int_{\mathbb T^2}e(p(u+jv)+q(u+kv))\thinspace du\thinspace dv
+={\bf1} _ {p+q=0,\ jp+kq=0}.
 \tag{2.16}
 $$
 
@@ -362,7 +343,7 @@ For all sufficiently large finite $n$, this number lies strictly between
 zero and one, so $z_n\notin H_r$. Each such index has positive mass in
 (2.3). Thus the atomic limit is not concentrated on the progression torus.
 It is determined by the complete sequence of exact finite values, not by
-replacing those values with their large-$n$ progression approximation.
+replacing those values with their large $n$ progression approximation.
 
 ## 3. Increment density and weighted proximity oscillations
 
@@ -371,7 +352,7 @@ The variable $\log_bT_s$ has density $aL\exp(aLy)$ on $y<0$.
 Summing over its integer translates gives the wrapped density
 
 $$
-w_{b,s}(v)=\frac{aL\,b^{av}}{b^a-1},\qquad0\le v<1.
+w_{b,s}(v)=\frac{aL\thinspace b^{av}}{b^a-1},\qquad0\le v<1.
 \tag{3.1}
 $$
 
@@ -379,7 +360,7 @@ Values at the endpoints can be chosen arbitrarily. This density is positive,
 bounded, and normalized. Its Fourier moment is
 
 $$
-\int_0^1 e(Bv)w_{b,s}(v)\,dv
+\int_0^1 e(Bv)w_{b,s}(v)\thinspace dv
 =\frac{a}{a+2\pi iB/L}.
 \tag{3.2}
 $$
@@ -392,14 +373,14 @@ law is simply uniform circle measure and no increment is observed.
 For a fixed tolerance $0\le d<1$, write
 
 $$
-E_d(n):\quad\exists m\in\mathbb Z_{\ge0},\quad|b^m-n!|\le d\,n!,
+E_d(n):\quad\exists m\in\mathbb Z_{\ge0},\quad|b^m-n!|\le d\thinspace n!,
 $$
 
 and let $I_d$ be the corresponding closed logarithmic arc, as in the
 [K4.7 proof, §5.1](K4-adjacent-correlations.md). Its length is
 
 $$
-\ell(d)=\min\!\left(1,\frac{\log((1+d)/(1-d))}{L}\right).
+\ell(d)=\min\negthinspace\left(1,\frac{\log((1+d)/(1-d))}{L}\right).
 \tag{3.3}
 $$
 
@@ -408,9 +389,9 @@ For fixed $d_0,\ldots,d_{r-1}\in[0,1)$, define
 $$
 P_{s,b,\mathbf d}^{(r)}(\tau)
 =\int_0^1\int_0^1
-\prod_{j=0}^{r-1}{\bf1}_{I_{d_j}}
+\prod_{j=0}^{r-1}{\bf1} _ {I_{d_j}}
 \bigl(u+j(\tau+\log_b t)\bmod1\bigr)
-\,du\,a t^{-s}\,dt.
+\thinspace du\thinspace a t^{-s}\thinspace dt.
 \tag{3.4}
 $$
 
@@ -418,7 +399,7 @@ Then the weighted frequency satisfies
 
 $$
 \frac1{W_s(N)}\sum_{n=1}^N n^{-s}
-\prod_{j=0}^{r-1}{\bf1}_{E_{d_j}(n+j)}
+\prod_{j=0}^{r-1}{\bf1} _ {E_{d_j}(n+j)}
 =P_{s,b,\mathbf d}^{(r)}(\tau_N)+o(1).
 \tag{3.5}
 $$
@@ -452,7 +433,7 @@ $$
 P_{s,b,d_0,d_1}^{(2)}(\tau)=\ell_0\ell_1+
 2\operatorname{Re}\sum_{k=1}^{\infty}
 \frac{\sin(\pi k\ell_0)\sin(\pi k\ell_1)}{\pi^2k^2}
-\frac{a\,e(k(\tau+c_0-c_1))}{a+2\pi i k/L}.
+\frac{a\thinspace e(k(\tau+c_0-c_1))}{a+2\pi i k/L}.
 }
 \tag{3.7}
 $$
@@ -509,7 +490,7 @@ $$
 Write $\delta=s-1$ and $Y=\log N>0$. Define
 
 $$
-J_s(N)=\int_1^N x^{-s}\,dx
+J_s(N)=\int_1^N x^{-s}\thinspace dx
 =\begin{cases}
 (1-N^{-\delta})/\delta,&\delta\ne0,\\
 Y,&\delta=0.
@@ -581,7 +562,7 @@ Equation (2.6) and (4.1) give
 
 $$
 \left|\sum_{n=1}^N n^{-s}a_h(n)\right|
-\le C N^{1/2-s}+\frac54C\int_1^\infty x^{-5/4}\,dx
+\le C N^{1/2-s}+\frac54C\int_1^\infty x^{-5/4}\thinspace dx
 \le6C.
 $$
 
@@ -593,7 +574,7 @@ four. No finite initial segment has been discarded. $\square$
 For every fixed real $t$, uniformly in (4.1),
 
 $$
-\sum_{n=1}^N n^{-s+it}=\int_1^N x^{-s+it}\,dx+O_t(1).
+\sum_{n=1}^N n^{-s+it}=\int_1^N x^{-s+it}\thinspace dx+O_t(1).
 \tag{4.7}
 $$
 
@@ -603,12 +584,12 @@ uniform $O_{b,r,h}(1)$ error.
 **Proof.** Formula (2.9) applies without change. Its right side is at most
 
 $$
-1+\left(\frac54+|t|\right)\int_1^\infty x^{-7/4}\,dx
+1+\left(\frac54+|t|\right)\int_1^\infty x^{-7/4}\thinspace dx
 =1+\frac43\left(\frac54+|t|\right),
 $$
 
 because $N^{-s}\le1$ and $s+1\ge7/4$. For the residual error, the
-sum $\sum n^{-s-1}$ is at most $1+\int_1^\infty x^{-7/4}\,dx=7/3$.
+sum $\sum n^{-s-1}$ is at most $1+\int_1^\infty x^{-7/4}\thinspace dx=7/3$.
 Both bounds are independent of $N$ and the particular $s$ in (4.1).
 $\square$
 
@@ -622,7 +603,7 @@ $C_{b,r,h}$, independent of $N$ and $s$, such that for every pair in (4.1),
 $$
 \boxed{
 \left|
-\int e(h\cdot z)\,d\nu_{N,s}^{(r)}(z)-{\bf1}_{A=B=0}
+\int e(h\cdot z)\thinspace d\nu_{N,s}^{(r)}(z)-{\bf1} _ {A=B=0}
 \right|
 \le C_{b,r,h}\left(|s-1|+\frac1{\log N}\right).
 }
@@ -664,7 +645,7 @@ exactly one and is included. $\square$
 
 ### Corollary 5.2: arbitrary approach to one, from either side
 
-Let $(s_N)_{N\ge1}$ be **any real sequence** with $s_N\to1$. It need not
+Let $(s_N) _ {N\ge1}$ be **any real sequence** with $s_N\to1$. It need not
 be monotone, approach from one side, have a prescribed rate, or satisfy any
 condition involving $(s_N-1)\log N$. Then, for fixed $b>1$ and $r\ge1$,
 
@@ -676,7 +657,7 @@ $$
 Each fixed Fourier moment has error
 
 $$
-O_{b,r,h}\!\left(|s_N-1|+\frac1{\log N}\right)
+O_{b,r,h}\negthinspace\left(|s_N-1|+\frac1{\log N}\right)
 $$
 
 from (1.5). The implied constant is the same uniform constant from
@@ -693,12 +674,12 @@ fixed $M$ and all sufficiently large $N$,
 
 $$
 \frac{\sum_{n=1}^M n^{-s_N}}{W_{s_N}(N)}
-\le M\left((s_N-1)_++\frac1{\log N}\right)\longrightarrow0,
+\le M\left((s_N-1) _ ++\frac1{\log N}\right)\longrightarrow0,
 \tag{5.4}
 $$
 
 where the numerator is at most $M$ once $s_N>0$. This explains why the
-atomic fixed-$s>1$ regime does not obstruct the triangular limit, even when
+atomic fixed $s>1$ regime does not obstruct the triangular limit, even when
 each sufficiently large $s_N$ exceeds one. The order of quantifiers matters:
 holding $s>1$ fixed and sending $N$ to infinity gives (2.3); letting its
 value approach one with $N$ gives (5.3).
@@ -711,10 +692,10 @@ Consequently
 
 $$
 \frac1{W_{s_N}(N)}\sum_{n=1}^N n^{-s_N}
-\prod_{j=0}^{r-1}{\bf1}_{E_{d_j}(n+j)}
+\prod_{j=0}^{r-1}{\bf1} _ {E_{d_j}(n+j)}
 \longrightarrow
 \int_{\mathbb T^2}\prod_{j=0}^{r-1}
-{\bf1}_{I_{d_j}}(u+jv)\,du\,dv.
+{\bf1} _ {I_{d_j}}(u+jv)\thinspace du\thinspace dv.
 \tag{5.5}
 $$
 
@@ -733,7 +714,7 @@ claimed merely from the fixed-character estimate (5.1).
 | Any real $s_N\to1$ | The same global progression-Haar law, regardless of the side or speed of approach |
 
 The transition theorem is stronger than pointwise convergence of the
-fixed-$s$ cluster laws as $s\uparrow1$: it controls a changing exponent at
+fixed $s$ cluster laws as $s\uparrow1$: it controls a changing exponent at
 each horizon and also includes exponents above one. The Fourier estimate
 is not uniform in a growing block length, growing frequency, or varying
 base. Its constants may depend on $b,r,h$.

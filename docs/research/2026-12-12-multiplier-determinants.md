@@ -1,7 +1,7 @@
 # How far apart must small multipliers be?
 
 **PRO-11.** For $n\ge10^9$ and a Brown index $n$, no other positive
-integer $b\le n+1$ makes $1+b\,n!$ a square. This removes any coprimality
+integer $b\le n+1$ makes $1+b\thinspace n!$ a square. This removes any coprimality
 condition on $b$ in that range. In fact **any two** distinct positive
 multipliers giving squares have product $>n+1$, even after dividing both
 by their greatest common divisor if that divisor is at most $n^3$.
@@ -12,15 +12,19 @@ fourth Brown index remains possible.
 ## 1. A finite theorem for general inputs
 
 Let $n\ge10^9$ be an integer, $L=\log n$ and $F$ a positive integer with
+
 $$
- n(L-1)-3L\le\log F\le nL+3L,\qquad
+n(L-1)-3L\le\log F\le nL+3L,\qquad
  v_p(F)\ge n/(p-1)-1-4L/\log p\quad(p\le59\text{ prime}).
  \tag{12}
 $$
+
 There are no positive integers $a<b$, $ab\le n+1$, for which both
+
 $$
-                  x^2=1+aF,\qquad y^2=1+bF                      \tag{13}
+x^2=1+aF,\qquad y^2=1+bF                      \tag{13}
 $$
+
 have positive integer roots.
 
 **Proof.** We reduce to the estimates of
@@ -28,23 +32,29 @@ have positive integer roots.
 retaining its equation numbers (1)–(11). Set $R=ab$, $d=b-a$.
 Since $(x\sqrt R)^2-(ay)^2=ad\le n$ and $x>n$, $R$ cannot be a
 square. In $K=\mathbb Q(\sqrt R)$ put
+
 $$
-        \gamma_\pm=\frac{a y+x\sqrt R}{\sqrt R\pm a}.
+\gamma_\pm=\frac{a y+x\sqrt R}{\sqrt R\pm a}.
 $$
+
 These have norm one since both numerator and denominator have norm
 $-ad$. They are positive. As $ay<x\sqrt R$,
+
 $$
-   x/2<\gamma_\pm<2x\sqrt b/(\sqrt b-\sqrt a)\le4bx .
+x/2<\gamma_\pm<2x\sqrt b/(\sqrt b-\sqrt a)\le4bx .
 $$
+
 Thus $.46nL<\log\gamma_\pm<.501nL$ by (12), using
 $F<x^2\le2(n+1)F$.
 
 The traces are $2(bx\mp ay)/d$. In fact (1) holds with
 $\log d$ in place of $L$, without any assumption at the primes of $d$.
 Indeed
+
 $$
-           (bx-ay)(bx+ay)=d(a+b+abF).
+(bx-ay)(bx+ay)=d(a+b+abF).
 $$
+
 For each $p^e\parallel d$ at least $e$ powers of $p$ cancel in total
 from the two fractions, counting at most $e$ per numerator. As in (1)
 the reduced trace denominators measure the full denominator ideals.
@@ -55,9 +65,11 @@ Use the plus ratio if the signs agree and the minus ratio otherwise.
 Subtracting $\tau$ leaves numerator
 $a(y-\sigma)+\sqrt R(x-\tau)$ over $\sqrt R\pm a$.
 At every place above $p$ the valuation is at least
+
 $$
- v_p(F)-1-L/\log p\ge .99999 n/(p-1),
+v_p(F)-1-L/\log p\ge .99999 n/(p-1),
 $$
+
 by $ad\le n$ and $(2+5L/\log2)58/n<.00001$. This is (2).
 
 To apply §6 of the adjacent proof, use the **upper bound** $R_0=n+1$
@@ -72,7 +84,7 @@ verified, so (9) gives exactly the same contradiction. $\square$
 
 ## 2. Consequences and controls
 
-For $n\ge10^9$ and integers $1\le q,r\le n^3$ with $r\mid n!$, the choice $F=q\,n!/r$
+For $n\ge10^9$ and integers $1\le q,r\le n^3$ with $r\mid n!$, the choice $F=q\thinspace n!/r$
 satisfies (12) by the integral and valuation bounds of the adjacent
 proof. This proves the opening assertion by taking $q$ to be the
 common divisor and $r=1$. It also proves the following.
@@ -100,23 +112,29 @@ common divisor and $r=1$. It also proves the following.
 
 ## 3. An asymptotic bound for the product
 
-Fix $A>0$. Let $1\le a<b\le n^A$, $F=q\,n!/r$ with
+Fix $A>0$. Let $1\le a<b\le n^A$, $F=q\thinspace n!/r$ with
 $1\le q,r\le n^A$, $r\mid n!$ and all parameters integral.
 Set
+
 $$
- L=\log n,\quad \lambda=\log L,\quad \mu=\log\lambda,\qquad
+L=\log n,\quad \lambda=\log L,\quad \mu=\log\lambda,\qquad
  B=\max(1,\log(b-a)).
 $$
+
 For all sufficiently large $n$ depending only on $A$, (13) requires
 $R=ab$ nonsquare and
+
 $$
-              BH>10^{-3} n\,\frac{\mu^4}{\lambda^2},             \tag{14}
+BH>10^{-3} n\thinspace\frac{\mu^4}{\lambda^2},             \tag{14}
 $$
+
 where $H$ is the log of the least norm-one unit above one in
 $\mathbb Q(\sqrt R)$. In particular, with $D=\operatorname{sf}(ab)$ and narrow class number $h^+$,
+
 $$
-        ab\ge D\gg_A \frac{(h^+)^2 n^2\mu^8}{L^4\lambda^4}.              \tag{15}
+ab\ge D\gg_A \frac{(h^+)^2 n^2\mu^8}{L^4\lambda^4}.              \tag{15}
 $$
+
 This strengthens the scale $n/\lambda^2$ of the earlier
 [one-prime estimate](2026-12-12-regulator-gap.md) in the common
 range, up to the factor of at most two between the two regulator
@@ -125,16 +143,20 @@ conventions. We give no numerical onset for (14).
 **Proof.** The algebra of §1 still applies, since $ad\le n^{2A}<x$.
 It gives $B_++B_-\le B$ and $t_\pm=\log\gamma_\pm\sim nL/2$ uniformly.
 Set
+
 $$
- c=10^{-3},\qquad T=\frac{cn\mu^4}{B\lambda^2},\qquad
+c=10^{-3},\qquad T=\frac{cn\mu^4}{B\lambda^2},\qquad
  m=\lceil 16\lambda/\mu\rceil,\quad M=\lceil n/m\rceil,\quad
- N=mM,\quad P_*=\lfloor\sqrt m\rfloor.
+ N=mM,\quad P_\ast=\lfloor\sqrt m\rfloor.
 $$
-Assign all primes $p\le P_*$ as before. At every place above each
+
+Assign all primes $p\le P_\ast$ as before. At every place above each
 assigned prime, the available precision is at least
+
 $$
- \frac n{p-1}-2-\frac{(1+3A)L}{\log p}\ \ge\ \frac{N}{p+1}.
+\frac n{p-1}-2-\frac{(1+3A)L}{\log p}\ \ge\ \frac{N}{p+1}.
 $$
+
 Indeed $N<n+m$, and $2n/(p^2-1)\gg n/m\gg_A L+m$ with the
 last ratio tending to infinity. The losses account for $r$ and the
 norm $ad$.
@@ -143,48 +165,58 @@ Suppose $H\le T$. If an assigned ratio were a unit, let it be
 $\xi^i$ with $\log\xi=H$. Again $H>.9$ and $i<n^2$. The lifting
 argument in §2 of the adjacent proof uses an exponent
 $E\le 4(p+1)$ and gives
+
 $$
- \frac{N\log p}{p+1}\le 4(p+1)T+\log(2i).
+\frac{N\log p}{p+1}\le 4(p+1)T+\log(2i).
 $$
+
 This is impossible uniformly since $mT/n=O(\mu^3/\lambda)=o(1)$.
 For the remaining ratios choose a power $\eta$ with
 $s=\log\eta\in(T/2,T]$ and build the same two minors as in (4),
 omitting any ratio with no assignments. Take
+
 $$
- X=\sqrt{NT/(2B)},\qquad Y=\sqrt{NB/(8T)} .
+X=\sqrt{NT/(2B)},\qquad Y=\sqrt{NB/(8T)} .
 $$
+
 Here $4XY=N$, $BX=2TY$, $m/X=o(1)$,
 $Y\asymp B\lambda/\mu^2\to\infty$ and
 $(t_\pm/s)/Y\gg L\lambda/\mu^2\to\infty$. These verify all conditions
 for the nonvanishing proof and (5), even with $1+o(1)$ replacing
-$1.035$. With $J_*$ as in (6), taken as the larger bound if necessary,
+$1.035$. With $J_\ast$ as in (6), taken as the larger bound if necessary,
+
 $$
-  J_*/M\ll 1 + m L\lambda/\mu^2,\qquad
-  \log(J_*/M)\le(1+o(1))\lambda.
+J_\ast/M\ll 1 + m L\lambda/\mu^2,\qquad
+  \log(J_\ast/M)\le(1+o(1))\lambda.
 $$
+
 Indeed $Xt_\pm/(sM)\ll mL\sqrt{n/(BT)}$ and $Y/M=o(1)$.
 All limits are uniform since $1\le B\le 1+AL$.
 
-For odd $p\le P_*$ use $g_p=p+1$ in (7), also valid at ramified
+For odd $p\le P_\ast$ use $g_p=p+1$ in (7), also valid at ramified
 odd primes. Use $g_2=6$. The normalized precision is at least
 $1/g_p$, so (8) gives the gain $(1/g_p-1/m)/2$ for all these
 primes once $m\ge6$. Thus their total contribution is at least
+
 $$
- \frac12\sum_{p\le P_*}\left(\frac1{g_p}-\frac1m\right)\log p
- \ge \tfrac12\log P_*-O(1)
+\frac12\sum_{p\le P_\ast}\left(\frac1{g_p}-\frac1m\right)\log p
+ \ge \tfrac12\log P_\ast-O(1)
  = (1/4+o(1))\mu .
 $$
+
 For the inequality use
-$\log(P_*!)\le P_*\sum_{p\le P_*}\log p/(p-1)$ and the convergence
+$\log(P_\ast!)\le P_\ast\sum_{p\le P_\ast}\log p/(p-1)$ and the convergence
 of $\sum_{j\ge2}(\log j)/j^2$. The subtracted sum is at most
-$P_*\log P_*/m=o(1)$.
+$P_\ast\log P_\ast/m=o(1)$.
 
 But the same product formula as in (9) bounds that contribution by
+
 $$
- \frac{2\log N}N+\frac{\log(J_*/M)+1.5}{m}
+\frac{2\log N}N+\frac{\log(J_\ast/M)+1.5}{m}
        +(1+o(1))\frac m{6N}(BX+2TY)
  \ \le\ \left(\frac1{16}+\frac{16\sqrt{2c}}6+o(1)\right)\mu.
 $$
+
 The coefficient is below $1/4$, a contradiction. This proves (14).
 The class number formula and Ramaré's estimate cited in §7 of the
 adjacent proof give $h^+ H\le\sqrt D\log(4D)$ since the discriminant
@@ -202,10 +234,12 @@ three the product is of order $n^3$, so (15) alone does not close it.
 
 If $n,n+3$ are both Brown indices with $n$ sufficiently large and
 $u^2\mid(n+1)(n+2)(n+3)$, equation (15) with $A=4$ gives
+
 $$
- u\le\sqrt{(n+1)(n+2)(n+3)/D}
- \ll \frac{\sqrt n\,(\log n)^2(\log\log n)^2}{h^+(\log\log\log n)^4} .
+u\le\sqrt{(n+1)(n+2)(n+3)/D}
+ \ll \frac{\sqrt n\thinspace(\log n)^2(\log\log n)^2}{h^+(\log\log\log n)^4} .
 $$
+
 One may replace $h^+$ here by the elementary lower bound
 $2^{\omega(D)-1}$ from §6 of the adjacent proof, where $\omega$ counts
 distinct prime factors. This allows a wide range of square factors. The exact square exclusions
@@ -215,26 +249,32 @@ distinct prime factors. This allows a wide range of square factors. The exact sq
 
 The finite theorem still holds under (12) if the condition $ab\le n+1$
 is replaced by the three conditions
+
 $$
-      b\le n^{10},\qquad b-a\le n,\qquad
+b\le n^{10},\qquad b-a\le n,\qquad
       \operatorname{sf}(ab)\le n+1.                         \tag{16}
 $$
+
 This allows both multipliers to be large when their difference and
 the squarefree part of their product are small.
 
 Indeed $ad\le n^{11}<x$. The estimate $x/2<\gamma_\pm<4bx$ and
 $F<x^2\le2n^{10}F$ still imply the two log bounds, since
+
 $$
- \frac12[n(L-1)-3L]-\log2>.46nL,\qquad
+\frac12[n(L-1)-3L]-\log2>.46nL,\qquad
  \frac12(nL+13L+\log2)+10L+\log4<.501nL
 $$
+
 at $10^9$ and thereafter by division by $nL$. The trace denominators
 still cost at most $\log d\le L$. Division by $\sqrt R\pm a$ can now
 cost $11 L/\log p$ in valuation. The required local estimate follows
 from the monotonicity of $(p-1)/\log p$ and
+
 $$
-          \frac{58}{n}(2+15L/\log59)<.00001
+\frac{58}{n}(2+15L/\log59)<.00001
 $$
+
 at $10^9$ and thereafter. Finally the proof of (3) uses exactly the
 same cutoff $R_0=n+1$ as in §1 since it is the squarefree part that
 bounds the fundamental discriminant up to the factor $\kappa$.

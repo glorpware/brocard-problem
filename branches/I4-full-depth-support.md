@@ -13,7 +13,11 @@ Let $n\ge4$, $N=n!/4$, and let $M>1$ be a unitary divisor of $N$
 $\gcd(M,P)=1$. Let $g$ be a unit modulo $M$. A coprime ordered
 factorization $uv=N$ satisfying $v-u\equiv g\pmod M$ can be written
 uniquely as
-$$M=UV,\quad P=ZW,\quad u=UZ,\quad v=VW,$$
+
+$$
+M=UV,\quad P=ZW,\quad u=UZ,\quad v=VW,
+$$
+
 with both pairs coprime and with $U,V$ the prescribed allocation of
 the blocks in $M$. In particular both $Z,W$ are units modulo $M$.
 
@@ -26,14 +30,16 @@ calculations. No enumeration of the remaining block subsets is needed.
 
 **Proof.** Reduction modulo $U$ and $V$, and the identity $WZ=P$,
 give the necessary and sufficient residues
+
 $$
- W\equiv
- \begin{cases}gV^{-1}\pmod U,\\-UPg^{-1}\pmod V,\end{cases}
+W\equiv
+ \begin{cases}gV^{-1}\pmod U,\cr-UPg^{-1}\pmod V,\end{cases}
  \qquad
  Z\equiv
- \begin{cases}PVg^{-1}\pmod U,\\-gU^{-1}\pmod V.\end{cases}
+ \begin{cases}PVg^{-1}\pmod U,\cr-gU^{-1}\pmod V.\end{cases}
  \tag{1}
 $$
+
 Here each displayed pair means two simultaneous congruences. A
 congruence modulo 1 imposes no condition. The coprime CRT moduli
 give unique residues $w_0,z_0$ in $[1,M-1]$, and
@@ -52,9 +58,13 @@ of $N$, is essential to the invertibility in this argument.
 ### Prime cutoff and its asymptotic
 
 Write $M(n,y)=\prod_{p\le y}p^{v_p(N)}$, with $2\le y\le n$,
-and let $y_*(n)$ be the least prime cutoff satisfying $M(n,y)^3>N$.
+and let $y_\ast(n)$ be the least prime cutoff satisfying $M(n,y)^3>N$.
 The weighted Mertens estimate
-$$\sum_{p\le y}\frac{\log p}{p-1}=\log y-\gamma+o(1)$$
+
+$$
+\sum_{p\le y}\frac{\log p}{p-1}=\log y-\gamma+o(1)
+$$
+
 follows by adding the convergent series
 $\sum_p\log p/[p(p-1)]$ to Landau's constant-term estimate for
 $\sum_{p\le y}\log p/p$. See Axler, *Effective estimates for some
@@ -65,23 +75,37 @@ The preceding I4 continuation also derives this estimate from the
 classical PNT error term and the Laurent expansion of zeta.
 
 By Legendre's formula and the digit bound I4.6.3,
-$$\log M(n,y)
-=n\sum_{p\le y}\frac{\log p}{p-1}+O(\pi(y)\log(n+1)+1).$$
+
+$$
+\log M(n,y)
+=n\sum_{p\le y}\frac{\log p}{p-1}+O(\pi(y)\log(n+1)+1).
+$$
+
 For each fixed $c>0$ and $y=cn^{1/3}$, the error is $o(n)$.
 Stirling gives $\log N=n\log n-n+o(n)$. Thus
+
 $$
 \frac{3\log M(n,cn^{1/3})-\log N}{n}
 =3\log c-3\gamma+1+o(1).
 $$
+
 The expression is eventually strictly negative for
 $c<\exp(\gamma-1/3)$ and positive for $c>\exp(\gamma-1/3)$.
 Monotonicity squeezes the first successful prime cutoff to
-$$ y_*(n)\sim c_3 n^{1/3},\qquad c_3=e^{\gamma-1/3}
-=1.276194153889\ldots. $$
+
+$$
+y_\ast(n)\sim c_3 n^{1/3},\qquad c_3=e^{\gamma-1/3}
+=1.276194153889\ldots.
+$$
+
 No explicit eventual cutoff is extracted. By the PNT the
 bound on the number of reconstructed splits becomes
-$$2^{\pi(y_*)+1}
-=\exp\left((3c_3\log2+o(1))\frac{n^{1/3}}{\log n}\right),$$
+
+$$
+2^{\pi(y_\ast)+1}
+=\exp\left((3c_3\log2+o(1))\frac{n^{1/3}}{\log n}\right),
+$$
+
 with $3c_3\log2=2.653771138846\ldots$.
 This is a bound on candidates, not a lower bound or a sharp
 estimate of the actual number. It applies to each fixed unit
@@ -140,7 +164,11 @@ Put $e_n=v_2(N)=v_2(n!)-2$. For $n\ge8$ we have $e_n\ge3$.
 If $uv=N$, $\gcd(u,v)=1$, exactly one factor is odd, say $d$.
 The even factor is divisible by $2^{e_n}$. A consecutive-factor
 solution thus requires
-$$d\equiv 1\ \text{or}\ -1\pmod{2^{e_n}}.$$
+
+$$
+d\equiv 1\ \text{or}\ -1\pmod{2^{e_n}}.
+$$
+
 The value $d=1$ is trivial and cannot be part of a consecutive
 pair at these indices. We first drop the unitary-divisor
 restriction and ask for *any* odd divisor $d>1$ of $n!$
@@ -151,13 +179,15 @@ stronger certificate of exclusion.
 $e=e_a$, $q=2^e$, and list all odd primes $p_i\le b$.
 Let $C_i=v_{p_i}(b!)$. Every odd factor of a possible Brown
 pair at *any* $a\le n\le b$ belongs to
+
 $$
-\mathcal D(a,b)=\left\{\prod_i p_i^{z_i}:
-0\le z_i\le C_i,\ z_i\in\mathbb Z,\
-\prod_i p_i^{z_i}\equiv\pm1\pmod q\right\}.
+\mathcal D(a,b)=\left\lbrace\prod_i p_i^{z_i}:
+0\le z_i\le C_i,\ z_i\in\mathbb Z,\space
+\prod_i p_i^{z_i}\equiv\pm1\pmod q\right\rbrace.
 $$
+
 This follows from $n!\mid b!$ and monotonicity of $e_n$.
-If $\mathcal D(a,b)=\{1\}$, the entire interval is excluded.
+If $\mathcal D(a,b)=\lbrace1\rbrace$, the entire interval is excluded.
 If the relaxed set has nontrivial elements, they must be
 filtered by divisibility, the actual dyadic modulus at $n$,
 and coprimality with the complementary factor of $n!/4$.
@@ -173,8 +203,12 @@ by repeated squaring. It follows that 5 has exact order $m$
 modulo $2^e$; the subgroup has $m$ elements, so this is
 the entire subgroup. Thus for each odd prime $p_i$ there is a
 unique $l_i\in[0,m-1]$ with
-$$5^{l_i}\equiv p_i\ \text{or}\ -p_i\pmod{2^e},\qquad
-5^{l_i}\equiv1\pmod4.$$
+
+$$
+5^{l_i}\equiv p_i\ \text{or}\ -p_i\pmod{2^e},\qquad
+5^{l_i}\equiv1\pmod4.
+$$
+
 The algorithm removes the low binary digits successively using
 the displayed repeated-squaring relation; every returned log
 is checked again by modular powering. Because $-3\equiv5\bmod8$,
@@ -182,7 +216,11 @@ the log of 3 is odd. In particular the map
 $z\mapsto\sum_i l_i z_i\pmod m$ is surjective.
 
 The desired congruence is now exactly
-$$ \sum_i l_i z_i\equiv0\pmod m. \tag{2} $$
+
+$$
+\sum_i l_i z_i\equiv0\pmod m. \tag{2}
+$$
+
 The kernel lattice in exponent coordinates has index $m$ in
 $\mathbb Z^d$, where $d$ is the number of odd primes through $b$.
 Here $d$ denotes dimension, distinct from the odd divisor above.
@@ -193,7 +231,7 @@ Set $C=\max_i C_i$, $s_i=\lceil C/C_i\rceil$, and use
 coordinates $x_i=s_i z_i$. Scaling the kernel of (2) gives
 a lattice $\Lambda$ of covolume $m\prod_i s_i$.
 The box $0\le x_i\le s_i C_i$ is contained in the closed ball
-with center $c=(s_i C_i/2)_i$ and squared radius
+with center $c=(s_i C_i/2) _ i$ and squared radius
 $R_0=\sum_i(s_i C_i)^2/4$. Thus it suffices to enumerate all
 lattice points in this ball and retain only those in the box.
 
@@ -218,16 +256,18 @@ full-rank lattices; the equal covolumes force index one.
 The Gram determinant is evaluated by exact symmetric
 fraction-free elimination, checking every division.
 
-For completeness let $B_i^*$ be the Gram-Schmidt rows of a
-verified basis $B$, $D_i=\|B_i^*\|^2>0$,
-$\mu_{ji}=\langle B_j,B_i^*\rangle/D_i$ for $j>i$,
-and $t_i=\langle c,B_i^*\rangle/D_i$.
+For completeness let $B_i^\ast$ be the Gram-Schmidt rows of a
+verified basis $B$, $D_i=\Vert B_i^\ast\Vert^2>0$,
+$\mu_{ji}=\langle B_j,B_i^\ast\rangle/D_i$ for $j>i$,
+and $t_i=\langle c,B_i^\ast\rangle/D_i$.
 For integer coefficients $k_i$, orthogonality gives
+
 $$
-\left\|\sum_i k_iB_i-c\right\|^2
+\left\Vert\sum_i k_iB_i-c\right\Vert^2
 =\sum_i D_i\left(k_i+\sum_{j>i}k_j\mu_{ji}-t_i\right)^2.
 \tag{3}
 $$
+
 All data in (3) are rational. The verifier computes them
 from the Gram matrix augmented by inner products with $2c$.
 At each symmetric elimination step with previous pivot $p_0$
@@ -242,15 +282,21 @@ so the final augmented trailing entry is zero.
 Enumerate $k_i$ in descending order of $i$.
 With all later coefficients fixed and remaining squared
 radius $R\ge0$, (3) imposes the exact inequality
-$$D_i(k_i-h)^2\le R,\qquad
-h=t_i-\sum_{j>i}k_j\mu_{ji}.$$
+
+$$
+D_i(k_i-h)^2\le R,\qquad
+h=t_i-\sum_{j>i}k_j\mu_{ji}.
+$$
+
 Write $h=A/B$ with positive denominator, and $r=R/D_i$.
 The possible integer coefficients are exactly those with
+
 $$
 A-\left\lfloor\sqrt{\lfloor r B^2\rfloor}\right\rfloor
-\ \le Bk_i\le\
+\ \le Bk_i\le\space
 A+\left\lfloor\sqrt{\lfloor r B^2\rfloor}\right\rfloor .
 $$
+
 Enumerate every integer in that closed interval, subtract
 its exact squared contribution from $R$, and recurse.
 The identity (3) proves completeness by induction; no floating
@@ -275,7 +321,7 @@ reproduced the JSON byte-for-byte. There were 55,841 visited
 coefficient nodes and 47 enclosing-ball leaves, with largest
 dimension 54. Nodes are not counts of divisor candidates.
 
-Selected intervals with $\mathcal D(a,b)=\{1\}$:
+Selected intervals with $\mathcal D(a,b)=\lbrace1\rbrace$:
 
 | Interval | Dyadic exponent at left endpoint | Dimension |
 |---|---:|---:|
@@ -291,11 +337,15 @@ Selected intervals with $\mathcal D(a,b)=\{1\}$:
 | 240-260 | 234 | 54 |
 
 Together with the smaller boxes in the certificate, these
-prove $\mathcal D(n,n)=\{1\}$ at all 244 indices
+prove $\mathcal D(n,n)=\lbrace1\rbrace$ at all 244 indices
 $16\le n\le260$, $n\ne25$.
 At $n=25$ the relaxed solution set consists of 1 and
-$$385822490625=3^5\,5^5\,11^2\,13\,17\,19
-\equiv1\pmod{2^{20}}.$$
+
+$$
+385822490625=3^5\thinspace5^5\thinspace11^2\thinspace13\thinspace17\thinspace19
+\equiv1\pmod{2^{20}}.
+$$
+
 This is not a unitary divisor of $25!/4$, for instance because
 $v_3(25!)=10$ and $v_5(25!)=6$.
 The earlier singleton boxes at 8 through 15 also contain

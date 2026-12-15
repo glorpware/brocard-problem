@@ -3,7 +3,7 @@
 Let $p=2n+1\ge 5$ be prime, $x=n!$, $F=x+1$ and put
 
 $$
- W_p=\frac{(p-1)!+1}{p},\qquad q_p(2)=\frac{2^{p-1}-1}{p},
+W_p=\frac{(p-1)!+1}{p},\qquad q_p(2)=\frac{2^{p-1}-1}{p},
  \qquad B_p=W_p+2q_p(2)+p q_p(2)^2.
 $$
 
@@ -25,14 +25,14 @@ divisibility and local squareness of the successor at higher precision.
 For any solution $n!+1=m^2$ with $p=2n+1\equiv3\pmod8$ prime, necessarily
 
 $$
- n!\equiv-1\pmod p,\qquad
+n!\equiv-1\pmod p,\qquad
  W_p+2q_p(2)\equiv0\pmod p.
 $$
 
 If $p\mid B_p$ and $p^2\nmid B_p$, an additional necessary condition is
 
 $$
- \left(\frac{B_p/(2p)}p\right)=1,
+\left(\frac{B_p/(2p)}p\right)=1,
 $$
 
 where division by two in the numerator is in the residue field. Thus
@@ -78,7 +78,7 @@ $p\equiv3\pmod8$. They do not imply all-depth local squareness.
 All rational congruences use denominators prime to $p$. Put
 
 $$
- P=\prod_{j=1}^n(1-p/j)=(-1)^n\binom{p-1}{n},\qquad
+P=\prod_{j=1}^n(1-p/j)=(-1)^n\binom{p-1}{n},\qquad
  E=\prod_{j=1}^n(1-p/(2j)).
 $$
 
@@ -87,7 +87,7 @@ $p$. Cancelling factorials gives the **exact identity** $P=2^{p-1}E$.
 Modulo $p^2$, expanding each side gives
 
 $$
- 1-pH_n\equiv(1+pq_p(2))(1-pH_n/2),
+1-pH_n\equiv(1+pq_p(2))(1-pH_n/2),
  \qquad H_n=\sum_{j=1}^n1/j.
 $$
 
@@ -96,7 +96,7 @@ It follows directly that $H_n\equiv-2q_p(2)\pmod p$.
 For the extra digit, square each factor of $E$. This gives
 
 $$
- E^2\equiv P+\frac{p^2}{4}\sum_{j=1}^n j^{-2}
+E^2\equiv P+\frac{p^2}{4}\sum_{j=1}^n j^{-2}
  \equiv P\pmod{p^3}.
 $$
 
@@ -112,7 +112,7 @@ proved here to keep the reduction self-contained.
 When $p\equiv3\pmod4$, $n$ is odd and $(p-1)!=-x^2P$. Therefore
 
 $$
- P(1-x)F=P-1+pW_p\equiv pB_p\pmod{p^3}.
+P(1-x)F=P-1+pW_p\equiv pB_p\pmod{p^3}.
 $$
 
 At sign $-1$ the coefficient $P(1-x)$ is congruent to two modulo $p$.

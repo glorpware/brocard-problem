@@ -10,9 +10,9 @@ commit before research changes were made.
 The selected finite question is the remaining five-prime, same-side allocation
 with three supporting primes on the deep side and two on its neighbour:
 
-\[
- X=2^i3^j q^k,\qquad Y=r^u t^v=X\pm1,
-\]
+$$
+X=2^i3^j q^k,\qquad Y=r^u t^v=X\pm1,
+$$
 
 where the five primes are distinct, all are at most the index bound, and
 `i >= v_2(n!)-2`, `j >= v_3(n!)`. The investigation keeps both the 2-adic and

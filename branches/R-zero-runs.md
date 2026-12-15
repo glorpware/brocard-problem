@@ -7,8 +7,8 @@
 this note are provisional arguments awaiting independent review.
 None supplies a classification.
 
-Let $n\ge4$, $H=\lfloor\sqrt{n!+1}\rfloor$, $h=\min\{j:j!>H\}$
-and $b=\min\{j\ge4:(j!)^2\ge4n!\}$. Unless stated otherwise,
+Let $n\ge4$, $H=\lfloor\sqrt{n!+1}\rfloor$, $h=\min\lbrace j:j!>H\rbrace$
+and $b=\min\lbrace j\ge4:(j!)^2\ge4n!\rbrace$. Unless stated otherwise,
 a root at level $j$ means $j!\mid r^2-1$. The dyadic screen requires
 $1<r\le H$ and divisibility of $r^2-1$ by both $h!$ and $2^{v_2(n!)}$.
 At an odd prime through the current level the complete factorial
@@ -18,7 +18,7 @@ of blocks refer to odd primes only.
 
 ### R3.79 Two starting levels for false roots
 
-**Plain statement:** Count the first failure in a delay, with zero for an empty set. For $n\ge5$ the maximum delay of roots $1<r\le H$ with $r^2-1<n!$ from $h$ equals the R3 pronic delay from $b$ plus $b-h\in\{0,1\}$. Both delays vanish at four.
+**Plain statement:** Count the first failure in a delay, with zero for an empty set. For $n\ge5$ the maximum delay of roots $1<r\le H$ with $r^2-1<n!$ from $h$ equals the R3 pronic delay from $b$ plus $b-h\in\lbrace0,1\rbrace$. Both delays vanish at four.
 
 **Proof idea:** Substitute $r=2x+1$ to identify the strict tests at every common level. The least nontrivial root decides if the level is occupied. Whenever $b=h+1$ and $n\ge5$, $h!/2-1$ occupies the extra level. At four the only possible nontrivial representative meets equality.
 

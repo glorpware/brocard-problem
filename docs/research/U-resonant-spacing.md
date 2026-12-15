@@ -52,19 +52,19 @@ Define monic polynomials and an integer
 
 $$
 P_d(X)=\prod_{j=1}^d(X+j),\qquad f_d=P_d-1,\qquad
-R_d=\operatorname{Res}(f_d,f'_d).
+R_d=\operatorname{Res}(f_d,f' _ d).
 $$
 
 Then
 
 $$
- p\mid R_d,\qquad 0<|R_d|\le d^d(d^d+1)^{d-1}. \tag{2}
+p\mid R_d,\qquad 0<|R_d|\le d^d(d^d+1)^{d-1}. \tag{2}
 $$
 
 Moreover, if $d$ is even and $2x+d+1\ne p$, then
 
 $$
- p^2\mid R_d. \tag{3}
+p^2\mid R_d. \tag{3}
 $$
 
 Thus a fixed nonzero gap can occur at only finitely many primes, uniformly
@@ -78,14 +78,14 @@ The factorial equality gives $P_d(x)=1$ in $\mathbb F_p$. Since none of
 $x+1,\ldots,x+d$ vanishes there, the derivative identity
 
 $$
-P'_d(x)=P_d(x)\sum_{j=1}^d(x+j)^{-1}=0
+P' _ d(x)=P_d(x)\sum_{j=1}^d(x+j)^{-1}=0
 $$
 
-follows from the harmonic equality. So $f_d$ and $f'_d$ have a common
+follows from the harmonic equality. So $f_d$ and $f' _ d$ have a common
 root modulo $p$.
 
 For clarity, $R_d$ can be defined as the determinant of multiplication by
-$f'_d$ on the free rank-$d$ module $\mathbb Z[X]/(f_d)$ in the monomial
+$f' _ d$ on the free rank $d$ module $\mathbb Z[X]/(f_d)$ in the monomial
 basis. This is the resultant convention for a monic first polynomial.
 It is an integer. After reduction modulo $p$, evaluation at a common root
 is a nonzero linear functional killing the image of that multiplication
@@ -105,7 +105,7 @@ preserve the determinant. This proves (3).
 
 ### Nonvanishing and the size of the obstruction
 
-The derivative $P'_d$ has exactly one real root in each of the $d-1$
+The derivative $P' _ d$ has exactly one real root in each of the $d-1$
 intervals between successive roots $-d,\ldots,-1$ of $P_d$: Rolle's
 theorem supplies these distinct roots and the degree permits no others.
 At each such critical point the absolute value of $P_d$ is maximal in its
@@ -147,14 +147,14 @@ To verify the size estimate and the small-degree computations, the
 critical-value product formula here is
 
 $$
-R_d=d^d\prod_{P'_d(c)=0} f_d(c).
+R_d=d^d\prod_{P' _ d(c)=0} f_d(c).
 $$
 
 Indeed, multiplication by $X$ in the monomial basis has companion matrix
 with characteristic polynomial $f_d$. Triangularizing that matrix over
-$\mathbb C$ gives $R_d=\prod_{f_d(\alpha)=0} f'_d(\alpha)$ with roots
-counted with multiplicity. Factoring the degree-$(d-1)$ polynomial
-$f'_d$ and interchanging the products gives the displayed formula: the
+$\mathbb C$ gives $R_d=\prod_{f_d(\alpha)=0} f' _ d(\alpha)$ with roots
+counted with multiplicity. Factoring the degree $(d-1)$ polynomial
+$f' _ d$ and interchanging the products gives the displayed formula: the
 leading coefficient contributes $d^d$ and the sign is
 $(-1)^{d(d-1)}=1$. The empty product covers $d=1$.
 
@@ -178,7 +178,7 @@ For $p\ge5$ this implies the explicit lower bound
 
 $$
 d\ \ge\ \sqrt{\frac{s\log p}
- {\max\{s,\,\tfrac12\log\log p+\log2\}}}.
+ {\max\lbrace s,\thinspace\tfrac12\log\log p+\log2\rbrace}}.
 $$
 
 Indeed if $d>\sqrt{\log p}$ the conclusion is immediate from the first

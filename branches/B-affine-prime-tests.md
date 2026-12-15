@@ -8,7 +8,7 @@ repair to the distribution argument. These are unconditional informal
 arguments. No numerical onset is known.
 
 Throughout, $s,a$ are positive integers, $\log_j$ is the $j$-fold natural
-logarithm and $p_K(n)$ is the $K$th prime above $n$. Passing through $y$
+logarithm and $p_K(n)$ is the $K$-th prime above $n$. Passing through $y$
 means having a root modulo every positive integer supported on primes
 at most $y$. This is equivalent to local solvability in every indicated
 ring of $p$-adic integers, by compactness and the Chinese remainder theorem.
@@ -19,9 +19,9 @@ ring of $p$-adic integers, by compactness and the Chinese remainder theorem.
 
 **Proof idea:** Work in short blocks starting at $N$, of length about $X/(24\log(4X))$. For each prime $p\le N$ a signed root must agree with $a$ or $-a$ modulo the $p$-part of $N!/\gcd(N!,2a)$. Give the sign coordinate weight equal to the logarithm of this modulus. Normalize at 2, where the common coordinate has weight above $N/4$. For two indices the product of matching moduli divides the difference of the signed roots, giving inner product below $N/8$. Bound the squared norm of the sum from below at 2 and from above by the pair estimates. This allows $O(\log X)$ indices in each of $O(\log X)$ blocks. Compare C7.2, whose constants can depend on the polynomial.
 
-**Lean:** [`Brocard.Analytic.Affine.uniform_quadratic_factorial_count`](../lean/Brocard/Analytic/AffineSquareCount.lean) gives at most \(372(\log X)^2\) indices for every real \(X\ge512\). The same file proves the bound for \(x^2=sj!+b\) for integers \(s\ne0,b\) of absolute value at most \(\exp(X/64)\). For \(b\ne0\), it uses one actual root \(z\) per window. For every prime-power block \(q\mid N!/4\), one of \(2b(x-z),2b(x+z)\) vanishes modulo \(q\). This allows both signs of the constant, including nonsquares.
+**Lean:** [`Brocard.Analytic.Affine.uniform_quadratic_factorial_count`](../lean/Brocard/Analytic/AffineSquareCount.lean) gives at most $372(\log X)^2$ indices for every real $X\ge512$. The same file proves the bound for $x^2=sj!+b$ for integers $s\ne0,b$ of absolute value at most $\exp(X/64)$. For $b\ne0$, it uses one actual root $z$ per window. For every prime-power block $q\mid N!/4$, one of $2b(x-z),2b(x+z)$ vanishes modulo $q$. This allows both signs of the constant, including nonsquares.
 
-For \(b=0\) a square forces \(D_j\mid s\). For \(X\ge2048\) this is impossible by [A5.1](A-arithmetic.md#a51-size-of-the-squarefree-kernel), since \(\log |s|\ge j/4\ge X/8\). Smaller \(X\) in the stated range need only the interval length bound. Completing the square therefore gives the same count for \(Ax^2+Bx+C=sj!\) when \(4As\ne0\) and both \(|4As|\) and \(|B^2-4AC|\) are at most \(\exp(X/64)\), including zero discriminant.
+For $b=0$ a square forces $D_j\mid s$. For $X\ge2048$ this is impossible by [A5.1](A-arithmetic.md#a51-size-of-the-squarefree-kernel), since $\log |s|\ge j/4\ge X/8$. Smaller $X$ in the stated range need only the interval length bound. Completing the square therefore gives the same count for $Ax^2+Bx+C=sj!$ when $4As\ne0$ and both $|4As|$ and $|B^2-4AC|$ are at most $\exp(X/64)$, including zero discriminant.
 
 ### B3.55 Exactly which constant terms allow simultaneous false positives
 

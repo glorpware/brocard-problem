@@ -27,12 +27,12 @@ Gallagher's original Theorem 1 already allows a finite set `S` of prime powers:
 if a set of integers in an interval of length `H` occupies at most `g(q)`
 classes modulo each `q ∈ S`, then
 
-\[
- |A|\leq
+$$
+|A|\leq
  \frac{\sum_{q\in S}\Lambda(q)-\log H}
  {\sum_{q\in S}\Lambda(q)/g(q)-\log H},
  \qquad \sum_{q\in S}\Lambda(q)/g(q)>\log H.
-\]
+$$
 
 Here `Λ(p^a)=log p`, not `log(p^a)`. Its proof sums equal-residue pairs and
 uses `Σ_{p^a | u-v} log p = log|u-v|`. Thus the proposed product-of-differences
@@ -46,10 +46,10 @@ overcount divisibility and is invalid.
 
 The archimedean estimate needed here is only the elementary bound
 
-\[
- \Delta(A):=\prod_{i<j}|x_i-x_j|
+$$
+\Delta(A):=\prod_{i<j}|x_i-x_j|
  \leq H^{\binom{k}{2}}.
-\]
+$$
 
 It follows term by term from the diameter bound. No stronger determinant
 estimate, equidistribution statement, probabilistic independence assumption,
@@ -83,9 +83,9 @@ present arithmetic nor evidence that it is new.
 For `n ≥ 4`, an integer solution of `n!+1=m²` has odd `m`. Choosing a sign
 and putting `x=(m−1)/2` gives
 
-\[
- x(x+1)=n!/4.
-\]
+$$
+x(x+1)=n!/4.
+$$
 
 The involution `x ↦ −x−1` preserves this equation and swaps its roots `0`
 and `−1` modulo every full prime-power divisor of `n!/4`. Since consecutive
@@ -122,20 +122,20 @@ It is not a literature attribution or a Lean-verified theorem.
 Fix `P ∈ Z[X]` of degree `d≥2` and `s ∈ Z\{0}`. At each prime `p`, factor
 over an algebraic closure of `Q_p`:
 
-\[
- P(X)=a_d\prod_{\alpha\in R_p}(X-\alpha)^{m_\alpha},
+$$
+P(X)=a_d\prod_{\alpha\in R_p}(X-\alpha)^{m_\alpha},
  \qquad \sum_{\alpha\in R_p}m_\alpha=d.
-\]
+$$
 
 The valuation is extended with `v_p(p)=1`. Its values on roots may be
 rational, which is harmless. Distinct-root multiplicities are invariant
 under the choice of splitting field. Put
 
-\[
- A_p=\max\bigl(0,\{v_p(\alpha-\beta):\alpha\ne\beta\}\bigr),
+$$
+A_p=\max\bigl(0,\lbrace v_p(\alpha-\beta):\alpha\ne\beta\rbrace\bigr),
  \qquad
  C_p=\max(0,v_p(a_d)+d A_p-v_p(s)),
-\]
+$$
 
 where the maximum over no pairs is omitted. The numbers `C_p` vanish away
 from a finite set: outside primes dividing the leading coefficient and the
@@ -143,9 +143,9 @@ discriminant of the squarefree part, all roots are integral and distinct
 roots have unit difference. For rational coefficients or rational nonzero
 `s`, clear fixed denominators first. In either formulation
 
-\[
- E:=\sum_p C_p\log p<\infty
-\]
+$$
+E:=\sum_p C_p\log p<\infty
+$$
 
 depends only on the fixed equation.
 
@@ -154,24 +154,24 @@ depends only on the fixed equation.
 For an integer `x` with `P(x)=s n!`, choose a root `α` maximizing
 `v_p(x−α)`. Ties may be resolved arbitrarily. If `β≠α`, then
 
-\[
- v_p(x-\beta)\leq v_p(\alpha-\beta)\leq A_p.
-\]
+$$
+v_p(x-\beta)\leq v_p(\alpha-\beta)\leq A_p.
+$$
 
 Indeed, a strict reverse inequality would give
 `v_p(x−α)=v_p(α−β)<v_p(x−β)` by the ultrametric inequality, contradicting
 the choice of `α`. Consequently, with `a_p=v_p(N!)` and `n≥N`,
 
-\[
- v_p(x-\alpha)\geq \frac{a_p-C_p}{m_\alpha}.
-\]
+$$
+v_p(x-\alpha)\geq \frac{a_p-C_p}{m_\alpha}.
+$$
 
 If two witnesses have this same color `α`, another application of the
 ultrametric inequality gives
 
-\[
- v_p(x_i-x_j)\geq \frac{a_p-C_p}{m_\alpha}.                 \tag{1}
-\]
+$$
+v_p(x_i-x_j)\geq \frac{a_p-C_p}{m_\alpha}.                 \tag{1}
+$$
 
 Neither root needs to belong to `Q_p`; the difference `x_i−x_j` is still
 an integer, with an ordinary nonnegative integer valuation. A negative
@@ -182,29 +182,29 @@ right side in (1) is allowed.
 Take `k` distinct witnesses. Let `k_{p,α}` count their colors at `p`.
 Weighted Cauchy–Schwarz and `Σm_α=d` give
 
-\[
- \sum_\alpha\frac{k_{p,\alpha}^2}{m_\alpha}\geq\frac{k^2}{d},
+$$
+\sum_\alpha\frac{k_{p,\alpha}^2}{m_\alpha}\geq\frac{k^2}{d},
  \qquad
  \sum_\alpha\frac{k_{p,\alpha}}{m_\alpha}\leq k.
-\]
+$$
 
 Also `Σ_α binom(k_{p,α},2)/m_α ≤ binom(k,2)`. Splitting the nonnegative
 `a_p` term from the nonnegative `C_p` error in (1) therefore gives
 
-\[
- \sum_{i<j}v_p(x_i-x_j)
+$$
+\sum_{i<j}v_p(x_i-x_j)
  \geq \frac{a_p}{2}\left(\frac{k^2}{d}-k\right)
        -C_p\binom{k}{2}.                                  \tag{2}
-\]
+$$
 
 This separation is essential. Multiplying Cauchy–Schwarz directly by
 `a_p−C_p` would reverse the inequality when that quantity is negative.
 Summing (2) over primes gives, for `L=log(N!)`,
 
-\[
- \log\Delta\geq \frac L2\left(\frac{k^2}{d}-k\right)
+$$
+\log\Delta\geq \frac L2\left(\frac{k^2}{d}-k\right)
                   -E\binom{k}{2}.                         \tag{3}
-\]
+$$
 
 Thus bad primes cost a fixed constant times `k²`, not a fixed positive
 fraction of `N k²`. Discarding them entirely would lose
@@ -218,27 +218,27 @@ their at most `d` colors at `p_0`. Work with one group, of size `k`, having
 multiplicity `m≤m_*`. In (2), the `a_{p_0}` part can be replaced by its
 exact same-color value. Relative to (3), this adds at least
 
-\[
- \frac{k^2}{2}\left(\frac1m-\frac1d\right)
+$$
+\frac{k^2}{2}\left(\frac1m-\frac1d\right)
  v_{p_0}(N!)\log p_0.
-\]
+$$
 
 The unused linear correction is
 `k(1−1/m)v_{p_0}(N!)log p_0/2 ≥ 0`. Define
 
-\[
- \gamma=1/m_*-1/d>0,\qquad B=v_{p_0}(N!)\log p_0.
-\]
+$$
+\gamma=1/m_\ast-1/d>0,\qquad B=v_{p_0}(N!)\log p_0.
+$$
 
 Combining the stronger lower bound with the diameter upper bound gives,
 provided the denominator is positive,
 
-\[
- k\left(L/d+\gamma B-E-\log H\right)
+$$
+k\left(L/d+\gamma B-E-\log H\right)
  \leq L-E-\log H,
 \qquad
  k\leq\frac{L-E-\log H}{L/d+\gamma B-E-\log H}.            \tag{4}
-\]
+$$
 
 A fixed bad prime would also work with its fixed error retained, but a good
 prime makes the comparison simpler. The good prime need not split `P`
@@ -250,17 +250,17 @@ For fixed `P,s`, polynomial growth gives `|x|≤C_{P,s}(n!)^{1/d}` for every
 integer solution, after increasing the constant to handle bounded `x`.
 If `N≤n≤M`, take `H=2C_{P,s}(M!)^{1/d}`, enlarged to at least 2. Then
 
-\[
- \log H\leq \frac1d\log(M!)+O_{P,s}(1),
+$$
+\log H\leq \frac1d\log(M!)+O_{P,s}(1),
  \quad
  \log(M!)-\log(N!)\leq(M-N)\log M.
-\]
+$$
 
 For the fixed prime, Legendre's formula gives
 
-\[
- B=\frac{\log p_0}{p_0-1}N+O_{p_0}(\log N).
-\]
+$$
+B=\frac{\log p_0}{p_0-1}N+O_{p_0}(\log N).
+$$
 
 Set `κ=γ log(p_0)/(p_0−1)>0`, and choose a fixed `c>0` with `c/d<κ/2`.
 For `M−N≤c N/log N`, the denominator in (4) is at least `κ N/3` for all
@@ -281,9 +281,9 @@ If there is only one distinct root, the preceding surplus vanishes. In
 characteristic zero, `P(X)=a_d(X−α)^d` then has rational `α`, as seen from
 the coefficient of `X^{d−1}`. Clearing fixed denominators gives an equation
 
-\[
- S n!=C(a x+b)^d
-\]
+$$
+S n!=C(a x+b)^d
+$$
 
 with fixed nonzero integers `S,C,a`. For sufficiently large `n`, Bertrand's
 postulate supplies a prime `q` in `(n/2,n]` beyond every prime dividing

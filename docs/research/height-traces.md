@@ -13,7 +13,7 @@ Consider all integers $k\ge2^{36}$ such that $4\nmid k$ and $3^5\mid\Delta$.
 Put $m_2=\max(v_2(k-2),v_2(k+2))$ and set
 
 $$
- A=A(k)=
+A=A(k)=
  \begin{cases}
  \Delta & k\text{ odd},\\
  \Delta/4 & k\equiv2\pmod4,\quad m_2\text{ even},\\
@@ -26,7 +26,7 @@ product of the primes occurring just once in $A$. Empty products are one.
 Consider the following assertion for **all** these traces.
 
 $$
- \boxed{ A^7 \le \exp(90)\, k^{10}\,3^{21}R^{14} S^8. }\tag{T}
+\boxed{ A^7 \le \exp(90)\thinspace k^{10}\thinspace3^{21}R^{14} S^8. }\tag{T}
 $$
 
 **Theorem.** H implies (T). Conversely, (T) implies H provided that at
@@ -67,7 +67,7 @@ Write $W(N)=7\sum_{p\mid N}\log p+4\sum_{p\parallel N}\log p$.
 The [exact gain identity](conditional-height.md#summing-the-gains) gives
 
 $$
- 30\sum_p g(p,e_p)\log p
+30\sum_p g(p,e_p)\log p
  =7\log N-2W(N)-21\log3
  <14\log k-2W(N)-21\log3.
 $$
@@ -85,7 +85,7 @@ since $7\log N\le7\log k+7\log2<10\log k+90$.
 Otherwise choose $p\mid N$ different from 3. In all cases
 
 $$
- 7\log(\Delta/N)+2W(N)\ge 14\log3+28\log2. \tag{15}
+7\log(\Delta/N)+2W(N)\ge 14\log3+28\log2. \tag{15}
 $$
 
 * If $p$ is odd, $p\ge5$ and $2W(N)\ge14(\log3+\log p)$
@@ -116,7 +116,7 @@ and that $Dn$ is integral for every integer $n$.
 For an integer $c=p^m u$ with $m\ge1$ and $p\nmid u$,
 
 $$
- V\big(Dc-mp^{m-1}u\,Dp\big)\ge m. \tag{12}
+V\big(Dc-mp^{m-1}u\thinspace Dp\big)\ge m. \tag{12}
 $$
 
 For $p^1$ the remainder is zero. For $p^{j+1}=p^j p$ the product
@@ -127,13 +127,13 @@ This proves (12). Thus $V(Dc)\ge m-1$ for every jet, improved to
 $m$ if $p\mid m$. When $p\nmid m$ and $V(Dp)=0$ we have equality
 $V(Dc)=m-1$.
 
-Let $z$ be either root in $\overline{\mathbb Q}_p$ of $z^2+1=kz$.
+Let $z$ be either root in $\overline{\mathbb Q} _ p$ of $z^2+1=kz$.
 It is a unit since it and its inverse are integral. For either sign
 $\varepsilon$ put $c=k-2\varepsilon$, $L=z-\varepsilon$,
 $m=v_p(c)$ and $\delta=v_p(\Delta)/2$. Then
 
 $$
- L^2=cz,\qquad 2L-c=2z-k,\qquad (2z-k)^2=\Delta,
+L^2=cz,\qquad 2L-c=2z-k,\qquad (2z-k)^2=\Delta,
  \qquad V(L)=m/2 .
 $$
 
@@ -142,13 +142,13 @@ at least $m$. Also $Dz-DL$ is integral by addition at $L+\varepsilon$.
 Combining these facts gives
 
 $$
- V\big((2z-k)DL-z\,Dc\big)\ge m. \tag{13}
+V\big((2z-k)DL-z\thinspace Dc\big)\ge m. \tag{13}
 $$
 
 For $m\ge1$, (12) and (13) imply
 
 $$
- V(DL)\ \ge\
+V(DL)\ \ge\space
  \begin{cases}
  m-\delta & p\mid m,\\
  m-1-\delta & p\nmid m .
@@ -211,7 +211,7 @@ bounds, hence do not need J₁. With these exponents the gain sum multiplied
 by 30 is
 
 $$
- 7\log A-14\log R-8\log S-21\log3 .
+7\log A-14\log R-8\log S-21\log3 .
 $$
 
 Applying H and exponentiating gives (T). Conversely assume J₁ and let
@@ -228,10 +228,10 @@ the [Witt construction](https://github.com/openai/math/blob/d8a83e95f27847801159
 provides a Fontaine object $F$ for each prime. Its
 [parameter](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets/FontaineBase.lean#L84)
 is $p-[p]$, where brackets denote the selected lift. The ring map to
-dual numbers has [second component $-1$ on this parameter](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets/FontaineDual.lean#L132-L136).
+dual numbers has [second component](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets/FontaineDual.lean#L132-L136) $-1$ on this parameter.
 The second component of the image of the natural number $p$ is zero.
 Consequently the second component at $[p]$ is 1. By
-[the definition of $D$ on integral inputs and its error bounds](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets/FontaineDual.lean#L178-L235),
+[the definition](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets/FontaineDual.lean#L178-L235) of $D$ on integral inputs and its error bounds,
 restricting $D$ to the integral algebraic elements gives a jet in H and
 $Dp=1$. This supplies J₁. The
 normalization also appears in [B, §4.3, p. 17](conditional-height-sources.md#sources).

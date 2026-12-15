@@ -19,18 +19,20 @@ $T_\ell\subset B_n[\ell^{k_\ell}]$ of order $\ell^{k_\ell}$.
 Write $s_\ell=\lceil k_\ell/2\rceil$ and
 $H_\ell=((\mathbb Z/\ell^{s_\ell}\mathbb Z)^\times)^2$ of even order
 $h_\ell=\varphi(\ell^{s_\ell})/2$. Let
+
 $$
- K=\prod_{\ell\in I}\mathbb Q(T_\ell)\,\mathbb Q(\zeta_{\ell^{s_\ell}})^+,
+K=\prod_{\ell\in I}\mathbb Q(T_\ell)\thinspace\mathbb Q(\zeta_{\ell^{s_\ell}})^+,
  \qquad H=\prod_{\ell\in I}H_\ell,\qquad
  \delta=(-1,\ldots,-1)\in H .
 $$
+
 Here field products mean composita, the plus sign denotes the maximal
 real subfield and $\mathbb Q(T_\ell)$ fixes the line setwise.
 Let $S$ contain exactly the finite primes of $K$ over $p\le n$.
 
 Write $G_K$ for the absolute Galois group. On the quotient by
 $T_\ell$ the action is a scalar $\mu_\ell$. Put
-$\theta=(\mu_\ell^{-2}\bmod\ell^{s_\ell})_\ell:G_K\to H$ and let
+$\theta=(\mu_\ell^{-2}\bmod\ell^{s_\ell}) _ \ell:G_K\to H$ and let
 $J$ be the field cut out by $\theta$. The input
 [E7.58](E-factorial-odd-image.md) supplies full simultaneous image
 including five. Thus ODF25 and ODF28 apply at every input. In particular
@@ -59,10 +61,12 @@ $\chi_C(g)=\xi^2$ and $g^2(u)/u=\xi^2$. The good model of ODF23,
 obtained by dividing the coordinates by $u^2,u^3$, reduces to
 $Y^2=X^3+\bar N X$ when $p\mid C$. Its inertia scaling for $g^2$
 is the identity if $\xi^2=1$ and negation otherwise. Reduction on
-prime-to-$p$ torsion therefore gives
+$\text{prime-to-}p$ torsion therefore gives
+
 $$
- \rho_{\ell^{k_\ell}}(g)^2=\chi_C(g)\,I_2 .
+\rho_{\ell^{k_\ell}}(g)^2=\chi_C(g)\thinspace I_2 .
 $$
+
 If $p\nmid C$, good reduction and the unramified fourth root give the
 same identity. Now restrict to inertia over $K$, a subgroup of this
 inertia preserving every chosen line. On the quotient
@@ -76,7 +80,7 @@ to $K$ before comparing the two local characters.
 **Plain statement:** At every $n\ge8$, for every such set of primes,
 levels and lines, the ordinary localized ideal class group
 $\operatorname{Cl}(\mathcal O_{K,S})$ surjects onto $H$. The character
-$\theta^\circ=\theta\,(\iota\circ\chi_C)$ gives this quotient. It equals
+$\theta^\circ=\theta\thinspace(\iota\circ\chi_C)$ gives this quotient. It equals
 the original character at square inputs.
 
 **Proof idea:** Multiplication cancels inertia and leaves the required
@@ -97,12 +101,14 @@ subfields lie in the cyclotomic field of conductor dividing
 $\prod_\ell\ell^{k_\ell}$. These are unramified at $p$.
 Consequently $\mathcal L\cap\mathbb Q(\sqrt C)=\mathbb Q$.
 Since $K\subseteq J\subseteq\mathcal L$, it follows that
+
 $$
- \operatorname{Gal}(J(\sqrt C)/K)=H\times\{\pm1\}
+\operatorname{Gal}(J(\sqrt C)/K)=H\times\lbrace\pm1\rbrace
 $$
+
 via $(\theta,\chi_C)$. Projection to $H$ after multiplying by the
 diagonal sign is surjective. Its kernel is
-$\{(1,1),(\delta,-1)\}$. By E7.59 it kills every finite inertia group
+$\lbrace(1,1),(\delta,-1)\rbrace$. By E7.59 it kills every finite inertia group
 and the entire decomposition groups at $S$ and the real places.
 The ordinary Hilbert class field theorem and localization, exactly
 as in ODF26, give the asserted quotient.
@@ -150,10 +156,12 @@ is unchanged.
 **Plain statement:** For an element $\alpha\in K^\times$ whose
 principal fractional ideal is prime to the primes over $d_F$,
 the original Artin character satisfies
+
 $$
- \theta((\alpha))=\iota\bigl(\chi_C(\operatorname{N}_{K/\mathbb Q}
+\theta((\alpha))=\iota\bigl(\chi_C(\operatorname{N} _ {K/\mathbb Q}
                     ((\alpha)))\bigr).
 $$
+
 Here the right side uses the quadratic character on rational ideals
 and therefore the absolute norm. The same formula holds after
 deleting all factors at $S$.

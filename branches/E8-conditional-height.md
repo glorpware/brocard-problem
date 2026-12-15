@@ -25,7 +25,7 @@ The dependency table separates the optional sources from the proof using H. The 
 | C, the printed inequality and coefficient rules | H via E8.3 | [Source comparison §3](../docs/research/conditional-height-sources.md#3-the-printed-inequality-implies-h) |
 | H, E8.4, E8.10 | $\log N\le W(N)+72$ for the consecutive products in E8.5 | [Proof §2](../docs/research/conditional-height.md#2-from-a-trace-to-consecutive-factors) |
 | E8.6, E8.10 | Unconditional strict gap E8.7 for $N=n!/4$ | [Proof §§3–4](../docs/research/conditional-height.md#3-a-finite-factorial-inequality) |
-| E8.5, E8.7, A1.1 | No solution for $n\ge100\,000$ | E8.8 |
+| E8.5, E8.7, A1.1 | No solution for $n\ge100\thinspace000$ | E8.8 |
 | E8.8 and P4 | Classification under H | E8 |
 | E8.1 and E8 | Both exact classifications | E8.21 |
 | Local bounds and a normalized jet | H is equivalent to (T) | E8.13, E8.15, E8.19–20 |
@@ -44,7 +44,7 @@ Assuming H, the natural solutions of $n!+1=m^2$ are exactly $(4,5),(5,11)$ and $
 
 **[Proof idea: §5](../docs/research/conditional-height.md#5-the-finite-range)**
 
-By E8.8 any solution has $n<100\,000$. [P4](../lean/Brocard/Problem/CertifiedSieve.lean#L189) classifies all pairs through that endpoint, including zero. It gives the reverse implication too. Taking the set of first coordinates recovers [the project conjecture](../lean/Brocard/Problem/Statement.lean).
+By E8.8 any solution has $n<100\thinspace000$. [P4](../lean/Brocard/Problem/CertifiedSieve.lean#L189) classifies all pairs through that endpoint, including zero. It gives the reverse implication too. Taking the set of first coordinates recovers [the project conjecture](../lean/Brocard/Problem/Statement.lean).
 
 [Lean: Classification.lean](../lean/drafts/ConditionalHeight/Classification.lean) gives `pairs_of_height` and `conjecture_of_height`. The variants `pairs_of_consecutive_bound` and `conjecture_of_consecutive_bound` take just the intermediate inequality (2). See E8.21 for the application.
 
@@ -153,7 +153,7 @@ The [consecutive-factor equivalence A1.1](../lean/Brocard/Arithmetic/Consecutive
 
 **[Plain statement: E8.9](../ai/E8.9.md)** · Computed
 
-Two separate necessary tests through $n=100\,000$, starting at zero, leave exactly $4,5,7$.
+Two separate necessary tests through $n=100\thinspace000$, starting at zero, leave exactly $4,5,7$.
 
 **[Finite check: §5](../docs/research/conditional-height.md#finite-check-without-a-proof-assistant)**
 
@@ -236,7 +236,7 @@ H implies the integer trace inequality (T). Conversely, (T) implies H if every p
 For $4\nmid k$ take $A=\Delta$ at odd traces. At even traces take $A=\Delta/4$ if $m_2$ is even, $\Delta/16$ otherwise. E8.13 shows that these exponents pass the tests for both roots and every jet. Under J₁ the sharp case excludes multiples of four, bounds every exponent and forces each simple prime of $A$ to occur. This last step prevents dropping negative gains. Summing gives [the arithmetic criterion](../docs/research/height-traces.md#the-arithmetic-criterion), with $R$ the product of primes dividing $A$ and $S$ the product of its simple primes.
 
 $$
- A^7\le\exp(90)\,k^{10}3^{21}R^{14}S^8
+A^7\le\exp(90)\thinspace k^{10}3^{21}R^{14}S^8
  \qquad (k\ge2^{36},\ 4\nmid k,\ 3^5\mid\Delta).
 $$
 
@@ -312,7 +312,7 @@ The natural solutions of $n!+1=m^2$ are exactly $(4,5),(5,11)$ and $(7,71)$.
 **[Proof idea: applying E8.1](../docs/research/height-verification.md#what-was-checked)**
 
 E8.1 supplies H for all eligible traces and assignments. In particular a solution
-with $n\ge100\,000$ gives a trace for which E8.5 bounds the logarithm of $n!/4$
+with $n\ge100\thinspace000$ gives a trace for which E8.5 bounds the logarithm of $n!/4$
 by its prime cost plus 72. E8.7 gives a strict inequality in the opposite
 direction. Applying E8, which incorporates this exclusion and P4, proves
 the pair classification and then the equality of the two sets of indices.

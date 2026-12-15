@@ -18,8 +18,9 @@ the index of the totally positive units of $\mathbb Z[\sqrt F]$
 in that group, $\Delta$ for the field discriminant and $\chi$ for its
 quadratic character. At a Brown index $\eta^h=m+\sqrt F$.
 Put $e_p=v_p(F)$. The signed invariant is
+
 $$
- V_p=\frac{\sqrt{\Delta/D}}s
+V_p=\frac{\sqrt{\Delta/D}}s
   \left(1-\frac{\chi(p)}p\right)^{-1} L_p(1,\chi)
     =\frac{\log_p(\eta^{c_K})}{\sqrt F}.
 $$
@@ -27,8 +28,8 @@ $$
 1. The right quotient is unchanged under conjugation. Inverting the
    unit and negating the radical must occur together. Section 18 uses
    a common cyclotomic product to fix the orientation across primes.
-2. With the bounds $C^*,H^*$ in (19.1), take $r$ least with
-   $2^r>2C^*H^*$. At most one positive reduced $a/b$ within these
+2. With the bounds $C^\ast,H^\ast$ in (19.1), take $r$ least with
+   $2^r>2C^\ast H^\ast$. At most one positive reduced $a/b$ within these
    numerator and denominator bounds, together with a sign $\sigma_2$,
    can satisfy $bV_2\equiv\sigma_2a\bmod 2^r$. Indeed the signed
    cross-difference has absolute value below the modulus. A solution

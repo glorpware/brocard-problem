@@ -67,7 +67,7 @@ in the position of $I$ and its length,
 $$
 R(I)\ll_\theta
 \begin{cases}
-\min\{H,\;1+H^{2/3}K^{1/3}/M\}, & 1\le H\le L,\\
+\min\lbrace H,\mkern5mu1+H^{2/3}K^{1/3}/M\rbrace, & 1\le H\le L,\\
 H/M, & L<H\le N.
 \end{cases}
 $$
@@ -150,7 +150,7 @@ Plain statement: A Brocard index is a positive integer $n$ for which $n!+1$ is a
 
 Proof idea: Let $R$ be the quotient of the two factorials. For each of the two gaps, $\mathbf Q(\sqrt R)$ has an explicit unit of small height. Its powers reduce the expression formed from the two square roots to a comparison of algebraic numbers of height $O(\log n)$. The factorial forces the normalized 2-adic valuation of the difference of their powers above $0.99n$ for $n\ge10^9$. For multiplicatively independent bases, the two-logarithm estimate of Bugeaud and Laurent gives an upper bound below $0.99n$. For dependent bases, factorization of powers of a single quadratic unit gives the contradiction. The published search of Berndt and Galway supplies the smaller indices.
 
-**The quadratic unit.** Suppose $d\in\{2,4\}$, $n\ge10^9$, $F=n!$, $R=(n+d)!/F$, $x^2=F+1$ and $y^2=RF+1$, with $x,y>0$. Put $T=n+4$ and $\ell=\log T$. Work in $K=\mathbf Q(\sqrt R)$, taking the positive real square root. The factorial quotients give the following norm-one units in its ring of integers (see also D2.1 and H3.2).
+**The quadratic unit.** Suppose $d\in\lbrace2,4\rbrace$, $n\ge10^9$, $F=n!$, $R=(n+d)!/F$, $x^2=F+1$ and $y^2=RF+1$, with $x,y>0$. Put $T=n+4$ and $\ell=\log T$. Work in $K=\mathbf Q(\sqrt R)$, taking the positive real square root. The factorial quotients give the following norm-one units in its ring of integers (see also D2.1 and H3.2).
 
 | $d$ | $R$ | $\varepsilon$ | Norm identity |
 |---|---|---|---|
@@ -159,23 +159,23 @@ Proof idea: Let $R$ be the quotient of the two factorials. For each of the two g
 
 The first $R$ lies strictly between $(n+1)^2$ and $(n+2)^2$, the second strictly between $(s-1)^2$ and $s^2$. Thus the field has degree two in both cases. Also $R$ is even and $2T<\varepsilon<2T^2<R-1$ in the gap-four case. At gap two $2T<\varepsilon<4(n+2)<R-1$ and again $\varepsilon<2T^2$.
 
-Set $\alpha=y+x\sqrt R$, $k=\lfloor\log\alpha/\log\varepsilon\rfloor$ and $\beta=\alpha\varepsilon^{-k}$. Then $1\le\beta<\varepsilon$, and $\beta$ is an algebraic integer of norm $1-R$. We have $1\le k\le n/2$. Indeed $\alpha>\sqrt{n!}\ge2^{(n-1)/2}>2T^2$, while $\alpha\le2\sqrt{2RF}\le2\sqrt2\,T^2 T^{n/2}<(2T)^{n/2}$ for $n\ge10^9$. For these comparisons, $2^{(n-1)/2}/T^2$ increases for $n\ge10^9$ and already exceeds $2\sqrt2$ at $10^9$.
+Set $\alpha=y+x\sqrt R$, $k=\lfloor\log\alpha/\log\varepsilon\rfloor$ and $\beta=\alpha\varepsilon^{-k}$. Then $1\le\beta<\varepsilon$, and $\beta$ is an algebraic integer of norm $1-R$. We have $1\le k\le n/2$. Indeed $\alpha>\sqrt{n!}\ge2^{(n-1)/2}>2T^2$, while $\alpha\le2\sqrt{2RF}\le2\sqrt2\thinspace T^2 T^{n/2}<(2T)^{n/2}$ for $n\ge10^9$. For these comparisons, $2^{(n-1)/2}/T^2$ increases for $n\ge10^9$ and already exceeds $2\sqrt2$ at $10^9$.
 
 **The 2-adic lower bound.** Write $m=v_2(F)$ and fix a prime of $K$ over 2. Normalize its valuation by $v(2)=1$. Each odd square root of 1 modulo $2^m$ is congruent to $1$ or $-1$ modulo $2^{m-1}$, because one of its two adjacent even integers has 2-adic valuation exactly one. Choose signs $a,b$ with $y\equiv a, x\equiv b\pmod{2^{m-1}}$ and put $u=a+b\sqrt R$. Its norm $1-R$ is odd, so $v(u)=0$. The difference $\alpha-u$ lies in $2^{m-1}\mathcal O_K$ and $\alpha>|u|$. Consequently $\alpha/u-1\ne0$ and
 
 $$
- v(\alpha/u-1)\ge m-1\ge(127/128)n-8>0.99n.
+v(\alpha/u-1)\ge m-1\ge(127/128)n-8>0.99n.
 $$
 
 C5.7 proves the root congruences in Lean. The middle bound sums the first seven floors in Legendre’s formula. With $\eta=u/\beta$, both $\eta$ and $\varepsilon$ are principal units at this prime. Indeed $v(\sqrt R)>0$, the integer term in each displayed $\varepsilon$ is odd, and $\varepsilon^k/\eta=\alpha/u\equiv1$ in the residue field.
 
 **Multiplicatively independent bases.** Use absolute logarithmic Weil heights. The two real embeddings of $u$ have absolute value greater than one. Those of $\beta$ have absolute values $\beta\ge1$ and $(R-1)/\beta>1$. Thus $h(u)=h(\beta)=\tfrac12\log(R-1)$, $h(\eta)\le\log(R-1)<4\ell$, and $h(\varepsilon)=\tfrac12\log\varepsilon<\ell+0.35$.
 
-Suppose $\varepsilon,\eta$ are multiplicatively independent. Apply Bugeaud–Laurent, Théorème 4, to the difference $\varepsilon^k-\eta$, whose valuation equals $v(\alpha/u-1)$ since $v(\eta)=0$. Their common principal-unit exponent is $g=1$. Their field parameter is $q=[\mathbf Q(\varepsilon,\eta):\mathbf Q]/f=2/f\in\{1,2\}$, where $f$ is the local residue degree and $\varepsilon$ generates $K$. Take $H_1=\log A_1=\ell+0.35$ and $H_2=\log A_2=4\ell$. These exceed the respective heights and $(\log2)/q$. The exponents are $k,1$. With $(\mu,\nu,c)=(15,10,18)$ the theorem gives
+Suppose $\varepsilon,\eta$ are multiplicatively independent. Apply Bugeaud–Laurent, Théorème 4, to the difference $\varepsilon^k-\eta$, whose valuation equals $v(\alpha/u-1)$ since $v(\eta)=0$. Their common principal-unit exponent is $g=1$. Their field parameter is $q=[\mathbf Q(\varepsilon,\eta):\mathbf Q]/f=2/f\in\lbrace1,2\rbrace$, where $f$ is the local residue degree and $\varepsilon$ generates $K$. Take $H_1=\log A_1=\ell+0.35$ and $H_2=\log A_2=4\ell$. These exceed the respective heights and $(\log2)/q$. The exponents are $k,1$. With $(\mu,\nu,c)=(15,10,18)$ the theorem gives
 
 $$
- v(\alpha/u-1)\le {36q^4\over(\log2)^4}H_1H_2
- \max\!\left\{\log b'+c_0,{15\log2\over q},10\right\}^2,
+v(\alpha/u-1)\le {36q^4\over(\log2)^4}H_1H_2
+ \max\negthinspace\left\lbrace\log b'+c_0,{15\log2\over q},10\right\rbrace^2,
  \qquad b'={k\over qH_2}+{1\over qH_1},\quad c_0=\log\log2+0.4.
 $$
 
@@ -184,7 +184,7 @@ The theorem uses the normalization $v(2)=1$. The height and exponent conventions
 Set $Q=n/(2H_2)+1/H_1>100$, so $b'\le Q/q$. The worst bound occurs at $q=2$. After multiplying the three entries in the maximum by $q^2$, each increases for $1\le q\le2$, including $q^2(\log(Q/q)+c_0)$ by differentiation. Now $Q/2\le(n+8)/(16\ell)$, $c_0<0.04$, $\log(n+8)<\ell+0.001$, and $\log(16\ell)>\log320>5.76$. All three entries of the maximum at $q=2$ are therefore below $\ell-5.7$. Also $576/(\log2)^4<2500$. Substitution gives
 
 $$
- v(\alpha/u-1)<U(n)=10000\ell(\ell+0.35)(\ell-5.7)^2<0.99n.
+v(\alpha/u-1)<U(n)=10000\ell(\ell+0.35)(\ell-5.7)^2<0.99n.
 $$
 
 For the last inequality, at $n=10^9$ one has $20.72<\ell<20.724$ and $U(n)<0.986\cdot10^9$ by substitution. For larger $n$, the logarithmic derivative of $U(n)/n$ is negative, since $1/\ell+1/(\ell+0.35)+2/(\ell-5.7)<1$ and $d\ell/dn=1/(n+4)$. This contradicts the lower bound.
@@ -194,7 +194,7 @@ For the last inequality, at $n=10^9$ one has $20.72<\ell<20.724$ and $U(n)<0.986
 The multiplicative residue group has order 1 or 3, hence $v(\xi^3-1)\ge1/2$. Squaring twice gives $v(\xi^{12}-1)\ge2$ by $v(2w+w^2)\ge\min(1+v(w),2v(w))$. For $v(t-1)>1$, raising $t$ to an odd power preserves $v(t-1)$, and squaring raises it by one. Thus $v(t^J-1)=v(t-1)+v_2(J)$. The algebraic integer $\pm\xi^J-1$ divides $\xi^{12J}-1$, while $0<|N_{K/\mathbf Q}(\xi^{12}-1)|<\xi^{12}$ since the conjugate of $\xi^{12}$ is $\xi^{-12}$. For a nonzero algebraic integer its normalized valuation is at most the base-two logarithm of its absolute norm. It follows that
 
 $$
- v(\alpha/u-1)\le v(\xi^{12}-1)+v_2(J)\le12\log_2\varepsilon+\log_2 J<60\ell<0.99n.
+v(\alpha/u-1)\le v(\xi^{12}-1)+v_2(J)\le12\log_2\varepsilon+\log_2 J<60\ell<0.99n.
 $$
 
 Here $\log\varepsilon<3\ell$ and $J<3n\ell<(n+4)^2$. Also $60\log(n+4)/n$ decreases on this range. This includes $\eta=\pm1$ and again contradicts the lower bound.
@@ -227,7 +227,7 @@ The displayed choice of $k$ follows from the existing
 Plain statement: For every real $n\ge10^9$, put $\ell=\log(n+4)$. Then
 
 $$
-10000\,\ell(\ell+0.35)(\ell-5.7)^2<0.99n .
+10000\thinspace\ell(\ell+0.35)(\ell-5.7)^2<0.99n .
 $$
 
 Proof idea: For $x=20.724/9$, the Taylor polynomial $\sum_{j=0}^{10}x^j/j!$

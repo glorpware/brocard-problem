@@ -31,7 +31,7 @@ $e_j(p)=v_p(j!/4)$.
 
 ### E2.27 Only two eventual quartic possibilities
 
-**Plain statement:** For all sufficiently large $n$ every Brown pair $k<n$ has $\mathcal D_4\in\{8,16\}$. No numerical onset is known from this argument.
+**Plain statement:** For all sufficiently large $n$ every Brown pair $k<n$ has $\mathcal D_4\in\lbrace8,16\rbrace$. No numerical onset is known from this argument.
 
 **Proof idea:** For sublinear gaps the common-prime bound in §4 and E2.26 force a product above the allowed half mass. The small logarithmic gap case uses the weaker bound (7), without assuming both witnesses. Pass otherwise to a limit of $k/n$. For an interior limit, each possible sign in (12) forces more than half the mass onto one neighbor, using a separate translated estimate at rational limits. For limit zero the vanishing-ratio bound in §5 contradicts degree four. These cases exhaust subsequences.
 

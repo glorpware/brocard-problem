@@ -15,34 +15,53 @@ logarithmic ratio $X_n=\log(v/u)/n$ from I4.4. Write $b_{n,p}$ for its
 prime weights, $X$ for the limit, $f$ for its positive bounded analytic
 density, and $\phi_n(t)=\prod_{p\le n}\cos(tb_{n,p})$.
 Let $L=\log n$ and, for $n$ sufficiently large, put
-$$Q_n=L^{3/2}/\sqrt{\log L},\qquad \tau_* = 133.66^{-1/2}.$$
 
-**Fine local law.** Fix $0<\tau<\tau_*$. Put $T_n=\exp(\tau Q_n)$.
+$$
+Q_n=L^{3/2}/\sqrt{\log L},\qquad \tau_\ast = 133.66^{-1/2}.
+$$
+
+**Fine local law.** Fix $0<\tau<\tau_\ast$. Put $T_n=\exp(\tau Q_n)$.
 If $w_n>0$, $w_n\to0$, and $w_nT_n\to\infty$, then
-$$\sup_{x\in\mathbb R}\left|
-\frac{\Pr(x<X_n\le x+w_n)}{w_n}-f(x)\right|\longrightarrow0.$$
+
+$$
+\sup_{x\in\mathbb R}\left|
+\frac{\Pr(x<X_n\le x+w_n)}{w_n}-f(x)\right|\longrightarrow0.
+$$
+
 In particular, this proves the fixed $0<b<3/2$ width range
 $w_n\ge \exp(-(\log n)^b)$ of R4.3 for the normalized variable.
 More precisely it covers $w_n\ge\exp(-\kappa Q_n)$ for every fixed
-$0<\kappa<\tau_*$. Endpoints can also be included or omitted; the smoothing
+$0<\kappa<\tau_\ast$. Endpoints can also be included or omitted; the smoothing
 argument below bounds the discrepancy uniformly for all such intervals.
 
 **Terminal-band targeting.** For each fixed $0<a<1/2$ and
-$0<\kappa<\tau_*$, all sufficiently large $n$ have the following property:
+$0<\kappa<\tau_\ast$, all sufficiently large $n$ have the following property:
 every real $x\in[-a,a]$ is approximated within $\exp(-\kappa Q_n)$ by a
 signed sum of the weights of primes in $(\lfloor n/2\rfloor,2\lfloor n/2\rfloor]$.
 These prime blocks have exponent one. The threshold in $n$ is uniform in $x$.
 
 **Sharp prefix threshold with fine completion.** Let
-$$c_*=\exp(\gamma-1/2)\simeq1.08027503.$$
-For any fixed $0<c<c_*$ and $0<\kappa<\tau_*$, every assignment of all
+
+$$
+c_\ast=\exp(\gamma-1/2)\simeq1.08027503.
+$$
+
+For any fixed $0<c<c_\ast$ and $0<\kappa<\tau_\ast$, every assignment of all
 prime-power blocks with $p\le c\sqrt n$ to the two factors extends, for all
 sufficiently large $n$, to an ordered coprime split with
-$$|X_n|\le \exp(-\kappa Q_n).$$
-For every fixed $c>c_*$ there are assignments (all those blocks to one
+
+$$
+|X_n|\le \exp(-\kappa Q_n).
+$$
+
+For every fixed $c>c_\ast$ there are assignments (all those blocks to one
 factor) for which every completion satisfies
-$$|X_n|\ge 2\log(c/c_*)+o(1).$$
-The boundary $c=c_*$ is not decided. This strengthens the mass-capacity
+
+$$
+|X_n|\ge 2\log(c/c_\ast)+o(1).
+$$
+
+The boundary $c=c_\ast$ is not decided. This strengthens the mass-capacity
 heuristic R4.4: the positive side is a construction by existence of a
 terminal-band sum, not only an inequality of total available weights.
 
@@ -55,8 +74,12 @@ Bounds for the Riemann Zeta Function*, Proc. London Math. Soc. (3) 85
 (2002), 565–633, DOI [10.1112/S0024611502013655](https://doi.org/10.1112/S0024611502013655).
 [Author's full text, p. 4, Theorem 2](https://www.ford126.web.illinois.edu/wwwpapers/zetabd.pdf#page=4)
 was inspected visually; for integers $M\ge2$ and real $s\ge M$ it gives
-$$\left|\sum_{M<m\le 2M}m^{is}\right|
-\le 9.463M\exp\left(-\frac{(\log M)^3}{133.66(\log s)^2}\right). \tag{1}$$
+
+$$
+\left|\sum_{M<m\le 2M}m^{is}\right|
+\le 9.463M\exp\left(-\frac{(\log M)^3}{133.66(\log s)^2}\right). \tag{1}
+$$
+
 The paper states the estimate for $(m+u)^{-is}$ with $0<u\le1$ and
 partial upper endpoint at most $2M$; take $u\downarrow0$ in the finite
 sum and complex conjugate. It is an integer sum, not a prime sum.
@@ -69,20 +92,28 @@ are claimed as inspected, not the entirety of Ford's proof.
 
 All characteristic functions use the convention $\mathbb E e^{itX}$.
 Distance to the nearest multiple of $\pi$ is denoted $d_\pi$; distance
-to the nearest integer is denoted $\|\cdot\|_{\mathbb R/\mathbb Z}$.
+to the nearest integer is denoted $\Vert\cdot\Vert_{\mathbb R/\mathbb Z}$.
 
 ## 3. Nonresonance of terminal-band prime phases
 
-Let $M=\lfloor n/2\rfloor$ and $B=\{p:M<p\le2M,\ p\text{ prime}\}$.
+Let $M=\lfloor n/2\rfloor$ and $B=\lbrace p:M<p\le2M,\ p\text{ prime}\rbrace$.
 Each such prime exceeds $n/2$ and is at most $n$; for large $n$ its
 factorial exponent is one. If $n$ is odd, the possible additional
 prime $n$ is simply not used in $B$. By the PNT,
 $|B|\sim n/(2L)$.
 
 We prove, uniformly for
-$$n/(100L)\le |t|\le T_n,$$
+
+$$
+n/(100L)\le |t|\le T_n,
+$$
+
 that at least $n/(4L)$ primes of $B$ satisfy
-$$d_\pi(t\log p/n)\ge c_0/L^2 \tag{2}$$
+
+$$
+d_\pi(t\log p/n)\ge c_0/L^2 \tag{2}
+$$
+
 for an absolute $c_0>0$ and all sufficiently large $n$ (depending
 on $\tau$). It suffices to consider positive $t$.
 
@@ -95,8 +126,12 @@ distance at most $r$ from a multiple of $\pi$ consists of at most
 $\alpha+2$ intervals, each of length at most $2rn/\alpha$:
 the derivative is at least $\alpha/n$. The number of integers
 in these intervals is at most
-$$(\alpha+2)(2rn/\alpha+1)
-\le 6n/(1000 L)+\alpha+2.$$
+
+$$
+(\alpha+2)(2rn/\alpha+1)
+\le 6n/(1000 L)+\alpha+2.
+$$
+
 Here $(\alpha+2)\min(\alpha,1)/\alpha\le3$, and
 $\alpha\le\sqrt n=o(n/L)$. Thus at most $(0.006+o(1))n/L$
 integers are bad. In particular the same upper bound holds for
@@ -107,16 +142,24 @@ Also $r\ge 1/(100000L^2)$ eventually.
 ### 3.2 High frequencies: Fejer majorization and Ford's integer sum
 
 For $n^{3/2}\le t\le T_n$, take $H=\lceil100L\rceil$. Define
-$$F_H(z)=H^{-1}\left|\sum_{j=0}^{H-1}e^{2\pi ijz}\right|^2
-=1+2\sum_{h=1}^{H-1}(1-h/H)\cos(2\pi hz).$$
-For $\|z\|_{\mathbb R/\mathbb Z}\le1/(2H)$, the sine formula and
-$|\sin\pi H z|\ge 2H\|z\|$, $|\sin\pi z|\le\pi\|z\|$ give
+
+$$
+F_H(z)=H^{-1}\left|\sum_{j=0}^{H-1}e^{2\pi ijz}\right|^2
+=1+2\sum_{h=1}^{H-1}(1-h/H)\cos(2\pi hz).
+$$
+
+For $\Vert z\Vert_{\mathbb R/\mathbb Z}\le1/(2H)$, the sine formula and
+$|\sin\pi H z|\ge 2H\Vert z\Vert$, $|\sin\pi z|\le\pi\Vert z\Vert$ give
 $F_H(z)\ge4H/\pi^2$, including the value at integers by continuity.
 
 Take $z_m=t\log m/(\pi n)$ for $M<m\le2M$. The number of integers
 with $d_\pi(t\log m/n)\le\pi/(2H)$ is at most
-$$\frac{\pi^2}{4H}\left(M+2\sum_{h=1}^{H-1}|S_h|\right),
-\qquad S_h=\sum_{M<m\le2M}m^{2iht/n}. \tag{3}$$
+
+$$
+\frac{\pi^2}{4H}\left(M+2\sum_{h=1}^{H-1}|S_h|\right),
+\qquad S_h=\sum_{M<m\le2M}m^{2iht/n}. \tag{3}
+$$
+
 We show $\max_{h<H}|S_h|=o(n/L)$ uniformly in the indicated $t$.
 Put $s=2ht/n\ge2\sqrt n$.
 
@@ -131,10 +174,14 @@ The possible extra term at $2M+1$ only occurs in the endpoint
 expression, which has modulus one.
 
 If $s\ge M$, (1) applies. Uniformly in the range
-$$\log s\le \tau Q_n+O(\log L),\qquad
+
+$$
+\log s\le \tau Q_n+O(\log L),\qquad
 \frac{(\log M)^3}{133.66(\log s)^2}
-\ge \left(\frac1{133.66\tau^2}+o(1)\right)\log L.$$
-Because $\tau<\tau_*$, the coefficient exceeds one by a fixed
+\ge \left(\frac1{133.66\tau^2}+o(1)\right)\log L.
+$$
+
+Because $\tau<\tau_\ast$, the coefficient exceeds one by a fixed
 positive amount. Hence (1) gives $o(n/L)$, as required.
 
 In (3) the main term is at most $(\pi^2/800+o(1))n/L$,
@@ -149,8 +196,12 @@ $L^{3/2}/\sqrt{\log L}$.
 For a phase with distance $d$ to $\pi\mathbb Z$,
 $|\cos(\text{phase})|\le e^{-d^2/2}$ for $0\le d\le\pi/2$.
 Discarding all other factors yields
-$$|\phi_n(t)|\le \exp(-C n/L^5)
-\quad(n/(100L)\le |t|\le T_n), \tag{4}$$
+
+$$
+|\phi_n(t)|\le \exp(-C n/L^5)
+\quad(n/(100L)\le |t|\le T_n), \tag{4}
+$$
+
 for an absolute $C>0$ once $n$ is sufficiently large for (2).
 In particular $T_n\exp(-C n/L^5)\to0$. No estimate on
 frequencies beyond $T_n$ is asserted.
@@ -161,18 +212,26 @@ For $t$ sufficiently large and $t\le n/(100L)$, put $y=4t\log t$.
 Then $2y\le n$ eventually (indeed $\log t\le L$). For primes
 $y<p\le2y$, the I4 inequalities and $\lfloor n/p\rfloor\ge n/(2p)$
 give
-$$\frac{\log p}{2p}\le b_{n,p}\le \frac{\log p}{p-1}.$$
+
+$$
+\frac{\log p}{2p}\le b_{n,p}\le \frac{\log p}{p-1}.
+$$
+
 Thus $tb_{n,p}\ge1/16$ and $tb_{n,p}\le1/2$ for all sufficiently
 large $t$, uniformly in $n$ in this range. The PNT gives
-$\#\{p:y<p\le2y\}\gg y/\log y\gg t$, with absolute constants.
+$\operatorname{card}\lbrace p:y<p\le2y\rbrace\gg y/\log y\gg t$, with absolute constants.
 This proves $|\phi_n(t)|\le e^{-c_1 t}$ on that range for a
 fixed $c_1>0$. The same holds at negative $t$ by symmetry.
 At bounded frequencies use the trivial bound one.
 
 Combining with (4) and pointwise $\phi_n\to\phi$ from I4.4,
 we obtain
-$$\int_{\mathbb R}|\mathbf1_{[-T_n,T_n]}(t)\phi_n(t)-\phi(t)|\,dt
-\longrightarrow0. \tag{5}$$
+
+$$
+\int_{\mathbb R}|\mathbf1_{[-T_n,T_n]}(t)\phi_n(t)-\phi(t)|\thinspace dt
+\longrightarrow0. \tag{5}
+$$
+
 For clarity, split at a fixed large $A$, use dominated convergence
 on $[-A,A]$, the exponential majorant between $A$ and $n/(100L)$,
 and (4) up to $T_n$. The limiting tail of $\phi$ is integrable by
@@ -184,9 +243,13 @@ finite distribution over the entire real line.
 
 Here is a reusable smoothing lemma. Suppose a probability law $\mu$
 has characteristic function $\chi$, and
-$\int_{-T}^T|\chi(t)|\,dt\le A$ for $T>0$. Take the nonnegative
+$\int_{-T}^T|\chi(t)|\thinspace dt\le A$ for $T>0$. Take the nonnegative
 probability density
-$$K(x)=c_K(\sin(x/4)/(x/4))^4,$$
+
+$$
+K(x)=c_K(\sin(x/4)/(x/4))^4,
+$$
+
 with the value at zero defined by continuity. Its Fourier transform
 vanishes outside $[-1,1]$: the sinc factor is the characteristic
 function of a uniform variable on $[-1/4,1/4]$, and the fourth power
@@ -195,17 +258,25 @@ inversion gives the asserted support under the convention above.
 Also $K$ is bounded below by a positive constant on $[-1,1]$
 and has finite first absolute moment. Put $K_T(x)=T K(Tx)$.
 
-The smoothed density $g_T=\mu*K_T$ has supremum at most $A/(2\pi)$
+The smoothed density $g_T=\mu\ast K_T$ has supremum at most $A/(2\pi)$
 by Fourier inversion and $|\widehat K|\le1$.
 Since $K_T(x-y)\ge c T$ if $|x-y|\le1/T$,
-$$\sup_x \mu([x-1/T,x+1/T])\ll A/T.$$
+
+$$
+\sup_x \mu([x-1/T,x+1/T])\ll A/T.
+$$
+
 Covering any interval of length $2d$ by at most $2Td+2$ such
 intervals shows its mass is $O(A(d+1/T))$.
 Let $U$ be independent with density $K_T$. For any interval $I$,
 the indicators of $Y\in I$ and $Y+U\in I$ can differ only within
 distance $|U|$ of an endpoint, for $Y$ of law $\mu$. Averaging the
 mass bound over $U$ and using $\mathbb E|U|=O(1/T)$ gives
-$$\sup_I|\mu(I)-\int_I g_T(x)\,dx|\ll A/T. \tag{6}$$
+
+$$
+\sup_I|\mu(I)-\int_I g_T(x)\thinspace dx|\ll A/T. \tag{6}
+$$
+
 The estimate includes any convention for the endpoints, since closed
 tolerance intervals were used.
 
@@ -213,13 +284,17 @@ For $\mu=\mathcal L(X_n)$ and $T=T_n$, (5) gives bounded $A$
 uniformly in $n$. Also
 $\widehat K(t/T_n)\to1$ at fixed $t$, with modulus at most one.
 Using (5), dominated convergence against the integrable $\phi$,
-and Fourier inversion, $\|g_{n,T_n}-f\|_\infty\to0$.
+and Fourier inversion, $\Vert g_{n,T_n}-f\Vert_\infty\to0$.
 Consequently (6) and uniform continuity of $f$ (its derivative is
 bounded by I4.4) imply
-$$\sup_x\left|\frac{\mu_n((x,x+w])}{w}-f(x)\right|
-\le O((wT_n)^{-1})+\|g_{n,T_n}-f\|_\infty+\|f'\|_\infty w/2.$$
+
+$$
+\sup_x\left|\frac{\mu_n((x,x+w])}{w}-f(x)\right|
+\le O((wT_n)^{-1})+\Vert g_{n,T_n}-f\Vert_\infty+\Vert f'\Vert_\infty w/2.
+$$
+
 This proves the fine local law. In particular for any fixed
-$0<b<3/2$, $L^b=o(Q_n)$; for any $\kappa<\tau<\tau_*$,
+$0<b<3/2$, $L^b=o(Q_n)$; for any $\kappa<\tau<\tau_\ast$,
 $w_n\ge e^{-\kappa Q_n}$ also implies $w_nT_n\to\infty$.
 
 ## 6. Biased signs on the terminal band
@@ -248,8 +323,12 @@ The argument is the elementary infinitesimal-summand proof of the CLT,
 not a normal approximation for the full split with its fixed small-prime weights.
 
 The modulus of each uncentered sign factor at frequency $t$ is
-$$|\cos(tw_p)+i\mu\sin(tw_p)|
-=\sqrt{1-(1-\mu^2)\sin^2(tw_p)}.$$
+
+$$
+|\cos(tw_p)+i\mu\sin(tw_p)|
+=\sqrt{1-(1-\mu^2)\sin^2(tw_p)}.
+$$
+
 Centering changes only a phase. For $|t|\le n/(100L)$, use
 $|\sin(tw_p)|\ge c|tw_p|$ and $1-u\le e^{-u}$, obtaining
 a bound $e^{-c'\sigma^2t^2}=e^{-c'z^2}$ with $z=\sigma t$.
@@ -266,10 +345,14 @@ in $L^1$ to $e^{-z^2/2}$ uniformly in $\mu$, by exactly the split
 of integrals in (5). Apply (6) to $Z$ with cutoff $\sigma T_n$.
 The smoothed standardized densities converge uniformly to the
 standard normal density, uniformly in $\mu$. With
-$h_n=e^{-\kappa Q_n}$ and $\kappa<\tau<\tau_*$ we have
+$h_n=e^{-\kappa Q_n}$ and $\kappa<\tau<\tau_\ast$ we have
 $h_n/\sigma\to0$ and $h_n T_n\to\infty$. Hence
-$$\Pr(|Y-x|\le h_n)=
-\frac{2h_n}{\sigma}\big((2\pi)^{-1/2}+o(1)\big)$$
+
+$$
+\Pr(|Y-x|\le h_n)=
+\frac{2h_n}{\sigma}\big((2\pi)^{-1/2}+o(1)\big)
+$$
+
 uniformly in $x\in[-a,a]$ (with the varying $\sigma$ as specified).
 The smoothing error is $O(1/(\sigma T_n))$, negligible relative
 to $h_n/\sigma$. This probability is strictly positive eventually,
@@ -283,13 +366,21 @@ For $y=c\sqrt n$ let $A_n(y)=\sum_{p\le y}b_{n,p}$ be the
 total mass of the fixed prefix, and
 $D_n=\sum_{p\le n}b_{n,p}=\log(n!/4)/n=L-1+o(1)$.
 The digit bound in I4.6 gives
-$$A_n(y)=\sum_{p\le y}\frac{\log p}{p-1}+o(1).$$
+
+$$
+A_n(y)=\sum_{p\le y}\frac{\log p}{p-1}+o(1).
+$$
+
 Indeed each coefficient difference is at most $\log(n+1)/n$
 plus the correction at two, and there are at most $y=O(\sqrt n)$
 such primes.
 
 For completeness the needed constant in this prime sum is
-$$\sum_{p\le y}\frac{\log p}{p-1}=\log y-\gamma+o(1). \tag{7}$$
+
+$$
+\sum_{p\le y}\frac{\log p}{p-1}=\log y-\gamma+o(1). \tag{7}
+$$
+
 Here is a derivation, not an appeal to the weaker $O(1)$ Mertens
 estimate. The classical PNT error for $\pi(x)$, by partial
 summation and removal of prime powers, gives
@@ -302,9 +393,13 @@ Partial summation then shows
 $B(y)=\sum_{m\le y}\Lambda(m)/m-\log y$ tends to a constant $C$:
 the error integral $\int_2^\infty(\psi(t)-t)t^{-2}dt$ converges.
 For real $s>0$, the Euler product gives
-$$-\frac{\zeta'(1+s)}{\zeta(1+s)}
+
+$$
+-\frac{\zeta'(1+s)}{\zeta(1+s)}
 =s\int_1^\infty\left(\log u+B(u)\right)u^{-1-s}du
-=1/s+C+o(1)$$
+=1/s+C+o(1)
+$$
+
 as $s\downarrow0$, since $B(e^v)\to C$ and the normalized
 exponential density $s e^{-sv}$ escapes every bounded interval.
 The Laurent expansion $\zeta(1+s)=1/s+\gamma+O(s)$, differentiated
@@ -317,13 +412,17 @@ at most $2\log p/y$ each, and for $p>\sqrt y$ their total is
 $O(\sum_{m>\sqrt y}\log m/m^2)=o(1)$. This proves (7).
 
 Combining (7) with Stirling gives
-$$2A_n(c\sqrt n)-D_n=2\log c-2\gamma+1+o(1)
-=2\log(c/c_*)+o(1). \tag{8}$$
-For $c>c_*$, assigning all fixed blocks with the same sign
+
+$$
+2A_n(c\sqrt n)-D_n=2\log c-2\gamma+1+o(1)
+=2\log(c/c_\ast)+o(1). \tag{8}
+$$
+
+For $c>c_\ast$, assigning all fixed blocks with the same sign
 gives absolute imbalance at least $2A_n-D_n$ for every completion,
 proving necessity.
 
-Now suppose $0<c<c_*$ and put $\delta=\log(c_*/c)>0$.
+Now suppose $0<c<c_\ast$ and put $\delta=\log(c_\ast/c)>0$.
 For large $n$ the prefix and $B$ are disjoint. Partition remaining
 primes into the terminal band $B$ and a middle set. Its total
 mass is $C_n=D_n-A_n-S$ and its largest individual weight is
@@ -336,8 +435,12 @@ the cumulative sums run monotonically from $-C_n$ to $C_n$ with
 gaps at most twice the largest weight. The error is uniform in $s$.
 
 By (8),
-$$|s+r|\le\max(0,A_n-C_n)+o(1)
-=\max(0,S-2\delta)+o(1).$$
+
+$$
+|s+r|\le\max(0,A_n-C_n)+o(1)
+=\max(0,S-2\delta)+o(1).
+$$
+
 Choose a constant $a$ strictly between $\max(0,1/2-2\delta)$
 and $1/2$. For large $n$ every such residual is in $[-a,a]$.
 Use the terminal-band targeting theorem to find signs giving
@@ -345,13 +448,17 @@ a band sum within $h_n$ of $-(s+r)$. This yields a full split
 with $|X_n|\le h_n$, uniformly for every prefix assignment.
 No effective finite cutoff for this assertion is extracted here.
 
-As a corollary, for any fixed $0<\kappa<\tau_*$ and $0<c<c_*$,
+As a corollary, for any fixed $0<\kappa<\tau_\ast$ and $0<c<c_\ast$,
 all sufficiently large $n$ admit a completion of every prefix
 assignment up to $c\sqrt n$ with
-$$\frac{|v-u|}{\sqrt{N_n}}\le \exp(-\kappa Q_n). \tag{9}$$
+
+$$
+\frac{|v-u|}{\sqrt{N_n}}\le \exp(-\kappa Q_n). \tag{9}
+$$
+
 To see the slight distinction between (9) and the normalized
 log-ratio theorem, choose $\kappa'$ strictly between $\kappa$
-and $\tau_*$, apply the theorem at $\kappa'$, and use
+and $\tau_\ast$, apply the theorem at $\kappa'$, and use
 $|v-u|/\sqrt{N_n}=2\sinh(n|X_n|/2)$.
 Since $L=o(Q_n)$, the factor $n$ and the bounded sinh correction
 are absorbed in the margin $\kappa'-\kappa$.
@@ -386,7 +493,7 @@ Selected values:
 | 100000 | 313 | 317 |
 | 200000 | 449 | 457 |
 
-The convergence to $c_*\sqrt n$ need not be fast or monotone.
+The convergence to $c_\ast\sqrt n$ need not be fast or monotone.
 The finite rows are not a fit or a proof of the asymptotic.
 The script was run with its default indices twice, yielding
 byte-for-byte identical JSON. Python compilation succeeded.
@@ -410,9 +517,9 @@ Certificate SHA-256:
   the intermediate and high ranges at $n^{3/2}$; the published
   Ford bound is used only when $s\ge M$. The monotone-increment
   proof covers smaller $s$ in the high range.
-* The condition $\tau<\tau_*$ is strict, so the saving in (1)
+* The condition $\tau<\tau_\ast$ is strict, so the saving in (1)
   dominates $L^{-1}$ even with the ceiling in $H$ and the
-  factor $2h/n$ in the frequency. No endpoint $\tau=\tau_*$
+  factor $2h/n$ in the frequency. No endpoint $\tau=\tau_\ast$
   or full width $\exp(-L^{3/2})$ is proved.
 * Smoothing is removed at cost $O(1/T_n)$, rather than assuming
   a discrete distribution has a density. The biased-sign version

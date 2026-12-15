@@ -27,13 +27,13 @@ no bound on their individual cost.
 
 **Plain statement:** At a Brown index $n\ge4$ with $m+\sqrt{n!}=\eta^h$ and $T=\lfloor v_2(n!)/2\rfloor$, one has $B(D)+v_2(h)=T+2$ and $v_2(h)+1=\max_{2<p\le n}\lambda_p$ over primes. In particular $B(D)\ge T+3-\lfloor\log_2(n+1)\rfloor$.
 
-**Proof idea:** A unit congruent to 1 at depth at least two gains exactly $v_2(j)$ digits on raising it to $j$. For $\alpha=m+\sqrt{n!}$, $\alpha^2-1=2\sqrt{n!}\alpha$ has depth $1+T$. Compute the depth of $\alpha^{12}-1$ using both the sixth power of $\alpha^2$ and the $h$th power of $\eta^{12}$. At an odd prime the solution reduces to a sign times a factor of odd order, and at least one sign is minus by A6.80. This gives the maximum. The 2-part divides one of $p-1,p+1$ at unramified primes and is at most two at the others.
+**Proof idea:** A unit congruent to 1 at depth at least two gains exactly $v_2(j)$ digits on raising it to $j$. For $\alpha=m+\sqrt{n!}$, $\alpha^2-1=2\sqrt{n!}\alpha$ has depth $1+T$. Compute the depth of $\alpha^{12}-1$ using both the sixth power of $\alpha^2$ and the $h$-th power of $\eta^{12}$. At an odd prime the solution reduces to a sign times a factor of odd order, and at least one sign is minus by A6.80. This gives the maximum. The 2-part divides one of $p-1,p+1$ at unramified primes and is at most two at the others.
 
 ### B5.63 Exact depth threshold for the dyadic row on the true word
 
 **Plain statement:** For every squarefree $D>1$ the class of $\delta$ belongs to $H_D$ in B5.52 exactly when $B(D)$ is at least 4 for even $D$ or $D\equiv3\bmod8$, and at least 5 in all other cases.
 
-**Proof idea:** Cubing puts $\eta^3=x+y\sqrt D$ in the integer order. The trace identity gives $\delta=\operatorname{sf}(2(x+1))$ and $\eta^{12}-1=4xy\sqrt D\,\eta^6$ gives $B=2+v_2(xy)$. For even $x$, a valuation of one forces $D\equiv3\bmod8$ and fails the row. At higher valuations $D\equiv7\bmod8$ and the row requires $8\mid x$. For odd $x$ and $v_2(x^2-1)\ge5$ both possible signs work by B5.52's residue argument. Valuation three forces even $D$ and fails. At valuation four the possible classes are $-5D$ and 5, each allowed exactly at $D\equiv3\bmod8$.
+**Proof idea:** Cubing puts $\eta^3=x+y\sqrt D$ in the integer order. The trace identity gives $\delta=\operatorname{sf}(2(x+1))$ and $\eta^{12}-1=4xy\sqrt D\thinspace\eta^6$ gives $B=2+v_2(xy)$. For even $x$, a valuation of one forces $D\equiv3\bmod8$ and fails the row. At higher valuations $D\equiv7\bmod8$ and the row requires $8\mid x$. For odd $x$ and $v_2(x^2-1)\ge5$ both possible signs work by B5.52's residue argument. Valuation three forces even $D$ and fails. At valuation four the possible classes are $-5D$ and 5, each allowed exactly at $D\equiv3\bmod8$.
 
 ### B5.64 The actual ramified relation must pass at two without any size test
 

@@ -8,8 +8,9 @@ from that computation. No human or Lean verification is claimed.
 
 A **Brown index** is a positive integer $n$ such that $n!+1=m^2$ for a
 positive integer $m$. Put
+
 $$
- P_n(X)=\prod_{j=1}^n(X-j),\qquad G_n(X)=P_n(X)+(-1)^n,\qquad
+P_n(X)=\prod_{j=1}^n(X-j),\qquad G_n(X)=P_n(X)+(-1)^n,\qquad
  F_n(Y)=G_n(Y^2).
 $$
 
@@ -39,9 +40,11 @@ as for the characters of tensor products.
 Suppose a virtual character $\chi$ satisfies $\chi^2=1+tr$ with
 $\chi(1)=m>0$. Then $m^2=1+tN$. The full set of positive-degree roots
 consists of
+
 $$
- \lambda\chi,\qquad \lambda\in\operatorname{Hom}(H,\{1,-1\}), \tag{1}
+\lambda\chi,\qquad \lambda\in\operatorname{Hom}(H,\lbrace1,-1\rbrace), \tag{1}
 $$
+
 each occurring once. Every one is a genuine character. For example, on
 $S_n$ with $n\ge2$ there are exactly two whenever a root exists. The
 transpositions are conjugate and generate $S_n$, and the trivial character
@@ -50,9 +53,11 @@ and the sign character realize the two choices.
 **Proof.** More generally, suppose $\chi\bar\chi=1+tr$ and $\chi(1)=m>0$.
 Its absolute value away from the identity is one. With the squared norm
 given by the mean of squared absolute values,
+
 $$
- \left\|\chi-\frac mN r\right\|^2=1-\frac1N<1.
+\left\Vert\chi-\frac mN r\right\Vert^2=1-\frac1N<1.
 $$
+
 Irreducible characters are orthonormal, and the multiplicity of an
 irreducible $V$ in $r$ is its dimension. Indeed, averaging the action on
 the space of linear maps gives the inner product of two characters as
@@ -96,32 +101,40 @@ test follows directly from cardinality for $N=1$.
 
 Write $v_p$ for the exponent of $p$ and use natural logarithms. For $n\ge4$
 put
+
 $$
- D_n=2^{v_2(n!)-1}\prod_{\substack{p\le n\\p\equiv3\ (4)}}p^{v_p(n!)}.
+D_n=2^{v_2(n!)-1}\prod_{\substack{p\le n\cr p\equiv3\ (4)}}p^{v_p(n!)}.
 $$
+
 The products indexed by $p$ run over primes. We prove
+
 $$
- \log(D_n^2/n!)>
+\log(D_n^2/n!)>
  \begin{cases}
- n/12 & 400\le n<10\,000,\\
- 0.202n & n\ge10\,000.
+ n/12 & 400\le n<10\thinspace000,\\
+ 0.202n & n\ge10\thinspace000.
  \end{cases} \tag{2}
 $$
+
 The first bound therefore holds for all $n\ge400$. The improvement comes
 from a three-part multinomial estimate for the sum of prime-power weights.
 
 ### The least common multiple
 
 Set $L_n=\operatorname{lcm}(1,\ldots,n)$ and $L_0=1$. Then
+
 $$
- \log L_n<1.22n\qquad(n\ge1). \tag{3}
+\log L_n<1.22n\qquad(n\ge1). \tag{3}
 $$
+
 For $1\le n\le9$ the values $1,2,6,12,60,60,420,840,2520$ are at most
 $3^n$. For $n\ge10$ put
+
 $$
- a=\lfloor n/2\rfloor,\quad b=\lfloor n/3\rfloor,\quad c=n-a-b,\quad
+a=\lfloor n/2\rfloor,\quad b=\lfloor n/3\rfloor,\quad c=n-a-b,\quad
  M=\frac{n!}{a!b!c!}.
 $$
+
 We have $n/6\le c\le(n+7)/6$. For a prime power $q$ with $c<q\le n$,
 the integer $j=\lfloor n/q\rfloor$ lies between 1 and 5. Its contribution
 to the corresponding prime exponent in $M$ is
@@ -135,16 +148,20 @@ point mass cannot increase with the number of trials, since the next
 masses are weighted averages of adjacent ones. The maxima at 10 and 5
 trials respectively are $252/1024<1/4$ and $80/243<1/3$. Thus
 $M\le2^a3^b6^c/12$. The rounding factor in
+
 $$
- 2^a3^b6^c
- =\exp\!\left(n\left(\tfrac23\log2+\tfrac12\log3\right)\right)
+2^a3^b6^c
+ =\exp\negthinspace\left(n\left(\tfrac23\log2+\tfrac12\log3\right)\right)
  3^{n/2-a}2^{n/3-b}
 $$
-is at most $\sqrt3\,2^{2/3}<3$. The coefficient of $n$ in the exponent
+
+is at most $\sqrt3\thinspace2^{2/3}<3$. The coefficient of $n$ in the exponent
 is below $1.012$. Induction now gives
+
 $$
- \log L_n<1.22(n+7)/6+1.012n-1.38<1.22n
+\log L_n<1.22(n+7)/6+1.012n-1.38<1.22n
 $$
+
 using $\log4>1.38$ and $n\ge10$.
 
 ### Transfer to the signed sum
@@ -152,20 +169,24 @@ using $\log4>1.38$ and $n\ge10$.
 Let $\xi(j)$ be zero on even $j$, and $1,-1$ at $1,3$ modulo four.
 Write $\Lambda(p^j)=\log p$ for $j\ge1$ and set $\Lambda=0$ elsewhere.
 Define
+
 $$
- \begin{aligned}
+\begin{aligned}
  T&=\sum_{p\le n}\xi(p)v_p(n!)\log p,\\
  S&=\sum_{d\le n}\xi(d)\Lambda(d)\lfloor n/d\rfloor,\\
  W&=\sum_{j\le n}\xi(j)\log j\lfloor n/j\rfloor,\qquad
  K(k)=\sum_{a\le k}\xi(a)\lfloor k/a\rfloor.
  \end{aligned}
 $$
+
 Thus $\log(D_n^2/n!)=(v_2(n!)-2)\log2-T$. The difference $S-T$
 counts even powers of primes $3\bmod4$ twice. Keeping just the powers
 $3^2,3^4,7^2,11^2,19^2,23^2$ gives
+
 $$
- S-T>0.418n-26. \tag{4}
+S-T>0.418n-26. \tag{4}
 $$
+
 Indeed, twice the sum of $\log p/p^j$ for these six powers exceeds
 $0.418$ and twice the sum of $\log p$ is below 26. The estimate uses
 $\lfloor n/p^j\rfloor>n/p^j-1$ even for a power above $n$.
@@ -175,14 +196,18 @@ zero floor past $n$. For $a=3,7,11,15,19$, the sum of
 $\log(a+2)/(a+2)-\log(a)/a$ is below $-0.122$, and rounding the negative
 terms costs less than $\sum\log a<12$. For all later pairs the floors
 are nonincreasing, so each pair contributes at most
+
 $$
- \frac{n}{a+2}\log(1+2/a)\le\frac{2n}{a(a+2)}
+\frac{n}{a+2}\log(1+2/a)\le\frac{2n}{a(a+2)}
  \le\frac n2\left(\frac1{a-2}-\frac1{a+2}\right).
 $$
+
 Telescoping from 23 gives
+
 $$
- W<-0.122n+12+n/42. \tag{5}
+W<-0.122n+12+n/42. \tag{5}
 $$
+
 All logarithm estimates here and below can be checked by removing powers
 of two to leave $1\le y\le2$. Put $z=(y-1)/(y+1)$. The sum
 $2\sum_{i=0}^5z^{2i+1}/(2i+1)$ underestimates $\log y$ by at most
@@ -192,9 +217,11 @@ Write $\beta=\sum_{a\ge1}\xi(a)/a=\pi/4$. We use
 $1.273<1/\beta<1.274$, by taking eight and nine terms in each of the
 alternating series for $\arctan(1/2)+\arctan(1/3)=\pi/4$. Expanding
 $\log j=\sum_{d\mid j}\Lambda(d)$ gives
+
 $$
- W=\sum_{d\le n}\xi(d)\Lambda(d)K(\lfloor n/d\rfloor).
+W=\sum_{d\le n}\xi(d)\Lambda(d)K(\lfloor n/d\rfloor).
 $$
+
 We will bound $E(k)=|k-K(k)/\beta|$ in order to compare $S$ and $W/\beta$.
 
 For $k\ge2$ choose the positive multiple $l$ of four nearest $\sqrt{2k}$,
@@ -202,16 +229,20 @@ breaking ties either way among positive multiples. Up to $l$ the rounding
 in $K(k)$ costs at most $l/4$ in absolute value, since the nonzero signs
 have equal counts. The remaining alternating sum of floors is between
 zero and $k/(l+1)$. The corresponding tail of the series for $\beta$ is
+
 $$
- \int_0^1\frac{x^l}{1+x^2}\,dx
+\int_0^1\frac{x^l}{1+x^2}\thinspace dx
  \ \in\left[\frac1{2(l+1)},\frac1{2l}\right]
 $$
+
 by $2x\le1+x^2\le2$. Thus
+
 $$
- |K(k)-\beta k|\le\frac l4+\frac{k}{2l}
+|K(k)-\beta k|\le\frac l4+\frac{k}{2l}
  =\sqrt{k/2}+\frac{(l-\sqrt{2k})^2}{4l}
  \le\sqrt{k/2}+\frac14 .
 $$
+
 This gives $E(k)\le0.91\sqrt{k}+1/3$.
 
 The small values matter because $k=\lfloor n/d\rfloor$ stays small on
@@ -236,8 +267,9 @@ $\Lambda$-weight. Summing levels gives the same bound times the integral
 for any nonnegative decreasing weight. Each step from $k\ge j$ has
 length $n/j$ in $d$. For the extra tail integrate $0.91\sqrt{n/d}-2$
 from zero to $n/53$. We obtain
+
 $$
- \begin{aligned}
+\begin{aligned}
  |S-W/\beta|
  &\le\sum_{d\le n}\Lambda(d) E(\lfloor n/d\rfloor)\\
  &\le1.22n\left(
@@ -246,6 +278,7 @@ $$
  +\frac{1.82}{\sqrt{53}}-\frac2{53}\right)<1.026n.
  \end{aligned}
 $$
+
 The last inequality uses $\sqrt{53}>7.28$.
 
 Now combine (4), (5) and $1/\beta>1.273$. The last column follows by
@@ -255,25 +288,26 @@ number of ones in its binary expansion, so $v_2(n!)-2\ge n-\log_2 n-3$.
 | Range | $(S-T)/n$ | $W/n$ | $T/n$ | $(v_2(n!)-2)/n$ |
 |---|---:|---:|---:|---:|
 | $n\ge400$ | $>0.353$ | $<-0.068$ | $<0.587$ | $>0.970$ |
-| $n\ge10\,000$ | $>0.415$ | $<-0.096$ | $<0.489$ | $>0.998$ |
+| $n\ge10\thinspace000$ | $>0.415$ | $<-0.096$ | $<0.489$ | $>0.998$ |
 
 Since $0.970\cdot0.693-0.587>1/12$ and
 $0.998\cdot0.693-0.489>0.202$, this proves (2).
 
 ### Consequences for the signs
 
-Suppose $n\ge400$ is Brown. Write $\epsilon\in\{1,-1\}$ for the sign of
+Suppose $n\ge400$ is Brown. Write $\epsilon\in\lbrace1,-1\rbrace$ for the sign of
 $m\bmod4$. Let $B$ be the product of the full powers $p^{v_p(n!)}$ of
 those odd primes in $D_n$ for which $m\equiv-\epsilon\bmod p$.
 The two integers $m-1,m+1$ have greatest common divisor 2, so each
 odd prime power in $n!$ lies entirely
 on one side. Exactly one factor of 2 goes to $m+\epsilon$. Consequently
 $D_n/B\mid m-\epsilon$. Since $m+1<2\sqrt{n!}$, (2) gives
+
 $$
- \log B>\tfrac12\log(D_n^2/n!)-\log2>
+\log B>\tfrac12\log(D_n^2/n!)-\log2>
  \begin{cases}
- n/26 & 400\le n<10\,000,\\
- n/10 & n\ge10\,000.
+ n/26 & 400\le n<10\thinspace000,\\
+ n/10 & n\ge10\thinspace000.
  \end{cases} \tag{6}
 $$
 
@@ -297,13 +331,15 @@ gives an unbounded progression.
 
 Each $v_p(n!)\le n/(p-1)$. The odd primes discarded from $D_n$ divide $n$.
 After 3 these primes are at least 7 with product at most $n$. Therefore
+
 $$
- \begin{aligned}
+\begin{aligned}
  \log B
  &\ge\log D_n-n\log2-n\left(\frac{\log3}{2}+\frac{\log n}{6}\right)\\
  &> n\left(\frac{\log n}{3}-\frac12-\log2-\frac{\log3}{2}\right)>n/4.
  \end{aligned}
 $$
+
 Here (2) gives $\log D_n>\tfrac12\log(n!)$, and integration gives
 $\log(n!)>n\log n-n$. The final inequality uses $\log400>5.99$,
 $\log2<0.694$ and $\log3<1.099$. The multiplier varies with the lift.
@@ -314,17 +350,19 @@ The prescribed signs need not come from a Brown root.
 For $n\ge8$ let $\alpha$ be a root of $G_n$, $K=\mathbb Q(\alpha)$,
 $\mathcal O$ its ring of integers, $R=\mathbb Z[\alpha]$ and
 $u_j=\alpha-j$ for $1\le j\le n$. Set $r_0=\lceil n/2\rceil$ and
+
 $$
- B_n^*=\frac{r_0!}{(8/3)^{r_0}(n+1)^{(\lfloor n/2\rfloor+1)/2}}.
+B_n^\ast=\frac{r_0!}{(8/3)^{r_0}(n+1)^{(\lfloor n/2\rfloor+1)/2}}.
 $$
-For an order $R\subseteq T\subseteq\mathcal O$ with $[T:R]<B_n^*$, the
+
+For an order $R\subseteq T\subseteq\mathcal O$ with $[T:R]<B_n^\ast$, the
 units $-1,u_1,\ldots,u_{n-1}$ form a basis modulo unit squares, and
 $\alpha$ cannot be written $\epsilon\gamma^2$ with $\epsilon\in T^\times$
 and $\gamma\in T$. The index test applies in particular to
 
 * $T=R$ whenever $n\ge240$,
-* $T=(I:I)=\{z\in K:zI\subseteq I\}$, where $I=(m,\alpha)_R$, whenever
-  $n\ge32\,000$ is Brown.
+* $T=(I:I)=\lbrace z\in K:zI\subseteq I\rbrace$, where $I=(m,\alpha) _ R$, whenever
+  $n\ge32\thinspace000$ is Brown.
 
 The second assertion concerns the multiplier ring of $I$. No upper
 bound on $[\mathcal O:R]$ is assumed.
@@ -342,9 +380,11 @@ a product of $n/2$ distinct positive differences, impossible for $n\ge8$.
 
 There is a root $\alpha_j$ within $1/8$ of each node $j$. At either
 endpoint the absolute value of $P_n$ is at least
+
 $$
- \frac18\prod_{i=1}^{j-1}(i-1/8)\prod_{i=1}^{n-j}(i-1/8)>1.
+\frac18\prod_{i=1}^{j-1}(i-1/8)\prod_{i=1}^{n-j}(i-1/8)>1.
 $$
+
 The minimum for fixed $n$ has the lengths as equal as possible, by moving
 one factor from the longer product to the shorter. Lengths 3 and 4 already
 give a strict inequality. Thus the endpoint signs are opposite, giving
@@ -353,26 +393,30 @@ $|\alpha_i-\alpha_j|\ge(3/4)|i-j|$. At the node itself $G_n(j)=(-1)^n$,
 so the root is to the right for odd $j$ and to the left for even $j$.
 
 Consider the square equation
+
 $$
- \beta^2=f(\alpha),\qquad f(X)=\pm X^b\prod_{j\in A}(X-j),\quad
- b\in\{0,1\},\quad A\subseteq\{1,\ldots,n\},\quad
+\beta^2=f(\alpha),\qquad f(X)=\pm X^b\prod_{j\in A}(X-j),\quad
+ b\in\lbrace0,1\rbrace,\quad A\subseteq\lbrace1,\ldots,n\rbrace,\quad
  |A|\le\lfloor n/2\rfloor,\quad \deg f>0.
 $$
+
 If $\beta\in T$, multiplication by $D=[T:R]$ gives
 $D\beta=P(\alpha)$ with $P\in\mathbb Z[X]$ of degree $r<n$. We must
 have $2r\ge n$. Otherwise $P^2-D^2 f$ has degree below $n$ and vanishes
 at $\alpha$, impossible because $f$ has a simple root. Interpolating $P$
 at $\alpha_1,\ldots,\alpha_{r+1}$ bounds its nonzero integral leading
 coefficient in absolute value by
+
 $$
- D(n+1)^{(\lfloor n/2\rfloor+1)/2}
+D(n+1)^{(\lfloor n/2\rfloor+1)/2}
  \left(\frac43\right)^r
  \sum_{j=1}^{r+1}\frac{1}{(j-1)!(r+1-j)!}
  =D(n+1)^{(\lfloor n/2\rfloor+1)/2}\frac{(8/3)^r}{r!}.
 $$
+
 The numerator bound uses $|P(\alpha_j)|=D\sqrt{|f(\alpha_j)|}$ and
 each denominator uses the spacing above. Since $r!/(8/3)^r$ increases
-for $r\ge r_0$, necessarily $D\ge B_n^*$.
+for $r\ge r_0$, necessarily $D\ge B_n^\ast$.
 
 The identity $\prod_{j=1}^n u_j=(-1)^{n+1}$ shows that the $u_j$ are
 units. A product using more than half of them can be replaced by the
@@ -401,9 +445,11 @@ At a Brown index set $x=-\alpha$ and
 $Q(X)=(-1)^nG_n(-X)=\prod_{j=1}^n(X+j)+1=\sum q_iX^i$. Then
 $q_0=m^2$, $q_1=n!\sum_{j=1}^n1/j$. For $d=\gcd(m,q_1)$ the multiplier
 ring $S=(I:I)$ has
+
 $$
- [S:R]=d\le nL_n. \tag{7}
+[S:R]=d\le nL_n. \tag{7}
 $$
+
 In fact $I=m\mathbb Z+\sum_{j=1}^{n-1}\mathbb Z x^j$. Write
 $mz=a_0m+\sum_{j=1}^{n-1}a_jx^j$ for $z\in S$. Comparing coefficients
 in $xz\in I$ gives $m\mid q_1a_{n-1}$ and
@@ -416,16 +462,20 @@ every element of $S$. Finally $d$ is coprime to $n!$, so it divides
 $L_n\sum_{j=1}^n1/j\le nL_n$.
 
 Integration gives $r!>(r/\exp(1))^r$, and $\exp(1)<11/4$. Thus
+
 $$
- B_n^*>\frac1{\sqrt{n+1}}
+B_n^\ast>\frac1{\sqrt{n+1}}
        \left(\frac{3n}{44\sqrt{n+1}}\right)^{r_0}.
 $$
+
 The base increases with $n$. At 240 it exceeds $21/20$, whose logarithm
-exceeds $0.048$. Hence $\log B_n^*>0.024n-\tfrac12\log(n+1)>0$ from
+exceeds $0.048$. Hence $\log B_n^\ast>0.024n-\tfrac12\log(n+1)>0$ from
 240 onward. At 32,000 the base exceeds 12 and $\log12>2.48$, so
+
 $$
- \log B_n^*>1.24n-\tfrac12\log(n+1)>1.22n+\log n\ge\log d
+\log B_n^\ast>1.24n-\tfrac12\log(n+1)>1.22n+\log n\ge\log d
 $$
+
 by (3) and (7). The middle inequality holds at 32,000 and its margin
 increases thereafter.
 
@@ -435,9 +485,11 @@ Write $\rho$ for the dimension over $\mathbb F_2$ of the ordinary ideal
 class group's elements killed by 2, and $\delta$ for the kernel dimension
 of $R^\times/R^{\times2}\to\mathcal O^\times/\mathcal O^{\times2}$.
 For $\ell=\lfloor(n-1)/2\rfloor$ the improved thresholds give
+
 $$
- \rho+\delta\ge\ell-2\qquad(n\ge240).
+\rho+\delta\ge\ell-2\qquad(n\ge240).
 $$
+
 If $n\ge400$ and $(\alpha)=J^2$ in $\mathcal O$, then $[J]$ generates
 a direct factor of order two and $\rho+\delta\ge\ell-1$.
 
@@ -472,22 +524,26 @@ factorization, and taking norms gives $n!+1=(N J)^2=m^2$. Every prime
 of $J$ contains $\alpha$ and lies above a prime exceeding $n$. For
 positive $i,j$ of equal parity, the Artin sign on $\sqrt{v_i v_j}$ at
 $J$ is
+
 $$
- \chi(A_i A_j),\qquad A_i=2i(2i+1),\qquad
+\chi(A_i A_j),\qquad A_i=2i(2i+1),\qquad
  \chi(k)=\left(\frac{k}{m}\right),
 $$
+
 where the last symbol is the Jacobi symbol. Indeed $v_i v_j$ reduces to
 $A_i A_j$. At a prime of norm $p^f$ the Frobenius sign is the Legendre
-symbol at $p$ raised to the $f$th power, by the finite-field square
+symbol at $p$ raised to the $f$-th power, by the finite-field square
 criterion. Multiplying with the ideal exponents gives the formula.
 
 If all these signs were positive, $\chi(A_i)$ would depend only on the
 parity of $i$. Put $A=\chi(2),\ B'=\chi(3),\ C=\chi(5)$. The two
 constants from indices 1 and 2 are $AB',C$. Multiplicativity gives
+
 $$
- \chi(4r+1)=C\chi(r)\quad(r\ge1),\qquad
+\chi(4r+1)=C\chi(r)\quad(r\ge1),\qquad
  \chi(4r+3)=B'\chi(2r+1)\quad(r\ge0)
 $$
+
 whenever the arguments are at most $n$. At 9 and 7 one gets $CA=1$
 and $\chi(7)=1$. At 15 one gets $B'C=B'$, hence $A=C=1$. At 21 one
 gets $B'=1$. Induction now gives $\chi(k)=1$ through $n$. For primes
@@ -517,10 +573,12 @@ for $G_n$, and their classification is at the end of this section.
 
 Let $n\ge6$ be even, $n/2=2^a s$ with $s$ odd, and put $D=2^a$.
 Over $\mathbb F_2$ define
+
 $$
- Z=X(X+1),\qquad M=Z^s+1,\qquad
+Z=X(X+1),\qquad M=Z^s+1,\qquad
  g_0=X^2+X+1,\qquad g_1=X^3+X+1.
 $$
+
 The polynomial $M$ is squarefree since $M'=Z^{s-1}$. We have
 $\bar G_n=M^D$ and $\bar F_n=M^{2D}$ in the respective variables.
 For each monic irreducible $g\mid M$ of degree $f$ there is a unique
@@ -543,9 +601,11 @@ first.
 | All other blocks | $(D,f)$ | $(2D,f)$ |
 
 In the remaining case $n=4s$ with $s\ge3$ odd, put
+
 $$
- h=(s-1)/2,\qquad d=v_2(s^2-1),\qquad w=(s^2-1)/2^d.
+h=(s-1)/2,\qquad d=v_2(s^2-1),\qquad w=(s^2-1)/2^d.
 $$
+
 Here $d\ge3$. The answer for **$g_0$ only** is
 
 | Condition | $G_{g_0}$ | $F_{g_0}$ |
@@ -613,15 +673,19 @@ $\mathcal O_L$. Set $z=\omega$ or $\omega^2$ respectively and
 $u=z(z-1)$. Both $z$ and $z-1$ are units and $\bar u^s=1$.
 There are $n/4$ nodes in each class modulo four. Expanding one correction
 at a time around the nodes 0 and 1 gives
+
 $$
- P_n(z)\equiv u^{n/2}
+P_n(z)\equiv u^{n/2}
  \left(1-2\frac n4\left(\frac1z+\frac1{z-1}\right)\right)\pmod4.
 $$
+
 Since $u^s\equiv1\bmod2$ and $D$ is even, $u^{n/2}\equiv1\bmod4$.
 Consequently
+
 $$
- \overline{H(\omega)/2}=1+\frac{n/4}{\bar u}.
+\overline{H(\omega)/2}=1+\frac{n/4}{\bar u}.
 $$
+
 This is nonzero unless $n/4$ is odd and $g=g_0$, since $\bar u=1$
 requires $x^2+x+1=0$ for either substitution. The complementary factor
 to the lift at $x$ takes a unit value at $\omega$. Therefore the lift
@@ -634,10 +698,12 @@ Here $s=2b+1$, $D=1$ and every $G_g$ defines the unramified field $L$.
 Take a root $\alpha$ with residue $x$. We first test whether $\alpha$
 is a square modulo four in $\mathcal O_L$. If $\sigma$ is the automorphism
 lifting Frobenius, then
+
 $$
- \alpha\text{ is a square modulo four}
+\alpha\text{ is a square modulo four}
  \iff G_n(\alpha^2)\equiv0\bmod4.
 $$
+
 In fact $\alpha\equiv y^2\bmod4$ implies
 $\sigma(\alpha)\equiv\sigma(y)^2\equiv y^4\equiv\alpha^2\bmod4$.
 Conversely the vanishing implies the last congruence between
@@ -648,14 +714,17 @@ at two over $L$, giving the default row for $F_g$.
 
 There are $b+1$ nodes congruent to 2 and $b$ congruent to 3 modulo four.
 For $z,z-1$ units,
+
 $$
- P_n(z)\equiv[z(z-1)]^s
+P_n(z)\equiv[z(z-1)]^s
  \left(1-\frac{2(b+1)}z-\frac{2b}{z-1}\right)\pmod4.
 $$
+
 Use $[\alpha(\alpha-1)]^{2s}\equiv P_n(\alpha)^2=1\bmod4$ and
 $\alpha^2-1=(\alpha-1)^2+2(\alpha-1)$. Substitution gives
+
 $$
- \overline{G_n(\alpha^2)/2}
+\overline{G_n(\alpha^2)/2}
  =1+\frac1{x+1}+\frac{b+1}{x^2}+\frac b{(x+1)^2}
  =\frac{x^4+x^3+x^2+b+1}{x^2(x+1)^2}. \tag{8}
 $$
@@ -696,13 +765,15 @@ $(C-jA,\ A-5C-jB,\ B-(6+j)C)$. The 112-block therefore preserves
 every product modulo eight. The 56-block does not. In both classes
 $\bar G_n'(x)=[x(x+1)]^{s-1}=x+1$, since $x^3=x+1$ and $7\mid s$.
 Taylor expansion modulo eight and the unit derivative now give
+
 $$
- \alpha\equiv
+\alpha\equiv
  \begin{cases}
  \eta+4 & n\equiv42\bmod112,\\
  \eta+4(1+\eta)& n\equiv98\bmod112.
  \end{cases}
 $$
+
 After division by $(\eta^4)^2\equiv\eta\bmod8$, the unit has form
 $1+4t$ with $\bar t=x^{-1}$ or $x^{-1}+1$ respectively. The reciprocal
 polynomial $X^3+X^2+1$ gives trace one for $x^{-1}$, and the trace of
@@ -728,26 +799,32 @@ as before. Then $G_g$ is a single unramified factor of degree $f$.
 Let $\alpha$ be a root of $G_g$ with residue $x$. The Frobenius test
 modulo four applies as before. There are $c$ nodes of each of the two
 classes 2 and 3 modulo four. Thus
+
 $$
- P_n(z)\equiv z^a(z-1)^b
+P_n(z)\equiv z^a(z-1)^b
  \left(1-\frac{2c}z-\frac{2c}{z-1}\right)\pmod4
 $$
+
 for $z,z-1$ units. Using $P_n(\alpha)=1$ in the calculation of (8)
 and recalling that $G_n=P_n-1$, we obtain
+
 $$
- \overline{G_n(\alpha^2)/2}
+\overline{G_n(\alpha^2)/2}
  =\frac{b x^2(x+1)+c}{x^2(x+1)^2}.
 $$
+
 Whenever this is nonzero, the translated quadratic is Eisenstein as
 before. For $n\equiv1,3\bmod8$ the numerator is $x^2(x+1)$ or 1,
 respectively, so there is no exception.
 
 For $n\equiv7\bmod8$ put $n+1=8k$. As polynomials,
-$P_4(X-4)\equiv P_4(X)\bmod8$, since $P'_4\equiv0\bmod2$. Thus
+$P_4(X-4)\equiv P_4(X)\bmod8$, since $P' _ 4\equiv0\bmod2$. Thus
 $P_8\equiv P_4^2\bmod8$. This gives
+
 $$
- \alpha\equiv\alpha-8k=P_{8k}(\alpha)\equiv P_4(\alpha)^{2k}\pmod8.
+\alpha\equiv\alpha-8k=P_{8k}(\alpha)\equiv P_4(\alpha)^{2k}\pmod8.
 $$
+
 The congruence is to a unit square. The trace test then gives an actual
 square in the unramified field, proving the first row for all $g$.
 
@@ -756,17 +833,21 @@ seven and satisfy $x+1=x^{-2}$. Consequently $x^a(x+1)^b=x^{-a-2}=1$
 exactly when $7\mid a+2$, which here means $n\equiv53\bmod56$.
 Take the lift $\theta$ of $x$ satisfying $\theta^3-5\theta^2-6\theta-1=0$.
 Then $\theta^7\equiv1\bmod8$ and
+
 $$
- P_{53}(\theta)\equiv P_{56}(\theta)\equiv1+4(\theta+\theta^2)\pmod8 .
+P_{53}(\theta)\equiv P_{56}(\theta)\equiv1+4(\theta+\theta^2)\pmod8 .
 $$
+
 These identities follow by multiplying by $\theta-j$ on triples via
 $(A,B,C)\mapsto(C-jA,\ A+6C-jB,\ B+(5-j)C)$. For $n=53+56l$ this
 gives $P_n(\theta)\equiv1+4(l+1)(\theta+\theta^2)\bmod8$. Since
 $\bar G_n'(x)=1/(x+1)=x^2$, the simple root has
+
 $$
- \alpha/(\theta^4)^2=1+4t,\qquad
+\alpha/(\theta^4)^2=1+4t,\qquad
  \bar t=(l+1)(x^{-2}+x^{-1}).
 $$
+
 Indeed the correction from $\theta$ to $\alpha$ divided by 4 reduces to
 $(l+1)(x+x^2)/x^2$. The trace of $\bar t$ is zero, proving the second
 row for both possible parities of $l$.
@@ -781,69 +862,84 @@ $-\omega$ is a primitive cube root of unity.
 
 The main calculation identifies the field of a root $\alpha$ of $G_n$
 reducing to $\bar\omega$ as
+
 $$
- E=\mathbb Q_2(\alpha)=L\bigl(\sqrt{s^2-1}\bigr). \tag{9}
+E=\mathbb Q_2(\alpha)=L\bigl(\sqrt{s^2-1}\bigr). \tag{9}
 $$
+
 This includes the case $E=L$, in which the block has two different
 roots over $L$ with that residue.
 
 ### Centering the four consecutive factors
 
 Put $Q(X)=X^2-5X+5$, so $P_4=Q^2-1$. Write
+
 $$
- X_0=X-4h,\qquad T=Q(X_0),\qquad \lambda=2X_0-5,\qquad
+X_0=X-4h,\qquad T=Q(X_0),\qquad \lambda=2X_0-5,\qquad
  \lambda^2=4T+5 .
 $$
+
 The $s$ blocks in the product for $P_n$ have arguments $X_0-4i$ with
 $-h\le i\le h$. Since
 $Q(X_0-4i)=T+16i^2-4i\lambda$, pairing $i$ and $-i$ gives
+
 $$
- \begin{aligned}
+\begin{aligned}
  G_n(X)&=R(T),\qquad R(T)=1-(1-T^2)\prod_{i=1}^{h} A_i(T),\\
  A_i(T)&=1-2(U^2+B)+(U^2-B)^2,\qquad
  U=T+16i^2,\quad B=16i^2(4T+5).
  \end{aligned}
 $$
+
 The sign uses that $s$ is odd. In particular
 $R(T)\equiv1-(1-T^2)^s\bmod16$. We claim that
+
 $$
- R(0)\equiv \frac{20}{3}(s^2-1)s\pmod{2^{d+5}},\qquad
+R(0)\equiv \frac{20}{3}(s^2-1)s\pmod{2^{d+5}},\qquad
  R'(0)\equiv0\pmod{2^{d+3}}. \tag{10}
 $$
+
 The factor $1/3$ represents the inverse of three in $\mathbb Z_2$.
 
 Let $u=v_2(h(h+1))=d-2\ge1$. For any integral polynomial $H$ with
 $H(0)=0$,
+
 $$
- 2^{u-1}\mid\sum_{i=1}^{h} H(i).
+2^{u-1}\mid\sum_{i=1}^{h} H(i).
 $$
+
 Indeed, the sum on a full block of length $2^u$ is divisible by $2^{u-1}$
 by induction from $u=1$. The two half-blocks agree term by term modulo
 $2^{u-1}$. Either $h$ or $h+1$ is a multiple of $2^u$, and in the latter
 case the extra endpoint contributes a multiple of $2^u$.
 
 Direct expansion at $z=i^2$ gives
+
 $$
- \begin{aligned}
+\begin{aligned}
  A_i(0)&=1-160z+5888z^2-40960z^3+65536z^4=1+32b_i,\\
  A_i'(0)&=-192z+5120z^2-16384z^3 .
  \end{aligned}
 $$
+
 Each $b_i$ is an integral polynomial in $i$ with zero constant term.
 For $j\ge1$, the power sum $p_j=\sum_i b_i^j$ is divisible by $2^{u-1}$.
 Let $e_j$ denote the elementary symmetric sums in the $b_i$, with $e_0=1$.
 Comparing coefficients of the derivative of $\prod_i(1+b_i t)$ with
 the product times $\sum_i b_i/(1+b_i t)$ gives
+
 $$
- j e_j=\sum_{l=1}^j(-1)^{l-1}p_l e_{j-l}.
+j e_j=\sum_{l=1}^j(-1)^{l-1}p_l e_{j-l}.
 $$
+
 Thus $v_2(32^j e_j)\ge5j+u-1-v_2(j)\ge u+8$ for $j\ge2$,
 with zero understood to have infinite valuation. Only the linear sum
 in the product $\prod A_i(0)$ matters modulo $2^{u+7}$. In that sum
 the coefficients of $z^2,z^3,z^4$ are all multiples of 256. The same
 block argument leaves
+
 $$
- R(0)\equiv160\sum_{i=1}^h i^2
+R(0)\equiv160\sum_{i=1}^h i^2
  =\frac{80}{3}h(h+1)(2h+1)
  =\frac{20}{3}(s^2-1)s\pmod{2^{u+7}}.
 $$
@@ -859,20 +955,26 @@ $-\prod_i A_i(0)$ gives $R'(0)$. This proves (10).
 
 Modulo two, the root zero of $R$ has multiplicity two, since $s$ is odd.
 Lift this coprime block to write
+
 $$
- R(T)=(T^2+bT+c)V(T),\qquad V(0)\in\mathbb Z_2^\times .
+R(T)=(T^2+bT+c)V(T),\qquad V(0)\in\mathbb Z_2^\times .
 $$
+
 From (10), $v(c)=d+2$ and $v(b)\ge d+2$, using
 $R'(0)=bV(0)+cV'(0)$. The coefficient of $T^2$ gives $V(0)\equiv s\bmod8$
 by $R(T)\equiv1-(1-T^2)^s\bmod16$. Hence
+
 $$
- c\equiv \frac{20}{3}(s^2-1)\pmod{2^{d+5}}.
+c\equiv \frac{20}{3}(s^2-1)\pmod{2^{d+5}}.
 $$
+
 Since $v((b/2)^2)\ge2d+2\ge d+5$, the quantity
 $\Delta=(b/2)^2-c$ satisfies
+
 $$
- \frac{\Delta}{4(s^2-1)}\equiv-\frac53\equiv1\pmod8 .
+\frac{\Delta}{4(s^2-1)}\equiv-\frac53\equiv1\pmod8 .
 $$
+
 It follows that $\Delta$ has the squareclass of $s^2-1$ over $\mathbb Q_2$.
 The two distinct roots $t=-b/2\pm\sqrt\Delta$ have valuation $1+d/2>2$,
 since $v(b/2)\ge d+1$.
@@ -887,10 +989,12 @@ This proves (9).
 
 We have $Q(\omega-4h)\equiv4(1-\omega+h)\bmod8$. Since $v(t)>2$,
 the unit derivative gives $\alpha\equiv\omega\bmod4$ and
+
 $$
- \alpha=\omega(1+4z),\qquad
+\alpha=\omega(1+4z),\qquad
  \bar z=1+(h+1)\bar\omega^{-1}. \tag{11}
 $$
+
 Indeed $Q(\alpha-4h)-Q(\omega-4h)$ is $\alpha-\omega$ times a unit
 reducing to one. In all cases below $E$ has residue field $\mathbb F_4$,
 so $\operatorname{Tr}(\bar z)=h+1\bmod2$. The trace of 1 in degree two
@@ -916,9 +1020,11 @@ two rows of the second table for even indices.
 If $d$ is odd, $E=L(\pi)$ with $\pi^2=2w$, a ramified quadratic by
 Eisenstein. Choose $y\in L$ with $y^2=-\omega$. For $\beta^2=\alpha$,
 write $Z=(\beta/y-1)/\pi$. Equation (11) gives
+
 $$
- Z^2+\frac{\pi}{w}Z+\frac{1+2z}{w}=0 .
+Z^2+\frac{\pi}{w}Z+\frac{1+2z}{w}=0 .
 $$
+
 Translate by $Z=1+V$. The linear coefficient $2+\pi/w$ is divisible
 by $\pi$. The constant $(w+1+\pi+2z)/w$ is divisible by $\pi$ exactly
 once, since $w+1$ and $2z$ belong to $\pi^2\mathcal O_E$. Thus the
@@ -972,10 +1078,12 @@ for the complement in the factorization of $R$, we have $t^2+bt+c=0$.
 
 Set $r=\lfloor(d+2)/2\rfloor$ and $\sigma=(t+b/2)/2^r$. By the
 calculation of $\Delta$, we have
+
 $$
- \sigma^2=2^{d\bmod2} w\kappa^2
+\sigma^2=2^{d\bmod2} w\kappa^2
  \quad\text{for some }\kappa\in\mathbb Z_2^\times .
 $$
+
 Passing to $\mathcal O_L[\sigma]$ costs index $2^{2r}$ by the two bases
 $1,t$ and $1,\sigma$. For odd $d$ this is the full order by Eisenstein.
 For even $d$ and $w\equiv3\bmod4$, translation by 1 makes the equation
@@ -1011,26 +1119,28 @@ of integers
 ([Sutherland, Lecture 11, Corollary 11.26](https://math.mit.edu/classes/18.785/2019fa/LectureNotes11.pdf)).
 When $i(G_n)>0$ we have $n=4s$ with $s$ odd. Exactly one of $s-1,s+1$
 has valuation one, so $2^d\le2(s+1)$. Thus in all cases
+
 $$
- 2^{i(G_n)}\le8n+32<n^2 .
+2^{i(G_n)}\le8n+32<n^2 .
 $$
+
 Indeed in the nonzero cases the index is at most $16\cdot2^d$.
 For an order $T$ in §3 let $T^{(2)}$ consist of the elements of
 $\mathcal O$ taken into $T$ by some nonnegative power of two. This is
 an order and $T^{(2)}/T$ is the 2-primary subgroup of $\mathcal O/T$.
 
-For $n\ge264$ the base in the lower bound for $B_n^*$ exceeds $11/10$,
-so $\log B_n^*>0.0475n-\tfrac12\log(n+1)>\log(8n+32)$. The last
+For $n\ge264$ the base in the lower bound for $B_n^\ast$ exceeds $11/10$,
+so $\log B_n^\ast>0.0475n-\tfrac12\log(n+1)>\log(8n+32)$. The last
 margin increases from 264. From 240 through 263 the only nonzero
 $i(G_n)$ occur at $244,252,260$, with values $4,8,8$. The bound in §3
-gives $\log B_n^*>\log16$ from 240. From 252 the base exceeds $27/25$,
-giving $\log B_n^*>0.038n-\tfrac12\log(n+1)>\log256$.
+gives $\log B_n^\ast>\log16$ from 240. From 252 the base exceeds $27/25$,
+giving $\log B_n^\ast>0.038n-\tfrac12\log(n+1)>\log256$.
 The unit basis and the exclusion of $\alpha=\epsilon\gamma^2$ therefore
 apply also to $R^{(2)}$ at every $n\ge240$.
 
 At a Brown index $[S:R]$ in (7) is odd. Hence $[S^{(2)}:S]=2^{i(G_n)}$
-and $[S^{(2)}:R]<n^3\exp(1.22n)$. For Brown $n\ge32\,000$
-this is still below $B_n^*$ because
+and $[S^{(2)}:R]<n^3\exp(1.22n)$. For Brown $n\ge32\thinspace000$
+this is still below $B_n^\ast$ because
 $0.02n>3\log n+\tfrac12\log(n+1)$. The same conclusions apply to
 $S^{(2)}$. The odd part of $[\mathcal O:R]$ remains uncontrolled.
 
@@ -1051,11 +1161,13 @@ trailing delimiter have SHA-256
 
 Factor $p-1$ with multiplicities and check the product. Recursively
 certify every distinct prime factor $q$ down to 2. Seek one $b$ with
+
 $$
- b^{p-1}\equiv1\bmod p,\qquad
+b^{p-1}\equiv1\bmod p,\qquad
  b^{(p-1)/q}\not\equiv1\bmod p\quad\text{for every }q\mid p-1
  \text{ prime}.
 $$
+
 The first condition gives a unit of order dividing $p-1$. Any proper
 divisor would divide $(p-1)/q$ for some such $q$, so the order is exactly
 $p-1$. A composite modulus has fewer units. For factoring, this method
@@ -1066,9 +1178,11 @@ Compute $f=r!\bmod p$ by successive modular multiplications. Wilson's
 theorem follows by pairing each nonzero residue with its inverse, leaving
 $1,-1$. Reflecting the last $r$ factors gives $n!f\equiv-1\bmod p$
 because $r$ is even. The method records $1-f^{p-2}\bmod p$ and tests
+
 $$
- (f(f-1))^{(p-1)/2}\equiv-1\bmod p .
+(f(f-1))^{(p-1)/2}\equiv-1\bmod p .
 $$
+
 Here $f(f-1)\equiv f^2(n!+1)\bmod p$, and a nonzero square raised to
 $(p-1)/2$ would give 1.
 
@@ -1077,10 +1191,12 @@ $(p-1)/2$ would give 1.
 Independently split a divisor $F$ of $p-1$ until $F^2>p$. Check divisibility
 after each factor. For each distinct prime $q$ used in $F$, recursively
 certify $q$ and seek a base $b_q$, allowed to depend on $q$, with
+
 $$
- b_q^{p-1}\equiv1\bmod p,\qquad
- \gcd\!\left(b_q^{(p-1)/q}-1,p\right)=1.
+b_q^{p-1}\equiv1\bmod p,\qquad
+ \gcd\negthinspace\left(b_q^{(p-1)/q}-1,p\right)=1.
 $$
+
 For any prime divisor $l$ of $p$, the order of $b_q$ modulo $l$ divides
 $p-1$ and does not divide $(p-1)/q$. Hence the full $q$-part of $p-1$
 divides $l-1$. Thus $F\mid l-1$, giving $l>\sqrt p$ and proving

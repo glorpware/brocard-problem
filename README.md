@@ -45,7 +45,7 @@ The results below also have arguments independent of the cyclic estimate.
 - **Unconditional count.** If $B(X)$ counts Brown indices up to a positive
   integer $X$, Lean checks [C5.17](lean/Brocard/Analytic/BrownPolylogCount.lean).
 
-  $$B(X)\le 10{,}000\,(\lfloor\log_2 X\rfloor+2)^3.$$
+  $$B(X)\le 10{,}000\thinspace(\lfloor\log_2 X\rfloor+2)^3.$$
 
   For real $X\ge64$, Lean also checks a [tighter explicit cubic polynomial](lean/Brocard/Analytic/DyadicPolynomial.lean)
   in $\lfloor\log_2 X\rfloor$. The count is [little-o of every fixed positive power](lean/Brocard/Approximation/SubpowerCount.lean) of $X$.
@@ -53,8 +53,8 @@ The results below also have arguments independent of the cyclic estimate.
   For $n\ge4$, set $a=(m-1)/2$. Then $a(a+1)=n!/4$. The consecutive factors
   are coprime, so each prime power goes to one side. Nearby solutions must
   assign the prime powers of a common factorial in sufficiently different ways.
-  For integers $N\ge64$ and $0\le H\le N/(10\log(2N))$, Lean checks
-  [at most $2\log N$ indices in the closed interval $[N,N+H]$](lean/Brocard/Analytic/UniformBrownWindow.lean).
+  For integers $N\ge64$ and $0\le H\le N/(10\log(2N))$, [Lean proves](lean/Brocard/Analytic/UniformBrownWindow.lean)
+  that there are at most $2\log N$ Brown indices in the closed interval $[N,N+H]$.
   A [reviewed refinement](branches/C-autocorrelation-bounds.md) gives
   $B(X)\le0.532687(\log X)^3+O((1+\log X)^2)$.
   [Counting proof](branches/C-brown-index-count.md) ·

@@ -16,11 +16,13 @@ X=O, Y=E/16, P=P_n=rad(ab). Choose the signed even parameter
 A in {a,-b}. The curve E0: y²=x(x-A)(x+1) is semistable by E3.2,
 with absolute minimal discriminant (F/64)^2=(XY)^2, conductor P,
 and full rational 2-torsion. Write
-\[
- {\cal D}_K(C)=(N_{K/\mathbb Q}\mathfrak D_C)^{1/[K:\mathbb Q]},
+
+$$
+{\cal D} _ K(C)=(N_{K/\mathbb Q}\mathfrak D_C)^{1/[K:\mathbb Q]},
  \qquad
- {\cal R}_K(C)=(N_{K/\mathbb Q}\mathfrak f_C\,|D_K|)^{1/[K:\mathbb Q]}.
-\]
+ {\cal R} _ K(C)=(N_{K/\mathbb Q}\mathfrak f_C\thinspace|D_K|)^{1/[K:\mathbb Q]}.
+$$
+
 Here the first ideal is the global minimal discriminant ideal and
 the second is the conductor ideal. All curves in question are
 obtained by isogenies defined over a finite number field K from E0
@@ -49,9 +51,11 @@ to E7.2. E7.2 is unconditional, not an abc or Szpiro hypothesis.
 integer k>=1, the image on E0[l^k] equals GL2(Z/l^k Z). More strongly,
 for every odd N and s>=0 the image on E0[2^s N], in its Chinese
 remainder decomposition, contains
-\[
- \{1\}_{2^s}\times\prod_{l^k\parallel N}\mathrm{SL}_2(\mathbb Z/l^k\mathbb Z).
-\]
+
+$$
+\lbrace1\rbrace_{2^s}\times\prod_{l^k\parallel N}\mathrm{SL} _ 2(\mathbb Z/l^k\mathbb Z).
+$$
+
 In particular this subgroup fixes all the 2^s-torsion and acts
 transitively on cyclic subgroups of order N. The claim is about the
 contained subgroup, not independence of all determinants or of the
@@ -64,9 +68,11 @@ By Bertrand's theorem choose p0 with n/2<p0<=n; n>=8 ensures p0>3
 and v_p0(F)=1. If l!=p0 take p=p0. If l=p0 take p=3: Legendre's
 formula gives 0<v3(F)<n/2<p0=l, so l does not divide v3(F).
 At either chosen prime p!=l, p is odd and multiplicative,
-\[
- v_p(\Delta_{\min}(E0))=2v_p(F),\qquad l\nmid v_p(\Delta_{\min}(E0)).
-\]
+
+$$
+v_p(\Delta_{\min}(E0))=2v_p(F),\qquad l\nmid v_p(\Delta_{\min}(E0)).
+$$
+
 This handles l=3 too, without using a general mod-3 to mod-9 lifting
 criterion (which is not valid without extra hypotheses).
 
@@ -163,15 +169,19 @@ Remove a multiplication-map factor of the isogeny so that the
 remaining map has cyclic kernel H=H2+Hodd of order 2^s N, N odd.
 Set K2=Q(H2), the fixed field of the setwise stabilizer of H2,
 and C2=E0/H2 over K2. Then
-\[
- {\cal D}_K(C)={\cal D}_{K2}(C2),\qquad
- {\cal R}_K(C)\ge {\cal R}_{K2}(C2).
-\]
+
+$$
+{\cal D} _ K(C)={\cal D} _ {K2}(C2),\qquad
+ {\cal R} _ K(C)\ge {\cal R} _ {K2}(C2).
+$$
+
 Moreover [K:Q] is divisible by
-\[
- [K2:\mathbb Q]\psi(N),\qquad
+
+$$
+[K2:\mathbb Q]\psi(N),\qquad
  \psi(N)=N\prod_{l|N}(1+1/l).
-\]
+$$
+
 The case N=1 has psi=1. The identities concern the finite norm
 of the minimal discriminant, not the archimedean part of j-height.
 
@@ -208,10 +218,12 @@ and (1,y) for y divisible by l modulo m. The former m lines
 contribute 1 in total to the sum of ratios. In the latter chart,
 for 1<=j<k there are (l-1)l^(k-j-1) entries with g=l^j, and
 y=0 gives g=m. The total is
-\[
- 1+(l-1)\sum_{j=1}^{k-1}l^{j-1}+m
+
+$$
+1+(l-1)\sum_{j=1}^{k-1}l^{j-1}+m
  =m+l^{k-1}=\psi(m).
-\]
+$$
+
 Hence the average is one. At good primes all valuations are zero.
 For composite N, CRT identifies a cyclic kernel with a tuple of
 cyclic primary kernels. Successively quotienting by the primary
@@ -237,15 +249,19 @@ For any finite extension L/J and any semistable curve C/J, at a
 bad prime of J with primes w above it, e_w,f_w the relative indices
 and d_w the local different exponent, the relative norm of the
 product of conductor and different has valuation
-\[
- \sum_w f_w(1+d_w)\ \ge\ \sum_w f_w e_w=[L:J],
-\]
+
+$$
+\sum_w f_w(1+d_w)\ \ge\ \sum_w f_w e_w=[L:J],
+$$
+
 since d_w>=e_w-1. At good primes the conductor contribution is zero
 and different exponents are nonnegative. By the relative discriminant
 formula
-\[
- |D_L|=|D_J|^{[L:J]}N_{J/\mathbb Q}(\mathfrak d_{L/J}),
-\]
+
+$$
+|D_L|=|D_J|^{[L:J]}N_{J/\mathbb Q}(\mathfrak d_{L/J}),
+$$
+
 where the relative discriminant ideal is the norm of the different,
 we get R_L(C_L)>=R_J(C). Isogenies over the same field preserve the
 conductor. Applying this to J=K2 and L=K, and then to C2->C,
@@ -265,10 +281,12 @@ does not require either consecutive factor to be nonsquare.
 Here the 2-primary statement works in the general consecutive-factor
 family 32|ab of E3.20, not just factorials. Write b=t² with t>=2
 nonsquare, a=t²-1. Put
-\[
- A_0=\begin{cases}a/16&2|a\\a&2\nmid a,\end{cases}\qquad
- B_0=\begin{cases}b/16&2|b\\b&2\nmid b.\end{cases}
-\]
+
+$$
+A_0=\begin{cases}a/16&2|a\cr a&2\nmid a,\end{cases}\qquad
+ B_0=\begin{cases}b/16&2|b\cr b&2\nmid b.\end{cases}
+$$
+
 Write B0=z² and A0=uv as follows: for even t take z=t/4 and
 (u,v)=(t-1,t+1). For odd t take z=t and divide the member of
 {t-1,t+1} divisible by 16 by 8, the other by 2, retaining the
@@ -285,9 +303,11 @@ at its first target; hence E3.27 applies. The all-decreasing branch
 has an odd decreasing valuation too and never improves its
 initial magnitude. The increasing-A0 branch has the two additional
 rational quotients of E3.20, with magnitudes
-\[
- z u^8v^2,\qquad z v^8u^2 .
-\]
+
+$$
+z u^8v^2,\qquad z v^8u^2 .
+$$
+
 This is exactly (13)–(14) of E3.20 after dyadic normalization.
 Each increases at the primes of its exponent-eight factor and
 decreases at the primes of the other factors: compare the incoming
@@ -296,11 +316,13 @@ of z is odd and decreasing in the last rational edge. Thus E3.27's
 forced-degree and transitivity lemma applies after each of these
 edges. With r further nondual steps, and e=2^r, every endpoint
 has degree exactly e and normalized discriminant
-\[
- B_0^{6-2/e} A_0^{1/e},\quad
+
+$$
+B_0^{6-2/e} A_0^{1/e},\quad
  u^{12-4/e}v^{2/e}z^{1/e},\quad
  v^{12-4/e}u^{2/e}z^{1/e},
-\]
+$$
+
 respectively. The latter two formulas follow by applying E3.25
 with increasing log mass 8 log u (or v) and decreasing mass
 2 log v+log z (or swapped).
@@ -316,12 +338,14 @@ e=1,2,...,d0 restricted to powers of two is at e=1 or e=d0.
 The root and all-decreasing branch are dominated by the largest
 first quotient: max(A0,B0)^2>min(A0,B0). Therefore the exact
 degree-two envelope is
-\[
- \max\left(\{A_0^4B_0\}\ \cup\
- \left\{B_0^{6-2/e}A_0^{1/e},
+
+$$
+\max\left(\lbrace A_0^4B_0\rbrace\ \cup\space
+ \left\lbrace B_0^{6-2/e}A_0^{1/e},
  u^{12-4/e}v^{2/e}z^{1/e},
- v^{12-4/e}u^{2/e}z^{1/e}: e\in\{1,d0\}\right\}\right).
-\]
+ v^{12-4/e}u^{2/e}z^{1/e}: e\in\lbrace1,d0\rbrace\right\rbrace\right).
+$$
+
 Using both endpoints avoids an incorrect monotonicity assumption
 in small cases. For the supremum replace d0 by infinity, interpreting
 1/d0 as zero. The e=1 values and fixed term are bounded by
@@ -342,11 +366,13 @@ This consequence uses the reviewed repository's B8.23 fixed-modulus
 logarithmic valuation-mass theorem, not an assumed uniform rate.
 Let L=log(n!/4). If b is a fourth power then all its prime exponents
 in n!/4 are divisible by 4, by coprimality with a. Hence
-\[
- L/2<\log b
- \le\sum_{p:\,v_p(n!/4)\equiv0\pmod4}v_p(n!/4)\log p
+
+$$
+L/2<\log b
+ \le\sum_{p:\thinspace v_p(n!/4)\equiv0\pmod4}v_p(n!/4)\log p
  =(1/4+o(1))L
-\]
+$$
+
 by B8.23 at h=4, trivial progression modulus, full band.
 This is impossible for all sufficiently large n, without an
 explicit threshold. B8.23 is an internally reviewed written
@@ -365,9 +391,11 @@ sup D_K(C)<F³ (in the nonsquare case sup=O^6<F³).
 E3.25 gives sup D_K(C)>=O^6 by taking its degree parameter to
 infinity; O/E>=31/32 implies O^6/F³=(O/E)^3/64>1/128.
 Therefore
-\[
- \boxed{F^3/128<\sup_{K,C}{\cal D}_K(C)<F^3}
-\]
+
+$$
+\boxed{F^3/128<\sup_{K,C}{\cal D} _ K(C)<F^3}
+$$
+
 at every sufficiently large hypothetical Brown index. This is a
 non-effective structural ceiling; it neither claims there are
 arbitrarily large Brown indices nor supplies their exclusion.
@@ -393,10 +421,11 @@ the local integer valuation gives 2^s|e_v delta, so
 For s=0 the same upper bound is trivial. On all primes the
 valuation multiplier is at most 2^s. With E3.31 and the original
 discriminant (F/64)^2 we conclude
-\[
- \log {\cal D}_K(C) \le 2^s\log {\cal D}_{\mathbb Q}(E0)
+
+$$
+\log {\cal D} _ K(C) \le 2^s\log {\cal D} _ {\mathbb Q}(E0)
  <4dn\log(n!)\le4dn^2\log n .
-\]
+$$
 
 E1.22 (conditional on the repository's standing, unproved E1.43)
 already leaves only n<M=2^T, T=2^90. We compare the above upper
@@ -412,21 +441,27 @@ the described inequality is taken as given.
 
 The account gives, for integer m>=0, a finite log-discriminant
 bound of the form
-\[
- \log{\cal D}_K(C)\le (6+1/(m+1))\log{\cal R}_K(C)+c(d,m),
-\]
+
+$$
+\log{\cal D} _ K(C)\le (6+1/(m+1))\log{\cal R} _ K(C)+c(d,m),
+$$
+
 where the truncated conductor equals the conductor in the semistable
 case. The sharp file's described additive constant is
-\[
- c(d,m)=7\,2^{2^{((d+3)!)^{160}(36m+42)^2}}+72 .
-\]
+
+$$
+c(d,m)=7\thinspace2^{2^{((d+3)!)^{160}(36m+42)^2}}+72 .
+$$
+
 The other file describes a tower of height 100(d+1) with top
 argument d+36m+40, multiplied by 7 and increased by 72.
 
 For every integer d>=1 and n<M, since d<=2^d and log n<T,
-\[
- 4dn^2\log n<2^{2T+92+d}.
-\]
+
+$$
+4dn^2\log n<2^{2T+92+d}.
+$$
+
 Put A=((d+3)!)^160(36m+42)^2; A>=100+d (already d>=1 gives
 (d+3)!>=24 and (d+3)!>=d+3). Then 2^A>=2^(100+d)>2T+92+d,
 so c(d,m)>2^{2T+92+d}. The larger iterated-exponential description

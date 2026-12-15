@@ -19,11 +19,18 @@ See also the [count of starts and polynomial-time enumeration](H-counting-starts
 
 **Plain statement:** For L=2^r, r>=3, let b_0,...,b_(L-1) be any complete
 residue system modulo L. Define the formal series with constant term one
-$$S_L(u)=\sqrt{\prod_{i=0}^{L-1}(1+b_i u)}=\sum_{j\ge0}s_j u^j.$$
+
+$$
+S_L(u)=\sqrt{\prod_{i=0}^{L-1}(1+b_i u)}=\sum_{j\ge0}s_j u^j.
+$$
+
 With m=L/2, every coefficient is in Z_2, v_2(s_m)=m-2, and
 v_2(s_j)>=m-1 for j>m (v_2(0)=infinity). In particular for the consecutive
 product polynomial square-root part Q_L,
-$$v_2(Q_L(a))=L/2-2\qquad(a\in\mathbb Z).$$
+
+$$
+v_2(Q_L(a))=L/2-2\qquad(a\in\mathbb Z).
+$$
 
 **Proof idea:** The reviewed proof takes $h=1$ in [H3.44–45](H-dyadic-coefficients.md).
 Reflection pairs the factors and reduces the number of residues by half.
@@ -33,7 +40,11 @@ tail estimate gives the extra bit because its minimum is positive at $h=1$.
 Original proof for comparison. Pairing shifts congruent modulo four gives integral normalized
 square-root unit series, as in H3.28, so the entire formal series is
 integral. For the canonical residues 0,...,7, put
-$$R(u)=1+6u+7u^2+2u^3+4u^4.$$
+
+$$
+R(u)=1+6u+7u^2+2u^3+4u^4.
+$$
+
 Direct polynomial multiplication gives R^2 congruent to
 prod_(i=0)^7 (1+i u) modulo 16. Both R and S_8 are integral and have
 constant one. Their squares coincide modulo two, and squaring is injective
@@ -42,8 +53,12 @@ integral unit. From (S_8-R)(S_8+R) divisible by 16, infer S_8 congruent
 to R modulo eight.
 
 Perturb any representative b by 8c. The multiplicative factor is
-$$\left(1+\frac{8cu}{1+bu}\right)^{1/2}
- \equiv 1+\frac{4cu}{1+bu}\pmod8.$$
+
+$$
+\left(1+\frac{8cu}{1+bu}\right)^{1/2}
+ \equiv 1+\frac{4cu}{1+bu}\pmod8.
+$$
+
 For binomial indices i>=2 the valuations of the omitted coefficients
 are 2i-v_2(i!)>=3. The canonical S_8 modulo two is 1+u^2.
 In F_2[[u]], (1+u^2)u/(1+bu) equals u+u^3 when b is even and u+u^2
@@ -56,10 +71,18 @@ Inductive step: write L=4n, with n>=4. The even b=2c and odd b=2d+1
 subsets yield complete residue systems c,d modulo L/2. Their normalized
 series have coefficients alpha_i,beta_j; each is integral, has valuation
 n-2 at index n and valuation at least n-1 above n by induction. Exactly
-$$S_L(u)=S_c(2u)(1+u)^n S_d(2u/(1+u)).$$
+
+$$
+S_L(u)=S_c(2u)(1+u)^n S_d(2u/(1+u)).
+$$
+
 A contribution to degree q is
-$$2^{i+j}\alpha_i\beta_j
- [u^{q-i-j}](1+u)^{n-j}.$$
+
+$$
+2^{i+j}\alpha_i\beta_j
+ [u^{q-i-j}\rbrack(1+u)^{n-j}.
+$$
+
 If j<=n, it can be nonzero only for i>=q-n (and i+j<=q).
 For q=2n, the term i=n,j=0 has exact valuation 2n-2; all remaining
 terms with j<=n have valuation at least 2n-1 by induction on alpha.
@@ -84,7 +107,11 @@ Lean: written induction, no formalized claim.
 
 **Plain statement:** For a positive multiple k of eight, write k=2^r h with h odd and let
 s_2(h) be its binary digit sum. For every integer start the valuation is
-$$v_2(Q_k(a))=k/2-3h+s_2(h)\quad\text{for all integers }a.$$
+
+$$
+v_2(Q_k(a))=k/2-3h+s_2(h)\quad\text{for all integers }a.
+$$
+
 **Proof idea:** Take the consecutive shifts in [H3.44](H-dyadic-coefficients.md).
 Their residues occur exactly h times each. The scaled polynomial at
 zero is odd by the coefficientwise congruence, giving the equality.
@@ -128,13 +155,24 @@ leading coefficient. Write the nonnegative-degree part of qR as
 H_0(S)+C_0, with H_0(0)=0. Multiply q,H_0,C_0 by a positive integer c
 so that M=cq and H=cH_0 are integral polynomials. C=cC_0 may remain
 rational. Put
-$$V=MW-H-C,\qquad E=V^2-M^2Y_2.$$
+
+$$
+V=MW-H-C,\qquad E=V^2-M^2Y_2.
+$$
+
 V is the polynomial part of M Y at infinity. Thus deg E<deg V.
 Check the full polynomial identity, nonzero E, and M,V positive for
 S>=S_0=(2A+k-1)^2. For every square at a>=A, the integer
-$$r=M(S)T^e(Z(a)-D|y|)-H(S)$$
+
+$$
+r=M(S)T^e(Z(a)-D|y|)-H(S)
+$$
+
 satisfies
-$$r-C=V-MY=\frac{E}{V+MY}.$$
+
+$$
+r-C=V-MY=\frac{E}{V+MY}.
+$$
 
 Two exact bounds are implemented.
 
@@ -142,7 +180,11 @@ A: for a polynomial p of degree N with positive leading coefficient,
 let L(p)=p_N S_0^N-sum_(i<N)|p_i| S_0^i. If L(p)>0, p(S)>=
 L(p)(S/S_0)^N>0 for S>=S_0. Check this for M,V. The strict degree
 drop gives
-$$|r-C|< \frac{\sum_i|E_i|S_0^i}{L(V)}.$$
+
+$$
+|r-C|< \frac{\sum_i|E_i|S_0^i}{L(V)}.
+$$
+
 Strictness comes from MY>0 (E nonzero as a polynomial, so the right
 side is positive). A similar leading-term domination determines a
 strict sign of E if available. Use a one-sided interval then; otherwise
@@ -161,7 +203,11 @@ otherwise keep the endpoint. This handles E having a root at S_0.
 
 Every integer r in the certified tail interval must project modulo
 each prime p into the image of
-$$M((2u+k-1)^2)(2u+k-1)^e(Z(u)-Dv)-H((2u+k-1)^2)$$
+
+$$
+M((2u+k-1)^2)(2u+k-1)^e(Z(u)-Dv)-H((2u+k-1)^2)
+$$
+
 over all u,v modulo p satisfying v^2=F(u) modulo p. This is simply
 reduction of the actual pair (a,|y|); both roots must be included.
 The interval may contain negative or extremely large integers;
@@ -194,8 +240,12 @@ construction; it is NOT a polynomial-time algorithm, not a
 uniform exclusion, and not used for the finite results of H3.41.
 
 Proof. In S, put
-$$p(u)=\prod_{i=1}^{m}(1-(2i-1)^2u)+4^m u^m,\quad
-\sqrt{p(u)}=\sum_{j\ge0}s_j u^j.$$
+
+$$
+p(u)=\prod_{i=1}^{m}(1-(2i-1)^2u)+4^m u^m,\quad
+\sqrt{p(u)}=\sum_{j\ge0}s_j u^j.
+$$
+
 Then Y=(D/2^m) S^n sqrt(p(1/S)) for large positive S. Set R_0=4k^2.
 On |u|<=1/R_0 the product has modulus at least (3/4)^m, while
 the additive term is at most (4/R_0)^m<(3/4)^m. Thus p is nonzero
@@ -223,17 +273,29 @@ points consistently). The range length is at most
 the vector count. Two distinct vectors occupy the same cell.
 Subtract them to obtain a nonzero integer vector q with
 |q_i|<=B^d R_0^(d-i) and
-$$|L_l(q)|\le(d+1)L B^{-d-2+2l}R_0^{2l-1},\quad 1\le l\le d.$$
+
+$$
+|L_l(q)|\le(d+1)L B^{-d-2+2l}R_0^{2l-1},\quad 1\le l\le d.
+$$
+
 For l>d the trivial bound is (d+1)L B^d R_0^(d+l).
 For S>=B^2 R_0^2, summing the first d terms and the geometric tail
 proves
-$$|qR-H_0-C_0|
- \le (d+1)(d+2)L B^{-d-2}/R_0.$$
+
+$$
+|qR-H_0-C_0|
+ \le (d+1)(d+2)L B^{-d-2}/R_0.
+$$
+
 In particular for fixed k and d the unweighted variant with
 R_0 absorbed in constants gives O_(k,d)(B^(-d-2)) at S>=B^2
 as B grows (increase the threshold by a fixed factor if needed).
 For the uniform-in-k prefix choose B=16, choose d large enough that
-$$2^{m+2(n+d)}(d+1)(d+2)L16^{-d-2}/R_0<1.$$
+
+$$
+2^{m+2(n+d)}(d+1)(d+2)L16^{-d-2}/R_0<1.
+$$
+
 This explicit inequality terminates since 4/16<1. The denominator
 bound D<=2^k and n<=k/2 imply one may take d=O(k log k).
 At a>=32k^2, T>=16R_0, hence S>=B^2R_0^2. The integer r-C in H3.39

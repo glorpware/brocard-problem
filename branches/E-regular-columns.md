@@ -8,7 +8,7 @@ Its interpretation in descent is specific to the Brown case.
 
 Let $T$ be the primes $q\mid b$ with $q\equiv3\bmod4$ and $e_q$ odd,
 and $t=|T|$. Call the other odd upper columns of $L$ regular, so these
-are precisely $Q_1=\{q\mid b:q\equiv1\bmod4\}$. Write $j$ for the
+are precisely $Q_1=\lbrace q\mid b:q\equiv1\bmod4\rbrace$. Write $j$ for the
 binary rank of the rectangle $P\times Q_1$.
 
 ### E3.80 Adding two independent contributions
@@ -28,10 +28,12 @@ do not spoil invertibility.
 - [`Brocard.Draft.CrossResidue.combined_minor`](../lean/drafts/PairingMinor.lean) — The kernel calculation for an invertible cross minor and an invertible exceptional block.
 
 **Proof.** In this order the selected principal matrix is
+
 $$
- \begin{pmatrix}0&J&X\\ J^\top&0&0\\ X^\top&0&D\end{pmatrix}
+\begin{pmatrix}0&J&X\cr J^\top&0&0\cr X^\top&0&D\end{pmatrix}
 $$
-where $J$ is the chosen invertible $j$-by-$j$ minor. The even-dimensional
+
+where $J$ is the chosen invertible $j$ by $j$ minor. The even-dimensional
 $d=2\lfloor t/2\rfloor$ block $D$ has zero diagonal and ones off it.
 It is invertible in characteristic two since the square of the all-ones
 matrix is zero in even dimension. Reading the kernel equations in the
@@ -43,8 +45,9 @@ from the actual coordinate basis outside $T$, including two when $2\mid b$.
 
 **Plain statement:** Fix $0\le\beta<1$. Along balanced coprime splits
 with $t\le n^{\beta+o(1)}$, for every fixed $\epsilon>0$ we have eventually
+
 $$
- j\ \ge\ n^{(1-\beta)/(3-\beta)-\epsilon}.
+j\ \ge\ n^{(1-\beta)/(3-\beta)-\epsilon}.
 $$
 
 **Proof idea:** If few exceptional primes are assigned to $b$, almost
@@ -61,9 +64,11 @@ $n^{\beta+\delta}$ have weight at most $(\beta+\delta)/4+o(1)$.
 Those above it have weight $O(n^{-\delta+o(1)})$ by the block
 size bound in E3.76. Regular primes up to $n^{c-\delta}$ have weight
 at most $(c-\delta)/2+o(1)$. The sum of these budgets is
+
 $$
- 1/4+(\beta+\delta)/4+(c-\delta)/2+o(1)=1/2-\delta/4+o(1).
+1/4+(\beta+\delta)/4+(c-\delta)/2+o(1)=1/2-\delta/4+o(1).
 $$
+
 Hence $Q_1$ has weight at least $\delta/4+o(1)$ above $n^{c-\delta}$.
 Among all primes $3\bmod4$ of odd valuation above $n^{1-\delta}$
 the weight is $\delta/4+o(1)$. Only $o(1)$ of this is in $b$

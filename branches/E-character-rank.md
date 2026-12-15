@@ -1,7 +1,7 @@
 # Quadratic characters at the square-root scale
 
 Use $P,Q,L_0$ from [E3.76](E-cross-residue-rank.md) and write
-$r=\operatorname{rank}_{\mathbb F_2}L_0$. Here $ab=N=n!/4$ is any
+$r=\operatorname{rank} _ {\mathbb F_2}L_0$. Here $ab=N=n!/4$ is any
 positive coprime split, $n\ge8$, until we specify a Brown index
 ($b=a+1$). The odd prime factors of $a$ form $P$. The odd prime
 factors of $b$ that are $1\bmod4$ or have odd valuation form $Q$.
@@ -22,13 +22,16 @@ $w_c(p)=(\log p)\log(cn/p)$ for primes $p\le cn$ and
 $W_c(U)=\sum_{p\in U,\ p\le cn}w_c(p)$. The total mass of primes
 through $cn$ is $(c+o(1))n$. The eligible mass is $(E(c)+o(1))n$,
 where
+
 $$
- E(c)=\tfrac12\left(1+\log c+
- \int_0^1 {\bf1}_{\lfloor1/t\rfloor\ {\rm odd}}\log(c/t)\,dt\right).
+E(c)=\tfrac12\left(1+\log c+
+ \int_0^1 {\bf1} _ {\lfloor1/t\rfloor\ {\rm odd}}\log(c/t)\thinspace dt\right).
 $$
+
 In particular put
+
 $$
- D=\frac{2E(4/3)-4/3}{\sqrt{4/3}}>\frac{11}{20},\qquad
+D=\frac{2E(4/3)-4/3}{\sqrt{4/3}}>\frac{11}{20},\qquad
  A=\frac{E(3)}{\sqrt3}>\frac{19}{20}.
 $$
 
@@ -40,7 +43,7 @@ bounds for the constants.
 
 **Proof.** By the prime number theorem in fixed progressions the
 weighted sum on $(sn,tn]$ in either odd class modulo four, divided by
-$n$, tends to $\tfrac12\int_s^t\log(c/u)\,du$ for fixed $0<s<t\le c$.
+$n$, tends to $\tfrac12\int_s^t\log(c/u)\thinspace du$ for fixed $0<s<t\le c$.
 Use partial summation, as in the [JVR references, R3](../docs/research/web-joint-valuation-residue-support.md).
 The primes below $\delta n$ contribute
 $O_c(\delta n(1+\log(1/\delta)))$ by the Chebyshev bound
@@ -66,10 +69,12 @@ at most $2z^{15}/(15(1-z^2))$.
 **Plain statement:** Assume Dirichlet GRH. For fixed $c\ge1$ and
 $C>0$, any nonprincipal real Dirichlet character modulo $M$ with
 $\log M\le C\sqrt n$ satisfies
+
 $$
- \left|\sum_{p\le cn} w_c(p)\chi(p)\right|
+\left|\sum_{p\le cn} w_c(p)\chi(p)\right|
  \le\sqrt{cn}\log M+o_{c,C}(n).                              \tag{1}
 $$
+
 In particular if $\chi=1$ on a set of primes of mass at least
 $(E(4/3)-o(1))n$ at $c=4/3$, then
 $\log M\ge(D-o(1))\sqrt n$, with no upper bound required on $M$.
@@ -84,18 +89,22 @@ Give every prime outside the tested set the worst possible sign.
 take $x=n$. The prime-power term there is $O(\log^2 n)$ even
 using only $\Lambda(j)\le\log j$, and the two parity error terms
 are bounded. In their notation this gives
+
 $$
- 2|\Re B(\chi^*)|\le
+2|\Re B(\chi^\ast)|\le
  (1+O(n^{-1/2}))\log f+O(\log^2 n)
 $$
-for the primitive inducing character $\chi^*$. Their
+
+for the primitive inducing character $\chi^\ast$. Their
 [Lemma 2.2](https://arxiv.org/pdf/1309.3595v3#page=5)
 at $x=cn$ bounds the absolute real part of the logarithmically
 smoothed von Mangoldt sum by
+
 $$
- (2\sqrt x+2+\log x)|\Re B(\chi^*)|
+(2\sqrt x+2+\log x)|\Re B(\chi^\ast)|
  +O(\log f\log x+\log^2 x).
 $$
+
 The sum is real. Proper prime powers cost $O_c(\sqrt n\log^3 n)$ by
 counting possible bases for each exponent. Removing the primes
 dividing $M$ costs $O_c(\log n\log M)$. This proves (1), uniformly,
@@ -115,8 +124,9 @@ is needed.
 **Plain statement:** Assume Dirichlet GRH. Let $U,V$ be $P,Q$ in
 either order. If $|U|\ge n^{y-o(1)}$ for fixed $1/2<y\le1$ and
 $W_3(V)\ge(\mu-o(1))n$ for a fixed $\mu>0$, then
+
 $$
- \liminf\frac r{\sqrt n}\ \ge\
+\liminf\frac r{\sqrt n}\ \ge\space
  \frac{\mu(y-1/2)}{2\sqrt3\log 2}.                          \tag{2}
 $$
 
@@ -132,28 +142,32 @@ factors. This pays for products with order $\sqrt n/\log n$ factors.
 
 **Proof.** Fix $0<\lambda<\mu/(2\sqrt3)$ and put
 $k=\lfloor\lambda\sqrt n/\log n\rfloor$. For each product $d$ of
-$k$ distinct members of $U$, use the character $(\,\cdot\,/d)$ if
-$U=P$ and $(d/\,\cdot\,)$ if $U=Q$, restricted to odd arguments.
+$k$ distinct members of $U$, use the character $(\thinspace\cdot\thinspace/d)$ if
+$U=P$ and $(d/\thinspace\cdot\thinspace)$ if $U=Q$, restricted to odd arguments.
 These are real characters modulo $4d$ by quadratic reciprocity,
 extended by zero on nonunits. Their signs on $V$ have at most
 $2^r$ patterns by the same binary linear argument as E3.77, using
 the transpose if needed. Let $\mathcal D$ be a largest class and
 $J=|\mathcal D|$. We have
+
 $$
- J\ge2^{-r}\binom{|U|}{k},\quad
+J\ge2^{-r}\binom{|U|}{k},\quad
  \log\binom{|U|}{k}\ge(\lambda(y-1/2)-o(1))\sqrt n.             \tag{3}
 $$
+
 For $d\ne e$ the product character modulo $4de$ is nonprincipal.
 There is an odd prime dividing exactly one product. At that prime
 choose a nonsquare, impose one at all other odd primes and one
 modulo four, and use the Chinese remainder theorem. The logarithm of
 this modulus is at most $2\lambda\sqrt n+O(1)$. Write $\chi_d$ for
 the chosen character. By positivity and (1),
+
 $$
- J^2 W_3(V)
+J^2 W_3(V)
  \le \sum_{p\le3n} w_3(p)\left(\sum_{d\in\mathcal D}\chi_d(p)\right)^2
- \le J(3+o(1))n+J(J-1)(2\sqrt3\,\lambda+o(1))n.
+ \le J(3+o(1))n+J(J-1)(2\sqrt3\thinspace\lambda+o(1))n.
 $$
+
 The error is uniform over all pairs. Hence $J$ is bounded as
 $n\to\infty$ for this fixed $\lambda$. Use (3) and then let
 $\lambda$ increase to obtain (2).
@@ -162,10 +176,12 @@ $\lambda$ increase to obtain (2).
 
 **Plain statement:** Under Dirichlet GRH, at all sufficiently large
 Brown indices,
+
 $$
- r\ge (D-o(1))\frac{\sqrt n}{\log n}
- >\frac{11}{20}\frac{\sqrt n}{\log n}.
+r\ge (D-o(1))\frac{\sqrt n}{\log n}
+ \gt\frac{11}{20}\frac{\sqrt n}{\log n}.
 $$
+
 With the descent of FS1 and FS7, the two-primary Tate–Shafarevich
 group in E3.79 therefore has an orthogonal elementary summand of
 dimension at least $2r$. If $b$ is square, the stronger rank
@@ -202,9 +218,11 @@ $O(\log^2 n)$. If $r<|U|$, some nonempty subset of at
 most $r+1$ rows on that side has sum zero over the binary field. For their product
 $d$ the character of E3.90 is nonprincipal and equals one on $V$.
 By E3.89,
+
 $$
- (r+1)\log n+\log4\ge\log(4d)\ge(D-o(1))\sqrt n.               \tag{4}
+(r+1)\log n+\log4\ge\log(4d)\ge(D-o(1))\sqrt n.               \tag{4}
 $$
+
 This part holds for arbitrary coprime splits. If $r=|U|$,
 use instead the character of the squarefree part of $-a$ for $U=P$
 or of $b$ for $U=Q$. It is nonprincipal since $-a<0$, or since $b$
@@ -218,10 +236,12 @@ the minor argument of E3.79.
 
 **Plain statement:** Assume Dirichlet GRH and fix
 $0\le c<A/(8\log2)$. Along any coprime splits with $r\le c\sqrt n$,
+
 $$
- \min(|P|,|Q|)\le n^{\alpha+o(1)},\qquad
+\min(|P|,|Q|)\le n^{\alpha+o(1)},\qquad
  \alpha=\tfrac12+2c(\log2)/A.
 $$
+
 For two such Brown indices $n<m$ tending to infinity,
 $\liminf m/n\ge5(1-\alpha)/2$, a strict gap for $c<A/(20\log2)$.
 Throughout $0\le c<A/(8\log2)$ there are $O_c(\log X)$ such Brown

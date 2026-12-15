@@ -4,7 +4,7 @@
 
 ### V5.14 Mixed traces on blocks of four letters
 
-**Plain statement:** On $r$ disjoint Klein four-groups and a cyclic group of odd prime order $q$, prescribe constant opposite signs $\alpha,\beta$ on the two nonidentity axes and a degree congruent to these signs modulo $4^r,q$ respectively. Mixed traces $h_j$ depending only on the number $j$ of nonidentity four-group blocks come from a virtual character exactly when they are integers congruent to $\alpha$ modulo $q$ and their order-$k$ differences at zero are divisible by $4^k$ for $1\le k\le r$, with $h_0=\beta$.
+**Plain statement:** On $r$ disjoint Klein four-groups and a cyclic group of odd prime order $q$, prescribe constant opposite signs $\alpha,\beta$ on the two nonidentity axes and a degree congruent to these signs modulo $4^r,q$ respectively. Mixed traces $h_j$ depending only on the number $j$ of nonidentity four-group blocks come from a virtual character exactly when they are integers congruent to $\alpha$ modulo $q$ and their order $k$ differences at zero are divisible by $4^k$ for $1\le k\le r$, with $h_0=\beta$.
 
 **Proof idea:** Take integral Fourier coefficients on the cyclic subgroup first. On each four-group block a nontrivial character sums to minus one off the identity. Applying these characters on $k$ blocks gives the divided differences. Conversely the trivial-character average on a block is also an integral combination of the identity and the divided first difference. Thus all required multiplicities are integers on the four-group product. The congruences modulo $q$ then permit extension over the last factor.
 

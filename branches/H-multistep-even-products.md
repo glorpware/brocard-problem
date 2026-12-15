@@ -124,7 +124,7 @@ polynomial coefficient argument or the complete finite computations.
 Plain statement: for any modulus `p≥2`, define
 
 $$
-S_p=\{Z(u)-Dv\bmod p:0\le u,v<p,\ v^2\equiv F(u)\pmod p\}.
+S_p=\lbrace Z(u)-Dv\bmod p:0\le u,v<p,\ v^2\equiv F(u)\pmod p\rbrace.
 $$
 
 Every solution gap in H3.22 satisfies `j mod p ∈ S_p`. Consequently,
@@ -244,7 +244,7 @@ $$
 F_k=\prod_{i=1}^{m}\big(t^2-(i-1/2)^2\big)+1.
 $$
 
-The monic degree-$m$ rational polynomial $Q$ with $\deg(F_k-Q^2)<m$
+The monic degree $m$ rational polynomial $Q$ with $\deg(F_k-Q^2)<m$
 exists by matching leading coefficients successively, dividing by two
 at each step. It is unique since the difference of two candidate squares
 factors as the difference times their sum, whose degree is $m$. A nonzero
@@ -260,7 +260,7 @@ draft covers the subsequent square comparison only.
 
 ### H3.27 Four further exclusions
 
-Plain statement: for $k\in\{36,40,44,48\}$ and every positive integer
+Plain statement: for $k\in\lbrace36,40,44,48\rbrace$ and every positive integer
 $a$, $F_k(a)$ is never an integer square.
 
 Proof idea: H3.26 supplies the following exact stops. Both programs check

@@ -3,7 +3,7 @@
 A positive integer is **powerful** if each prime dividing it occurs at least
 twice. Every perfect power of exponent at least two is powerful. For distinct
 indices $k>j\ge2$, the only powerful $k!\pm j!$ in the argument below are
-$4,8,144$ and $6\,223\,392\,000$. The last is the only one of the four that
+$4,8,144$ and $6\thinspace223\thinspace392\thinspace000$. The last is the only one of the four that
 is not a perfect power. For three signed terms, the square question reduces
 to two positive square shifts and two isolated solutions.
 
@@ -39,7 +39,7 @@ estimates, enumeration and classifications below are separate arguments.
 
 ### V2.1 Prime divisors of a partial sum
 
-**Plain statement:** Let $2\le j=n_1<\cdots<n_r$, $\epsilon_i\in\{-1,1\}$,
+**Plain statement:** Let $2\le j=n_1<\cdots<n_r$, $\epsilon_i\in\lbrace-1,1\rbrace$,
 $U_i=\sum_{a\le i}\epsilon_a n_a!/j!$ and $n_{r+1}=\infty$.
 If $j!\cdot |U_r|$ is powerful, then, for every $1\le i\le r$,
 
@@ -135,7 +135,7 @@ $\log|U_3|/j\ge1/2-15/L^3>0.49$, a contradiction.
 ### V2.4 Finite check for the two shorter sums
 
 Write $B_j=\prod_{j/2<p\le j}p$, $A=k!+s j!$, $F=n!+tA$ with
-$n>k>j\ge2$ and $s,t\in\{-1,1\}$. For $2\le j<800000$ there are exactly
+$n>k>j\ge2$ and $s,t\in\lbrace-1,1\rbrace$. For $2\le j<800000$ there are exactly
 seven triples $(j,k,s)$ with $B_j\mid A/j!$. They are the seven rows in
 V2.5. Outside those rows exactly fourteen tuples $(j,k,s,n,t)$ satisfy
 $B_j\mid F/j!$. All fourteen have $j\le16$, $n\le25$ and nonsquare $F$.
@@ -158,7 +158,7 @@ argument gives $n<2q$ for a passing triple.
    $v=\lfloor\log_2 p\rfloor$ and $b(x)$ the binary digit count.
    Set $u=\lfloor(1+(2p-a-1)b(2p))/v\rfloor$.
    At most $u$ band primes divide $A/j!$ by its size. If $c>u$, some
-   prime no larger than the $(u+1)$st starting at $p$, say $q$, fails.
+   prime no larger than the $(u+1)$-st starting at $p$, say $q$, fails.
    Then $cv\ge1+(2q-a-1)b(2q)$ excludes every triple by size.
    For unresolved groups the code uses exact products and the first
    failing prime, discarding individual triples by the same size bound.

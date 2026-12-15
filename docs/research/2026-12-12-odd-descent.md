@@ -9,9 +9,11 @@ No human or Lean verification is claimed.
 Let $r\ge3$ be odd. For a **Brown index** $j\ge4$ write
 $j!+1=m_j^2$, $m_j>0$, and put
 $a_j=(m_j-1)/2$, $b_j=a_j+1$, $N_j=a_jb_j=j!/4$. Consider
+
 $$
 C_j:\ b_jY^r-a_jX^r=Z^r.
 $$
+
 Write $D_r(k,n)$ for the least degree over $\mathbb Q$ of a number
 field over which the Jacobians of $C_k,C_n$ are isogenous. There is
 no condition on polarizations or on the degree of the map.
@@ -50,9 +52,11 @@ For odd $r$, $\chi_u=0$ forces $u$ to be a rational $r$-th power.
 Indeed the real root then belongs to $K$. Its conjugates are real
 since complex conjugation is central, and the real root is unique.
 For $(4,5),(4,7),(5,7)$ respectively, use characters $(x,y,z)$ of
+
 $$
 (2,3,5),\qquad (2,3,35),\qquad (5,6,35).
 $$
+
 They give a bijection $H\to(\mathbb Z/r)^3$. They determine the
 fourth character, respectively $x+y,2(x+y),2y$, hence separate
 points. A relation would give a rational $r$-th power. Valuation at
@@ -65,10 +69,12 @@ translation, $|H|\ge r^3$, proving surjectivity.
 Exclude the primes dividing $rN_nN_k$ and those ramified in $F$.
 At a rational prime $p$ split completely in $K$, the count on $C_j$
 over $\mathbb F_p$ divided by $r$ is congruent modulo $r$ to
+
 $$
 S(\chi_{a_j},\chi_{b_j}),\qquad
 S(x,y)=[x=0]+[y=0]+[x=y],
 $$
+
 evaluated at Frobenius. Brackets denote indicators. Points with
 three nonzero coordinates form free orbits of size $r^2$ under
 independent scalings of $X,Y$. Each coordinate line contributes
@@ -87,15 +93,19 @@ with $x,w$ independent uniform. At $s=0$ these are $3[x=0]$ and
 $1+2[w=0]$, equal with probability $1/r^2$. At $s\ne0$ the first
 equals one at exactly $0,s,s/2$, the second at $0,s$. Otherwise
 each is zero. Thus
+
 $$
 \delta_r=\frac1r(1-r^{-2})+\frac{r-1}{r}\frac{5r-12}{r^2}.
 $$
+
 For $(5,7)$ compare $S(x,y),S(z/2,y)$. At $y=0$ they disagree with
 probability $2(r-1)/r^2$. Otherwise both are independent indicators
 of probability $2/r$, giving
+
 $$
 \delta_r=\frac1r\frac{2(r-1)}{r^2}+\frac{r-1}{r}\frac{4(r-2)}{r^2}.
 $$
+
 These simplify to the table. At $r=3$ we have
 $S(x,y)\equiv[x+y\ne0]\pmod3$. The two product characters
 $\chi_{N_k},\chi_{N_n}$ are independent since the second has
@@ -107,8 +117,9 @@ pairs of values have one zero.
 For a number field $T$ and $c=(c_1,c_2,c_3)\in(T^\times)^3$ write
 $C(c)$ for $\sum_i c_i X_i^r=0$ and $J(c)$ for its Jacobian.
 Given another triple $c'$ and a permutation $\pi$, set
+
 $$
-v_i=c'_i/c_{\pi(i)},\qquad A_\pi=v_1/v_3,\qquad B_\pi=v_2/v_3.
+v_i=c' _ i/c_{\pi(i)},\qquad A_\pi=v_1/v_3,\qquad B_\pi=v_2/v_3.
 $$
 
 **Descent theorem.** For odd $r\ge5$, if $J(c')$ and $J(c)$ are
@@ -120,10 +131,12 @@ Sections 3–5 prove the necessity. If the two roots already belong
 to $T$, this gives a curve and a Jacobian isomorphism over $T$.
 
 **Rational coefficients.** For odd $r\ge5$ and $c,c'$ over $\mathbb Q$ put
+
 $$
-m_\pi=\#\langle A_\pi,B_\pi\rangle
+m_\pi=\operatorname{card}\langle A_\pi,B_\pi\rangle
 \quad\text{in }\mathbb Q^\times/(\mathbb Q^\times)^r.
 $$
+
 The possible degrees of isogeny fields are exactly the union of the
 positive multiples of the six $m_\pi$. The same holds for fields of
 curve isomorphism. In particular the minimum is $\min_\pi m_\pi$.
@@ -138,9 +151,11 @@ form a group of order $m_\pi$ by the real-root argument of §1.
 Consequently $m_\pi\le[KE:K]\le[E:\mathbb Q]\le m_\pi$. If the
 matching works over $L$, then $KE\subseteq L$ since all choices
 of roots belong to $L$. Hence
+
 $$
 m_\pi\mid [L:K]=[T:T\cap K]\mid [T:\mathbb Q].
 $$
+
 Conversely $E$ realizes this matching, and it has extensions of any
 positive degree $d$ by taking a $d$-th root of an element of valuation
 one at a finite place and using Eisenstein's criterion.
@@ -149,12 +164,14 @@ one at a finite place and using Eisenstein's criterion.
 $c'=(-a_n,b_n,-1)$.
 Define $u_p=v_p(A_\pi)$ and $w_p=v_p(B_\pi)$ for rational primes $p$.
 Then
+
 $$
 g_\pi=\gcd\bigl(r,\ u_p w_q-u_q w_p\text{ for all }p,q\bigr),
 \qquad
 D_r(k,n)=\frac{r^2}{\max_\pi g_\pi},\qquad m_\pi=\frac{r^2}{g_\pi}.
 \tag{1}
 $$
+
 In particular $r$ divides every isogeny field degree. Only primes
 appearing in the two ratios need be used.
 
@@ -183,9 +200,11 @@ In the known pairs $n$ itself is prime, with $u_n=1,w_n=0$.
 Hence $g_\pi$ is the gcd of $r$ and the exponents of $|B_\pi|$.
 Using $|B_\pi|=b_n|c_{\pi(3)}|/|c_{\pi(2)}|$, the gcds of those
 exponents alone in permutation order $123,132,213,231,312,321$ are
+
 $$
 (1,1,1,1,2,2),\quad (1,1,1,1,1,1),\quad (1,3,1,1,1,1)
 $$
+
 respectively. This gives the opening degrees, each dividing all
 field degrees in its row.
 
@@ -252,9 +271,11 @@ all units $t$ modulo $r$. A geometric endomorphism of $J$ preserves
 each type on pullback. Indeed it preserves the two Hodge summands
 and has a rational matrix on rational cohomology. For $v\in(\mathbb Z/r)^3$
 let $d_v$ scale coordinate $i$ by $\zeta^{v_i}$. The projector
+
 $$
-P_\alpha=r^{-3}\sum_v\zeta^{-\alpha\cdot v}d_v^*
+P_\alpha=r^{-3}\sum_v\zeta^{-\alpha\cdot v}d_v^\ast
 $$
+
 has coefficients in $K=\mathbb Q(\zeta)$. Conjugating matrices by
 $\zeta\mapsto\zeta^t$ sends a nonzero block from $\alpha$ to $\beta$
 to a nonzero block from $t\alpha$ to $t\beta$. Their Hodge summands
@@ -268,10 +289,8 @@ once. Translation of $X$ changes no weight. We need two consequences.
    $W_O(X)=W_O(Y)$.
 2. For a type consisting of two orbits $O,R$ there exists $z\in M$
    with
-   $$
-   W_O(X)\sqcup (W_R(X)+z)=W_O(Y)\sqcup (W_R(Y)+z).
-   \tag{2}
-   $$
+
+   $$W_O(X)\sqcup (W_R(X)+z)=W_O(Y)\sqcup (W_R(Y)+z). \tag{2}$$
 
 To prove them, take the pullback algebra of geometric endomorphisms
 of $J$ over $\overline{\mathbb Q}$ with rational coefficients and
@@ -298,9 +317,11 @@ $J(c')\to J(c)$ over $T$ to an endomorphism $\Phi$ of $J$. Then
 $g\Phi=d_X(g)\Phi d_Y(g)^{-1}$, where $d_X(g)$ is diagonal with
 entries $\zeta^{x_i(g)}$, and similarly for $Y$. Thus on a nonzero
 pullback block from $\alpha$ to $\beta$ the scalar just computed is
+
 $$
 \zeta^{\alpha\cdot X(g)-\beta\cdot Y(g)}.
 $$
+
 Here $X(g),Y(g)$ use the restriction of $g$ to the field of the
 roots. This holds for every $g$ fixing $L$. The pullback is invertible,
 so the determinant on each type matches source lines to target lines
@@ -310,7 +331,7 @@ common difference from $O$ to $R$ defines $z$ in (2), and the reverse
 difference is $-z$. With no exchange take $z=0$.
 
 **Degree three.** The line $(1,1,1)$ is alone in its type. Thus the
-product ratio $\prod_i c'_i/\prod_i c_i$ must be a cube in $L$, hence
+product ratio $\prod_i c' _ i/\prod_i c_i$ must be a cube in $L$, hence
 in $T$ by §2. Conversely choose cube roots of the three coefficient
 ratios with product in $T$. The resulting diagonal curve isomorphism
 induces a Jacobian isomorphism over $T$. Its conjugates differ by
@@ -339,9 +360,11 @@ For odd $r$ only (1) and (9) there are possible. In (1) the entries
 come in opposite pairs. Each pair crosses the two triples since
 their coordinates are nonzero, proving the assertion. In (9) write
 $r=3h$. The six entries are
+
 $$
 a,\quad 2a,\quad -3a,\quad h+a,\quad 2h+a,\quad -2a.
 $$
+
 Here $h\ge9$ and $a$ is a unit modulo $h$ since one entry is one.
 The multipliers $1,2,-3,-2$ are distinct modulo $h$, and the three
 lifts of $a$ are distinct modulo $r$. This rules out two ones.
@@ -383,16 +406,20 @@ unit complements the condition. The counts include the initial list.
 ## 4. Recovering a triple from single-orbit types
 
 Write $S_X=\sum x_i$ and put
+
 $$
-A(X)=\{S_X-3x_i:1\le i\le3\}
+A(X)=\lbrace S_X-3x_i:1\le i\le3\rbrace
 $$
-as a multiset. Assume first $r\notin\{9,15,21\}$, $r$ odd and
+
+as a multiset. Assume first $r\notin\lbrace9,15,21\rbrace$, $r$ odd and
 $r\ge5$. The orbit of $(1,1,-2)$ gives $A(X)=A(Y)$. Match the
 three entries by permuting $Y$, and translate the two triples
 separately so $x_3=y_3=0$. Now $S_X=S_Y$ and
+
 $$
 X=(x,y,0),\qquad Y=(x+e,y-e,0),\qquad 3e=0.
 $$
+
 This suffices if $3\nmid r$. Suppose $e\ne0$, so $3\mid r$ and
 $r\ge27$. Use $t=3$ and, when $\gcd(r,35)>1$, also $t=9$.
 
@@ -400,9 +427,11 @@ Let $P,Q$ be the weight multisets of $X$ for the even and odd
 permutations of $(1,t,-1-t)$ respectively. Passing to $Y$ adds $e$
 to every weight in $P$ and subtracts $e$ from each in $Q$, since
 $t\equiv0\bmod3$. Thus
+
 $$
 P\sqcup Q=(P+e)\sqcup(Q-e).
 $$
+
 Regard multisets as multiplicity functions. The signed difference
 $P-(Q-e)$ is invariant under translation by $e$.
 
@@ -413,7 +442,7 @@ $Q$ are each one whole coset, without repetition. The sum of the
 three weights in each is zero, so every weight is killed by three.
 Swapping two coefficients shows $3(t-1)(x_i-x_j)=0$ and
 $3(t+2)(x_i-x_j)=0$ for every pair. Since $\gcd(t-1,t+2)=1$,
-we have $3x=3y=0$. Now $P=\{x,y-x,-y\}$, so $x+y=e$ or $-e$
+we have $3x=3y=0$. Now $P=\lbrace x,y-x,-y\rbrace$, so $x+y=e$ or $-e$
 by distinctness. In the first case $Y$ is a permutation of $X-x$,
 and in the second of $X-y$.
 
@@ -435,9 +464,11 @@ $(1,0,-1)$, so $Y-X'$ is constant. This gives equivalence.
 It remains only that for **every** $t$ used the matching swaps two
 fixed coefficient values. Then for a signed difference $s$ of
 these coefficients we have
+
 $$
 s(x_1-x_2)=s(x_2-x_3)=s(x_3-x_1)=e
 $$
+
 after choosing the sign. Thus $3s$ kills $x,y$. For $t=3$ the
 possible magnitudes are $2,5,7$. If needed $t=9$ gives $8,11,19$.
 No odd prime divides a choice from each list. Since $r$ is odd,
@@ -451,9 +482,11 @@ in all these degrees.
 
 We first record a fact about triples in any finite abelian group of
 odd order. In addition to $A(X)$ form the six ordered differences
+
 $$
-D(X)=\{x_i-x_j:i\ne j\}.
+D(X)=\lbrace x_i-x_j:i\ne j\rbrace.
 $$
+
 If both $D$ and $A$ agree for two triples, they are equivalent.
 In fact the three directed edges around each triangle sum to zero.
 Equality of $D$ matches their values up to signs and reordering.
@@ -473,7 +506,7 @@ $\Delta D=D(X)-D(Y)$ as signed multiplicity functions. By (2),
 $\Delta A$ is the negative of a translate of the image of
 $\Delta D$ under multiplication by $h-1$, a unit modulo $r$.
 
-Put $H=\{v\in M:hv=0\}$. As $3M\subseteq H$ and $S_X-S_Y\in H$,
+Put $H=\lbrace v\in M:hv=0\rbrace$. As $3M\subseteq H$ and $S_X-S_Y\in H$,
 $\Delta A$ is supported on one coset of $H$. Thus so is $\Delta D$.
 Since $\Delta D$ is invariant under negation and $M/H$ has odd
 order, it vanishes outside $H$.
@@ -509,14 +542,16 @@ allows us to match $v_i'=v_i$ by permutation and translation,
 since three is invertible on the second component. The singleton
 $(7,7,7)$ gives $\sum u_i=\sum u_i'$. Finally $(1,6,14)$ gives the
 same multiset on the two sides of the six pairs
+
 $$
 (u_i-u_k,\ v_i-v_j),\qquad i,j,k\text{ distinct}.
 $$
+
 If all $v_i$ agree, we know all six differences of the $u_i$, and
 $A$ for this component is three copies of $\sum_i u_i$. Apply
 the initial fact. If $v_1=v_2\ne v_3$,
 the pairs with second coordinate $v_3-v_1$ recover
-$\{u_3-u_1,u_3-u_2\}$, enough up to interchanging positions one
+$\lbrace u_3-u_1,u_3-u_2\rbrace$, enough up to interchanging positions one
 and two. For distinct $v_i$ the six ordered differences distinguish
 all six pairs unless one $v_i$ is a midpoint, as follows by equating
 two differences. In that case label $v_1-v_2=v_2-v_3=w\ne0$.
@@ -534,7 +569,7 @@ $J(c)$ are isogenous over $T$ if and only if both conditions hold.
 * For **each** $d\mid r$ with $d\ge5$, there is a permutation $\pi_d$
   for which $A_{\pi_d},B_{\pi_d}$ are $d$-th powers in $L_d$. The
   permutation may depend on $d$.
-* If $3\mid r$, the product ratio $\prod_i c'_i/\prod_i c_i$ is
+* If $3\mid r$, the product ratio $\prod_i c' _ i/\prod_i c_i$ is
   a cube in $T$.
 
 **Which orders can mix?** For two lines of the same type let
@@ -563,7 +598,7 @@ $3\nmid r$. The lines whose labels have order dividing $d$ form
 entire types. Indeed if the smaller of two different orders divides
 $d$, the missing factor three is already in $d$ and is coprime to
 that smaller order. The transported isogeny is invertible on their
-sum. Their labels are $(r/d)\alpha$ for the degree-$d$ labels
+sum. Their labels are $(r/d)\alpha$ for the degree $d$ labels
 $\alpha$, with the same type comparisons by lifting units.
 
 We may therefore run §§3–5 on precisely these lines in degree $d$.
@@ -588,14 +623,14 @@ isomorphism $f_d:C(c')\to C(c)$ in degree $r$ using $\pi_d$.
 Choose scalings $\rho_i$ with $\rho_i^r=v_i/v_3$ and
 $\rho_i^{r/d}\in L_d$ by extracting $(r/d)$-th roots of the
 given $d$-th roots. At $d=3$, when needed, take the identity
-permutation, use $\rho_i^r=c'_i/c_i$, and choose the roots so that
+permutation, use $\rho_i^r=c' _ i/c_i$, and choose the roots so that
 $(\prod_i\rho_i)^{r/3}\in T$. This is possible by adjusting one
 root by an $r$-th root of unity.
 
 Use $f_d$ also for the induced Jacobian map. The same diagonal
 projectors work on every twist, since the identifications with the
 Fermat curve commute with diagonal scalings. For each label $\lambda$
-of exact order $d$ on $J(c)$ the projected pullback $f_d^*P_\lambda$
+of exact order $d$ on $J(c)$ the projected pullback $f_d^\ast P_\lambda$
 is fixed over $L_d$ in the rational space of geometric homomorphisms
 extended to $K$, with the action just described. For $d\ge5$
 a conjugate of $f_d$ over $L_d$ differs by diagonal factors whose
@@ -605,7 +640,7 @@ since the labels have three equal entries.
 
 The stabilizer of $P_\lambda$ is exactly the absolute Galois group
 of $L_d$, by the formula for $u^{-1}\lambda$. Sum the conjugates
-of $f_d^*P_\lambda$ over lifts of the elements of
+of $f_d^\ast P_\lambda$ over lifts of the elements of
 $\operatorname{Gal}(L_d/T)$. The sum is invariant and uses each
 line in that orbit once. Sum in turn over the orbits of all labels.
 Each source line contributes one nonzero entry. Its target label
@@ -649,14 +684,17 @@ of two in $T$.
 
 Let $K$ be a number field and let $a,b\in K^\times$ be arbitrary.
 Put $N=ab$ and compare
+
 $$
 K[X]/(X^4-N),\qquad K[Y]/(Y^4-a/b).
 $$
+
 They are isomorphic over $K$ if and only if they are isomorphic at
 all completions. In the case of global failure the Dirichlet density
 of finite places of failure is
+
 $$
-\frac1{[K(\mathrm i):K]\,2^d},\qquad
+\frac1{[K(\mathrm i):K]\thinspace2^d},\qquad
 d=\dim_{\mathbb F_2}\langle[a],[b]\rangle
 \text{ in }K(\mathrm i)^\times/K(\mathrm i)^{\times2}.
 \tag{3}
@@ -730,7 +768,7 @@ the distinction.
   *American Journal of Mathematics* **113**, 779–833. Numbering from
   [MPI/89-82](https://archive.mpim-bonn.mpg.de/id/eprint/1240/1/preprint_1989_82.pdf),
   §0, Theorem 0.3 and §1, Theorem 1.1(i) and Corollary 1.2.
-* Bruce C. Berndt and William F. Galway (2000), [On the Brocard–Ramanujan Diophantine equation $n!+1=m^2$](https://doi.org/10.1023/A:1009873805276),
+* Bruce C. Berndt and William F. Galway (2000), [On the Brocard–Ramanujan Diophantine equation](https://doi.org/10.1023/A:1009873805276) $n!+1=m^2$,
   *Ramanujan Journal* **4**, 41–42, p. 41 at (2).
 * Marby Bolaños Ortiz, Maribel Díaz and Martha Romero Rojas (2016),
   [The group of automorphisms of the Fermat curve](https://doi.org/10.18273/revint.v34n2-2016002),

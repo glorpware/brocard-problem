@@ -12,9 +12,11 @@ and $B+1$. They do not assume $4ab$ is a factorial.
 **Plain statement:** For $B=2^{12m}$ with $m\ge1$ odd and
 $7\nmid m$, each $X_D$ contains a perfect orthogonal direct
 summand
+
 $$
-  (\mathbb Z/2\mathbb Z)^2\ \oplus\ (\mathbb Z/4\mathbb Z)^2 .
+(\mathbb Z/2\mathbb Z)^2\ \oplus\ (\mathbb Z/4\mathbb Z)^2 .
 $$
+
 The first block comes from $2,5$ and the second from the triples
 $(65,65,1),(17,17,1)$.
 
@@ -30,10 +32,12 @@ seventeen gives the second pair.
 - [`Brocard.Draft.Frey.power_symbols`](../lean/drafts/PowerWitness.lean) — Legendre symbols at five and seventeen.
 
 **Proof.** We have
+
 $$
- 4096-1=3^2\cdot5\cdot7\cdot13,\qquad
+4096-1=3^2\cdot5\cdot7\cdot13,\qquad
  4096+1=17\cdot241 .
 $$
+
 Thus $5,13$ divide $B-1$ and $17$ divides $B+1$. The geometric
 sum $(B-1)/4095$ is congruent to $m\bmod7$, so $v_7(a)=1$.
 In particular the transfer hypothesis in [E3.127](E-order-four.md)
@@ -53,9 +57,11 @@ For the next step $65$ and $17$ are both one modulo eight, and
 their primes are one modulo four. There are no odd prime factors
 of $B$. Thus they are in $H_0$ of E3.129. In its product the
 only nontrivial symbol is
+
 $$
- (65,17)_{17}=(65/17)=(14/17)=-1 ,
+(65,17) _ {17}=(65/17)=(14/17)=-1 ,
 $$
+
 since $14^2\equiv9$, $14^4\equiv13$ and $14^8\equiv-1$
 modulo $17$. This nondegenerate pair lifts by E3.127 to the
 order-four summand, with the stated orthogonality.
@@ -92,9 +98,11 @@ minor of order $k$ with prime sets $P,Q$.
 Each selected prime $p$ is $9\bmod16$, so $u_p=(p-1)/8$ is
 odd. Put $M=\prod_{p\in P\cup Q} u_p$. For any odd $m$ divisible
 by $M$, Euler's criterion and reciprocity give
+
 $$
- 3^{4m}\equiv (3/p)^{m/u_p}=(p/3)\pmod p .
+3^{4m}\equiv (3/p)^{m/u_p}=(p/3)\pmod p .
 $$
+
 This is $1$ for $p\in P$ and $-1$ for $p\in Q$. In addition
 take $m\equiv3\bmod4$. Since $81=1+16\cdot5$,
 $(B-1)/16\equiv5m\equiv3\bmod4$. This odd number has a prime

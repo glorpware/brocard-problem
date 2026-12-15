@@ -22,11 +22,11 @@
 
 ## Beyond quadratic signs
 
-Fix an integer $m\ge2$ (a power exponent here, independent of any square root). Let $\mathcal F_m(n)$ consist of primes $p\le n$, $p\nmid2m$ with $m\mid e_p$ and $-U_p$ an $m$th power modulo $p$. Their product with full exponents is $V^{(m)}$. Write $\rho_p=1/\gcd(m,p-1)$ away from $2m$ and zero otherwise. Let $\bar\rho$ be its average over reduced residues modulo $2m$. See [Higher residue symbols and actual free blocks](../docs/research/2026-12-11-cyclotomic-units.md) for all proofs.
+Fix an integer $m\ge2$ (a power exponent here, independent of any square root). Let $\mathcal F_m(n)$ consist of primes $p\le n$, $p\nmid2m$ with $m\mid e_p$ and $-U_p$ an $m$-th power modulo $p$. Their product with full exponents is $V^{(m)}$. Write $\rho_p=1/\gcd(m,p-1)$ away from $2m$ and zero otherwise. Let $\bar\rho$ be its average over reduced residues modulo $2m$. See [Higher residue symbols and actual free blocks](../docs/research/2026-12-11-cyclotomic-units.md) for all proofs.
 
 ### N4.77 A short list by cyclotomic reciprocity
 
-**Plain statement:** For fixed $r\mid m$, $r>1$, choose characters $\chi_p$ of exact order $r$ on any subset of the primes in a band of N4.74 that support them. For each $1\le h\le H$, at most $\exp(O_{m,\alpha,B}(hM))$ positive $r$th-power-free $d\le(2X)^h$ have $|\sum_p\chi_p(d)|>(\pi(2P)-\pi(P))/H$, summing over the chosen subset.
+**Plain statement:** For fixed $r\mid m$, $r>1$, choose characters $\chi_p$ of exact order $r$ on any subset of the primes in a band of N4.74 that support them. For each $1\le h\le H$, at most $\exp(O_{m,\alpha,B}(hM))$ positive $r$-th-power-free $d\le(2X)^h$ have $|\sum_p\chi_p(d)|>(\pi(2P)-\pi(P))/H$, summing over the chosen subset.
 
 **Proof idea:** For $r>2$ choose a prime ideal in the cyclotomic field above each rational prime so its residue symbol realizes the desired character. Hilbert reciprocity makes the symbol on principal ideals periodic on the integer lattice with rational period $r^3d$. Fixing the exponents above $r$ leaves mutually orthogonal Fourier vectors by varying one residue at an unramified prime. Separate the chosen ideals by ideal class and raise the sum to a multiple of the class number. All products now have generators in a controlled box, so Bessel's inequality and elementary spacing of rational frequencies bound the high moment. The quadratic case is the list estimate in N4.74.
 
@@ -34,7 +34,7 @@ Fix an integer $m\ge2$ (a power exponent here, independent of any square root). 
 
 **Plain statement:** Both N4.74's norm estimate and N4.75 hold with the Legendre symbols replaced by $\chi_p(-U_p)$ for arbitrary nontrivial multiplicative characters modulo $p$ of order dividing $m$, with constants also allowed to depend on $m$. Arbitrary primes may be omitted.
 
-**Proof idea:** Group primes by exact order $r$ and use the full band size as normalizer. For two nearby factorials, reduce the valuations of their quotient modulo $r$ and use N4.77. In a fiber with this kernel fixed, the first integer in the quotient has kernel supported on primes of the given kernel and primes through the shift. Counting $r$th powers with that support is sufficient for the row estimate. For smaller primes the argument of N4.75 already applies to these characters.
+**Proof idea:** Group primes by exact order $r$ and use the full band size as normalizer. For two nearby factorials, reduce the valuations of their quotient modulo $r$ and use N4.77. In a fiber with this kernel fixed, the first integer in the quotient has kernel supported on primes of the given kernel and primes through the shift. Counting $r$-th powers with that support is sufficient for the row estimate. For smaller primes the argument of N4.75 already applies to these characters.
 
 ### N4.79 Concentration of the free prime count
 

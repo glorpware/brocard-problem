@@ -8,10 +8,12 @@ The arguments are AI-written and have no Lean or human verification.
 Write $F=n!$, $N=F/4$, $e_p=v_p(N)$, $W=\log N$ for $n\ge8$.
 Consider **any** coprime split $ab=N$ such that
 $\log a/W,\log b/W\to1/2$. Define two disjoint sets of odd primes
+
 $$
- P=\{p\mid a\},\qquad
- Q=\{q\mid b:q\equiv1\bmod4\text{ or } e_q\text{ odd}\}.
+P=\lbrace p\mid a\rbrace,\qquad
+ Q=\lbrace q\mid b:q\equiv1\bmod4\text{ or } e_q\text{ odd}\rbrace.
 $$
+
 Here and below the sets exclude two. Let $L_0$ have rows $p\in P$,
 columns $q\in Q$ and entries $[q/p]=(1-(q/p))/2$ in $\mathbb F_2$,
 where $(q/p)$ is the Legendre symbol. For Brown neighbors
@@ -52,10 +54,11 @@ from the two sets. The onsets depend on the balance and removal errors.
 Take the sets $\mathcal M,\mathcal T$ of products of $k$ distinct
 members of $P'$ and $l$ distinct members of $Q'$, respectively,
 both nonempty. If their elements are at most $M,T$ respectively,
-then the binary rank $r$ of $([q/p])_{p\in P',q\in Q'}$ satisfies
+then the binary rank $r$ of $([q/p]) _ {p\in P',q\in Q'}$ satisfies
+
 $$
- 2^r\gg_\delta
- \frac{|\mathcal M|\,|\mathcal T|}{(MT)^\delta(M+T)}
+2^r\gg_\delta
+ \frac{|\mathcal M|\thinspace|\mathcal T|}{(MT)^\delta(M+T)}
  \qquad(\delta>0). \tag{1}
 $$
 
@@ -74,19 +77,23 @@ form the sum in $\mathbb F_2^{Q'}$ of the rows for $p\mid d$.
 There are at most $2^r$ sums, so some class $\mathcal D$ has
 $|\mathcal D|\ge|\mathcal M|/2^r$. By multiplicativity of the
 Jacobi symbol in both inputs,
+
 $$
- (t/d)=(-1)^{\sum_{p\mid d,\ q\mid t}[q/p]}
+(t/d)=(-1)^{\sum_{p\mid d,\ q\mid t}[q/p]}
  \quad(t\in\mathcal T,\ d\in\mathcal D).
 $$
+
 All these signs are nonzero and for a fixed $t$ they are the same.
 Fix $d_0\in\mathcal D$ and take $c_t=(t/d_0)$ on $\mathcal T$
 and zero elsewhere. [Heath-Brown, Theorem 1](https://doi.org/10.4064/aa-72-3-235-275)
 gives, with stars denoting positive odd squarefree indices,
+
 $$
- |\mathcal D|\,|\mathcal T|^2
- \le\sum_{d\le M}^{*}\left|\sum_{t\le T}^{*}c_t(t/d)\right|^2
+|\mathcal D|\thinspace|\mathcal T|^2
+ \le\sum_{d\le M}^{\ast}\left|\sum_{t\le T}^{\ast}c_t(t/d)\right|^2
  \ll_\delta (MT)^\delta(M+T)|\mathcal T|.
 $$
+
 Cancel to obtain (1). The coefficients are allowed to depend on
 the chosen class. No independence of residue symbols is assumed.
 
@@ -100,8 +107,7 @@ sides are amplified, and a binary row class gives exact agreement.
 ### E3.78 A power lower bound for the full cross block
 
 **Plain statement:** For every fixed $\epsilon>0$, along all such
-balanced splits, $\operatorname{rank}_{\mathbb F_2}L_0\ge
-n^{1/4-\epsilon}$ eventually. This persists after deleting $o(W)$
+balanced splits, $\operatorname{rank} _ {\mathbb F_2}L_0\ge n^{1/4-\epsilon}$ eventually. This persists after deleting $o(W)$
 weight. In particular (19.1) holds for the full $L$ at hypothetical
 Brown indices, without assuming that any exist arbitrarily far out.
 
@@ -118,35 +124,43 @@ bound. The limiting exponent comes from $1+3=4$.
 
 **Proof.** Take $0<\tau<1/4$ and $H=n^\tau\log n$.
 Choose $\eta>0$ small enough that
+
 $$
- \tau\left(\frac1{1/3-\eta}+\frac1{1-\eta}\right)<1.
+\tau\left(\frac1{1/3-\eta}+\frac1{1-\eta}\right)<1.
 $$
+
 From E3.76 take intervals $(X,2X]$ for $P'$ and $(Y,2Y]$ for $Q'$,
 using the higher tail on whichever side has it. Put
 $x=\log(2X)/\log n$, $y=\log(2Y)/\log n$.
 In some order $x,y$ are bounded below by $1/3-\eta,1-\eta$.
 We may start the dyadic partition at $n$, so both are at most one.
 Set
+
 $$
- k=\lfloor H/\log(2X)\rfloor,\quad
+k=\lfloor H/\log(2X)\rfloor,\quad
  l=\lfloor H/\log(2Y)\rfloor,\quad M=T=\lfloor e^H\rfloor.
 $$
+
 Both product sets fit these bounds. There are more than $k,l$
 available primes respectively since $\min(x,y)>\tau$.
 Distinct subsets give distinct products. From
 $\binom{D}{k}\ge(D/k)^k$ for $D\ge k$,
+
 $$
- \log|\mathcal M|\ge k(\log|P'|-\log k)
+\log|\mathcal M|\ge k(\log|P'|-\log k)
  \ge (1-\tau/x-o(1))H,
  \qquad
  \log|\mathcal T|\ge(1-\tau/y-o(1))H.
 $$
+
 Indeed $|P'|\gg_\eta n^x/\log n$, $\log k=\tau\log n+O_\eta(1)$,
 and rounding costs $O(\log n)=o(H)$. The same bounds hold for $Q'$.
 Equation (1) now gives
+
 $$
- r\log2\ge(1-\tau/x-\tau/y-2\delta-o(1))H.
+r\log2\ge(1-\tau/x-\tau/y-2\delta-o(1))H.
 $$
+
 Fix $\delta>0$ small enough that the coefficient stays positive
 uniformly. Thus $r\gg_\tau n^\tau\log n$. For the stated bound
 choose $\max(0,1/4-\epsilon)<\tau<1/4$. The proof uses fixed
@@ -189,7 +203,7 @@ the Tate–Shafarevich group splits off by pairing with this finite subspace.
 
 **Proof.** In [§16](../docs/research/web-frey-two-selmer-growth.md)
 take a rank-size minor $J$ of $L_0$. The selected generators have
-matrix $\left(\begin{smallmatrix}0&J\\J^\top&D'\end{smallmatrix}\right)$.
+matrix $\left(\begin{smallmatrix}0&J\cr J^\top&D'\end{smallmatrix}\right)$.
 The top equation of its kernel kills the second coordinate and the
 bottom kills the first. The rational-point space is in the radical
 of the full form, so the chosen subspace injects into

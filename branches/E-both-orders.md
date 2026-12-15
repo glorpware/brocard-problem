@@ -3,9 +3,11 @@
 Use [E3.129](E-common-second.md). Thus $B\ge2$, $a=B^2-1$,
 $b=B^2$, $32\mid ab$. Require an odd prime $3\bmod4$ of odd
 valuation in $a$. The curves are
+
 $$
- C_D:y^2=x(x^2-2D(2B^2-1)x+1),\qquad D=\pm1 .
+C_D:y^2=x(x^2-2D(2B^2-1)x+1),\qquad D=\pm1 .
 $$
+
 This is a related family with consecutive factors. Its connection
 to a Brown index requires the additional equation
 $4B^2(B^2-1)=n!$. We do not assume that equation here.
@@ -14,19 +16,23 @@ $4B^2(B^2-1)=n!$. We do not assume that equation here.
 
 **Plain statement:** Take sets $P,Q,R$ of primes $1\bmod8$
 dividing $B-1,B+1,B$ respectively. Write
+
 $$
- M=([q/p])_{p\in P,\ q\in Q\cup R},\qquad
+M=([q/p]) _ {p\in P,\ q\in Q\cup R},\qquad
  u=\operatorname{rank} M,\qquad r=\operatorname{rank} M_R,
 $$
+
 using binary Legendre symbols and the restriction to columns in
 $R$. Let $h$ count the distinct odd prime factors of $B$ outside
 $R$, and set $v=\max(0,u-|R|-h)$. For **each** sign $D$ the
 two-primary Tate–Shafarevich group of $C_D$ has an orthogonal
 direct summand with perfect pairing of the form
+
 $$
- (\mathbb Z/2\mathbb Z)^{2r}\ \oplus\
+(\mathbb Z/2\mathbb Z)^{2r}\ \oplus\space
  (\mathbb Z/4\mathbb Z)^{2v}.                              \tag{1}
 $$
+
 The two displayed parts can be taken orthogonal to one another.
 
 **Proof idea:** The columns for primes of $B$ give a first

@@ -14,18 +14,18 @@ hostile-refereed; N4.64–N4.65 are exact dual finite evidence; N4.66 is
 Lean-checked scalar lemma. No priority claim or resolution of Brocard's problem.
 
 Throughout $H=n!/4$, $e=v_2(n!)-2$, $B_p=p^{v_p(H)}$, $n\ge4$. For a
-level-$k$ signed core of N4.32, write $H=ABV$ with $A,B,V$ pairwise
+level $k$ signed core of N4.32, write $H=ABV$ with $A,B,V$ pairwise
 coprime, $A$ odd, $2^e\mid B$, and free product $V=V_k$. The exact gap
-is $D-E=s$, $D=Au$, $E=Bv$, $uv=V$ unitary, $s\in\{1,-1\}$.
+is $D-E=s$, $D=Au$, $E=Bv$, $uv=V$ unitary, $s\in\lbrace1,-1\rbrace$.
 Since every free odd block has exponent divisible by $d=2^k$, its
-positive integer $d$th root is a full prime power. Thus
+positive integer $d$-th root is a full prime power. Thus
 $V=W^d$ and unitary splits are in bijection with $u=x^d,v=y^d$,
 $xy=W$, $\gcd(x,y)=1$. No squarefree replacement of a full block is made.
 
 ### N4.58 Two residue classes of dyadic power roots
 
 Plain statement: Let $k\ge1,e\ge k+2,d=2^k,E=2^e,M=2^{e-k}$.
-An odd unit $r$ modulo $E$ has a $d$th root iff
+An odd unit $r$ modulo $E$ has a $d$-th root iff
 $r\equiv1\pmod{2^{k+2}}$. In the soluble case its roots are exactly
 the two residue classes $z,-z$ modulo $M$, where the unique class
 $z\equiv1\pmod4$ is represented in $[1,M)$.
@@ -40,7 +40,7 @@ $v_2(t^{2^k}-1)=v_2(t-1)+k$, since each other factor has valuation one.
 The identity at $t=1$ is interpreted with infinite valuation. Normalize
 the sign of every odd unit to make it 1 mod 4. For two normalized roots,
 apply the identity to their quotient modulo $E$ (represented by an odd
-integer 1 mod 4). They give equal $d$th powers iff they agree mod $M$.
+integer 1 mod 4). They give equal $d$-th powers iff they agree mod $M$.
 This also proves that the power map is well-defined on normalized
 classes mod $M$. Its image is contained among the $E/2^{k+2}$ residues
 1 mod $2^{k+2}$, by the same valuation identity. The domain has precisely
@@ -63,14 +63,18 @@ For odd $z$, $j\ge2$,
 $(z+2^j)^d-z^d\equiv2^{j+k}\pmod{2^{j+k+1}}$ by the binomial theorem
 (or the valuation identity for the ratio). Thus each bit is forced by
 the target residue. At $k=1$ one may maintain the exact square using
-$ (z+2^j)^2=z^2+2^{j+1}z+2^{2j}$.
+$(z+2^j)^2=z^2+2^{j+1}z+2^{2j}$.
 Both use polynomially many bit operations in $e,k$ and verify the
 root by modular exponentiation. No discrete-log oracle is needed.
 
 ### N4.59 Four-candidate exact dyadic reconstruction; sharpness and boundary controls
 
 Plain statement: In the setup above, assume $e\ge k+2$ and
-$$ M^2>W,\qquad M=2^{e-k}. \tag{59.1} $$
+
+$$
+M^2>W,\qquad M=2^{e-k}. \tag{59.1}
+$$
+
 Equivalently $V<2^{2d(e-k)}$. There are at most four complete
 unitary assignments satisfying the signed gap **modulo $2^e$**.
 They are recovered exactly by root classes alone, without any odd-prime
@@ -79,7 +83,11 @@ signed core, including the noncanonical ones.
 
 Proof idea: Reduction of $D-E=s$ gives the necessary and sufficient
 dyadic congruence $A u\equiv s\pmod E$, i.e.
-$$ r_u=sA^{-1}\pmod E,\qquad r_v=sAV\pmod E. $$
+
+$$
+r_u=sA^{-1}\pmod E,\qquad r_v=sAV\pmod E.
+$$
+
 The second follows from $uv=V$ and the product identity, and conversely
 either suffices for a unitary split. By N4.58, if no root exists, reject
 the whole core. Otherwise compute the two root classes for each orientation.
@@ -87,7 +95,7 @@ At least one actual root is at most $\sqrt W<M$ because $xy=W$.
 For each of the two representatives $z,M-z$ in the $x$ orientation,
 and the two in the $y$ orientation, keep $r$ iff
 $r>0,\ r^2\le W,\ r\mid W,\ \gcd(r,W/r)=1$.
-Complete the other root by $W/r$, take $d$th powers and deduplicate
+Complete the other root by $W/r$, take $d$-th powers and deduplicate
 the resulting unitary assignments. Every actual split occurs, and
 every returned split satisfies the dyadic congruence by the root/product
 identity. The exact gap $Ax^d-By^d=s$ is still a separate test.
@@ -115,11 +123,15 @@ For $e<k+2$ use another exact method; do not silently apply the lemma.
 ### N4.60 Uniform closure after a logarithmic-logarithmic lifting depth
 
 Plain statement: For every integer $n\ge256$, at
-$$k=\lfloor\log_2\log_2 n\rfloor,\quad d=2^k,$$
-the hypothesis of N4.59 holds for **every** level-$k$ core, regardless
+
+$$
+k=\lfloor\log_2\log_2 n\rfloor,\quad d=2^k,
+$$
+
+the hypothesis of N4.59 holds for **every** level $k$ core, regardless
 of rank, sign or character distribution. For all $n\ge16$ the alternative
 $k=\lceil\log_2\log_2 n\rceil$ suffices. These are uniform growing-depth
-results, not extrapolations of the fixed-$k$ mass asymptotic.
+results, not extrapolations of the fixed $k$ mass asymptotic.
 Hence one may stop N4.32 at that depth and reconstruct all residual
 dyadic-congruent assignments with at most four tests per surviving core.
 No bound on the number of cores is supplied.
@@ -128,15 +140,21 @@ Proof idea: $V\le H=n!/4$ and $e=n-s_2(n)-2$ by Legendre.
 Put $m=\lfloor\log_2 n\rfloor$. For $m\ge8$,
 $k=\lfloor\log_2 m\rfloor$, $k\le m/2-1$, $2d>\log_2 n$ and
 $e-k\ge n-(m+3+k)>0$. The elementary inequality
-$$2^{m-1}\ge(m+1)(3m/2+2)\ge(m+1)(m+3+k)$$
+
+$$
+2^{m-1}\ge(m+1)(3m/2+2)\ge(m+1)(m+3+k)
+$$
+
 holds at $m=8$ (128 versus 126) and inducts because the polynomial
 on the right grows by a factor less than 2. Thus
 $(m+3+k)\log_2 n\le\lfloor n/2\rfloor$. At least $\lfloor n/2\rfloor$
 factors of $n!$ are at most $n/2$, so
+
 $$
 \log_2 H\le n\log_2 n-\lfloor n/2\rfloor-2
  <2d(e-k).
 $$
+
 Here $e-k\ge2$ as well. This implies (59.1) at the floor depth.
 For the ceiling depth, $d\ge\log_2 n$; for $n\ge32$, $m\ge5$,
 $k\le m-1$ and $2^{m-1}\ge2m+2$ imply $e-k\ge n/2$.
@@ -148,7 +166,7 @@ uniform bounds. The finite code checks their exact integer inequalities
 at every applicable index through 8000.
 
 The time bound for a complete lifted decision procedure is
-$O^*(2^{\sum_{j\le k}q_j})$ with N4.32's nullities (or actual reached
+$O^\ast(2^{\sum_{j\le k}q_j})$ with N4.32's nullities (or actual reached
 core count), plus polynomial root arithmetic. No uniform small-nullity
 result follows. N4.39 already gives polynomial cofactor reconstruction
 per first-level core using a different CRT modulus; the new advantage
@@ -159,28 +177,32 @@ $n!+1$ remains the simpler decision procedure for an individual index.
 ### N4.61 Half-log-log lifting depth suffices in natural density
 
 Plain statement: Uniformly for integers $d=2^k\ge2$ and $X\ge3$,
+
 $$
 \frac1X\sum_{X\le n<2X}\frac{\log V_k(n)}n
        \le\frac{\log X}{d}+O(1). \tag{61.1}
 $$
+
 The constant is absolute and $k$ is fixed within this interval but
 can grow with $X$. For each fixed $\epsilon>0$, set
 $k(n)=\lceil(1/2+\epsilon)\log_2\log_2 n\rceil$.
 The number of $n\le X$ for which N4.59 fails at $k(n)$ is
+
 $$
 O_\epsilon\big(X((\log X)^{-2\epsilon}
                   +(\log X)^{-1/2-\epsilon})\big). \tag{61.2}
 $$
+
 In particular the sufficient depth is roughly half the uniform
 log-log depth on a density-one set. This uses only the divisibility
 envelope of the valuations, not N4.51, B8.23, any uniform-in-depth
 prime distribution, or independence of the characters.
 
 Proof idea: For $p\le X$, split the index interval $[X,2X)$ into
-complete length-$p$ blocks $n=tp+r$, $0\le r<p$, and at most
+complete length $p$ blocks $n=tp+r$, $0\le r<p$, and at most
 two incomplete end blocks. On a complete block,
 $v_p(n!)=t+v_p(t!)$. Among an interval of $T$ consecutive $t$,
-split into aligned length-$p$ blocks of $t$ and at most two partial
+split into aligned length $p$ blocks of $t$ and at most two partial
 blocks. The value $v_p(t!)$ is constant on each aligned block,
 because no new multiple of $p$ occurs inside it. Thus the number of
 $t$ for which $d\mid t+v_p(t!)$ is at most
@@ -193,12 +215,14 @@ not constitute an actual block.
 
 Legendre bounds $v_p(n!)/n\le1/(p-1)$. Therefore averaging the
 envelope of the free product yields
+
 $$
 \frac1X\sum_{X\le n<2X}\frac{\log V_k(n)}n
 \le
 \sum_{p\le X}\frac{\log p}{p-1}
  \left(\frac1d+O(1/p+p/X)\right).
 $$
+
 The sum of main weights is $\log X+O(1)$, by Mertens'
 $\sum_{p\le X}\log p/p=\log X+O(1)$ and a convergent correction.
 The first error sum converges absolutely and the second is $O(1)$
@@ -235,12 +259,16 @@ all unitary splits satisfying $D-E=s\bmod m$. There are at most
 $4\prod_{p\mid m,\ p>2}\gcd(d,p-1)$ classes to test across both
 orientations. If the N4.51 density law holds, the least prefix cutoff
 satisfying this root threshold has logarithmic exponent
-$$\frac{c_k}{2d(1-c_k)}$$
+
+$$
+\frac{c_k}{2d(1-c_k)}
+$$
+
 in natural density, a factor $d$ smaller than N4.52's two-way
 cofactor prefix exponent. This is a modulus-size versus branch-count
 tradeoff, not a runtime improvement over cofactor CRT.
 
-Proof idea: At an odd prime power $p^a$ in $m$, the $d$th power
+Proof idea: At an odd prime power $p^a$ in $m$, the $d$-th power
 equation on units has either zero roots or exactly $\gcd(d,p-1)$:
 the cyclic group mod $p$ gives that count and each root lifts uniquely
 since its derivative $d z^{d-1}$ is a unit mod $p$. At the dyadic
@@ -267,7 +295,11 @@ columns, $c$ the vector of $(-1/p)$ bits on retained rows, $\ell$
 the vector of $(2/p)$ bits on the same rows, and
 $K=\ker P$, $q_\chi=\dim K$. Restrict the two symbol bits to
 columns in $O$ to define $J:\mathbb F_2^O\to\mathbb F_2^2$,
-$$J(x)=(c_O^Tx,\ell_O^Tx),\qquad T=J(K).$$
+
+$$
+J(x)=(c_O^Tx,\ell_O^Tx),\qquad T=J(K).
+$$
+
 For $e\ge3$, the signed nullity is $q=q_\chi-\dim T$.
 There are exactly $2^q$ positive cores, of which $2^q-1$ are
 noncanonical (not the empty core). For the negative sign:
@@ -290,7 +322,7 @@ kernel vector, so the feasibility criterion is independent of it.
 All even-exponent blocks are 1 mod 8, including both free and
 forced ones. The dyadic sign equation $D\equiv s\pmod8$ is
 therefore exactly $J(x)=0$ for the positive sign and $J(x)=(1,0)$
-for the negative sign. Each nonempty fiber of $J|_K$ is a
+for the negative sign. Each nonempty fiber of $J| _ K$ is a
 translate of $K\cap\ker J$, of dimension $q_\chi-\dim T$.
 Forced even coordinates are uniquely reconstructed as in N4.25.
 The positive zero vector gives the empty fixed assignment.
@@ -309,7 +341,7 @@ is $J(\mathbf1)=(1,0)$, equivalently $H/2^e\equiv7\pmod8$.
 For odd $e$, if any retained row has $\ell_i=1$, the all-ones
 vector cannot solve $Px=c$; e.g. an odd-exponent prime $5\bmod8$
 in $(n/2,n]$ supplies such a row. The PNT in that fixed progression
-ensures one for all sufficiently large $n$, so an odd-$e$ canonical
+ensures one for all sufficiently large $n$, so an odd $e$ canonical
 negative core is eventually impossible. This does not exclude
 noncanonical negative cores when $e$ is odd.
 
@@ -344,7 +376,7 @@ factorization, updates the projected off-diagonal parity by XOR of
 quadratic-residue columns, determines diagonals from this parity and
 solves projected equations with forced-coordinate back substitution.
 B constructs symbols by Euler powers, independently checks valuations
-and diagonals by base-$p$ stripped factorial units, uses the full
+and diagonals by base $p$ stripped factorial units, uses the full
 system with free columns removed and reversed coordinate order.
 Both enumerate the exact core sets; compare all masks and ranks.
 The original 2997 N4.40 rows agree on nullity, free count, prefix,
@@ -442,13 +474,13 @@ the signed counts at all 7997 indices, agreeing with N4.64 on
 signed nullity, positive/negative counts and noncanonical counts.
 The maximum character-only nullity is 2. There are exactly 24 indices
 of nonzero character-only nullity, the last at 474; 15 have a nonzero
-dyadic image $T$. On odd-$e$ indices the $\ell$ equation is consistent
+dyadic image $T$. On odd $e$ indices the $\ell$ equation is consistent
 at exactly 13 indices, the last at 186. Only 7 of those pass the
 dyadic signature, last 148. Hence on **every** index 475–8000,
 the two sufficient structural conditions in N4.63 hold, and the
-negative core appears exactly in the even-$e$, odd-part-7 state,
+negative core appears exactly in the even $e$, odd-part-7 state,
 944 times. Across $4\le n\le8000$, the odd part is $7\pmod8$ at
-1,002 even-$e$ indices. At $n=7$ one has $e=2$ and $H/2^e=315$,
+1,002 even $e$ indices. At $n=7$ one has $e=2$ and $H/2^e=315$,
 which is $3\pmod4$. This gives the 1,003rd canonical negative core.
 
 The new script solves $Pz=\ell$ before imposing either dyadic row;
@@ -457,7 +489,7 @@ the row-sum identity on every retained row. It compares with the
 two complete signed constructions in N4.64, rather than assuming
 that zero signed nullity implies full character-only rank. All
 character-only rank-deficiency indices, all nonzero image indices
-and all odd-$e$ consistent indices are listed in the JSON report.
+and all odd $e$ consistent indices are listed in the JSON report.
 For early $e<3$, the signature map omits unavailable rows.
 The same complete finite results are reproduced for each checked
 batch 4–3000, 3001–5500, 5501–7000, 7001–8000.
@@ -485,7 +517,7 @@ The dyadic root problem is now closed at a uniform shallow depth,
 but the number and nature of signed affine cores remain the obstacle.
 The exact rank/syndrome reduction gives two targets: full column rank
 of $P_n$ before the dyadic rows, and independence of the column
-$\ell_n$ on odd-$e$ indices. Proving either eventually is beyond
+$\ell_n$ on odd $e$ indices. Proving either eventually is beyond
 the finite evidence. In particular, treating the matrix entries as
 independent random bits would not justify an eventual theorem.
 The terminal rows and conductor separation in N4.37/N4.42–43

@@ -13,43 +13,43 @@
 
 The strongest new result is a restriction on how late a factorial root can retain one global sign across all its prime-power factors.
 
-**Principal statement, PRO-07-L9.** For every integer \(t\ge1\), every integer \(k\ge16t!\), and \(j=k+t+1\), there is no integer \(r\) satisfying
+**Principal statement, PRO-07-L9.** For every integer $t\ge1$, every integer $k\ge16t!$, and $j=k+t+1$, there is no integer $r$ satisfying
 
-\[
+$$
 1<r<(j-1)!,\qquad r\equiv\pm1\pmod{k!},\qquad j!\mid r^2-1.
-\]
+$$
 
-Here either one of the two global residues \(+1,-1\) is permitted; mixed prime-power signs are outside this statement. Section 9 gives a complete elementary proof, including the factorial valuation estimate, Wilson congruences, an exact CRT expression, and the denominator obstruction at two and three. The explicit constant \(16t!\) is sufficient, not claimed sharp.
+Here either one of the two global residues $+1,-1$ is permitted; mixed prime-power signs are outside this statement. Section 9 gives a complete elementary proof, including the factorial valuation estimate, Wilson congruences, an exact CRT expression, and the denominator obstruction at two and three. The explicit constant $16t!$ is sufficient, not claimed sharp.
 
-For a Brown solution, put \(H_n=\lfloor\sqrt{n!+1}\rfloor\), let \(h=h(n)\) be the first index with \(h!>H_n\), and let
+For a Brown solution, put $H_n=\lfloor\sqrt{n!+1}\rfloor$, let $h=h(n)$ be the first index with $h!>H_n$, and let
 
-\[
-\kappa(m)=\max\{k\ge2:m\equiv1\text{ or }-1\pmod{k!}\}.
-\]
+$$
+\kappa(m)=\max\lbrace k\ge2:m\equiv1\text{ or }-1\pmod{k!}\rbrace.
+$$
 
-For every hypothetical solution beyond the known three, \(t=h-\kappa(m)\) is positive and satisfies
+For every hypothetical solution beyond the known three, $t=h-\kappa(m)$ is positive and satisfies
 
-\[
+$$
 \kappa(m)<16t!,\qquad h<t+16t!.
-\]
+$$
 
-Thus every subclass with bounded \(h-\kappa(m)\) is effectively finite. Along any hypothetical sequence with \(h\to\infty\),
+Thus every subclass with bounded $h-\kappa(m)$ is effectively finite. Along any hypothetical sequence with $h\to\infty$,
 
-\[
+$$
 h-\kappa(m)\ge(1-o(1))\frac{\log h}{\log\log h}.
-\]
+$$
 
-Combining the parameterized theorem with the exact finite checks below gives the complete classification of the subclass \(\kappa(m)\ge h(n)-3\): its solutions are precisely \((4,5),(5,11),(7,71)\). An unknown Brown root must therefore have left the global-sign prefixes at least four factorial levels before its terminal zero run. This does **not** classify arbitrary Brown roots, whose signs may have split much earlier.
+Combining the parameterized theorem with the exact finite checks below gives the complete classification of the subclass $\kappa(m)\ge h(n)-3$: its solutions are precisely $(4,5),(5,11),(7,71)$. An unknown Brown root must therefore have left the global-sign prefixes at least four factorial levels before its terminal zero run. This does **not** classify arbitrary Brown roots, whose signs may have split much earlier.
 
 The continuation also establishes the following narrower results:
 
 | Result | Scope and status |
 |---|---|
-| Sharp one-level prefix exclusion | For \(1<r<h!\), \(r\equiv\pm1\bmod(h-1)!\), and \((h+1)!\mid r^2-1\), the complete list is \((h,r)=(3,5),(4,11),(4,19),(5,71)\). Elementary proof, PRO-07-L10. |
-| Dyadic-neighbor class | The only Brown solution with \(m=2^a\pm1\), \(a\ge1\), is \((4,5)\). Elementary proof plus two-method small-case enumeration, PRO-07-L11. |
-| Proper-divisor screen | The complete short-root set for \(\operatorname{lcm}(h(n)!,2^{v_2(n!)})\) is empty for every \(39\le n\le316\). Thirty exact interval certificates, each checked by two algorithms. |
-| Long false factorial runs | The maximum over targets \(4\le n\le250\) is five zero digits, first attained at \(n=213\). Its final carry is even and its two next digits are nonzero. Two exact least-root methods and a stopping certificate establish the finite maximum. |
-| Small odd parts | Yu's unconditional effective theorem implies that both odd parts of \(r-1,r+1\) eventually exceed every fixed power of \(h\) for any \(1<r<h!\) with \(h!\mid r^2-1\). This excludes specified families; no polynomial upper bound for Brown roots is assumed. |
+| Sharp one-level prefix exclusion | For $1<r<h!$, $r\equiv\pm1\bmod(h-1)!$, and $(h+1)!\mid r^2-1$, the complete list is $(h,r)=(3,5),(4,11),(4,19),(5,71)$. Elementary proof, PRO-07-L10. |
+| Dyadic-neighbor class | The only Brown solution with $m=2^a\pm1$, $a\ge1$, is $(4,5)$. Elementary proof plus two-method small-case enumeration, PRO-07-L11. |
+| Proper-divisor screen | The complete short-root set for $\operatorname{lcm}(h(n)!,2^{v_2(n!)})$ is empty for every $39\le n\le316$. Thirty exact interval certificates, each checked by two algorithms. |
+| Long false factorial runs | The maximum over targets $4\le n\le250$ is five zero digits, first attained at $n=213$. Its final carry is even and its two next digits are nonzero. Two exact least-root methods and a stopping certificate establish the finite maximum. |
+| Small odd parts | Yu's unconditional effective theorem implies that both odd parts of $r-1,r+1$ eventually exceed every fixed power of $h$ for any $1<r<h!$ with $h!\mid r^2-1$. This excludes specified families; no polynomial upper bound for Brown roots is assumed. |
 
 The supplied height and lift facts are derived in Section 2 before they enter the proofs. These results do not prove unconditional finiteness of all Brown indices, do not produce a counterexample to the three-solution conjecture, and do not infer a numerical threshold from an ineffective theorem.
 
@@ -59,294 +59,292 @@ The initial investigation found that pruning to factorial roots that can continu
 
 ### PRO-07-L1 — Infinite continuation is exactly even carry
 
-For every integer \(k\ge4\), let
+For every integer $k\ge4$, let
 
-\[
+$$
 F_k=k!,\qquad
-\mathcal R_k=\{r\in\mathbb Z:0\le r<F_k,\ r^2\equiv1\pmod{F_k}\},
+\mathcal R_k=\lbrace r\in\mathbb Z:0\le r<F_k,\ r^2\equiv1\pmod{F_k}\rbrace,
 \qquad c_k(r)=\frac{r^2-1}{F_k}.
-\]
+$$
 
-A state \(r\in\mathcal R_k\) is **infinitely extendible** if there are roots \(r_j\in\mathcal R_j\) for every \(j\ge k\), with \(r_k=r\) and \(r_{j+1}\equiv r_j\pmod{j!}\). The sequence need not be the residue sequence of one fixed ordinary integer.
+A state $r\in\mathcal R_k$ is **infinitely extendible** if there are roots $r_j\in\mathcal R_j$ for every $j\ge k$, with $r_k=r$ and $r_{j+1}\equiv r_j\pmod{j!}$. The sequence need not be the residue sequence of one fixed ordinary integer.
 
 Then:
 
-1. The state is infinitely extendible **if and only if** \(c_k(r)\) is even.
-2. If its carry is odd, it has no compatible root extension to the next even factorial index: to \(k+1\) if \(k\) is odd, and to \(k+2\) if \(k\) is even. This excludes every choice of intervening digits, not merely zero digits.
-3. If \(r>1\) is infinitely extendible, then
-   \[
-   r\ge\left\lceil\sqrt{2k!+1}\right\rceil.
-   \]
-   The bound is attained at \(k=4,r=7\).
-4. If \(n\ge4\) and \(n!+1=m^2\), the terminal state \(r_n=m\) has carry \(1\), is not infinitely extendible, and belongs to one of the two exceptional roots modulo \(2^{v_2(n!)}\):
-   \[
-   m\equiv 1+2^{v_2(n!)-1}
-   \quad\text{or}\quad
-   -1+2^{v_2(n!)-1}\pmod{2^{v_2(n!)}}.
-   \]
+1. The state is infinitely extendible **if and only if** $c_k(r)$ is even.
+2. If its carry is odd, it has no compatible root extension to the next even factorial index: to $k+1$ if $k$ is odd, and to $k+2$ if $k$ is even. This excludes every choice of intervening digits, not merely zero digits.
+3. If $r>1$ is infinitely extendible, then
+
+   $$r\ge\left\lceil\sqrt{2k!+1}\right\rceil.$$
+
+   The bound is attained at $k=4,r=7$.
+4. If $n\ge4$ and $n!+1=m^2$, the terminal state $r_n=m$ has carry $1$, is not infinitely extendible, and belongs to one of the two exceptional roots modulo $2^{v_2(n!)}$:
+
+   $$m\equiv 1+2^{v_2(n!)-1} \quad\text{or}\quad -1+2^{v_2(n!)-1}\pmod{2^{v_2(n!)}}.$$
 
 The proof is given in Section 4 after the residue and carry rules have been derived. It uses no abc hypothesis, generalized Riemann hypothesis, announced theorem, asymptotic prime estimate, or unproved input.
 
-This result changes how the proposed search must be implemented. A finite root can be valid through the desired Brown index although it cannot be continued to the next even index. Keeping only the ordinary roots \(+1,-1\) at the terminal power of two deletes all three known solutions. Infinite continuation is a stronger condition than the problem permits.
+This result changes how the proposed search must be implemented. A finite root can be valid through the desired Brown index although it cannot be continued to the next even index. Keeping only the ordinary roots $+1,-1$ at the terminal power of two deletes all three known solutions. Infinite continuation is a stronger condition than the problem permits.
 
 There are two further precise conclusions:
 
-- **Exact zero-run characterization.** For a reachable positive-carry state at level \(h\), a zero run through level \(j\) exists exactly when \(j!/h!\) divides its carry. This gives effective valuation bounds and a lossless gcd compression for a fixed horizon, but the complete horizon condition remains equivalent to the original least-root problem.
+- **Exact zero-run characterization.** For a reachable positive-carry state at level $h$, a zero run through level $j$ exists exactly when $j!/h!$ divides its carry. This gives effective valuation bounds and a lossless gcd compression for a fixed horizon, but the complete horizon condition remains equivalent to the original least-root problem.
 - **A proved limitation of arguments for arbitrary nested moduli.** Section 7 constructs arbitrarily long false zero runs below the target square-root height for an explicit chain of nested moduli. It does not construct such an infinite family for successive factorials.
 
-The initial experiments reconstruct all known solutions, compare complete root sets through \(59!\), and exhaust all bounded starting states for target indices \(4\le n\le100\). Their three-digit maximum is extended to a five-digit maximum through target 250 in Section 10. Section 11 develops the separate screen through 316. These ranges validate the deductions and implementation; they do not improve the established computational frontier for Brown indices.
+The initial experiments reconstruct all known solutions, compare complete root sets through $59!$, and exhaust all bounded starting states for target indices $4\le n\le100$. Their three-digit maximum is extended to a five-digit maximum through target 250 in Section 10. Section 11 develops the separate screen through 316. These ranges validate the deductions and implementation; they do not improve the established computational frontier for Brown indices.
 
 ## 2. Definitions and derivation of the supplied setup
 
-A **Brown index** is a positive integer \(n\) for which \(n!+1=m^2\) for a positive integer \(m\). The values \(n=1,2,3\) give \(2,3,7\), respectively, and are not squares. Hence all subsequent Brown statements concern \(n\ge4\).
+A **Brown index** is a positive integer $n$ for which $n!+1=m^2$ for a positive integer $m$. The values $n=1,2,3$ give $2,3,7$, respectively, and are not squares. Hence all subsequent Brown statements concern $n\ge4$.
 
-For a fixed target \(n\ge4\), define
+For a fixed target $n\ge4$, define
 
-\[
+$$
 F=n!,\qquad H_n=\lfloor\sqrt{F+1}\rfloor,\qquad
-h=h(n)=\min\{k\ge2:k!>H_n\}.
-\]
+h=h(n)=\min\lbrace k\ge2:k!>H_n\rbrace.
+$$
 
 Every height decision in the experiments uses the integer square root.
 
 ### PRO-07-L2 — Residues, digits, carry, and the height equivalence
 
-For any positive integer \(m\), let \(r_k\) be its unique residue in \([0,k!)\). Since reduction from \((k+1)!\) to \(k!\) is compatible, there is a unique integer digit
+For any positive integer $m$, let $r_k$ be its unique residue in $[0,k!)$. Since reduction from $(k+1)!$ to $k!$ is compatible, there is a unique integer digit
 
-\[
+$$
 0\le d_k\le k,\qquad r_{k+1}=r_k+d_k k!.
-\]
+$$
 
-If \(r_k^2\equiv1\pmod{k!}\), expansion of the square gives
+If $r_k^2\equiv1\pmod{k!}$, expansion of the square gives
 
-\[
+$$
 \begin{aligned}
 r_{k+1}^2-1
 &=r_k^2-1+2d_k r_k k!+d_k^2(k!)^2\\
 &=k!\bigl(c_k+2d_k r_k+d_k^2 k!\bigr).
 \end{aligned}
-\]
+$$
 
-Consequently the child is a root modulo \((k+1)!\) precisely when
+Consequently the child is a root modulo $(k+1)!$ precisely when
 
-\[
+$$
 k+1\mid c_k+2d_k r_k+d_k^2k!,
-\]
+$$
 
 and its carry then equals
 
-\[
+$$
 c_{k+1}=\frac{c_k+2d_k r_k+d_k^2k!}{k+1}.
 \tag{2.1}
-\]
+$$
 
-Conversely every root modulo \((k+1)!\) reduces to a root modulo \(k!\) and has a unique such digit. Therefore literal digit lifting starting with the sole root \(r_2=1\) enumerates all roots at every later level. “Reachable” adds no hidden condition beyond membership in \(\mathcal R_k\).
+Conversely every root modulo $(k+1)!$ reduces to a root modulo $k!$ and has a unique such digit. Therefore literal digit lifting starting with the sole root $r_2=1$ enumerates all roots at every later level. “Reachable” adds no hidden condition beyond membership in $\mathcal R_k$.
 
-Now \(H_n<n!\) for \(n\ge4\). If \(n\) is Brown, then \(H_n=m\). For every \(k\ge h\), one has \(k!>H_n=m\), so \(r_k=m\). Thus
+Now $H_n<n!$ for $n\ge4$. If $n$ is Brown, then $H_n=m$. For every $k\ge h$, one has $k!>H_n=m$, so $r_k=m$. Thus
 
-\[
+$$
 d_h=d_{h+1}=\cdots=d_{n-1}=0,\qquad
 r_h=m,\qquad c_n=1.
 \tag{2.2}
-\]
+$$
 
 Conversely, if
 
-\[
+$$
 1<r\le H_n,\qquad r^2\equiv1\pmod{n!},
-\]
+$$
 
 then
 
-\[
+$$
 0<r^2-1\le H_n^2-1\le n!.
-\]
+$$
 
-The only positive multiple of \(n!\) in that interval is \(n!\) itself. Hence \(r^2-1=n!\), and \(r=H_n=m\). This proves the claimed equivalence, including its endpoint.
+The only positive multiple of $n!$ in that interval is $n!$ itself. Hence $r^2-1=n!$, and $r=H_n=m$. This proves the claimed equivalence, including its endpoint.
 
-The root \(r=1\) must be excluded: its carry is zero and it survives every height test that only asks for divisibility.
+The root $r=1$ must be excluded: its carry is zero and it survives every height test that only asks for divisibility.
 
 ### The size of the high-digit region
 
-For \(n\ge4\), \((n-1)!^2>n!+1\), since \((n-1)!\ge6>n\) at \(n=4\) and the difference only grows thereafter. More explicitly, \((n-1)!\ge n+2\) follows by induction from \(n=4\), and then
-\((n-1)!((n-1)!-n)>1\). Hence \(h\le n-1\).
+For $n\ge4$, $(n-1)!^2>n!+1$, since $(n-1)!\ge6>n$ at $n=4$ and the difference only grows thereafter. More explicitly, $(n-1)!\ge n+2$ follows by induction from $n=4$, and then
+$(n-1)!((n-1)!-n)>1$. Hence $h\le n-1$.
 
-Also \((\lfloor n/2\rfloor!)^2<n!\), so \(\lfloor n/2\rfloor!\le H_n\) and
+Also $(\lfloor n/2\rfloor!)^2<n!$, so $\lfloor n/2\rfloor!\le H_n$ and
 
-\[
+$$
 \frac n2<h\le n-1.
 \tag{2.3}
-\]
+$$
 
-The elementary lower bound shows that every prime introduced after level \(h\) occurs only to exponent one in \(n!\).
+The elementary lower bound shows that every prime introduced after level $h$ occurs only to exponent one in $n!$.
 
 For scale, Stirling's formula gives
 
-\[
+$$
 h=\frac n2+\frac{n\log2}{2\log n}
-  +O\!\left(\frac{n}{(\log n)^2}\right),
+  +O\negthinspace\left(\frac{n}{(\log n)^2}\right),
 \qquad n\longrightarrow\infty.
 \tag{2.4}
-\]
+$$
 
-Indeed \((h-1)!\le H_n<h!\) implies
-\(\log h!=\tfrac12\log n!+O(\log n)\). Substituting
-\(\log x!=x\log x-x+O(\log x)\) first gives \(h/n\to1/2\);
-expanding about \(n/2\) then yields (2.4). The cited Stirling expansion is DLMF §5.11(i), equation (5.11.1) [E6]. This asymptotic is explanatory only: it supplies no numerical onset used in a proof. A Brown solution would require approximately \(n/2\) terminal zero digits.
+Indeed $(h-1)!\le H_n<h!$ implies
+$\log h!=\tfrac12\log n!+O(\log n)$. Substituting
+$\log x!=x\log x-x+O(\log x)$ first gives $h/n\to1/2$;
+expanding about $n/2$ then yields (2.4). The cited Stirling expansion is DLMF §5.11(i), equation (5.11.1) [E6]. This asymptotic is explanatory only: it supplies no numerical onset used in a proof. A Brown solution would require approximately $n/2$ terminal zero digits.
 
 ## 3. Complete local classification
 
 ### PRO-07-L3 — Roots at prime powers
 
-For an odd prime \(p\) and exponent \(a\ge1\),
+For an odd prime $p$ and exponent $a\ge1$,
 
-\[
+$$
 x^2\equiv1\pmod{p^a}\quad\Longleftrightarrow\quad
 x\equiv1\ \text{or}\ -1\pmod{p^a}.
-\]
+$$
 
-The proof is that \(p^a\mid(x-1)(x+1)\), while the two factors have gcd dividing \(2\). Thus the entire odd prime power divides one factor.
+The proof is that $p^a\mid(x-1)(x+1)$, while the two factors have gcd dividing $2$. Thus the entire odd prime power divides one factor.
 
 At the prime two, the complete list is
 
-\[
+$$
 \begin{array}{c|c}
-\text{modulus}&\text{root residues}\\ \hline
+\text{modulus}&\text{root residues}\cr \hline
 2&1\\
 4&1,3\\
 2^a,\ a\ge3&1,\ -1,\ 1+2^{a-1},\ -1+2^{a-1}.
 \end{array}
 \tag{3.1}
-\]
+$$
 
-For odd \(x\), exactly one of \(x-1,x+1\) has 2-adic valuation one. The other must have valuation at least \(a-1\). This gives \(x\equiv\pm1\pmod{2^{a-1}}\), and its two lifts for each sign give (3.1). Each displayed residue squares to one modulo \(2^a\).
+For odd $x$, exactly one of $x-1,x+1$ has 2-adic valuation one. The other must have valuation at least $a-1$. This gives $x\equiv\pm1\pmod{2^{a-1}}$, and its two lifts for each sign give (3.1). Each displayed residue squares to one modulo $2^a$.
 
 Call the first two residues in the last row **ordinary** and the latter two **exceptional**. These adjectives describe finite residues, not their legitimacy: all four are required.
 
 The Chinese remainder theorem now gives
 
-\[
+$$
 |\mathcal R_2|=1,\quad |\mathcal R_3|=2,\quad
 |\mathcal R_k|=2^{\pi(k)+1}\quad(k\ge4).
 \tag{3.2}
-\]
+$$
 
 For example,
-\[
-\mathcal R_4=\{1,5,7,11,13,17,19,23\}.
-\]
+
+$$
+\mathcal R_4=\lbrace1,5,7,11,13,17,19,23\rbrace.
+$$
 
 ### PRO-07-L4 — Every factorial step
 
-Put \(q=k+1\), \(F_k=k!\), \(r=r_k\), and \(c=c_k\).
-For \(k\ge2\), every lift is described by the following table. Congruences for digits mean representatives in \(0,\ldots,q-1\).
+Put $q=k+1$, $F_k=k!$, $r=r_k$, and $c=c_k$.
+For $k\ge2$, every lift is described by the following table. Congruences for digits mean representatives in $0,\ldots,q-1$.
 
-| Next index \(q\) | Allowed digits | Number of children |
+| Next index $q$ | Allowed digits | Number of children |
 |---|---|---:|
-| An odd prime \(p\) | \(d\equiv r-1\) or \(r+1\pmod p\) | 2 |
-| \(q=4\) | Every \(d=0,1,2,3\), for each of the two parent roots modulo \(6\) | 4 |
-| Odd composite \(q\) | \(d\equiv-c(2r)^{-1}\pmod q\) | 1 |
-| Even composite \(q\ge6\), \(c\) odd | None | 0 |
-| Even composite \(q\ge6\), \(c\) even | \(d\equiv-(c/2)r^{-1}\pmod{q/2}\) | 2 |
+| An odd prime $p$ | $d\equiv r-1$ or $r+1\pmod p$ | 2 |
+| $q=4$ | Every $d=0,1,2,3$, for each of the two parent roots modulo $6$ | 4 |
+| Odd composite $q$ | $d\equiv-c(2r)^{-1}\pmod q$ | 1 |
+| Even composite $q\ge6$, $c$ odd | None | 0 |
+| Even composite $q\ge6$, $c$ even | $d\equiv-(c/2)r^{-1}\pmod{q/2}$ | 2 |
 
-In the last row the two digits differ by \(q/2\).
+In the last row the two digits differ by $q/2$.
 
-**Prime step.** Wilson's theorem gives \((p-1)!\equiv-1\pmod p\). It follows immediately by pairing inverse residues in the multiplicative group modulo \(p\), leaving only \(1,-1\). The parent carry relation implies \(c\equiv1-r^2\pmod p\). Therefore the lift numerator is congruent to
+**Prime step.** Wilson's theorem gives $(p-1)!\equiv-1\pmod p$. It follows immediately by pairing inverse residues in the multiplicative group modulo $p$, leaving only $1,-1$. The parent carry relation implies $c\equiv1-r^2\pmod p$. Therefore the lift numerator is congruent to
 
-\[
+$$
 1-r^2+2dr-d^2=1-(d-r)^2\pmod p.
-\]
+$$
 
-Its two zeros are exactly the stated digits. The new residue modulo \(p\) is \(r-d\), so the two choices introduce the two signs at the new prime. This proof includes \(p=3\).
+Its two zeros are exactly the stated digits. The new residue modulo $p$ is $r-d$, so the two choices introduce the two signs at the new prime. This proof includes $p=3$.
 
-**Composite step.** Every composite \(q\ne4\) divides \((q-1)!\).
-If \(q=ab\) with distinct \(a,b\ge2\), those two factors occur in the factorial.
-If the needed factorization is \(q=a^2\), with \(a\ge3\), the distinct factors \(a\) and \(2a<q\) have a product divisible by \(q\).
-Thus the quadratic term in (2.1) vanishes modulo \(q\), leaving
+**Composite step.** Every composite $q\ne4$ divides $(q-1)!$.
+If $q=ab$ with distinct $a,b\ge2$, those two factors occur in the factorial.
+If the needed factorization is $q=a^2$, with $a\ge3$, the distinct factors $a$ and $2a<q$ have a product divisible by $q$.
+Thus the quadratic term in (2.1) vanishes modulo $q$, leaving
 
-\[
+$$
 2rd\equiv-c\pmod q.
 \tag{3.3}
-\]
+$$
 
-All prime divisors of \(q\) already divide \(F_k\), so \(\gcd(r,q)=1\).
-The coefficient \(2r\) is invertible when \(q\) is odd and has gcd exactly two with \(q\) when \(q\) is even. This proves all composite rows.
+All prime divisors of $q$ already divide $F_k$, so $\gcd(r,q)=1$.
+The coefficient $2r$ is invertible when $q$ is odd and has gcd exactly two with $q$ when $q$ is even. This proves all composite rows.
 
-**Exceptional step \(3!\to4!\).** The parents are \(r=1,c=0\) and \(r=5,c=4\).
+**Exceptional step $3!\to4!$.** The parents are $r=1,c=0$ and $r=5,c=4$.
 Modulo four the numerator is
 
-\[
+$$
 c+2dr+6d^2\equiv c+2d(d+1)\equiv0.
-\]
+$$
 
-All four digits work for each parent. Applying the linear composite rule at \(q=4\) would be an error.
+All four digits work for each parent. Applying the linear composite rule at $q=4$ would be an error.
 
-In particular, at every step, a **zero** digit is allowed exactly when \(q\mid c\). This is true even at the exceptional step and follows directly from (2.1).
+In particular, at every step, a **zero** digit is allowed exactly when $q\mid c$. This is true even at the exceptional step and follows directly from (2.1).
 
 ### What the digits and carry remember
 
-At an odd prime already present, the sign \(r\equiv\pm1\pmod p\) can never change under a lift. Whenever its exponent increases, the sign at the larger prime power is forced. At a new prime step, the digit selects its sign.
+At an odd prime already present, the sign $r\equiv\pm1\pmod p$ can never change under a lift. Whenever its exponent increases, the sign at the larger prime power is forced. At a new prime step, the digit selects its sign.
 
-At an even composite step \(q\ge6\), a parent with a child must have even carry. Its two children have opposite carry parities. To see this, write one child residue as \(s\) and the other as \(s+q!/2\), with \(s<q!/2\). Their carries differ by
+At an even composite step $q\ge6$, a parent with a child must have even carry. Its two children have opposite carry parities. To see this, write one child residue as $s$ and the other as $s+q!/2$, with $s<q!/2$. Their carries differ by
 
-\[
+$$
 \frac{(s+q!/2)^2-s^2}{q!}=s+\frac{q!}{4},
-\]
+$$
 
-which is odd because \(s\) is odd and \(8\mid q!\). Exactly one child is ordinary at the new full power of two.
+which is odd because $s$ is odd and $8\mid q!$. Exactly one child is ordinary at the new full power of two.
 
-Thus the state \((k,r,c)\) records the exact CRT residue together with an integer quotient that is determined by \(k,r\). The carry is not an additional independent arithmetic constraint. Its residue modulo the next index is useful because it supplies the next divisibility test without squaring a new large integer.
+Thus the state $(k,r,c)$ records the exact CRT residue together with an integer quotient that is determined by $k,r$. The carry is not an additional independent arithmetic constraint. Its residue modulo the next index is useful because it supplies the next divisibility test without squaring a new large integer.
 
 ## 4. Proof and interpretation of infinite continuation
 
-Let \(k\ge4\) and \(e=v_2(k!)\ge3\).
-Since \(k!/2^e\) is odd,
+Let $k\ge4$ and $e=v_2(k!)\ge3$.
+Since $k!/2^e$ is odd,
 
-\[
+$$
 c_k(r)\text{ is odd}
 \quad\Longleftrightarrow\quad
 v_2(r^2-1)=e.
 \tag{4.1}
-\]
+$$
 
-When \(r=1\), the carry is zero; (4.1) is read only on its nonzero side.
-For an ordinary residue modulo \(2^e\), one factor \(r\pm1\) is divisible by \(2^e\) and the other by two, so the carry is even.
-For an exceptional residue, those valuations are exactly \(e-1\) and one, so the carry is odd. This proves the parity classification.
+When $r=1$, the carry is zero; (4.1) is read only on its nonzero side.
+For an ordinary residue modulo $2^e$, one factor $r\pm1$ is divisible by $2^e$ and the other by two, so the carry is even.
+For an exceptional residue, those valuations are exactly $e-1$ and one, so the carry is odd. This proves the parity classification.
 
-If \(k\) is odd, the next index \(k+1\) is even composite, and an odd-carry parent has no child by (3.3). If \(k\) is even, the next step has odd index. Any existing child has the same carry parity as its parent, because the numerator in (2.1) has parity \(c\) and division is by an odd number. The following even index then has no child. This proves the finite obstruction in PRO-07-L1.
+If $k$ is odd, the next index $k+1$ is even composite, and an odd-carry parent has no child by (3.3). If $k$ is even, the next step has odd index. Any existing child has the same carry parity as its parent, because the numerator in (2.1) has parity $c$ and division is by an odd number. The following even index then has no child. This proves the finite obstruction in PRO-07-L1.
 
-Conversely, suppose \(c_k(r)\) is even. Its residue at the full power of two is ordinary; choose that fixed sign in every higher power of two. At every odd prime \(p\le k\), choose the sign already prescribed by \(r\). At each prime \(p>k\), choose either sign, for example \(+1\). For every \(j\ge k\), CRT gives a unique root modulo \(j!\) with all these signs. These residues reduce compatibly and reduce to the prescribed \(r\) at level \(k\). Hence the state has an infinite continuation.
+Conversely, suppose $c_k(r)$ is even. Its residue at the full power of two is ordinary; choose that fixed sign in every higher power of two. At every odd prime $p\le k$, choose the sign already prescribed by $r$. At each prime $p>k$, choose either sign, for example $+1$. For every $j\ge k$, CRT gives a unique root modulo $j!$ with all these signs. These residues reduce compatibly and reduce to the prescribed $r$ at level $k$. Hence the state has an infinite continuation.
 
-If \(r>1\), a positive even carry is at least two, and
-\(r^2-1=c_k(r)k!\ge2k!\). This proves the height gap.
-For \(k=4,r=7\), \(49-1=2\cdot24\), so the gap is sharp.
+If $r>1$, a positive even carry is at least two, and
+$r^2-1=c_k(r)k!\ge2k!$. This proves the height gap.
+For $k=4,r=7$, $49-1=2\cdot24$, so the gap is sharp.
 
-At a Brown solution, Section 2 gives the terminal representative \(m\) and carry one. Equation (4.1) then proves its exceptional 2-adic class and lack of infinite continuation. The proof of PRO-07-L1 is complete.
+At a Brown solution, Section 2 gives the terminal representative $m$ and carry one. Equation (4.1) then proves its exceptional 2-adic class and lack of infinite continuation. The proof of PRO-07-L1 is complete.
 
 ### Exactly where a Brown path becomes exceptional
 
-It would be wrong to say that every state in a Brown terminal zero run is exceptional. For every \(4\le k\le n\), write \(m=r_k+u k!\). Then
+It would be wrong to say that every state in a Brown terminal zero run is exceptional. For every $4\le k\le n$, write $m=r_k+u k!$. Then
 
-\[
+$$
 \frac{n!}{k!}-c_k
 =\frac{m^2-r_k^2}{k!}
 =2ur_k+u^2k!
-\]
+$$
 
 is even. Hence, at a Brown solution,
 
-\[
+$$
 c_k\equiv \frac{n!}{k!}\pmod2.
 \tag{4.2}
-\]
+$$
 
-Its state is exceptional exactly when \(v_2(k!)=v_2(n!)\): only \(k=n\) if \(n\) is even, and \(k=n-1,n\) if \(n\) is odd, with \(k\ge4\) understood. Earlier states are infinitely extendible, although the particular continuation ending at the Brown solution eventually takes a child that is not.
+Its state is exceptional exactly when $v_2(k!)=v_2(n!)$: only $k=n$ if $n$ is even, and $k=n-1,n$ if $n$ is odd, with $k\ge4$ understood. Earlier states are infinitely extendible, although the particular continuation ending at the Brown solution eventually takes a child that is not.
 
-For \(m=71,n=7\), the carries at levels \(5,6,7\) are \(42,7,1\). Thus the level-five state is infinitely extendible; the level-six and level-seven states are not.
+For $m=71,n=7$, the carries at levels $5,6,7$ are $42,7,1$. Thus the level-five state is infinitely extendible; the level-six and level-seven states are not.
 
 ### A compactness argument does not imply finiteness
 
-Any infinite compatible trajectory that is eventually all zero digits has an eventually constant representative \(r\). Every sufficiently large factorial then divides the fixed integer \(r^2-1\), so \(r=1\); compatibility makes this the global \(+1\) trajectory.
+Any infinite compatible trajectory that is eventually all zero digits has an eventually constant representative $r$. Every sufficiently large factorial then divides the fixed integer $r^2-1$, so $r=1$; compatibility makes this the global $+1$ trajectory.
 
 This is not a uniform bound on the length of a finite zero run. Nor does PRO-07-L1 prove that there are only finitely many Brown indices. If infinitely many Brown endpoints existed, one could select a diagonal sequence of common finite prefixes, producing an infinite compatible path. At each fixed level the selected prefixes would eventually be ordinary at two; the exceptional choice could occur arbitrarily far along each moving endpoint. Infinite paths and arbitrarily deep terminating branches can coexist.
 
@@ -354,248 +352,281 @@ This is not a uniform bound on the length of a finite zero run. Nor does PRO-07-
 
 ### PRO-07-L5 — Exact zero-run criterion
 
-Fix \(h\ge2\) and a reachable state \(1<r<h!\). Put
+Fix $h\ge2$ and a reachable state $1<r<h!$. Put
 
-\[
+$$
 C=\frac{r^2-1}{h!}>0.
-\]
+$$
 
-For every \(j\ge h\), the following are equivalent:
+For every $j\ge h$, the following are equivalent:
 
-1. The state has a compatible zero-digit run from level \(h\) through level \(j\).
-2. \(j!\mid r^2-1\).
-3. \(j!/h!\mid C\).
+1. The state has a compatible zero-digit run from level $h$ through level $j$.
+2. $j!\mid r^2-1$.
+3. $j!/h!\mid C$.
 
-During such a run its representative remains \(r\) and
+During such a run its representative remains $r$ and
 
-\[
+$$
 c_j=\frac{C}{j!/h!}.
 \tag{5.1}
-\]
+$$
 
-**Proof.** With digit zero, (2.1) divides the carry by the next index. Successive integral divisions are equivalent to divisibility by their product. Conversely, if the whole product divides \(C\), every prefix product divides it, so every intermediate division is integral. This also proves (5.1).
+**Proof.** With digit zero, (2.1) divides the carry by the next index. Successive integral divisions are equivalent to divisibility by their product. Conversely, if the whole product divides $C$, every prefix product divides it, so every intermediate division is integral. This also proves (5.1).
 
 Define the finite last zero index
 
-\[
-J_h(C)=\max\{j\ge h:j!/h!\mid C\}.
+$$
+J_h(C)=\max\lbrace j\ge h:j!/h!\mid C\rbrace.
 \tag{5.2}
-\]
+$$
 
-It is finite because \(C>0\). Its exact value can be computed without enumerating new digits.
+It is finite because $C>0$. Its exact value can be computed without enumerating new digits.
 
 ### Deterministic valuation bounds
 
-For every prime \(p\), a run of length \(\ell=j-h\) satisfies
+For every prime $p$, a run of length $\ell=j-h$ satisfies
 
-\[
+$$
 v_p(j!)-v_p(h!)\le v_p(C).
 \tag{5.3}
-\]
+$$
 
-Counting just the multiples of \(p\) among \(h+1,\ldots,h+\ell\), and writing \(a=h\bmod p\), gives
+Counting just the multiples of $p$ among $h+1,\ldots,h+\ell$, and writing $a=h\bmod p$, gives
 
-\[
+$$
 \left\lfloor\frac{a+\ell}{p}\right\rfloor\le v_p(C),
 \qquad
 \ell\le p\bigl(v_p(C)+1\bigr)-a-1.
 \tag{5.4}
-\]
+$$
 
 The exact factorial valuations give a stronger effective bound whenever higher powers occur. Legendre's formula
-\[
+
+$$
 v_p(j!)=\sum_{b\ge1}\left\lfloor j/p^b\right\rfloor
-\]
-follows by counting the multiples of each \(p^b\), so it needs no unproved input.
+$$
 
-For two, writing \(b=v_2(C)\),
+follows by counting the multiples of each $p^b$, so it needs no unproved input.
 
-\[
+For two, writing $b=v_2(C)$,
+
+$$
 \ell\le
 \begin{cases}
 2b+1,&h\text{ even},\\
 2b,&h\text{ odd}.
 \end{cases}
 \tag{5.5}
-\]
+$$
 
 An odd carry thus permits at most one further zero digit, and none when the next index is even.
-These are deterministic upper bounds for each supplied state. They are not uniform bounds on Brown candidates: at a Brown state \(C=n!/h!\), the necessary valuations are present by definition.
+These are deterministic upper bounds for each supplied state. They are not uniform bounds on Brown candidates: at a Brown state $C=n!/h!$, the necessary valuations are present by definition.
 
 The size bound is similarly exact but insufficient:
 
-\[
+$$
 j!\le r^2-1<(h!)^2.
 \tag{5.6}
-\]
+$$
 
-It does not contradict the Brown scale, since \(h!>H_n\) was chosen to make precisely this scale possible.
+It does not contradict the Brown scale, since $h!>H_n$ was chosen to make precisely this scale possible.
 
 ### A lossless gcd state for a fixed target
 
-Fix \(n\ge h\), put \(T_h=n!/h!\), and retain
+Fix $n\ge h$, put $T_h=n!/h!$, and retain
 
-\[
+$$
 Z_h=\gcd(C,T_h).
 \tag{5.7}
-\]
+$$
 
-For every \(h\le j\le n\), because \(j!/h!\mid T_h\),
+For every $h\le j\le n$, because $j!/h!\mid T_h$,
 
-\[
+$$
 j!/h!\mid C\quad\Longleftrightarrow\quad j!/h!\mid Z_h.
-\]
+$$
 
-After an allowed zero step \(q=k+1\), both \(C_k\) and \(T_k\) are divisible by \(q\), so
+After an allowed zero step $q=k+1$, both $C_k$ and $T_k$ are divisible by $q$, so
 
-\[
+$$
 Z_{k+1}=\gcd(C_k/q,T_k/q)=Z_k/q.
 \tag{5.8}
-\]
+$$
 
-This compression discards all factors of the carry that cannot affect a zero run before \(n\). It is exact for zero digits; no claim is made that it suffices to update arbitrary nonzero digits without additional information.
+This compression discards all factors of the carry that cannot affect a zero run before $n$. It is exact for zero digits; no claim is made that it suffices to update arbitrary nonzero digits without additional information.
 
-At the Brown height, \(1<r\le H_n\) gives \(1\le C\le T_h\). Consequently
+At the Brown height, $1<r\le H_n$ gives $1\le C\le T_h$. Consequently
 
-\[
+$$
 Z_h=T_h
 \quad\Longleftrightarrow\quad C=T_h
 \quad\Longleftrightarrow\quad r^2-1=n!.
 \tag{5.9}
-\]
+$$
 
-Thus lossless compression does not by itself prove exclusion. The case \(r=1\) is a particularly important control: \(\gcd(0,T_h)=T_h\), but its terminal carry remains zero. This is why the positive-carry condition must be retained.
+Thus lossless compression does not by itself prove exclusion. The case $r=1$ is a particularly important control: $\gcd(0,T_h)=T_h$, but its terminal carry remains zero. This is why the positive-carry condition must be retained.
 
 ### An explicit failure of a fixed residue summary
 
-For the same target \(n=8\),
-\[
-H_8=200,\qquad h(8)=6.
-\]
-The two states
-\[
-(r,c)=(71,7),\qquad (199,55)
-\]
-are both reachable and lie below the height:
-\[
-71^2-1=7\cdot720,\qquad199^2-1=55\cdot720.
-\]
-Both have
-\[
-(r\bmod8,c\bmod8)=(7,7).
-\]
-Yet the zero digit to \(7!\) works for \(71\) and fails for \(199\), since \(7\mid7\) and \(7\nmid55\).
+For the same target $n=8$,
 
-This is a counterexample to the specific proposed state \((k,n,r\bmod8,c\bmod8)\) as a complete zero-transition summary, even with the actual Brown-height restriction. It is not a theorem that every possible bounded summary fails.
+$$
+H_8=200,\qquad h(8)=6.
+$$
+
+The two states
+
+$$
+(r,c)=(71,7),\qquad (199,55)
+$$
+
+are both reachable and lie below the height:
+
+$$
+71^2-1=7\cdot720,\qquad199^2-1=55\cdot720.
+$$
+
+Both have
+
+$$
+(r\bmod8,c\bmod8)=(7,7).
+$$
+
+Yet the zero digit to $7!$ works for $71$ and fails for $199$, since $7\mid7$ and $7\nmid55$.
+
+This is a counterexample to the specific proposed state $(k,n,r\bmod8,c\bmod8)$ as a complete zero-transition summary, even with the actual Brown-height restriction. It is not a theorem that every possible bounded summary fails.
 
 ### The upper boundary root must be treated separately
 
-For \(r_k=k!-1\), direct calculation gives
-\[
+For $r_k=k!-1$, direct calculation gives
+
+$$
 c_k=k!-2.
-\]
-The compatible global negative trajectory uses \(d_k=k\), since
-\[
-(k!-1)+k\,k!=(k+1)!-1.
-\]
+$$
 
-A zero digit would require \(k+1\mid k!-2\). For \(k\ge4\) this never happens. At a prime next index \(p\ge5\), Wilson gives the remainder \(-3\), which is nonzero modulo \(p\). At a composite next index \(q\ge6\), \(q\mid k!\), leaving remainder \(-2\), also nonzero.
+The compatible global negative trajectory uses $d_k=k$, since
 
-The exception \(k=3\) is real: \(r_3=5\), \(c_3=4\), and the zero lift gives the Brown solution at \(n=4\). This root is not the constant \(+1\) trajectory.
+$$
+(k!-1)+k\thinspace k!=(k+1)!-1.
+$$
+
+A zero digit would require $k+1\mid k!-2$. For $k\ge4$ this never happens. At a prime next index $p\ge5$, Wilson gives the remainder $-3$, which is nonzero modulo $p$. At a composite next index $q\ge6$, $q\mid k!$, leaving remainder $-2$, also nonzero.
+
+The exception $k=3$ is real: $r_3=5$, $c_3=4$, and the zero lift gives the Brown solution at $n=4$. This root is not the constant $+1$ trajectory.
 
 ## 6. Exact comparison with CRT, and a different carry truncation
 
 ### PRO-07-L6 — The full recurrence is a change of coordinates
 
-For every \(n\ge2\), the following sets are in bijection:
+For every $n\ge2$, the following sets are in bijection:
 
-- compatible digit trajectories from the root modulo \(2!\) through \(n!\);
-- roots \(r_n\in\mathcal R_n\);
-- choices of one local root at each full prime-power block \(p^{v_p(n!)}\), using all roots in (3.1).
+- compatible digit trajectories from the root modulo $2!$ through $n!$;
+- roots $r_n\in\mathcal R_n$;
+- choices of one local root at each full prime-power block $p^{v_p(n!)}$, using all roots in (3.1).
 
 The first bijection follows from unique reduction and the unique factorial digit. The second is CRT.
-For a fixed target \(n\ge4\) and its height \(H_n\), the same bijections restricted to \(1<r_n\le H_n\) describe precisely the Brown solutions by PRO-07-L2.
+For a fixed target $n\ge4$ and its height $H_n$, the same bijections restricted to $1<r_n\le H_n$ describe precisely the Brown solutions by PRO-07-L2.
 
 There is therefore no independent exclusion hidden in the recurrence. To obtain one, a new bound must restrict the least representative for every surviving sign assignment, or a provably sufficient truncated collection of assignments. Counting typical digit strings does not handle a single exceptional representative.
 
 ### Translating the repository's pronic convention
 
 The closest R3 work uses
-\[
+
+$$
 N_s=s!/4,\qquad a=(m-1)/2,\qquad
 A_n=\left\lfloor\frac{\sqrt{n!+1}-1}{2}\right\rfloor
 =\left\lfloor\frac{H_n-1}{2}\right\rfloor.
-\]
-For \(s\ge4\), all square roots are odd and
-\[
-s!\mid m^2-1\quad\Longleftrightarrow\quad N_s\mid a(a+1).
-\]
-But square-root residues \(m\bmod s!\) correspond to \(a\bmod2N_s\), whereas pronic residues are ordinarily recorded modulo \(N_s\). There are two representatives in the former description for each in the latter. Omitting that second representative can omit exceptional 2-adic roots.
+$$
 
-Also, \(h!>H_n\) does not imply \(N_h>A_n\). The latter is roughly the stronger inequality \(h!>2H_n\).
+For $s\ge4$, all square roots are odd and
+
+$$
+s!\mid m^2-1\quad\Longleftrightarrow\quad N_s\mid a(a+1).
+$$
+
+But square-root residues $m\bmod s!$ correspond to $a\bmod2N_s$, whereas pronic residues are ordinarily recorded modulo $N_s$. There are two representatives in the former description for each in the latter. Omitting that second representative can omit exceptional 2-adic roots.
+
+Also, $h!>H_n$ does not imply $N_h>A_n$. The latter is roughly the stronger inequality $h!>2H_n$.
 R3's prime cutoff varies the set of complete prime-power blocks of a fixed factorial; PRO-07 varies the factorial index. The two cutoff parameters must not be identified.
 
 ### PRO-07-L7 — A bounded carry near the target
 
-For any \(j\) with \(h(n)\le j\le n\), let
-\[
+For any $j$ with $h(n)\le j\le n$, let
+
+$$
 T_j=n!/j!.
-\]
-Then all nontrivial bounded roots at level \(j\) are exactly
-\[
-\left\{r\in\mathbb Z:r>1,\ r^2=1+cj!\text{ for some integer }1\le c\le T_j\right\}.
+$$
+
+Then all nontrivial bounded roots at level $j$ are exactly
+
+$$
+\left\lbrace r\in\mathbb Z:r>1,\ r^2=1+cj!\text{ for some integer }1\le c\le T_j\right\rbrace.
 \tag{6.1}
-\]
-The height and representative bounds are automatic: \(r^2\le n!+1\) gives \(r\le H_n<j!\).
+$$
+
+The height and representative bounds are automatic: $r^2\le n!+1$ gives $r\le H_n<j!$.
 Conversely every bounded root defines such a carry.
 
-In particular, at \(j=n-1\), only \(1\le c\le n\) need be checked. The final zero digit works exactly when \(n\mid c\), and hence exactly when \(c=n\). This gives a finite exact screen with \(n\) integer square tests instead of a complete CRT enumeration at \((n-1)!\).
+In particular, at $j=n-1$, only $1\le c\le n$ need be checked. The final zero digit works exactly when $n\mid c$, and hence exactly when $c=n$. This gives a finite exact screen with $n$ integer square tests instead of a complete CRT enumeration at $(n-1)!$.
 
-This is computationally useful but provides no uniform exclusion theorem. At \(j=n\), it reduces to the single test \(1+n!\) for being a square. Reversing the recurrence from \(c_n=1\) forces
-\[
+This is computationally useful but provides no uniform exclusion theorem. At $j=n$, it reduces to the single test $1+n!$ for being a square. Reversing the recurrence from $c_n=1$ forces
+
+$$
 c_j=n!/j!\qquad(h\le j\le n),
-\]
-and recovering \(r\) then asks whether \(1+n!\) is a square. The missing argument has not disappeared.
+$$
+
+and recovering $r$ then asks whether $1+n!$ is a square. The missing argument has not disappeared.
 
 ## 7. A rigorous negative result for arbitrary nested moduli
 
 ### PRO-07-L8 — Arbitrarily long false zero runs at the target height
 
-For every integer \(t\ge3\), put
-\[
+For every integer $t\ge3$, put
+
+$$
 A=2^{t-1}-1,\qquad r=2^t-1=2A+1,\qquad
 M_i=2^i A\quad(0\le i\le t+2).
-\]
-Use the target modulus \(M_{t+2}\) and its square-root height
-\[
+$$
+
+Use the target modulus $M_{t+2}$ and its square-root height
+
+$$
 H=\left\lfloor\sqrt{M_{t+2}+1}\right\rfloor.
-\]
+$$
+
 Then:
 
-1. The first \(M_i\) exceeding \(H\) is \(M_2\), and \(1<r\le H<M_2\).
-2. The root \(r\) remains fixed from level \(2\) through level \(t+1\), giving exactly \(t-1\) successive zero digits in this radix-two chain.
-3. At the final step to \(M_{t+2}\), this root has no lift for either digit \(0\) or \(1\).
+1. The first $M_i$ exceeding $H$ is $M_2$, and $1<r\le H<M_2$.
+2. The root $r$ remains fixed from level $2$ through level $t+1$, giving exactly $t-1$ successive zero digits in this radix-two chain.
+3. At the final step to $M_{t+2}$, this root has no lift for either digit $0$ or $1$.
 
 **Proof.** The factorization
-\[
+
+$$
 r^2-1=(2^t-2)2^t=2^{t+1}A=M_{t+1}
 \tag{7.1}
-\]
-shows divisibility at every earlier modulus. At levels zero and one the representative is \(1\); at level two it becomes \(r=1+M_1\), so the state is reachable.
+$$
 
-The target modulus is \(M_{t+2}=2(r^2-1)\), and therefore \(H=\lfloor\sqrt{2r^2-1}\rfloor\ge r\). Moreover \(M_1=r-1\), \(M_2=2r-2\), and
-\[
+shows divisibility at every earlier modulus. At levels zero and one the representative is $1$; at level two it becomes $r=1+M_1$, so the state is reachable.
+
+The target modulus is $M_{t+2}=2(r^2-1)$, and therefore $H=\lfloor\sqrt{2r^2-1}\rfloor\ge r$. Moreover $M_1=r-1$, $M_2=2r-2$, and
+
+$$
 (2r-2)^2-(2r^2-1)=2r^2-8r+5>0\qquad(r\ge7).
-\]
-Thus \(M_1\le H<M_2\).
+$$
 
-At every level \(2\le i\le t+1\), the fixed representative is \(r\) and the carry is \(2^{t+1-i}\). Division by two preserves integrality through level \(t+1\), where the carry is one. At the last step the lift numerator
-\[
+Thus $M_1\le H<M_2$.
+
+At every level $2\le i\le t+1$, the fixed representative is $r$ and the carry is $2^{t+1-i}$. Division by two preserves integrality through level $t+1$, where the carry is one. At the last step the lift numerator
+
+$$
 1+2dr+d^2M_{t+1}
-\]
+$$
+
 is odd for both allowed digits. It cannot be divided by two. This proves all assertions.
 
-The chosen \(r\) is a false candidate for the target because \(r^2-1=M_{t+2}/2\), not \(M_{t+2}\). The theorem does not assert that \(M_{t+2}+1\) has no other square root.
+The chosen $r$ is a false candidate for the target because $r^2-1=M_{t+2}/2$, not $M_{t+2}$. The theorem does not assert that $M_{t+2}+1$ has no other square root.
 
 This family proves that nested divisibility, reachability, and the target square-root height alone cannot imply a uniform constant bound on false zero runs. It is not a counterexample to a factorial-specific bound: its successive ratios are always two, and it introduces none of the required odd prime powers at the intervening factorial indices. The fact that every one of these moduli divides some factorial does not embed the chain into successive factorials.
 
@@ -605,13 +636,13 @@ All computations use integer arithmetic under Python 3.12.16 and the standard li
 
 ### Independent methods and input ranges
 
-**Method A:** Start at \(r_2=1,c_2=0\), try every digit at every reachable state, and use the exact carry numerator. This enumerates complete root sets for every \(2\le k\le59\).
+**Method A:** Start at $r_2=1,c_2=0$, try every digit at every reachable state, and use the exact carry numerator. This enumerates complete root sets for every $2\le k\le59$.
 
-**Method B:** Independently obtain the prime-power exponents of \(k!\) from Legendre's formula, enumerate the local roots in (3.1), and combine them with modular inverses by CRT. The complete root sets agree with Method A at every \(2\le k\le59\), not only in their counts.
+**Method B:** Independently obtain the prime-power exponents of $k!$ from Legendre's formula, enumerate the local roots in (3.1), and combine them with modular inverses by CRT. The complete root sets agree with Method A at every $2\le k\le59$, not only in their counts.
 
-For every target \(4\le n\le100\), \(h(n)\le59\). Filter the independently agreed complete root set at \(h(n)\) by \(1<r\le H_n\). Every candidate's last zero index is checked both by carry division and by independent membership in all relevant prime-power root sets.
+For every target $4\le n\le100$, $h(n)\le59$. Filter the independently agreed complete root set at $h(n)$ by $1<r\le H_n$. Every candidate's last zero index is checked both by carry division and by independent membership in all relevant prime-power root sets.
 
-A third check tests \(n!+1\) directly with integer square root. Independently enumerating the carries \(1,\ldots,n\) at the penultimate stage agrees with the full bounded-trajectory lists.
+A third check tests $n!+1$ directly with integer square root. Independently enumerating the carries $1,\ldots,n$ at the penultimate stage agrees with the full bounded-trajectory lists.
 
 Selected complete counts are:
 
@@ -629,71 +660,77 @@ Selected complete counts are:
 | 50 | 65,536 |
 | 59 | 262,144 |
 
-The only Brown survivors in the tested target range are \((4,5),(5,11),(7,71)\). This is a finite cross-check, not an unconditional classification.
+The only Brown survivors in the tested target range are $(4,5),(5,11),(7,71)$. This is a finite cross-check, not an unconditional classification.
 
 ### All known solutions, reconstructed in digits
 
-Each row gives \((k,r_k,c_k,d_k)\); the final digit is not defined within the displayed trajectory.
+Each row gives $(k,r_k,c_k,d_k)$; the final digit is not defined within the displayed trajectory.
 
-| Solution | \(h\) | Complete trajectory from \(2!\) |
+| Solution | $h$ | Complete trajectory from $2!$ |
 |---|---:|---|
-| \((n,m)=(4,5)\) | 3 | \((2,1,0,2),(3,5,4,0),(4,5,1,-)\) |
-| \((5,11)\) | 4 | \((2,1,0,2),(3,5,4,1),(4,11,5,0),(5,11,1,-)\) |
-| \((7,71)\) | 5 | \((2,1,0,2),(3,5,4,3),(4,23,22,2),(5,71,42,0),(6,71,7,0),(7,71,1,-)\) |
+| $(n,m)=(4,5)$ | 3 | $(2,1,0,2),(3,5,4,0),(4,5,1,-)$ |
+| $(5,11)$ | 4 | $(2,1,0,2),(3,5,4,1),(4,11,5,0),(5,11,1,-)$ |
+| $(7,71)$ | 5 | $(2,1,0,2),(3,5,4,3),(4,23,22,2),(5,71,42,0),(6,71,7,0),(7,71,1,-)$ |
 
-Their terminal 2-adic residues are \(5\bmod8\), \(3\bmod8\), and \(7\bmod16\), respectively. All are exceptional.
+Their terminal 2-adic residues are $5\bmod8$, $3\bmod8$, and $7\bmod16$, respectively. All are exceptional.
 
 ### The longest false run in this tested range
 
-Over **all targets \(4\le n\le100\)** and **all** their bounded nontrivial starting roots, the maximum false zero-run length is three. The first target attaining it is
+Over **all targets $4\le n\le100$** and **all** their bounded nontrivial starting roots, the maximum false zero-run length is three. The first target attaining it is
 
-\[
-n=25,\quad h=16,\quad H_{25}=3\,938\,427\,356\,614,\quad
-r=1\,182\,699\,520\,001.
-\]
+$$
+n=25,\quad h=16,\quad H_{25}=3\thinspace938\thinspace427\thinspace356\thinspace614,\quad
+r=1\thinspace182\thinspace699\thinspace520\thinspace001.
+$$
 
 Here
-\[
-c_{16}=66\,854\,284\,830,\qquad
-c_{19}=11\,498\,845.
-\]
-The digits \(d_{16},d_{17},d_{18}\) are zero. The next zero digit fails because
-\[
+
+$$
+c_{16}=66\thinspace854\thinspace284\thinspace830,\qquad
+c_{19}=11\thinspace498\thinspace845.
+$$
+
+The digits $d_{16},d_{17},d_{18}$ are zero. The next zero digit fails because
+
+$$
 c_{19}\equiv5\pmod{20}.
-\]
-In fact no digit can lift this particular state to \(20!\), since its carry is odd. Its initial 2-adic carry valuation is one, so the three-digit run attains the elementary upper bound (5.5) for even \(h\).
+$$
+
+In fact no digit can lift this particular state to $20!$, since its carry is odd. Its initial 2-adic carry valuation is one, so the three-digit run attains the elementary upper bound (5.5) for even $h$.
 
 At this target the numbers of bounded candidates surviving through successive horizons are
 
-\[
+$$
 \begin{array}{c|rrrrrrrrrr}
-j&16&17&18&19&20&21&22&23&24&25\\ \hline
+j&16&17&18&19&20&21&22&23&24&25\cr \hline
 \text{survivors}&25&3&1&1&0&0&0&0&0&0.
 \end{array}
-\]
+$$
 
 This example refutes a universal false-run bound of two under the actual Brown-height convention. No assertion of a universal three-digit bound is made.
 
 ### False roots one step before the target
 
-The complete list of false penultimate triples \((n,r,c)\), with \(1\le c<n\), for \(4\le n\le100\) is
+The complete list of false penultimate triples $(n,r,c)$, with $1\le c<n$, for $4\le n\le100$ is
 
-\[
+$$
 (5,5,1),(5,7,2),(6,11,1),(6,19,3),(8,71,1),(9,449,5).
-\]
+$$
 
 For example,
-\[
+
+$$
 449^2-1=5\cdot8!,
-\]
-but \(9\nmid5\), so this candidate fails its last zero digit for target \(n=9\).
-The absence of false penultimate roots for \(10\le n\le100\) was checked by both bounded trajectories and direct enumeration of \(c=1,\ldots,n\).
+$$
+
+but $9\nmid5$, so this candidate fails its last zero digit for target $n=9$.
+The absence of false penultimate roots for $10\le n\le100$ was checked by both bounded trajectories and direct enumeration of $c=1,\ldots,n$.
 
 ### Initial screen using only the power of two
 
-The set \(\mathcal S_2(n)\) defined in (15.1) was checked for every target \(4\le n\le100\) in two ways: by the required 2-adic carry valuation and by the full local root residues at \(2^{v_2(n!)}\). These tests agreed on every bounded starting state. Its complete list of nonempty targets is:
+The set $\mathcal S_2(n)$ defined in (15.1) was checked for every target $4\le n\le100$ in two ways: by the required 2-adic carry valuation and by the full local root residues at $2^{v_2(n!)}$. These tests agreed on every bounded starting state. Its complete list of nonempty targets is:
 
-| Target \(n\) | Number of survivors | Least survivor |
+| Target $n$ | Number of survivors | Least survivor |
 |---:|---:|---:|
 | 4 | 1 | 5 |
 | 5 | 3 | 5 |
@@ -707,402 +744,415 @@ The set \(\mathcal S_2(n)\) defined in (15.1) was checked for every target \(4\l
 | 31 | 1 | 46,723,842,286,026,751 |
 | 38 | 1 | 9,793,074,879,308,759,040,001 |
 
-Thus this specified screen excludes every target \(39\le n\le100\), but this is only a finite interval result. The later survivors at 26, 27, 31, and 38 show why earlier empty intervals cannot justify an eventual onset. Surviving this screen does not imply surviving the intervening odd factorial conditions.
+Thus this specified screen excludes every target $39\le n\le100$, but this is only a finite interval result. The later survivors at 26, 27, 31, and 38 show why earlier empty intervals cannot justify an eventual onset. Surviving this screen does not imply surviving the intervening odd factorial conditions.
 
-The generic nested-modulus construction was also checked for \(3\le t\le20\). The complete assertion code and its exact output are included below. The proof in Section 7, rather than that finite check, establishes the unbounded family.
+The generic nested-modulus construction was also checked for $3\le t\le20$. The complete assertion code and its exact output are included below. The proof in Section 7, rather than that finite check, establishes the unbounded family.
 
 ### Negative controls
 
-The program verifies the \(+1\) trajectory, the separate \(k!-1\) trajectory, and all roots modulo \(2^e\) by direct enumeration for \(1\le e\le10\).
-It also verifies the odd-carry/exceptional-root equivalence for every root at levels \(4\) through \(59\), the absence of children for every odd-carry parent at each odd level \(5\le k\le57\), and the modulo-eight compression collision in Section 5. The rejection message in the recorded output refers to those parent levels actually visited by the loop; the transition \(59!\to60!\) was not enumerated.
+The program verifies the $+1$ trajectory, the separate $k!-1$ trajectory, and all roots modulo $2^e$ by direct enumeration for $1\le e\le10$.
+It also verifies the odd-carry/exceptional-root equivalence for every root at levels $4$ through $59$, the absence of children for every odd-carry parent at each odd level $5\le k\le57$, and the modulo-eight compression collision in Section 5. The rejection message in the recorded output refers to those parent levels actually visited by the loop; the transition $59!\to60!$ was not enumerated.
 Appendix A records any additional targeted truncation diagnostics explicitly; their range is finite.
 
 ## 9. Global-sign prefixes and dyadic neighbors
 
 ### PRO-07-L9 — Exclusion at every fixed lag
 
-**Statement.** For every integer \(t\ge1\), every integer \(k\ge16t!\), and \(j=k+t+1\), there is no integer \(r\) satisfying all three conditions
+**Statement.** For every integer $t\ge1$, every integer $k\ge16t!$, and $j=k+t+1$, there is no integer $r$ satisfying all three conditions
 
-\[
+$$
 1<r<(j-1)!,\qquad r\equiv\pm1\pmod{k!},\qquad j!\mid r^2-1.
-\]
+$$
 
-The conclusion excludes the two global-sign residue classes in the stated range. It does not exclude roots that have already split their prime-power signs below \(k!\).
+The conclusion excludes the two global-sign residue classes in the stated range. It does not exclude roots that have already split their prime-power signs below $k!$.
 
 #### Old prime powers are absorbed by the earlier factorial
 
-**Auxiliary lemma.** If \(k\ge4\), \(k\le j\le4k/3\), and \(p\le k\) is prime, then
+**Auxiliary lemma.** If $k\ge4$, $k\le j\le4k/3$, and $p\le k$ is prime, then
 
-\[
+$$
 v_p(j!)\le2v_p(k!).
-\]
+$$
 
-**Proof.** For every real \(x\ge1\),
+**Proof.** For every real $x\ge1$,
 
-\[
+$$
 \lfloor4x/3\rfloor\le2\lfloor x\rfloor.
-\]
+$$
 
-If \(x\ge2\), the upper bound improves to \(2\lfloor x\rfloor-1\). To see this, put \(m=\lfloor x\rfloor\), use \(x<m+1\), and note that \(4(m+1)/3\le2m\) for \(m\ge2\).
+If $x\ge2$, the upper bound improves to $2\lfloor x\rfloor-1$. To see this, put $m=\lfloor x\rfloor$, use $x<m+1$, and note that $4(m+1)/3\le2m$ for $m\ge2$.
 
-There is at most one power of \(p\) in \((k,j]\), because \(j/k\le4/3<p\). If there is none, apply the first inequality term by term in Legendre's sum. If \(p^a\in(k,j]\), this new power contributes one extra unit. When \(p\ge3\), the previous power has
+There is at most one power of $p$ in $(k,j]$, because $j/k\le4/3<p$. If there is none, apply the first inequality term by term in Legendre's sum. If $p^a\in(k,j]$, this new power contributes one extra unit. When $p\ge3$, the previous power has
 
-\[
+$$
 k/p^{a-1}\ge3p/4\ge9/4,
-\]
+$$
 
-so the improved inequality at that power saves at least one unit. When \(p=2\), necessarily \(a\ge3\), because \(k\ge4\); at the power \(2^{a-2}\) we have \(k/2^{a-2}\ge3\), again saving one unit. This pays for the only new power. Summing proves the claim. \(\square\)
+so the improved inequality at that power saves at least one unit. When $p=2$, necessarily $a\ge3$, because $k\ge4$; at the power $2^{a-2}$ we have $k/2^{a-2}\ge3$, again saving one unit. This pays for the only new power. Summing proves the claim. $\square$
 
 #### Proof of PRO-07-L9
 
 Set
 
-\[
+$$
 s=t+1,\quad D=t!,\quad A=k!,\quad
 P=\frac{j!}{k!}=\prod_{a=1}^{s}(k+a).
-\]
+$$
 
-The assumption \(k\ge16t!\) implies \(k\ge3(t+1)\), hence \(j\le4k/3<2k\). Separate the prime factors of \(P\) as \(P=OQ\): \(O\) contains precisely the prime powers with primes at most \(k\); \(Q\) contains the primes greater than \(k\). The auxiliary lemma gives \(O\mid A\). Because \(j<2k\), \(Q\) is a squarefree product of odd primes, and \(\gcd(O,Q)=1\).
+The assumption $k\ge16t!$ implies $k\ge3(t+1)$, hence $j\le4k/3<2k$. Separate the prime factors of $P$ as $P=OQ$: $O$ contains precisely the prime powers with primes at most $k$; $Q$ contains the primes greater than $k$. The auxiliary lemma gives $O\mid A$. Because $j<2k$, $Q$ is a squarefree product of odd primes, and $\gcd(O,Q)=1$.
 
-Suppose a forbidden \(r\) exists. Write
+Suppose a forbidden $r$ exists. Write
 
-\[
-r=uA+\varepsilon,\qquad\varepsilon\in\{-1,1\}.
-\]
+$$
+r=uA+\varepsilon,\qquad\varepsilon\in\lbrace-1,1\rbrace.
+$$
 
-The inequalities on \(r\) imply \(0<u\le P/j\). The congruence on \(r^2\) says
+The inequalities on $r$ imply $0<u\le P/j$. The congruence on $r^2$ says
 
-\[
+$$
 P\mid u(Au+2\varepsilon).
-\]
+$$
 
-In particular, \(O\mid2u\). Consider a prime \(p=k+a\) dividing \(Q\), where \(1\le a\le s\). Wilson's theorem gives
+In particular, $O\mid2u$. Consider a prime $p=k+a$ dividing $Q$, where $1\le a\le s$. Wilson's theorem gives
 
-\[
+$$
 A\equiv\frac{(-1)^a}{(a-1)!}\pmod p.
-\]
+$$
 
-Consequently either \(u\equiv0\pmod p\), or
+Consequently either $u\equiv0\pmod p$, or
 
-\[
+$$
 u\equiv2\varepsilon(-1)^{a-1}(a-1)!\pmod p.
-\]
+$$
 
-Let \(S\) be the set of indices \(a\) at which the latter, nonzero residue occurs. It is nonzero because \(a-1<p\). Put \(W_a=P/(k+a)\). Modulo \(p=k+a\),
+Let $S$ be the set of indices $a$ at which the latter, nonzero residue occurs. It is nonzero because $a-1<p$. Put $W_a=P/(k+a)$. Modulo $p=k+a$,
 
-\[
+$$
 W_a\equiv(-1)^{a-1}(a-1)!(s-a)!.
-\]
+$$
 
 Define the integer
 
-\[
+$$
 U=2\varepsilon\sum_{a\in S}\frac{D}{(s-a)!}W_a.
-\]
+$$
 
-Each displayed factorial denominator divides \(D\), and each \(W_a\) is a multiple of \(O\), so \(O\mid U\). At every prime dividing \(Q\), the construction gives \(U\equiv Du\). Thus
+Each displayed factorial denominator divides $D$, and each $W_a$ is a multiple of $O$, so $O\mid U$. At every prime dividing $Q$, the construction gives $U\equiv Du$. Thus
 
-\[
+$$
 P\mid2(Du-U).
-\]
+$$
 
-On the other hand, using \(u\le P/j\) and \(\sum_{b=0}^{t}1/b!<3\),
+On the other hand, using $u\le P/j$ and $\sum_{b=0}^{t}1/b!<3$,
 
-\[
+$$
 \left|\frac{2(Du-U)}P\right|
 \le\frac{2D}{j}+4D\sum_{a\in S}\frac1{(s-a)!(k+a)}
 <\frac{14D}{k+1}<1.
-\]
+$$
 
 An integer of absolute value less than one vanishes. Therefore
 
-\[
+$$
 u=2\varepsilon P\sum_{a\in S}\frac1{(s-a)!(k+a)}.
 \tag{9.1}
-\]
+$$
 
-The set \(S\) is nonempty because \(u>0\), and positivity in (9.1) forces \(\varepsilon=1\). For each selected prime \(p=k+a\), put \(b=j-p=s-a\). The bound on \(u\) gives
+The set $S$ is nonempty because $u>0$, and positivity in (9.1) forces $\varepsilon=1$. For each selected prime $p=k+a$, put $b=j-p=s-a$. The bound on $u$ gives
 
-\[
+$$
 2\sum_{p\text{ selected}}\frac1{b!p}\le\frac1j.
 \tag{9.2}
-\]
+$$
 
-If any \(b\) equals 0, 1, or 2, its term alone exceeds \(1/j\): the respective terms are \(2/j\), \(2/(j-1)\), and \(1/(j-2)\). Hence all selected \(b\) satisfy \(b\ge3\).
+If any $b$ equals 0, 1, or 2, its term alone exceeds $1/j$: the respective terms are $2/j$, $2/(j-1)$, and $1/(j-2)$. Hence all selected $b$ satisfy $b\ge3$.
 
-Divide (9.1) by \(O\), and write \(V=u/O\). Then
+Divide (9.1) by $O$, and write $V=u/O$. Then
 
-\[
+$$
 V=2\sum_{p\text{ selected}}\frac{Q/p}{b!},\qquad 2V\in\mathbb Z.
 \tag{9.3}
-\]
+$$
 
-Every \(Q/p\) is odd. All selected primes are odd, so all \(b=j-p\) have the same parity. Let \(b_*\) be the largest selected gap and put \(B=b_*!\). Then
+Every $Q/p$ is odd. All selected primes are odd, so all $b=j-p$ have the same parity. Let $b_\ast$ be the largest selected gap and put $B=b_\ast!$. Then
 
-\[
+$$
 V=\frac{2N}{B},\qquad
 N=\sum_{p\text{ selected}}\frac Qp\frac{B}{b!}\in\mathbb Z.
-\]
+$$
 
-The summand for \(b_*\) is odd. Every other selected gap is at most \(b_*-2\), so its factorial quotient \(B/b!\) includes two consecutive integers and is even. Hence \(N\) is odd. Because \(2V=4N/B\) is integral, \(v_2(B)\le2\). Since \(b_*\ge3\) and \(v_2(4!)=3\), necessarily \(b_*=3\). There is then exactly one selected prime, \(p=j-3\), and (9.3) reduces to
+The summand for $b_\ast$ is odd. Every other selected gap is at most $b_\ast-2$, so its factorial quotient $B/b!$ includes two consecutive integers and is even. Hence $N$ is odd. Because $2V=4N/B$ is integral, $v_2(B)\le2$. Since $b_\ast\ge3$ and $v_2(4!)=3$, necessarily $b_\ast=3$. There is then exactly one selected prime, $p=j-3$, and (9.3) reduces to
 
-\[
+$$
 V=\frac{Q/p}{3}.
-\]
+$$
 
-All prime factors of \(Q/p\) exceed \(k\ge16\), so \(3\nmid Q/p\). This contradicts \(2V\in\mathbb Z\). \(\square\)
+All prime factors of $Q/p$ exceed $k\ge16$, so $3\nmid Q/p$. This contradicts $2V\in\mathbb Z$. $\square$
 
 #### Brown-index consequence and a family of excluded intervals
 
-Let \(H_n=\lfloor\sqrt{n!+1}\rfloor\), and let \(h=h(n)\) be the first index with \(h!>H_n\). For \(n\ge4\), one has \(h\le n-1\): \(((n-1)!)^2>n!+1\). A Brown root \(m\) has \(1<m<h!\), and \((h+1)!\mid m^2-1\).
+Let $H_n=\lfloor\sqrt{n!+1}\rfloor$, and let $h=h(n)$ be the first index with $h!>H_n$. For $n\ge4$, one has $h\le n-1$: $((n-1)!)^2>n!+1$. A Brown root $m$ has $1<m<h!$, and $(h+1)!\mid m^2-1$.
 
-For every integer \(t\ge1\) such that \(k=h-t\ge16t!\), the theorem with \(j=h+1\) therefore gives
+For every integer $t\ge1$ such that $k=h-t\ge16t!$, the theorem with $j=h+1$ therefore gives
 
-\[
+$$
 m\not\equiv\pm1\pmod{(h-t)!}.
 \tag{9.4}
-\]
+$$
 
-Let \(\kappa\) be the largest index for which \(m\equiv\pm1\pmod{\kappa!}\). For a hypothetical new Brown solution, \(\kappa<h\); equality would force \(m=h!-1\), which fails the next factorial divisibility. Put \(t=h-\kappa\). Then
+Let $\kappa$ be the largest index for which $m\equiv\pm1\pmod{\kappa!}$. For a hypothetical new Brown solution, $\kappa<h$; equality would force $m=h!-1$, which fails the next factorial divisibility. Put $t=h-\kappa$. Then
 
-\[
+$$
 \kappa<16t!,\qquad h<t+16t!.
 \tag{9.5}
-\]
+$$
 
-For a fixed \(t\), this bounds \(h\) explicitly. Along any hypothetical sequence with \(h\to\infty\), the distance \(t\) from the last global-sign prefix to the first high zero digit must tend to infinity. More precisely, (9.5) implies \(h<17t!\), hence \(\log h<\log17+t\log t\). If \(t\le\log h\), then \(t>(\log h-\log17)/\log\log h\); if \(t>\log h\), the following bound is automatic. Thus
+For a fixed $t$, this bounds $h$ explicitly. Along any hypothetical sequence with $h\to\infty$, the distance $t$ from the last global-sign prefix to the first high zero digit must tend to infinity. More precisely, (9.5) implies $h<17t!$, hence $\log h<\log17+t\log t$. If $t\le\log h$, then $t>(\log h-\log17)/\log\log h$; if $t>\log h$, the following bound is automatic. Thus
 
-\[
+$$
 t\ge(1-o(1))\frac{\log h}{\log\log h}.
-\]
+$$
 
 This is a restriction on the location of sign splitting, not a bound on the number of Brown indices.
 
-**Effective finiteness and a classified subclass.** For each fixed integer \(T\ge1\), every hypothetical new Brown solution with \(h-\kappa\le T\) satisfies
+**Effective finiteness and a classified subclass.** For each fixed integer $T\ge1$, every hypothetical new Brown solution with $h-\kappa\le T$ satisfies
 
-\[
+$$
 n<2h<2(T+16T!).
-\]
+$$
 
-This follows from \(n/2<h\), already proved in Section 2, and (9.5). In particular \(T=3\) gives \(n<198\). Appendix A excludes every unknown Brown index through 100 by two independent complete-root methods; the two-method screen certificates in Section 11 exclude every index from 39 through 316. Therefore there is no unknown Brown solution with \(h-\kappa\le3\). For the known roots, \((h,\kappa)=(3,3),(4,3),(5,4)\), respectively. This proves that the entire subclass \(\kappa\ge h-3\) consists exactly of the three known solutions. The proof of positivity of \(h-\kappa\) for an unknown solution uses the sharp boundary exclusion just below; it does not apply the \(t\ge1\) theorem to the known \(t=0\) case.
+This follows from $n/2<h$, already proved in Section 2, and (9.5). In particular $T=3$ gives $n<198$. Appendix A excludes every unknown Brown index through 100 by two independent complete-root methods; the two-method screen certificates in Section 11 exclude every index from 39 through 316. Therefore there is no unknown Brown solution with $h-\kappa\le3$. For the known roots, $(h,\kappa)=(3,3),(4,3),(5,4)$, respectively. This proves that the entire subclass $\kappa\ge h-3$ consists exactly of the three known solutions. The proof of positivity of $h-\kappa$ for an unknown solution uses the sharp boundary exclusion just below; it does not apply the $t\ge1$ theorem to the known $t=0$ case.
 
-**Why the size condition cannot simply be dropped.** The lag-one conclusion cannot simply be asserted at arbitrary lags. At \(k=10,t=3,h=13\), the integer
+**Why the size condition cannot simply be dropped.** The lag-one conclusion cannot simply be asserted at arbitrary lags. At $k=10,t=3,h=13$, the integer
 
-\[
+$$
 r=1524096001=420\cdot10!+1
-\]
+$$
 
-lies below the Brown height \(H_{20}=1559776268\), for which \(h(20)=13\), and satisfies \(14!\mid r^2-1\). Its carries are \(c_{13}=373030490\) and \(c_{14}=26645035\). Since \(c_{14}\equiv10\pmod{15}\), the next zero digit fails; the unique lift digit is \(d_{14}=10\). Both restricted CRT and literal digit enumeration produce this sole prefix survivor for \((k,t)=(10,3)\). In the proof's notation, \(D=6\), \(P=24024\), \(u=420\), and the selected primes are 11 and 13, giving \(U=26544\) and \(2(Du-U)/P=-2\). The integer forced to vanish by the theorem's size condition is nonzero here. This supplies a concrete control for that condition, not a counterexample to the stated theorem.
+lies below the Brown height $H_{20}=1559776268$, for which $h(20)=13$, and satisfies $14!\mid r^2-1$. Its carries are $c_{13}=373030490$ and $c_{14}=26645035$. Since $c_{14}\equiv10\pmod{15}$, the next zero digit fails; the unique lift digit is $d_{14}=10$. Both restricted CRT and literal digit enumeration produce this sole prefix survivor for $(k,t)=(10,3)$. In the proof's notation, $D=6$, $P=24024$, $u=420$, and the selected primes are 11 and 13, giving $U=26544$ and $2(Du-U)/P=-2$. The integer forced to vanish by the theorem's size condition is nonzero here. This supplies a concrete control for that condition, not a counterexample to the stated theorem.
 
-There is also a geometric formulation for arbitrary roots in the stated height range. Let \(t\ge1\), \(k\ge16t!\), and \(j=k+t+1\). For any integer \(r\) satisfying only \(1<r<(j-1)!\) and \(j!\mid r^2-1\), put \(F=k!\), and let \(\delta\) be its distance to the nearest multiple of \(F\). The excluded prefix congruence is not assumed here. The cases \(\delta=0\) and \(1\) are impossible. Write \(r=aF\pm\delta\). Since \(F\) is even,
+There is also a geometric formulation for arbitrary roots in the stated height range. Let $t\ge1$, $k\ge16t!$, and $j=k+t+1$. For any integer $r$ satisfying only $1<r<(j-1)!$ and $j!\mid r^2-1$, put $F=k!$, and let $\delta$ be its distance to the nearest multiple of $F$. The excluded prefix congruence is not assumed here. The cases $\delta=0$ and $1$ are impossible. Write $r=aF\pm\delta$. Since $F$ is even,
 
-\[
+$$
 2F\mid r^2-\delta^2.
-\]
+$$
 
-Since \(j!\) is a multiple of \(2F\), one gets \(2F\mid\delta^2-1\), and \(\delta>1\) gives
+Since $j!$ is a multiple of $2F$, one gets $2F\mid\delta^2-1$, and $\delta>1$ gives
 
-\[
+$$
 \delta\ge\left\lceil\sqrt{2F+1}\right\rceil.
 \tag{9.6}
-\]
+$$
 
-Thus open intervals of that radius around all multiples of \(k!\) contain no permitted nontrivial root. The trivial root \(r=1\) is expressly excluded.
+Thus open intervals of that radius around all multiples of $k!$ contain no permitted nontrivial root. The trivial root $r=1$ is expressly excluded.
 
 ### PRO-07-L10 — The sharp result at lag one
 
-**Statement.** The complete set of pairs \((h,r)\), with \(h\ge2\), satisfying
+**Statement.** The complete set of pairs $(h,r)$, with $h\ge2$, satisfying
 
-\[
+$$
 1<r<h!,\qquad r\equiv\pm1\pmod{(h-1)!},\qquad (h+1)!\mid r^2-1
-\]
+$$
 
 is
 
-\[
+$$
 (3,5),\quad(4,11),\quad(4,19),\quad(5,71).
-\]
+$$
 
-In particular no such pair exists for \(h\ge6\).
+In particular no such pair exists for $h\ge6$.
 
-**Elementary factorial fact.** Every composite \(q\ge6\) divides \((q-2)!\). If \(q=ab\) with \(2\le a<b\), both distinct factors appear in that factorial. If \(q=a^2\), then \(a\ge3\), and both \(a\) and \(2a\) appear, whose product is a multiple of \(q\).
+**Elementary factorial fact.** Every composite $q\ge6$ divides $(q-2)!$. If $q=ab$ with $2\le a<b$, both distinct factors appear in that factorial. If $q=a^2$, then $a\ge3$, and both $a$ and $2a$ appear, whose product is a multiple of $q$.
 
-**Proof for \(h\ge6\).** Put \(A=(h-1)!\), and write \(r=uA+\varepsilon\), \(\varepsilon=\pm1\). For \(\varepsilon=1\), the range is \(0\le u\le h-1\); for \(\varepsilon=-1\), it is \(1\le u\le h\). The first lift requires
+**Proof for $h\ge6$.** Put $A=(h-1)!$, and write $r=uA+\varepsilon$, $\varepsilon=\pm1$. For $\varepsilon=1$, the range is $0\le u\le h-1$; for $\varepsilon=-1$, it is $1\le u\le h$. The first lift requires
 
-\[
+$$
 h\mid u(Au+2\varepsilon).
-\]
+$$
 
-The root \(r=1\) is excluded. Treat \(r=h!-1\) separately: its next carry is \(h!-2\), so it would require \(h+1\mid h!-2\). If \(h+1\) is composite, this requires \(h+1\mid2\); if it is prime, Wilson's theorem requires \(h+1\mid3\). Neither occurs here.
+The root $r=1$ is excluded. Treat $r=h!-1$ separately: its next carry is $h!-2$, so it would require $h+1\mid h!-2$. If $h+1$ is composite, this requires $h+1\mid2$; if it is prime, Wilson's theorem requires $h+1\mid3$. Neither occurs here.
 
-If \(h\) is odd composite, \(h\mid A\) and \(h\) is odd, so the first lift has only those two global roots. There are no candidates left.
+If $h$ is odd composite, $h\mid A$ and $h$ is odd, so the first lift has only those two global roots. There are no candidates left.
 
-If \(h\) is even composite, \(h\mid A\), and the other roots are
+If $h$ is even composite, $h\mid A$, and the other roots are
 
-\[
+$$
 r=h!/2\pm1,
-\]
+$$
 
-with carries \(h!/4\pm1\). Put \(q=h+1\), which is odd. If \(q\) is composite, \(q\mid h!\), so neither carry is divisible by \(q\). If \(q\) is prime, Wilson gives \(h!\equiv-1\pmod q\). Multiplying the carry by four shows that divisibility requires \(q\mid3\) or \(q\mid5\). This is impossible for \(q\ge7\).
+with carries $h!/4\pm1$. Put $q=h+1$, which is odd. If $q$ is composite, $q\mid h!$, so neither carry is divisible by $q$. If $q$ is prime, Wilson gives $h!\equiv-1\pmod q$. Multiplying the carry by four shows that divisibility requires $q\mid3$ or $q\mid5$. This is impossible for $q\ge7$.
 
-If \(h\ge7\) is prime, Wilson gives \(A\equiv-1\pmod h\). Apart from the global roots, the two children are
+If $h\ge7$ is prime, Wilson gives $A\equiv-1\pmod h$. Apart from the global roots, the two children are
 
-\[
+$$
 r=2A+1,\qquad r=(h-2)A-1.
-\]
+$$
 
-The integer \(q=h+1\) is composite and at least eight, so the factorial fact gives \(q\mid A\). Divisibility through \((h+1)!\) then forces \(q\mid2u\). For \(u=2\), this requires \(q\mid4\); for \(u=h-2=q-3\), it requires \(q\mid6\). Both are impossible.
+The integer $q=h+1$ is composite and at least eight, so the factorial fact gives $q\mid A$. Divisibility through $(h+1)!$ then forces $q\mid2u$. For $u=2$, this requires $q\mid4$; for $u=h-2=q-3$, it requires $q\mid6$. Both are impossible.
 
-For the small cases: \(h=2\) has no permitted representative; \(h=3\) gives only \(r=5\); at \(h=4\), the representatives congruent to \(\pm1\pmod6\) are \(1,5,7,11,13,17,19,23\), and divisibility by \(120\) retains \(1,11,19\); at \(h=5\), the four first-lift candidates are \(1,49,71,119\), and divisibility by \(720\) retains \(1,71\). Remove the control \(1\) throughout. \(\square\)
+For the small cases: $h=2$ has no permitted representative; $h=3$ gives only $r=5$; at $h=4$, the representatives congruent to $\pm1\pmod6$ are $1,5,7,11,13,17,19,23$, and divisibility by $120$ retains $1,11,19$; at $h=5$, the four first-lift candidates are $1,49,71,119$, and divisibility by $720$ retains $1,71$. Remove the control $1$ throughout. $\square$
 
-**Sharp distance consequence.** For every \(h\ge6\) and every \(1<r<h!\) with \((h+1)!\mid r^2-1\),
+**Sharp distance consequence.** For every $h\ge6$ and every $1<r<h!$ with $(h+1)!\mid r^2-1$,
 
-\[
+$$
 \operatorname{dist}(r,(h-1)!\mathbb Z)
 \ge\left\lceil\sqrt{2(h-1)!+1}\right\rceil.
-\]
+$$
 
-This follows from the same elementary distance argument in (9.6), using the sharp lag-one exclusion instead of the bound \(k\ge16\).
+This follows from the same elementary distance argument in (9.6), using the sharp lag-one exclusion instead of the bound $k\ge16$.
 
-The known Brown roots \(5,11,71\) all occur among the exceptional pairs. The fourth pair \((4,19)\) is a useful negative control: it is excluded by the Brown-height condition, since for \(n=5\), \(H_5=11\), and already for \(n\ge6\) the first height index is at least five.
+The known Brown roots $5,11,71$ all occur among the exceptional pairs. The fourth pair $(4,19)$ is a useful negative control: it is excluded by the Brown-height condition, since for $n=5$, $H_5=11$, and already for $n\ge6$ the first height index is at least five.
 
 ### PRO-07-L11 — Complete dyadic-neighbor obstruction
 
-**Statement.** For every \(h\ge9\), no integer \(r\) of the form \(2^a\pm1\), \(a\ge1\), satisfies
+**Statement.** For every $h\ge9$, no integer $r$ of the form $2^a\pm1$, $a\ge1$, satisfies
 
-\[
+$$
 1<r<h!,\qquad h!\mid r^2-1.
-\]
+$$
 
-For all \(h\ge2\), the complete list is
+For all $h\ge2$, the complete list is
 
-\[
+$$
 (h,r)=(3,5),(4,5),(4,7),(4,17),(5,31),(8,8191).
-\]
+$$
 
-**Proof of the infinite exclusion.** Put \(E=v_3(h!)\). A candidate at \(h\ge9\) must have \(a\ge2\), and
+**Proof of the infinite exclusion.** Put $E=v_3(h!)$. A candidate at $h\ge9$ must have $a\ge2$, and
 
-\[
+$$
 r^2-1=2^{a+1}(2^{a-1}\pm1).
-\]
+$$
 
 When this expression is divisible by three,
 
-\[
+$$
 v_3(r^2-1)=1+v_3(a-1).
 \tag{9.7}
-\]
+$$
 
-For completeness, \(v_3(4^u-1)=1+v_3(u)\): when \(3\nmid u\), factor the geometric sum modulo three; replacing \(u\) by \(3u\) increases the valuation by one because for \(Y=1+3b\), \(Y^2+Y+1=3(1+3b+3b^2)\). For the minus sign in (9.7), \(a-1\) is even and reduce to \(4^{(a-1)/2}-1\). For the plus sign, \(a-1\) is odd and factor \(4^{a-1}-1\); its other factor \(2^{a-1}-1\) is a three-adic unit.
+For completeness, $v_3(4^u-1)=1+v_3(u)$: when $3\nmid u$, factor the geometric sum modulo three; replacing $u$ by $3u$ increases the valuation by one because for $Y=1+3b$, $Y^2+Y+1=3(1+3b+3b^2)$. For the minus sign in (9.7), $a-1$ is even and reduce to $4^{(a-1)/2}-1$. For the plus sign, $a-1$ is odd and factor $4^{a-1}-1$; its other factor $2^{a-1}-1$ is a three-adic unit.
 
-Thus \(3^{E-1}\mid a-1\), implying \(a-1\ge3^{E-1}\). We claim
+Thus $3^{E-1}\mid a-1$, implying $a-1\ge3^{E-1}$. We claim
 
-\[
+$$
 2^{3^{v_3(h!)-1}}>h!\qquad(h\ge9).
 \tag{9.8}
-\]
+$$
 
-For \(h=9,10,11\), the exponent is \(27\), and \(11!<2^{27}\). Passing from \(h\) to \(h+3\) increases \(v_3(h!)\) by at least one. Also \((h+3)!<(h!)^3\), because
+For $h=9,10,11$, the exponent is $27$, and $11!<2^{27}$. Passing from $h$ to $h+3$ increases $v_3(h!)$ by at least one. Also $(h+3)!<(h!)^3$, because
 
-\[
+$$
 (h+1)(h+2)(h+3)<(h!)^2\qquad(h\ge4).
-\]
+$$
 
-The latter inequality holds at \(h=4\); its left side grows by \((h+4)/(h+1)\), while its right side grows by \((h+1)^2\). Therefore (9.8) follows by induction separately in the three residue classes modulo three.
+The latter inequality holds at $h=4$; its left side grows by $(h+4)/(h+1)$, while its right side grows by $(h+1)^2$. Therefore (9.8) follows by induction separately in the three residue classes modulo three.
 
-But \(r<h!\) implies \(2^{a-1}<h!\), contradicting
+But $r<h!$ implies $2^{a-1}<h!$, contradicting
 
-\[
+$$
 2^{a-1}\ge2^{3^{E-1}}>h!.
-\]
+$$
 
-This proves the infinite exclusion. The six small cases are obtained by the complete finite enumeration in Appendix D, independently cross-checked against all prime-power roots. \(\square\)
+This proves the infinite exclusion. The six small cases are obtained by the complete finite enumeration in Appendix D, independently cross-checked against all prime-power roots. $\square$
 
 **Consequence for the dyadic screen.** Let
 
-\[
-S_2(n)=\{1<r\le H_n:h(n)!\mid r^2-1,\;
-2^{v_2(n!)}\mid r^2-1\}.
-\]
+$$
+S_2(n)=\lbrace1<r\le H_n:h(n)!\mid r^2-1,\mkern5mu
+2^{v_2(n!)}\mid r^2-1\rbrace.
+$$
 
-Since \(h(n)\ge9\) for \(n\ge13\), the complete list of dyadic-neighbor representatives in \(S_2(n)\), for \(n\ge4\), is
+Since $h(n)\ge9$ for $n\ge13$, the complete list of dyadic-neighbor representatives in $S_2(n)$, for $n\ge4$, is
 
-\[
+$$
 (n,r)=(4,5),(5,5),(5,7),(7,31),(12,8191).
-\]
+$$
 
-Among these, only \((4,5)\) is Brown. This rules out the natural family \(m=2^a\pm1\); it does not assert that the full set \(S_2(n)\) is eventually empty.
+Among these, only $(4,5)$ is Brown. This rules out the natural family $m=2^a\pm1$; it does not assert that the full set $S_2(n)$ is eventually empty.
 
-**Odd-part consequence.** For \(h\ge9\) and any nontrivial root \(1<r<h!\) modulo \(h!\), each odd part of \(r-1\) and \(r+1\) exceeds \(h/2\). If such an odd part is at most \(h\), it must be a prime in \((h/2,h]\).
+**Odd-part consequence.** For $h\ge9$ and any nontrivial root $1<r<h!$ modulo $h!$, each odd part of $r-1$ and $r+1$ exceeds $h/2$. If such an odd part is at most $h$, it must be a prime in $(h/2,h]$.
 
-Indeed, an odd part equal to one is excluded by the theorem. If an odd part \(u\le h\) is composite, choose a prime \(p\mid u\) with \(p<u\). Both distinct integers \(p,u\) occur in \(h!\), so \(v_p(h!)>v_p(u)=v_p(r^2-1)\), a contradiction. If \(u=p\le h/2\) is prime, use the two distinct factors \(p,2p\) instead.
+Indeed, an odd part equal to one is excluded by the theorem. If an odd part $u\le h$ is composite, choose a prime $p\mid u$ with $p<u$. Both distinct integers $p,u$ occur in $h!$, so $v_p(h!)>v_p(u)=v_p(r^2-1)$, a contradiction. If $u=p\le h/2$ is prime, use the two distinct factors $p,2p$ instead.
 
 ### Exact checks of the prefix statements
 
-Appendix D contains the complete standard-library program and exact stdout. Literal factorial-digit lifting and an independently restricted prime-power CRT enumeration agree for all one-level cases \(3\le h\le200\), and for \(t=1,2,3,4\) with \(16t!\le k\le16t!+16\). The program also checks the below-threshold control, every relevant distance-gap root at \(6\le h\le12\), the small dyadic-neighbor cases, and all 2-adic roots for exponents 1 through 12 against brute force. These checks test the proofs; the infinite statements rest on the arguments above.
+Appendix D contains the complete standard-library program and exact stdout. Literal factorial-digit lifting and an independently restricted prime-power CRT enumeration agree for all one-level cases $3\le h\le200$, and for $t=1,2,3,4$ with $16t!\le k\le16t!+16$. The program also checks the below-threshold control, every relevant distance-gap root at $6\le h\le12$, the small dyadic-neighbor cases, and all 2-adic roots for exponents 1 through 12 against brute force. These checks test the proofs; the infinite statements rest on the arguments above.
 
 ## 10. Exact least roots and longer false runs
 
 ### PRO-07-L12 — Least roots organize every bounded horizon
 
-For \(j\ge3\), define
-\[
-\rho(j)=\min\{r\in\mathbb Z:1<r<j!,\ j!\mid r^2-1\}.
-\]
-The set is nonempty because \(j!-1\) belongs to it. The constant root \(1\) is excluded.
+For $j\ge3$, define
 
-**Monotonicity.** The function \(\rho(j)\) is nondecreasing.
+$$
+\rho(j)=\min\lbrace r\in\mathbb Z:1<r<j!,\ j!\mid r^2-1\rbrace.
+$$
 
-**Proof.** If \(\rho(j+1)<\rho(j)\), then \(\rho(j+1)<j!\), since \(\rho(j)<j!\). Reduction of its congruence modulo \((j+1)!\) to \(j!\) makes it an admissible smaller member of the defining set for \(\rho(j)\), a contradiction. \(\square\)
+The set is nonempty because $j!-1$ belongs to it. The constant root $1$ is excluded.
 
-For a target \(n\ge4\), retain the manuscript's height \(H_n=\lfloor\sqrt{n!+1}\rfloor\) and \(h(n)=\min\{k:k!>H_n\}\).
+**Monotonicity.** The function $\rho(j)$ is nondecreasing.
 
-**Bounded-horizon equivalence.** For every \(h(n)\le j\le n\), some bounded nontrivial starting root has a zero run reaching \(j\) if and only if \(\rho(j)\le H_n\).
+**Proof.** If $\rho(j+1)<\rho(j)$, then $\rho(j+1)<j!$, since $\rho(j)<j!$. Reduction of its congruence modulo $(j+1)!$ to $j!$ makes it an admissible smaller member of the defining set for $\rho(j)$, a contradiction. $\square$
 
-**Proof.** A run reaching \(j\) has a fixed representative \(r\) with \(1<r\le H_n<j!\) and \(j!\mid r^2-1\), so \(\rho(j)\le r\le H_n\). Conversely, if \(\rho(j)\le H_n\), that same representative is a root at all factorial levels from \(h(n)\) to \(j\), with zero digits throughout. \(\square\)
+For a target $n\ge4$, retain the manuscript's height $H_n=\lfloor\sqrt{n!+1}\rfloor$ and $h(n)=\min\lbrace k:k!>H_n\rbrace$.
+
+**Bounded-horizon equivalence.** For every $h(n)\le j\le n$, some bounded nontrivial starting root has a zero run reaching $j$ if and only if $\rho(j)\le H_n$.
+
+**Proof.** A run reaching $j$ has a fixed representative $r$ with $1<r\le H_n<j!$ and $j!\mid r^2-1$, so $\rho(j)\le r\le H_n$. Conversely, if $\rho(j)\le H_n$, that same representative is a root at all factorial levels from $h(n)$ to $j$, with zero digits throughout. $\square$
 
 For a nonsolution target, every bounded candidate is false, and its maximum horizon is therefore exactly
-\[
-q(n)=\max\{j:h(n)\le j<n,\ \rho(j)\le H_n\},
-\]
-when that set is nonempty. The maximum false-run length is \(q(n)-h(n)\), witnessed by \(\rho(q(n))\). This witness cannot also be a root at \(q(n)+1\), since that would imply \(\rho(q(n)+1)\le H_n\), contradicting maximality when \(q(n)+1<n\), or the nonsolution assumption when \(q(n)+1=n\), by the height equivalence of PRO-07-L2. At Brown targets the actual Brown root must be removed separately; the finite program does this explicitly for 4, 5, and 7 after independently testing every target square.
 
-**Finite stopping certificate.** If \(\rho(J)>H_N\), then by monotonicity no target \(n\le N\) has a bounded nontrivial root at any horizon \(j\ge J\). Thus an exact table through \(J\), rather than all roots through \(N!\), suffices to determine every maximal horizon below \(N\).
+$$
+q(n)=\max\lbrace j:h(n)\le j<n,\ \rho(j)\le H_n\rbrace,
+$$
 
-These statements reorganize exact least-root data; they do not supply a new analytic lower bound for \(\rho(j)\).
+when that set is nonempty. The maximum false-run length is $q(n)-h(n)$, witnessed by $\rho(q(n))$. This witness cannot also be a root at $q(n)+1$, since that would imply $\rho(q(n)+1)\le H_n$, contradicting maximality when $q(n)+1<n$, or the nonsolution assumption when $q(n)+1=n$, by the height equivalence of PRO-07-L2. At Brown targets the actual Brown root must be removed separately; the finite program does this explicitly for 4, 5, and 7 after independently testing every target square.
+
+**Finite stopping certificate.** If $\rho(J)>H_N$, then by monotonicity no target $n\le N$ has a bounded nontrivial root at any horizon $j\ge J$. Thus an exact table through $J$, rather than all roots through $N!$, suffices to determine every maximal horizon below $N$.
+
+These statements reorganize exact least-root data; they do not supply a new analytic lower bound for $\rho(j)$.
 
 ### PRO-07-L13 — A fixed root has one exact interval of false targets
 
-Let \(r>1\) be an integer with factorial order
-\[
-J(r)=\max\{j:j!\mid r^2-1\}\ge3.
-\]
-Write \(K=r^2-1>0\), and define
-\[
-\nu(r)=\min\{n\ge4:n!>K\},
+Let $r>1$ be an integer with factorial order
+
+$$
+J(r)=\max\lbrace j:j!\mid r^2-1\rbrace\ge3.
+$$
+
+Write $K=r^2-1>0$, and define
+
+$$
+\nu(r)=\min\lbrace n\ge4:n!>K\rbrace,
 \qquad
-B(J)=\max\{n\ge4:n!\le(J!)^2-2\}.
-\]
+B(J)=\max\lbrace n\ge4:n!\le(J!)^2-2\rbrace.
+$$
 
-**Statement.** The targets \(n\ge4\) for which \(r\) is a false candidate below \(H_n\) and its high-digit start satisfies \(h(n)\le J(r)\) are exactly
-\[
+**Statement.** The targets $n\ge4$ for which $r$ is a false candidate below $H_n$ and its high-digit start satisfies $h(n)\le J(r)$ are exactly
+
+$$
 [\nu(r),B(J(r))]\cap\mathbb Z.
-\]
+$$
+
 This interval may be empty. On it, the terminal zero-run length is
-\[
+
+$$
 J(r)-h(n),
-\]
-which is nonincreasing with \(n\), and hence is longest at the first target \(\nu(r)\).
+$$
 
-**Proof.** The inequality \(r\le H_n\) is equivalent to \(K\le n!\). Equality is precisely a Brown solution with this root; a false candidate therefore requires \(K<n!\), equivalent to \(n\ge\nu(r)\). Since \(J! \mid K\), these targets automatically satisfy \(n>J\).
+which is nonincreasing with $n$, and hence is longest at the first target $\nu(r)$.
 
-The condition \(h(n)\le J\) is equivalent to \(H_n<J!\). Because \(J!\) is an integer, this is equivalent to
-\[
+**Proof.** The inequality $r\le H_n$ is equivalent to $K\le n!$. Equality is precisely a Brown solution with this root; a false candidate therefore requires $K<n!$, equivalent to $n\ge\nu(r)$. Since $J! \mid K$, these targets automatically satisfy $n>J$.
+
+The condition $h(n)\le J$ is equivalent to $H_n<J!$. Because $J!$ is an integer, this is equivalent to
+
+$$
 n!+1<(J!)^2,
-\]
-or \(n!\le(J!)^2-2\), which is precisely \(n\le B(J)\). The root is fixed from \(h(n)\) through \(J\) and cannot zero-lift through \(J+1\) by definition of factorial order. Finally \(h(n)\) is nondecreasing. \(\square\)
+$$
 
-The strict inequalities matter. If \(r^2-1=n!\), that target is excluded from the false interval, but \(n+1\) may belong to it. The familiar root 71 is false for targets 8 through 10, for example.
+or $n!\le(J!)^2-2$, which is precisely $n\le B(J)$. The root is fixed from $h(n)$ through $J$ and cannot zero-lift through $J+1$ by definition of factorial order. Finally $h(n)$ is nondecreasing. $\square$
+
+The strict inequalities matter. If $r^2-1=n!$, that target is excluded from the false interval, but $n+1$ may belong to it. The familiar root 71 is false for targets 8 through 10, for example.
 
 ### Two exact meet-in-the-middle algorithms
 
@@ -1110,43 +1160,54 @@ The complete implementation and exact stdout are in Appendix B as `least_roots.p
 
 #### Method A: square-root CRT halves and cyclic successor searches
 
-Partition the full prime-power factors of \(M=j!\) into coprime products \(A,B\), balancing the products of their local root counts. Enumerate all roots modulo each half independently:
-\[
+Partition the full prime-power factors of $M=j!$ into coprime products $A,B$, balancing the products of their local root counts. Enumerate all roots modulo each half independently:
+
+$$
 \mathcal R(A),\qquad\mathcal R(B).
-\]
+$$
+
 At the power of two, enumerate all four roots when its exponent is at least three. Every full root is uniquely
-\[
+
+$$
 r=(x(u)+y(v))\bmod M,
-\]
+$$
+
 where
-\[
+
+$$
 x(u)=B(uB^{-1}\bmod A),\qquad
 y(v)=A(vA^{-1}\bmod B).
-\]
-Both contributions lie in \([0,M)\). Sort all \(y(v)\). For each \(x(u)\), the least possible nontrivial residual is found by taking the successor of each of the two thresholds
-\[
-2-x(u),\qquad M+2-x(u).
-\]
-These correspond to sums before and after the single possible wrap modulo \(M\), respectively. The threshold 2 excludes the trivial root 1. Reject a first-branch candidate of value at least \(M\). Minimizing over all \(u\) gives the exact \(\rho(j)\).
+$$
 
-For \(j\ge4\), there are \(2^{\pi(j)+1}\) full roots. Balanced halves have at most \(2^{\lceil(\pi(j)+1)/2\rceil}\) entries each. The method uses a number of integer comparisons and arithmetic operations of order the half-list size times its logarithm, rather than enumerating every full root. Integer bit costs depend on \(\log(j!)\).
+Both contributions lie in $[0,M)$. Sort all $y(v)$. For each $x(u)$, the least possible nontrivial residual is found by taking the successor of each of the two thresholds
+
+$$
+2-x(u),\qquad M+2-x(u).
+$$
+
+These correspond to sums before and after the single possible wrap modulo $M$, respectively. The threshold 2 excludes the trivial root 1. Reject a first-branch candidate of value at least $M$. Minimizing over all $u$ gives the exact $\rho(j)$.
+
+For $j\ge4$, there are $2^{\pi(j)+1}$ full roots. Balanced halves have at most $2^{\lceil(\pi(j)+1)/2\rceil}$ entries each. The method uses a number of integer comparisons and arithmetic operations of order the half-list size times its logarithm, rather than enumerating every full root. Integer bit costs depend on $\log(j!)$.
 
 #### Method B: pronic idempotents and a predecessor scan
 
-For \(j\ge4\), put \(N=M/4\). Factor this actual integer by repeated division, independently of Method A's Legendre exponents. For each prime-power factor \(q_i\) of \(N\), form the CRT idempotent
-\[
+For $j\ge4$, put $N=M/4$. Factor this actual integer by repeated division, independently of Method A's Legendre exponents. For each prime-power factor $q_i$ of $N$, form the CRT idempotent
+
+$$
 E_i=(N/q_i)\big((N/q_i)^{-1}\bmod q_i\big)\in[0,N).
-\]
+$$
 
-Every idempotent modulo \(N\) is a subset sum of the \(E_i\). Its complement \(a=-e\bmod N\) satisfies \(N\mid a(a+1)\). Hence the least positive pronic root is \(N-e_{\max}\), where \(e_{\max}\) is the largest representative of a nonzero idempotent in \([0,N)\).
+Every idempotent modulo $N$ is a subset sum of the $E_i$. Its complement $a=-e\bmod N$ satisfies $N\mid a(a+1)$. Hence the least positive pronic root is $N-e_{\max}$, where $e_{\max}$ is the largest representative of a nonzero idempotent in $[0,N)$.
 
-Divide the idempotent weights into two halves and enumerate their subset sums modulo \(N\), sorting both resulting lists. Their sums lie in \([0,2N)\). The largest residue before wrapping is the largest pair sum strictly below \(N\), found by a two-pointer predecessor scan. After wrapping, it is the largest pair sum minus \(N\), if that largest sum is at least \(N\). The maximum of these two answers is \(e_{\max}\).
+Divide the idempotent weights into two halves and enumerate their subset sums modulo $N$, sorting both resulting lists. Their sums lie in $[0,2N)$. The largest residue before wrapping is the largest pair sum strictly below $N$, found by a two-pointer predecessor scan. After wrapping, it is the largest pair sum minus $N$, if that largest sum is at least $N$. The maximum of these two answers is $e_{\max}$.
 
 Return
-\[
+
+$$
 \rho(j)=2(N-e_{\max})+1.
-\]
-This retains the correct least square-root representative despite using pronic residues. Each pronic root also has a second square-root representative larger by \(M/2\), but a positive pronic root \(a=N-1\) always supplies \(M/2-1\); therefore no second representative, all at least \(M/2+1\), can be the least nontrivial square root. The omitted representative of \(a=0\) is \(M/2+1\), also too large. Thus this algorithm does not accidentally discard exceptional 2-adic roots from the minimum.
+$$
+
+This retains the correct least square-root representative despite using pronic residues. Each pronic root also has a second square-root representative larger by $M/2$, but a positive pronic root $a=N-1$ always supplies $M/2-1$; therefore no second representative, all at least $M/2+1$, can be the least nontrivial square root. The omitted representative of $a=0$ is $M/2+1$, also too large. Thus this algorithm does not accidentally discard exceptional 2-adic roots from the minimum.
 
 ### Actual finite results
 
@@ -1156,7 +1217,7 @@ Command run from this directory:
 python3 least_roots.py --max-target 250 > least_roots_250.out
 ```
 
-The two least-root methods agree for every factorial index \(4\le j\le148\). Both agree with complete literal digit lifting for \(4\le j\le40\). The stopping root satisfies \(\rho(148)>H_{250}\), so PRO-07-L12 covers every target \(4\le n\le250\).
+The two least-root methods agree for every factorial index $4\le j\le148$. Both agree with complete literal digit lifting for $4\le j\le40$. The stopping root satisfies $\rho(148)>H_{250}$, so PRO-07-L12 covers every target $4\le n\le250$.
 
 The exact maximum false-run length over these targets is **five**, with new records:
 
@@ -1177,76 +1238,86 @@ The first five-digit witness is
 29979915927103357132191962878296480085294970730476142059259857596195965447482597906272360582272202984383719298433179580912548153750930330690949410428050689399033332128027751786760045215487480163574218751
 ```
 
-It satisfies \(1<r\le H_{213}<122!\), is a root through \(127!\), and has
-\[
+It satisfies $1<r\le H_{213}<122!$, is a root through $127!$, and has
+
+$$
 c_{127}\equiv34\pmod{128}.
-\]
-Thus the zero digit fails at \(127!\to128!\). In contrast with the earlier three-digit witness, this carry is **even**. Its state is infinitely extendible, and its exact allowed next digits are **17 and 81**. Both nonzero children exceed \(H_{213}\), since \(127!>H_{213}\). This is a concrete distinction between unconstrained continuation and continuation within the Brown height.
+$$
+
+Thus the zero digit fails at $127!\to128!$. In contrast with the earlier three-digit witness, this carry is **even**. Its state is infinitely extendible, and its exact allowed next digits are **17 and 81**. Both nonzero children exceed $H_{213}$, since $127!>H_{213}$. This is a concrete distinction between unconstrained continuation and continuation within the Brown height.
 
 For this fixed root, PRO-07-L13 gives the exact false-target interval **213 through 222**. The first target gives its longest high-digit zero run.
 
-The four-digit witness ends at \(84!\), where its carry is odd. The next index is the odd composite 85; its unique allowed digit is 17. Thus its zero step fails even though one nonzero child still exists at the next level. That child cannot continue past the following even index.
+The four-digit witness ends at $84!$, where its carry is odd. The next index is the odd composite 85; its unique allowed digit is 17. Thus its zero step fails even though one nonzero child still exists at the next level. That child cannot continue past the following even index.
 
-No universal five-digit bound is claimed. The new witnesses refute universal bounds of three or four under the actual Brown-height convention, but they remain very far from the roughly \(n/2\) zero digits needed for an unknown Brown solution.
+No universal five-digit bound is claimed. The new witnesses refute universal bounds of three or four under the actual Brown-height convention, but they remain very far from the roughly $n/2$ zero digits needed for an unknown Brown solution.
 
 ### Checks and limitations
 
-- Both methods retain all possibilities needed for the minimum, including the exceptional classes at two. In Method B the discarded second lifts exceed \(M/2\), while \(M/2-1\) is available for \(M=j!\), \(j\ge4\).
+- Both methods retain all possibilities needed for the minimum, including the exceptional classes at two. In Method B the discarded second lifts exceed $M/2$, while $M/2-1$ is available for $M=j!$, $j\ge4$.
 - The constant root 1 is excluded by the successor threshold and by the positive pronic minimum.
-- The separate negative root \(j!-1\) establishes existence of the minimum. For \(j\ge4\), the explicit root \(j!/2-1\) shows that the least nontrivial root is strictly smaller than \(j!-1\).
+- The separate negative root $j!-1$ establishes existence of the minimum. For $j\ge4$, the explicit root $j!/2-1$ shows that the least nontrivial root is strictly smaller than $j!-1$.
 - Exact integer square roots classify the finite targets; only 4, 5, and 7 are Brown in this experiment. This is not a new computational frontier for the Brown problem.
 - Existing Brown targets are handled separately when taking a maximum over **false** trajectories.
-- Complete enumeration is used only through \(40!\). The large-index conclusion uses exact least-root computation and the proved monotonicity/stopping criterion.
+- Complete enumeration is used only through $40!$. The large-index conclusion uses exact least-root computation and the proved monotonicity/stopping criterion.
 
 ## 11. Exact interval certificates for the two-adic screen
 
-For \(n\ge4\), let
-\[
-H_n=\operatorname{isqrt}(n!+1),\quad h(n)=\min\{h:h!>H_n\},\quad
+For $n\ge4$, let
+
+$$
+H_n=\operatorname{isqrt}(n!+1),\quad h(n)=\min\lbrace h:h!>H_n\rbrace,\quad
 M_n=\operatorname{lcm}\bigl(h(n)!,2^{v_2(n!)}\bigr).
-\]
-Then \(\mathcal S_2(n)=\{r\in\mathbb Z:1<r\le H_n,\ M_n\mid r^2-1\}\).
+$$
 
-**Finite result:** \(\mathcal S_2(n)\) is empty for every \(39\le n\le316\).
-Thirty common-modulus interval certificates establish this. Each uses an exact least-root computation for \(M_a\), with \(a\) the interval's first target. The two independent algorithms agree on every exact least root.
+Then $\mathcal S_2(n)=\lbrace r\in\mathbb Z:1<r\le H_n,\ M_n\mid r^2-1\rbrace$.
 
-This rejects all short roots for a specified proper divisor modulus shared across a whole interval; it is stronger than merely checking \(n!+1\) at each index. It does not improve the existing Brocard computational frontier and does not establish an eventual threshold.
+**Finite result:** $\mathcal S_2(n)$ is empty for every $39\le n\le316$.
+Thirty common-modulus interval certificates establish this. Each uses an exact least-root computation for $M_a$, with $a$ the interval's first target. The two independent algorithms agree on every exact least root.
+
+This rejects all short roots for a specified proper divisor modulus shared across a whole interval; it is stronger than merely checking $n!+1$ at each index. It does not improve the existing Brocard computational frontier and does not establish an eventual threshold.
 
 ### PRO-07-L14 — A common-modulus interval certificate
 
-Write \(R(M)=\min\{r\in\mathbb Z:1<r<M,\ r^2\equiv1\pmod M\}\). Our moduli have \(M-1>1\), so the minimum exists.
+Write $R(M)=\min\lbrace r\in\mathbb Z:1<r<M,\ r^2\equiv1\pmod M\rbrace$. Our moduli have $M-1>1$, so the minimum exists.
 
-If \(a\le b\) and \(R(M_a)>H_b\), then \(\mathcal S_2(n)=\varnothing\) for every \(a\le n\le b\).
+If $a\le b$ and $R(M_a)>H_b$, then $\mathcal S_2(n)=\varnothing$ for every $a\le n\le b$.
 
-**Proof.** Both \(h(n)\) and \(v_2(n!)\) are nondecreasing. Hence \(M_a\mid M_n\) for \(n\ge a\). A member \(r\) of \(\mathcal S_2(n)\) would satisfy \(M_a\mid r^2-1\) and \(1<r\le H_n\le H_b<R(M_a)<M_a\), a contradiction.
+**Proof.** Both $h(n)$ and $v_2(n!)$ are nondecreasing. Hence $M_a\mid M_n$ for $n\ge a$. A member $r$ of $\mathcal S_2(n)$ would satisfy $M_a\mid r^2-1$ and $1<r\le H_n\le H_b<R(M_a)<M_a$, a contradiction.
 
-The largest endpoint for a fixed \(M_a\) satisfies the exact integer inequalities
-\[
+The largest endpoint for a fixed $M_a$ satisfies the exact integer inequalities
+
+$$
 b!<R(M_a)^2-1\le(b+1)!.
-\]
-The strict first inequality is equivalent to \(H_b<R(M_a)\). The second says \(H_{b+1}\ge R(M_a)\), so the explicit root \(R(M_a)\) breaks this same modulus's height certificate at the next target. It need not survive the larger screen modulus \(M_{b+1}\).
+$$
+
+The strict first inequality is equivalent to $H_b<R(M_a)$. The second says $H_{b+1}\ge R(M_a)$, so the explicit root $R(M_a)$ breaks this same modulus's height certificate at the next target. It need not survive the larger screen modulus $M_{b+1}$.
 
 ### Method A: CRT idempotents and subset sums
 
-Factor \(M=2^e\prod_{i=1}^{s}q_i\), with odd prime powers \(q_i\), \(e\ge3\), and pairwise coprime blocks. Let \(E_2,E_i\) be the CRT idempotents. For each of the four roots \(\rho\) modulo \(2^e\), all corresponding roots modulo \(M\) have the unique form
-\[
+Factor $M=2^e\prod_{i=1}^{s}q_i$, with odd prime powers $q_i$, $e\ge3$, and pairwise coprime blocks. Let $E_2,E_i$ be the CRT idempotents. For each of the four roots $\rho$ modulo $2^e$, all corresponding roots modulo $M$ have the unique form
+
+$$
 r\equiv\beta_\rho+\sum_{i=1}^{s}b_iw_i\pmod M,\quad
-\beta_\rho=1+(\rho-1)E_2,\quad w_i=-2E_i,\quad b_i\in\{0,1\}.
-\]
-Split the odd weights into two halves, enumerate their subset sums modulo \(M\), and sort the second list \(B\).
+\beta_\rho=1+(\rho-1)E_2,\quad w_i=-2E_i,\quad b_i\in\lbrace0,1\rbrace.
+$$
 
-For a fixed \(\rho\) and left sum \(a\), put \(t=(2-\beta_\rho-a)\bmod M\). The first entry of \(B\) encountered cyclically from \(t\) minimizes \(\delta=(b-t)\bmod M\). Its root is \(r=(2+\delta)\bmod M\). For \(\delta\le M-3\) this is exactly the least available root greater than one. If the smallest \(\delta\ge M-2\), no entry gives a root greater than one. Thus one cyclic-successor query per pair \((\rho,a)\), discarding outputs at most one, gives the exact \(R(M)\).
+Split the odd weights into two halves, enumerate their subset sums modulo $M$, and sort the second list $B$.
 
-The lists have sizes \(2^{\lfloor s/2\rfloor}\) and \(2^{\lceil s/2\rceil}\). This replaces enumeration of all \(4\cdot2^s\) roots by roughly their square root in storage/query count, up to logarithmic factors and exact-integer arithmetic costs. The trivial root is excluded and all four 2-adic classes are retained.
+For a fixed $\rho$ and left sum $a$, put $t=(2-\beta_\rho-a)\bmod M$. The first entry of $B$ encountered cyclically from $t$ minimizes $\delta=(b-t)\bmod M$. Its root is $r=(2+\delta)\bmod M$. For $\delta\le M-3$ this is exactly the least available root greater than one. If the smallest $\delta\ge M-2$, no entry gives a root greater than one. Thus one cyclic-successor query per pair $(\rho,a)$, discarding outputs at most one, gives the exact $R(M)$.
+
+The lists have sizes $2^{\lfloor s/2\rfloor}$ and $2^{\lceil s/2\rceil}$. This replaces enumeration of all $4\cdot2^s$ roots by roughly their square root in storage/query count, up to logarithmic factors and exact-integer arithmetic costs. The trivial root is excluded and all four 2-adic classes are retained.
 
 ### Method B: independent quotient minimization
 
-Partition complete prime-power blocks into coprime \(M=UV\) with \(1<U,V\). Independently enumerate \(\mathcal R(U)\) and \(\mathcal R(V)\) by incremental CRT. For \(u\in\mathcal R(U)\), every completion has the form
-\[
+Partition complete prime-power blocks into coprime $M=UV$ with $1<U,V$. Independently enumerate $\mathcal R(U)$ and $\mathcal R(V)$ by incremental CRT. For $u\in\mathcal R(U)$, every completion has the form
+
+$$
 r=u+Uk,\quad0\le k<V,\qquad
 k\equiv U^{-1}(v-u)\pmod V,\quad v\in\mathcal R(V).
-\]
-Sort \(T=\{U^{-1}v\bmod V:v\in\mathcal R(V)\}\). Set \(k_{\min}=0\) for \(u>1\), and \(k_{\min}=1\) for \(u=1\) to exclude the trivial root. The cyclic successor from \(U^{-1}u+k_{\min}\) gives the smallest admissible quotient, unless it wraps to excluded quotient zero. Minimize \(u+Uk\) over all \(u\).
+$$
+
+Sort $T=\lbrace U^{-1}v\bmod V:v\in\mathcal R(V)\rbrace$. Set $k_{\min}=0$ for $u>1$, and $k_{\min}=1$ for $u=1$ to exclude the trivial root. The cyclic successor from $U^{-1}u+k_{\min}$ gives the smallest admissible quotient, unless it wraps to excluded quotient zero. Minimize $u+Uk$ over all $u$.
 
 This implementation constructs local half-modulus roots and minimizes the quotient directly; it does not use Method A's global idempotents, four-offset representation, or sign subset sums.
 
@@ -1258,17 +1329,17 @@ Command run from this directory:
 
 Standard library only; no installation, floating point, or probabilistic decisions.
 
-1. Both methods agree with complete CRT enumeration for every target \(4\le n\le100\).
-2. Direct integer enumeration independently checks the least roots for every target \(4\le n\le9\).
+1. Both methods agree with complete CRT enumeration for every target $4\le n\le100$.
+2. Direct integer enumeration independently checks the least roots for every target $4\le n\le9$.
 3. Methods A and B give identical exact least roots at every interval anchor.
 4. Every printed root is checked modulo its modulus.
 5. Both endpoints are checked by factorial inequalities and integer square-root comparisons.
 6. Every interval starts one beyond the preceding endpoint; the cover is contiguous.
-7. Four 2-adic roots are retained and \(1\) is excluded.
+7. Four 2-adic roots are retained and $1$ is excluded.
 
 The command asks to cover target 300. The final natural endpoint is 316, so the certificate also covers 301 through 316. It does not enumerate every complete root modulo the largest modulus.
 
-The thirty intervals, with columns \((a,b,h(a),v_2(a!))\), are:
+The thirty intervals, with columns $(a,b,h(a),v_2(a!))$, are:
 
     (39,40,24,35), (41,42,25,38), (43,45,26,39),
     (46,49,28,42), (50,52,30,47), (53,56,32,49),
@@ -1281,13 +1352,13 @@ The thirty intervals, with columns \((a,b,h(a),v_2(a!))\), are:
     (205,220,118,200), (221,236,127,215), (237,254,136,231),
     (255,273,146,247), (274,294,156,271), (295,316,168,290).
 
-Appendix C includes the entire code and stdout, including every exact least root and half-list size. For anchor \(a=295\), the modulus has \(2^{40}=1\,099\,511\,627\,776\) roots. Method A's lists each have \(524\,288\) entries; Method B's lists each have \(1\,048\,576\). Their exact least roots agree.
+Appendix C includes the entire code and stdout, including every exact least root and half-list size. For anchor $a=295$, the modulus has $2^{40}=1\thinspace099\thinspace511\thinspace627\thinspace776$ roots. Method A's lists each have $524\thinspace288$ entries; Method B's lists each have $1\thinspace048\thinspace576$. Their exact least roots agree.
 
 ### Comparison and remaining gap
 
 The common-modulus implication is the elementary principle already present in repository R3.19/R3.23. This continuation applies it to the specified two-adic screen with two exact algorithms and a concrete interval cover. No novelty or priority claim is made for meet-in-the-middle search.
 
-There is no proof that these intervals continue indefinitely. Their finite observed lengths do not establish an eventual recurrence or a uniform bound for \(R(M_a)\). The previous survivor at \(n=38\) remains a control against claiming an earlier onset.
+There is no proof that these intervals continue indefinitely. Their finite observed lengths do not establish an eventual recurrence or a uniform bound for $R(M_a)$. The previous survivor at $n=38$ remains a control against claiming an earlier onset.
 
 ## 12. An effective restriction on both odd parts
 
@@ -1299,112 +1370,112 @@ All logarithms in this section are natural. This is an unconditional deduction f
 
 Kunrui Yu (1999) [E7], “p-adic logarithmic forms and group varieties II,” *Acta Arithmetica* **89**(4), 337–378, DOI [10.4064/aa-89-4-337-378](https://doi.org/10.4064/aa-89-4-337-378). Primary PDF: <https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf>. We use the displayed consequence of Theorem 1 on p.337, with definitions (1.1), (1.5), (1.8), and the hypotheses of Theorem 1 on pp.338–339. In the rational 3-adic case with two factors it gives
 
-\[
- v_3(\alpha_1^{b_1}\alpha_2^{b_2}-1)
+$$
+v_3(\alpha_1^{b_1}\alpha_2^{b_2}-1)
  < C_Y\max(h_0(\alpha_1),\log3)
          \max(h_0(\alpha_2),\log3)\log B,
-\]
+$$
 
 where
 
-\[
- C_Y=19(20\sqrt3)^6\frac{3}{(\log3)^2}\log(2e^5),
+$$
+C_Y=19(20\sqrt3)^6\frac{3}{(\log3)^2}\log(2e^5),
  \qquad B\ge\max(|b_1|,|b_2|,3).
-\]
+$$
 
-Here the nonzero rational factors are 3-adic units, the exponents are arbitrary integers, and the product minus one must be nonzero. Rational logarithmic height is \(h_0(x/y)=\log\max(|x|,|y|)\) in lowest terms. Multiplicative independence is **not** required: the paper's extra Kummer-degree condition (1.11) only improves the constant. Its field condition (1.2) holds for \(K=\mathbb Q,p=3\), since \(3\equiv3\pmod4\). Ramification index, residue degree and field degree are all one. In particular signs, a factor equal to \(\pm1\), and a zero exponent are allowed.
+Here the nonzero rational factors are 3-adic units, the exponents are arbitrary integers, and the product minus one must be nonzero. Rational logarithmic height is $h_0(x/y)=\log\max(|x|,|y|)$ in lowest terms. Multiplicative independence is **not** required: the paper's extra Kummer-degree condition (1.11) only improves the constant. Its field condition (1.2) holds for $K=\mathbb Q,p=3$, since $3\equiv3\pmod4$. Ramification index, residue degree and field degree are all one. In particular signs, a factor equal to $\pm1$, and a zero exponent are allowed.
 
 For concise notation set
 
-\[
- C_0=C_Y\log3
+$$
+C_0=C_Y\log3
  =\frac{57(20\sqrt3)^6\log(2e^5)}{\log3}.
-\]
+$$
 
 #### Exact finite-height inequality
 
-Let \(h\ge3\), \(1<r<h!\), and \(r^2\equiv1\pmod{h!}\). For either \(\varepsilon\in\{-1,1\}\), write
+Let $h\ge3$, $1<r<h!$, and $r^2\equiv1\pmod{h!}$. For either $\varepsilon\in\lbrace-1,1\rbrace$, write
 
-\[
- r-\varepsilon=2^a u,\qquad u\ge1\text{ odd}.
-\]
+$$
+r-\varepsilon=2^a u,\qquad u\ge1\text{ odd}.
+$$
 
 Define
 
-\[
- E_h=v_3(h!),\qquad
- B_h=\max\{3,\log(h!)/\log2\}.
-\]
+$$
+E_h=v_3(h!),\qquad
+ B_h=\max\lbrace3,\log(h!)/\log2\rbrace.
+$$
 
 Then exactly one of the following necessary bounds applies:
 
-\[
- \begin{array}{ll}
+$$
+\begin{array}{ll}
  3\mid u:&\log u\ge E_h\log3,\\
  3\nmid u:&E_h<C_0\max(\log u,\log3)\log B_h.
  \end{array}
-\]
+$$
 
-**Proof.** The root is odd, so \(a\ge1\). Since \(r\le h!-1\), \(2^a\le r-\varepsilon\le h!\), and hence \(a-1\le\log(h!)/\log2\). The neighbors have gcd two. If \(3\mid u\), the entire power \(3^{E_h}\) dividing their product lies in \(r-\varepsilon\); therefore \(3^{E_h}\mid u\).
+**Proof.** The root is odd, so $a\ge1$. Since $r\le h!-1$, $2^a\le r-\varepsilon\le h!$, and hence $a-1\le\log(h!)/\log2$. The neighbors have gcd two. If $3\mid u$, the entire power $3^{E_h}$ dividing their product lies in $r-\varepsilon$; therefore $3^{E_h}\mid u$.
 
 Otherwise the entire power lies in
 
-\[
- r+\varepsilon=2(2^{a-1}u+\varepsilon).
-\]
+$$
+r+\varepsilon=2(2^{a-1}u+\varepsilon).
+$$
 
 Apply Yu with
 
-\[
- \alpha_1=2,\quad\alpha_2=-\varepsilon u,
+$$
+\alpha_1=2,\quad\alpha_2=-\varepsilon u,
  \quad b_1=a-1,\quad b_2=1,\quad B=B_h.
-\]
+$$
 
 Both factors are rational 3-adic units. The form is
 
-\[
- \Xi=-\varepsilon 2^{a-1}u-1
+$$
+\Xi=-\varepsilon 2^{a-1}u-1
      =-\varepsilon(r+\varepsilon)/2\ne0,
-\]
+$$
 
-because \(r>1\). Thus \(E_h\le v_3(\Xi)\). Its heights are \(h_0(2)=\log2\) and \(h_0(-\varepsilon u)=\log u\), giving the asserted inequality. This checks the cases \(u=1\) and \(a=1\) without any separate multiplicative-independence assumption. ∎
+because $r>1$. Thus $E_h\le v_3(\Xi)$. Its heights are $h_0(2)=\log2$ and $h_0(-\varepsilon u)=\log u$, giving the asserted inequality. This checks the cases $u=1$ and $a=1$ without any separate multiplicative-independence assumption. ∎
 
 #### Effective exponential lower bound and polynomial exclusion
 
-For \(h\ge12\), \(E_h\ge\lfloor h/3\rfloor\ge h/4\) and \(B_h\le h^2\). Therefore, provided
+For $h\ge12$, $E_h\ge\lfloor h/3\rfloor\ge h/4$ and $B_h\le h^2$. Therefore, provided
 
-\[
- \frac{h}{8C_0\log h}>\log3,
-\]
+$$
+\frac{h}{8C_0\log h}>\log3,
+$$
 
 both odd parts satisfy
 
-\[
- \operatorname{odd}(r-1),\operatorname{odd}(r+1)
- >\exp\!\left(\frac{h}{8C_0\log h}\right).
-\]
+$$
+\operatorname{odd}(r-1),\operatorname{odd}(r+1)
+ \gt\exp\negthinspace\left(\frac{h}{8C_0\log h}\right).
+$$
 
-For \(3\nmid u\), substitute these bounds into Yu's inequality. Its right side forces \(\max(\log u,\log3)>h/(8C_0\log h)\), so the displayed hypothesis eliminates the second entry of the maximum. For \(3\mid u\), the stronger bound \(\log u\ge E_h\log3\) implies the same conclusion (the explicit constant satisfies \(2C_0(\log h)(\log3)>1\)).
+For $3\nmid u$, substitute these bounds into Yu's inequality. Its right side forces $\max(\log u,\log3)>h/(8C_0\log h)$, so the displayed hypothesis eliminates the second entry of the maximum. For $3\mid u$, the stronger bound $\log u\ge E_h\log3$ implies the same conclusion (the explicit constant satisfies $2C_0(\log h)(\log3)>1$).
 
-Consequently, for every fixed real \(A>0\), there is an effectively computable \(N(A)\) such that for every integer \(h\ge N(A)\) and every nontrivial root \(1<r<h!\),
+Consequently, for every fixed real $A>0$, there is an effectively computable $N(A)$ such that for every integer $h\ge N(A)$ and every nontrivial root $1<r<h!$,
 
-\[
- \min\{\operatorname{odd}(r-1),\operatorname{odd}(r+1)\}>h^A.
-\]
+$$
+\min\lbrace\operatorname{odd}(r-1),\operatorname{odd}(r+1)\rbrace>h^A.
+$$
 
-Indeed it is enough that \(h\ge12\), \(h>8C_0(\log3)\log h\), and \(h>8C_0A(\log h)^2\). The two ratios \(h/\log h\) and \(h/(\log h)^2\) eventually increase without bound, so an effective search with certified logarithm bounds can choose a tail threshold. No numerical threshold is asserted here. If an explicit symbolic sufficient choice is preferred, one can take any integer strictly larger than
+Indeed it is enough that $h\ge12$, $h>8C_0(\log3)\log h$, and $h>8C_0A(\log h)^2$. The two ratios $h/\log h$ and $h/(\log h)^2$ eventually increase without bound, so an effective search with certified logarithm bounds can choose a tail threshold. No numerical threshold is asserted here. If an explicit symbolic sufficient choice is preferred, one can take any integer strictly larger than
 
-\[
- \max\{e^{16},(8C_0\log3)^2,(8C_0A)^2\};
-\]
+$$
+\max\lbrace e^{16},(8C_0\log3)^2,(8C_0A)^2\rbrace;
+$$
 
-for \(h\ge e^{16}\), \((\log h)^2\le\sqrt h\), which proves the two needed inequalities directly.
+for $h\ge e^{16}$, $(\log h)^2\le\sqrt h$, which proves the two needed inequalities directly.
 
 #### Implication and limitations
 
-At a Brown solution, \(r=m\) and \(h!>m\) for the first factorial exceeding the Brown height; this lemma applies. It excludes any infinite family of such trajectories whose chosen neighbor has odd part bounded by one fixed power of the starting index. It does not show that Brown solutions must have a polynomially bounded odd part. Both odd parts may be exponentially large. Therefore this does not establish finiteness of Brown indices, an onset of the two-adic screen, or the desired three-solution classification.
+At a Brown solution, $r=m$ and $h!>m$ for the first factorial exceeding the Brown height; this lemma applies. It excludes any infinite family of such trajectories whose chosen neighbor has odd part bounded by one fixed power of the starting index. It does not show that Brown solutions must have a polynomially bounded odd part. Both odd parts may be exponentially large. Therefore this does not establish finiteness of Brown indices, an onset of the two-adic screen, or the desired three-solution classification.
 
-The same proof uses only \(3^{v_3(h!)}\mid r^2-1\), oddness and \(r<h!\). It is not a new structural theorem specific to the factorial lift, and no priority claim should be made. The estimate could be useful for pruning a rigorously defined small-odd-part family, but its explicit constant is large and no practical finite frontier is claimed.
+The same proof uses only $3^{v_3(h!)}\mid r^2-1$, oddness and $r<h!$. It is not a new structural theorem specific to the factorial lift, and no priority claim should be made. The estimate could be useful for pruning a rigorously defined small-odd-part family, but its explicit constant is large and no practical finite frontier is claimed.
 
 The primary PDF was inspected directly, including its first-page image to verify the constant, and pp.338–339 for the hypotheses. A separate AI reviewer checked the specialization and the elementary consequences. The assertion remains a candidate pending independent mathematical review; no numerical onset was computed.
 
@@ -1418,7 +1489,7 @@ The table below reports the repository's statuses, not new certification by PRO-
 | R3.19, in [R1] | derived | The full pronic modulus together with the height is already equivalent to a Brown solution. PRO-07-L6 derives the factorial-digit version and makes no stronger conclusion from the equivalence. |
 | R3.20, in [R1] | derived; mixed hypotheses | Its lower prime-cutoff obstruction is unconditional; its upper exclusion scale uses ordinary abc. Neither supplies an unconditional terminal zero-run bound. |
 | R3.21, in [R1] | heuristic | Its sharper threshold uses a stronger abc error assertion, related to Robert–Stewart–Tenenbaum Conjecture A [E4]. It is not an unconditional theorem. |
-| R3.23, in [R1] and [R4] | computed | A specified exact lattice certificate excludes every short pronic root for one common modulus over \(100001\le n\le110000\). It is stronger than counting typical assignments, but no uniform discovery theorem follows. Its archived verifiers were not rerun here. |
+| R3.23, in [R1] and [R4] | computed | A specified exact lattice certificate excludes every short pronic root for one common modulus over $100001\le n\le110000$. It is stronger than counting typical assignments, but no uniform discovery theorem follows. Its archived verifiers were not rerun here. |
 | R3.24, in [R1] | derived; mixed hypotheses | It separates unconditional common-modulus size ceilings from abc-dependent eventual interval exclusion. A common-modulus interval ceiling is not a bound for all successive factorial digit runs. |
 | R3.40–R3.41, in [R2] | derived / computed | Binary sign constraints and signed rounding can provide stronger exact interval certificates. Their finite successes retain information a scalar carry size would discard. |
 | R3.42–R3.43, in [R2] | heuristic / formalized | The proposed recurring interval family lacks a uniform support bound. The formalized claim is a scalar support-divisibility lemma, not certification of the entire method. |
@@ -1428,13 +1499,13 @@ The table below reports the repository's statuses, not new certification by PRO-
 
 The SQL records also distinguish the heuristic contraction statements R3.51/.52/.54/.56/.57, the finite computations R3.53/.55/.59, and the formalized scalar inequality R3.58. A prose heading calling an old proof provisional does not override the later SQL verification record; conversely a nearby formalized scalar fact does not formally verify an entire manuscript.
 
-The following external literature supplies background. The separate theorem of Yu [E7] is the explicitly identified unconditional input to PRO-07-L15. Berndt–Galway's publisher abstract reports calculations through \(10^9\) [E1]; its complete article was not accessible in this session. Kihel–Luca, p.353, explicitly distinguish the factorial-square problem from conditional finiteness under weak Szpiro/abc [E2]. Overholt's original proof was located bibliographically but not inspected [E3].
+The following external literature supplies background. The separate theorem of Yu [E7] is the explicitly identified unconditional input to PRO-07-L15. Berndt–Galway's publisher abstract reports calculations through $10^9$ [E1]; its complete article was not accessible in this session. Kihel–Luca, p.353, explicitly distinguish the factorial-square problem from conditional finiteness under weak Szpiro/abc [E2]. Overholt's original proof was located bibliographically but not inspected [E3].
 
 The prime-mass asymptotics used in R3 have a primary source in Axler [E5], equations (8), (18), and (19). None is needed for the elementary PRO-07-L1–L14 results. Ordinary abc, stronger refinements, GRH, and the December 2026 announced results remain separate inputs; no result proved in this manuscript depends on any of them, and no numerical threshold has been inferred from an ineffective theorem.
 
-The new comparison points are specific. PRO-07-L9 excludes the two global-sign residue classes in a short factorial window; it does not supply R3's missing uniform support bound for arbitrary binary assignments. Its factorial absorption and Wilson identities use the actual consecutive factors and are unavailable for arbitrary nested moduli. PRO-07-L10 gives explicit empty intervals around multiples of \((h-1)!\), a family of prohibited locations stronger than a typical-string count. PRO-07-L12 reorganizes the exact least-root problem without claiming an analytic lower bound.
+The new comparison points are specific. PRO-07-L9 excludes the two global-sign residue classes in a short factorial window; it does not supply R3's missing uniform support bound for arbitrary binary assignments. Its factorial absorption and Wilson identities use the actual consecutive factors and are unavailable for arbitrary nested moduli. PRO-07-L10 gives explicit empty intervals around multiples of $(h-1)!$, a family of prohibited locations stronger than a typical-string count. PRO-07-L12 reorganizes the exact least-root problem without claiming an analytic lower bound.
 
-The screen certificates of PRO-07-L14 use the common-modulus implication already present in R3.19/R3.23, specialized to \(\operatorname{lcm}(h!,2^{v_2(n!)})\). The two meet-in-the-middle implementations are exact search algorithms, not claims of a new general search principle. Their range is much smaller than the earlier R3 certificate or the published Brown search range; their purpose is to test this precise truncation and its endpoint behavior.
+The screen certificates of PRO-07-L14 use the common-modulus implication already present in R3.19/R3.23, specialized to $\operatorname{lcm}(h!,2^{v_2(n!)})$. The two meet-in-the-middle implementations are exact search algorithms, not claims of a new general search principle. Their range is much smaller than the earlier R3 certificate or the published Brown search range; their purpose is to test this precise truncation and its endpoint behavior.
 
 Yu's p-adic logarithmic-form bound [E7], p.337 with hypotheses on pp.338–339, supplies effective finiteness of the small-odd-part subclasses in Section 12. No multiplicative-independence condition is imported. This mechanism is different from assuming ordinary abc, a stronger abc refinement, GRH, or a December 2026 announcement. There is no claim of novelty or priority for any of the deductions or algorithms here.
 
@@ -1446,7 +1517,7 @@ This fails as a necessary condition for a Brown endpoint. PRO-07-L1 proves that 
 
 ### Dropping the exceptional 2-adic roots
 
-This changes the finite root problem. It misses \(5\bmod8\), \(11\bmod8\), and \(71\bmod16\), hence every known solution. At an even step, the child that dies at a later even step may be exactly the small child of interest.
+This changes the finite root problem. It misses $5\bmod8$, $11\bmod8$, and $71\bmod16$, hence every known solution. At an even step, the child that dies at a later even step may be exactly the small child of interest.
 
 ### Using carry size or a few carry residues
 
@@ -1455,7 +1526,7 @@ The explicit modulo-eight collision shows that one natural finite summary is ins
 
 ### Reversing from carry one
 
-The reverse zero descent specifies \(c_j=n!/j!\). Substitution into \(r^2=1+j!c_j\) returns \(r^2=n!+1\). Without an independently proved restriction on the reachable prefix or its least representative, this is circular as an exclusion argument.
+The reverse zero descent specifies $c_j=n!/j!$. Substitution into $r^2=1+j!c_j$ returns $r^2=n!+1$. Without an independently proved restriction on the reachable prefix or its least representative, this is circular as an exclusion argument.
 
 ### Counting typical strings
 
@@ -1467,7 +1538,7 @@ PRO-07-L8 provides an infinite counterexample family to a constant run bound bas
 
 ### Treating finite evidence as a threshold theorem
 
-The original maximum of three false zero digits through target 100 is not a universal bound: the new runs at targets 138 and 213 have four and five digits. The maximum of five through 250, the initial penultimate-root diagnostic through 100, and screen emptiness on 39 through 316 all retain their stated finite ranges. No extrapolation to all \(n\) is justified.
+The original maximum of three false zero digits through target 100 is not a universal bound: the new runs at targets 138 and 213 have four and five digits. The maximum of five through 250, the initial penultimate-root diagnostic through 100, and screen emptiness on 39 through 316 all retain their stated finite ranges. No extrapolation to all $n$ is justified.
 The existing R3 interval certificates are substantial finite evidence, but they supply no automatic bound for discovery at every later interval.
 
 ### Assuming every maximal false run ends in a state without children
@@ -1476,7 +1547,7 @@ The five-digit witness at target 213 ends at level 127 with even carry and permi
 
 ### Extending a prefix theorem without its size condition
 
-The exact control \(k=10,t=3,r=1524096001\le H_{20}\) defeats such an extension. In the proof of PRO-07-L9, the relevant CRT multiple is \(-2\), rather than zero. The height bound and \(k\ge16t!\) are what rule out this displacement in the theorem.
+The exact control $k=10,t=3,r=1524096001\le H_{20}$ defeats such an extension. In the proof of PRO-07-L9, the relevant CRT multiple is $-2$, rather than zero. The height bound and $k\ge16t!$ are what rule out this displacement in the theorem.
 
 ### Inferring Brown finiteness from bounded-structure families
 
@@ -1488,43 +1559,45 @@ Separate AI subtasks reviewed the local lifting and zero-run arguments and desig
 
 The hostile checks identified or emphasized the following points, all reflected in the statements above:
 
-- “Exceptional at the terminal level” must not be changed into “exceptional throughout the terminal zero run.” Equation (4.2) locates the exceptional suffix exactly; \(m=71\) supplies a counterexample to the broader wording.
+- “Exceptional at the terminal level” must not be changed into “exceptional throughout the terminal zero run.” Equation (4.2) locates the exceptional suffix exactly; $m=71$ supplies a counterexample to the broader wording.
 - Infinite Brown endpoints, if they existed, could still have a diagonal infinite path of stable finite prefixes. The continuation theorem PRO-07-L1 does not disprove such compactness arguments in general.
-- The modulo-eight collision can be placed at the same actual target \(n=8,h=6,H=200\), so it is a relevant failure of that particular compression.
+- The modulo-eight collision can be placed at the same actual target $n=8,h=6,H=200$, so it is a relevant failure of that particular compression.
 - The arbitrary-modulus theorem concerns the selected false root; it does not prove that the target modulus plus one is nonsquare.
 - The pronic-to-square-root dictionary has two representatives and a factor-of-two height distinction.
-- The transition \(3!\to4!\) is exceptional; applying the generic composite linearization there loses roots.
+- The transition $3!\to4!$ is exceptional; applying the generic composite linearization there loses roots.
 - The zero carry must be excluded before using positivity, valuations, minima, or the gcd endpoint criterion.
 
 - The geometric corollary assumes the root and height conditions, but does not assume the prefix congruence that PRO-07-L9 excludes. Otherwise it would be vacuous.
-- The general-prefix denominator argument requires only \(2u/O\in\mathbb Z\); replacing this with \(u/O\in\mathbb Z\) would be unjustified.
-- The \(t=0\) known solution is not passed to the \(t\ge1\) theorem. The classified \(t\le3\) subclass uses the sharp boundary result and explicit finite coverage.
+- The general-prefix denominator argument requires only $2u/O\in\mathbb Z$; replacing this with $u/O\in\mathbb Z$ would be unjustified.
+- The $t=0$ known solution is not passed to the $t\ge1$ theorem. The classified $t\le3$ subclass uses the sharp boundary result and explicit finite coverage.
 - Each screen certificate uses a fixed modulus. Its maximal endpoint is exact for that modulus; the next target may still be excluded by its own larger modulus.
 - The coverage program asserts contiguity and completion. A discovered survivor or a resource stop cannot silently support the reported interval cover.
 - Yu's result is effective and permits signed or dependent factors, a factor equal to one, and zero exponents. The paper's optional improvement hypothesis is not a condition of the bound used here.
 
 **Strongest objection left.** No argument here proves that every bounded nontrivial factorial root has a valuation deficit before the desired endpoint. The exact carry and CRT reformulations preserve that question. Therefore there is no proof of finiteness and no proof that the three known pairs are the complete list.
 
-The continuation tested a smaller local screen and measured exactly what it loses. It keeps the complete root condition at \(h(n)!\) but raises only its 2-adic modulus to \(2^{v_2(n!)}\):
+The continuation tested a smaller local screen and measured exactly what it loses. It keeps the complete root condition at $h(n)!$ but raises only its 2-adic modulus to $2^{v_2(n!)}$:
 
-\[
+$$
 \mathcal S_2(n)=
-\left\{\,r\in\mathbb Z:1<r\le H_n,\quad
-h(n)!\mid r^2-1,\quad 2^{v_2(n!)}\mid r^2-1\,\right\}.
+\left\lbrace\thinspace r\in\mathbb Z:1<r\le H_n,\quad
+h(n)!\mid r^2-1,\quad 2^{v_2(n!)}\mid r^2-1\thinspace\right\rbrace.
 \tag{15.1}
-\]
+$$
 
 It is exactly the short-root set for
-\[
-\operatorname{lcm}\bigl(h(n)!,\,2^{v_2(n!)}\bigr).
-\]
-Every Brown candidate belongs to it, but it does not impose the missing odd-prime powers or new odd-prime signs. For example \(449\in\mathcal S_2(9)\), although it fails the ninth factorial step. This makes the loss explicit instead of assuming independence.
 
-The next lemma to test is an effective uniform lower bound for the least nontrivial representative of this specified modulus, or a precisely stated augmentation by a small number of odd prime powers. A theorem asserting \(\mathcal S_2(n)=\varnothing\) beyond a specified onset would be stronger than the Brown exclusion there and requires proof; this manuscript makes no such assertion. Appendix A gives the initial diagnostic; Appendix C extends it to a two-method certificate on 39 through 316. Neither proves eventual emptiness.
+$$
+\operatorname{lcm}\bigl(h(n)!,\thinspace2^{v_2(n!)}\bigr).
+$$
 
-An alternative next target is a deterministic bound for the maximum zero run among the exact sign assignments that survive such a truncated screen. It must retain the exceptional endpoint branches. Any proposed bound should first be tested against \(m=71\), the false runs at targets 25, 138, and 213, and the generic-chain family of Section 7.
+Every Brown candidate belongs to it, but it does not impose the missing odd-prime powers or new odd-prime signs. For example $449\in\mathcal S_2(9)$, although it fails the ninth factorial step. This makes the loss explicit instead of assuming independence.
 
-**Most concrete next structural lemma.** Fix a mixed residue \(a\in\mathcal R_k\), rather than \(a=\pm1\), and seek a family of intervals around \(a+k!\mathbb Z\) that no root through \((k+t+1)!\) can enter below \((k+t)!\). PRO-07-L9 suggests an exact strategy: separate old and new prime powers, write the forced CRT displacement, and prove that its contributions cannot cancel within the permitted height. For mixed signs the baseline residue is large and correlated with the new-prime terms; the small Wilson expression used here no longer controls that cancellation. This is the first missing lemma, not an independence assumption that can be supplied by a count of typical signs.
+The next lemma to test is an effective uniform lower bound for the least nontrivial representative of this specified modulus, or a precisely stated augmentation by a small number of odd prime powers. A theorem asserting $\mathcal S_2(n)=\varnothing$ beyond a specified onset would be stronger than the Brown exclusion there and requires proof; this manuscript makes no such assertion. Appendix A gives the initial diagnostic; Appendix C extends it to a two-method certificate on 39 through 316. Neither proves eventual emptiness.
+
+An alternative next target is a deterministic bound for the maximum zero run among the exact sign assignments that survive such a truncated screen. It must retain the exceptional endpoint branches. Any proposed bound should first be tested against $m=71$, the false runs at targets 25, 138, and 213, and the generic-chain family of Section 7.
+
+**Most concrete next structural lemma.** Fix a mixed residue $a\in\mathcal R_k$, rather than $a=\pm1$, and seek a family of intervals around $a+k!\mathbb Z$ that no root through $(k+t+1)!$ can enter below $(k+t)!$. PRO-07-L9 suggests an exact strategy: separate old and new prime powers, write the forced CRT displacement, and prove that its contributions cannot cancel within the permitted height. For mixed signs the baseline residue is large and correlated with the new-prime terms; the small Wilson expression used here no longer controls that cancellation. This is the first missing lemma, not an independence assumption that can be supplied by a count of typical signs.
 
 ## 16. Access, authorship, and delivery audit
 
@@ -1572,11 +1645,11 @@ Only the manuscript is proposed for integration. The report's temporary labels P
 
 ### Primary external references
 
-**[E1]** Bruce C. Berndt and William F. Galway (2000), “On the Brocard–Ramanujan Diophantine Equation \(n!+1=m^2\),” *The Ramanujan Journal* **4**, 41–42. DOI: [10.1023/A:1009873805276](https://doi.org/10.1023/A:1009873805276). The [publisher abstract](https://link.springer.com/article/10.1023/A:1009873805276) was inspected and reports computation through \(10^9\). The complete article PDF was inaccessible; detailed methodology was not independently verified here.
+**[E1]** Bruce C. Berndt and William F. Galway (2000), “On the Brocard–Ramanujan Diophantine Equation $n!+1=m^2$,” *The Ramanujan Journal* **4**, 41–42. DOI: [10.1023/A:1009873805276](https://doi.org/10.1023/A:1009873805276). The [publisher abstract](https://link.springer.com/article/10.1023/A:1009873805276) was inspected and reports computation through $10^9$. The complete article PDF was inaccessible; detailed methodology was not independently verified here.
 
 **[E2]** Omar Kihel and Florian Luca (2008), “Variants of the Brocard–Ramanujan equation,” *Journal de théorie des nombres de Bordeaux* **20**(2), 353–363. DOI: [10.5802/jtnb.631](https://doi.org/10.5802/jtnb.631). [Full primary text](https://www.numdam.org/item/JTNB_2008__20_2_353_0.pdf), especially p.353, inspected. Used only for the distinction between the open problem and conditional finiteness, not as a proof of PRO-07.
 
-**[E3]** Marius Overholt (1993), “The Diophantine Equation \(n!+1=m^2\),” *Bulletin of the London Mathematical Society* **25**(2), 104. DOI: [10.1112/blms/25.2.104](https://doi.org/10.1112/blms/25.2.104). Bibliographic record located; original proof inaccessible and unverified in this session. Its conditional scope is described by [E2], p.353.
+**[E3]** Marius Overholt (1993), “The Diophantine Equation $n!+1=m^2$,” *Bulletin of the London Mathematical Society* **25**(2), 104. DOI: [10.1112/blms/25.2.104](https://doi.org/10.1112/blms/25.2.104). Bibliographic record located; original proof inaccessible and unverified in this session. Its conditional scope is described by [E2], p.353.
 
 **[E4]** Olivier Robert, Cameron L. Stewart, and Gérald Tenenbaum (2014), “A refinement of the abc conjecture,” *Bulletin of the London Mathematical Society* **46**, 1156–1166. DOI: [10.1112/blms/bdu069](https://doi.org/10.1112/blms/bdu069). [Author's full text](https://tenenb.perso.math.cnrs.fr/PPP/abc.pdf), Conjecture A, author-PDF p.2 / journal p.1157, inspected. The statement is a conjectural refinement, not ordinary abc or an unconditional theorem.
 

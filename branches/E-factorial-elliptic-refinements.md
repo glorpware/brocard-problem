@@ -152,7 +152,7 @@ $$
 ensures that every primitive tuple with $n!\mid b$ satisfies
 
 $$
-H>\exp\!\left((n!)^{2/3-\varepsilon}\right).
+H>\exp\negthinspace\left((n!)^{2/3-\varepsilon}\right).
 $$
 
 This onset is deliberately coarse. The stronger $5/6-\varepsilon$ exponent
@@ -262,17 +262,17 @@ $$
 For each good prime $q\le n$, let
 
 $$
-M_q(n)=\max\{v_q(\rho_p):5\le p\le n,\ p\text{ prime}\},
+M_q(n)=\max\lbrace v_q(\rho_p):5\le p\le n,\ p\text{ prime}\rbrace,
 $$
 
 with an empty maximum equal to zero. Then the exact lcm formula gives
 
 $$
 v_q(D_n)=k_q(n)-1-
-\max\!\left((k_q(n)-\lambda_q)_+,M_q(n)\right), \tag{28}
+\max\negthinspace\left((k_q(n)-\lambda_q) _ +,M_q(n)\right), \tag{28}
 $$
 
-where $(x)_+=\max(x,0)$. For $q>n$ the valuation is zero.
+where $(x) _ +=\max(x,0)$. For $q>n$ the valuation is zero.
 At $2$ and $3$, it is also zero.
 Consequently only good primes with $\lambda_q>1$ can divide $D_n$, and
 
@@ -352,7 +352,7 @@ and hence the unconditional improvement
 
 $$
 \boxed{
-R_n\mid \frac{3n!}{211\,\mathcal P(n)}
+R_n\mid \frac{3n!}{211\thinspace\mathcal P(n)}
 \quad(n\ge422).
 } \tag{33}
 $$
@@ -380,7 +380,7 @@ R_n=
 \begin{cases}
 1,&0\le n\le2,\\
 3n!/\mathcal P(n),&3\le n\le421,\\
-3n!/(211\,\mathcal P(n)),&422\le n\le100000.
+3n!/(211\thinspace\mathcal P(n)),&422\le n\le100000.
 \end{cases} \tag{34}
 $$
 
@@ -425,7 +425,7 @@ Reproduce with the repository's Python environment:
 
 In this range, 21 good-prime ranks are divisible by 211.
 The first occurs at $p=2531$, where $\rho_p=211$ and
-$\#E(\mathbb F_p)=2532$. Thus cross-rank contributions really occur;
+$\operatorname{card}E(\mathbb F_p)=2532$. Thus cross-rank contributions really occur;
 the proof in E6.9 explains why they do not remove the denominator
 correction at 211.
 
@@ -461,7 +461,7 @@ and, for every fixed $\varepsilon>0$, all sufficiently large $n$ satisfy
 $$
 \boxed{
 n!\mid b\quad\Longrightarrow\quad
-H\ge\exp\!\left((n!)^{5/6-\varepsilon}\right)
+H\ge\exp\negthinspace\left((n!)^{5/6-\varepsilon}\right)
 } \tag{38}
 $$
 
@@ -480,7 +480,7 @@ Work over $K=\mathbb Q(i)$ and $\mathcal O=\mathbb Z[i]$.
 The curve has the explicit automorphism
 
 $$
-[i](x,y)=(-x,iy).
+[i\rbrack(x,y)=(-x,iy).
 $$
 
 At a split good prime choose a prime ideal $\mathfrak p$ above $p$;
@@ -488,7 +488,7 @@ the residue field is $\mathbb F_p$. Reduction makes
 $E(\mathbb F_p)$ an $\mathcal O$-module. Let
 
 $$
-I_p=\{\alpha\in\mathcal O:[\alpha]\overline Q=O\}.
+I_p=\lbrace\alpha\in\mathcal O:[\alpha]\overline Q=O\rbrace.
 $$
 
 This is a nonzero ideal, since it contains the integer $\rho_p$.
@@ -501,7 +501,7 @@ $$
 N(\alpha_p)=[\mathcal O:I_p]
 =|\mathcal O\overline Q|
 \le |2E(\mathbb F_p)|
-=\#E(\mathbb F_p)/4<p. \tag{39}
+=\operatorname{card}E(\mathbb F_p)/4<p. \tag{39}
 $$
 
 Here the orbit lies in $2E(\mathbb F_p)$ because $Q=2P$, and the
@@ -576,7 +576,7 @@ $$
 \lambda_p\log p
 \le h_x([\alpha_p]Q)
 \le \kappa N(\alpha_p)+C_K
-\le \kappa\,\#E(\mathbb F_p)/4+C_K.
+\le \kappa\thinspace\operatorname{card}E(\mathbb F_p)/4+C_K.
 $$
 
 Hasse's bound proves (35). The field degree and the factor two in
@@ -588,7 +588,7 @@ between differently normalized heights is implicit.
 For either $a=1$ or $a=3$, the fixed-progression Mertens estimate is
 
 $$
-\sum_{\substack{p\le m\\p\equiv a\ (4)}}\frac{\log p}{p-1}
+\sum_{\substack{p\le m\cr p\equiv a\ (4)}}\frac{\log p}{p-1}
 =\tfrac12\log m+O(1). \tag{41}
 $$
 
@@ -603,8 +603,8 @@ that theorem is not used. [Zhao][zhao]
 Legendre's formula also gives, uniformly for $2\le m\le n$,
 
 $$
-\sum_{\substack{p\le m\\p\equiv a\ (4)}}k_p(n)\log p
-=n\sum_{\substack{p\le m\\p\equiv a\ (4)}}\frac{\log p}{p-1}
+\sum_{\substack{p\le m\cr p\equiv a\ (4)}}k_p(n)\log p
+=n\sum_{\substack{p\le m\cr p\equiv a\ (4)}}\frac{\log p}{p-1}
 +O(\pi(m)\log n). \tag{42}
 $$
 
@@ -624,9 +624,9 @@ through $m_1$ and inert primes through $m_3$. Their initial-valuation
 losses are bounded by
 
 $$
-O\!\left(\sum_{p\le m_1}p\right)
- +O\!\left(\sum_{p\le m_3}p^2\right)
-=O\!\left(\frac{m_1^2}{\log m_1}
+O\negthinspace\left(\sum_{p\le m_1}p\right)
+ +O\negthinspace\left(\sum_{p\le m_3}p^2\right)
+=O\negthinspace\left(\frac{m_1^2}{\log m_1}
           +\frac{m_3^3}{\log m_3}\right)=O(n).
 $$
 

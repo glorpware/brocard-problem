@@ -25,9 +25,11 @@ If the even neighbour is a prime power it equals $2^k$. For the sign with $3\mid
 **Plain statement:** If $2^U3^V$ divides the same member $X$ and the other member $Y$ is squarefree, the complete list is $(n,X,Y)=(5,6,5),(7,36,35)$. More generally a same-side pair with $n\ge10000$ forces $Y/\operatorname{rad}(Y)>e^{0.24n}$. Thus $Y$ has a square divisor $t^2$ with $t>e^{0.12n}$, using primes different from 2 and 3. This is unconditional.
 
 **Proof idea:** Let $D_0=2^U3^V$ and $P_n=\prod_{p\le n}p$. Coprimality gives $\operatorname{rad}(Y)\le P_n/6$ and $Y\ge D_0-1$. With $S=\log2+(\log3)/2$ the digit-sum formula gives $\log D_0\ge Sn-2\log n-3\log2-\log3$. Since $D_0-1\ge D_0/2$ and $\log P_n<1.00000075n$, one obtains
+
 $$
 \log\frac{Y}{\operatorname{rad}(Y)}
 \ge \log\frac{6(D_0-1)}{P_n}
-> (S-1.00000075)n-2\log n-3\log2.
+\gt (S-1.00000075)n-2\log n-3\log2.
 $$
+
 This is positive at $64$ and stays positive. Dividing by $n$ gives an increasing lower bound above $0.24$ from $10000$. Prime-by-prime, $2\lfloor e/2\rfloor\ge e-1$, giving the square divisor. For $4\le n<64$ exact arithmetic finds $D_0-1\le P_n/6$ only at 5 and 7, with equality in both cases. This forces $X=D_0$, $Y=D_0-1$ and yields the listed pairs. [Global prime estimate, Platt–Trudgian, Corollary 2](https://research-information.bris.ac.uk/files/70486800/Skewestheta8.pdf#page=2) · [Finite comparison](../scripts/arithmetic/smooth_depth_obstructions.py)

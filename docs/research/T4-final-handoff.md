@@ -29,8 +29,8 @@ The [working manifest](../data/t4_summed/current-SHA256SUMS) pins the maintained
 See the [branch narrative](../../branches/T-simultaneous-smooth-depth.md)
 and [claim index](../../INDEX.md) for precise statements and dependencies.
 For consecutive positive n-smooth integers X,Y, require
-\(2^{A_n}3^{B_n}\mid XY\), where \(A_n=v_2(n!)-2,\ B_n=v_3(n!)\).
-Let \(\omega\) count distinct prime factors. The most useful conclusions
+$2^{A_n}3^{B_n}\mid XY$, where $A_n=v_2(n!)-2,\ B_n=v_3(n!)$.
+Let $\omega$ count distinct prime factors. The most useful conclusions
 at the existing recorded evidence level are:
 
 | Claims | Outcome |
@@ -39,9 +39,9 @@ at the existing recorded evidence level are:
 | T4.6 | Two-prime-neighbour bounds conditional on the project's E1.43 at j=0, using Chim (2025) |
 | T4.7 | Exact binary short-relation certificates for 3,080,771,760 pairs of primes 5 through 1,000,000 |
 | T4.8–T4.10 | All configurations with at most five supporting primes classified: the eligible indices are exactly 4,5,6,7,8 |
-| T4.11 | Growing required support opposite a pure 2,3-product, including explicit \(\omega(Y)>\log(n)/4\) under the stated height and index hypotheses |
+| T4.11 | Growing required support opposite a pure 2,3-product, including explicit $\omega(Y)>\log(n)/4$ under the stated height and index hypotheses |
 | T4.12 | Both depths on one member and exactly two opposite prime factors imply at least seven supporting primes for n>=304 |
-| T4.13 | If \(X=2^i3^j,\ i,j>0,\ Y=X\pm1\) is n-smooth, then \(\limsup(\log X)(\log n)^2/n^2\le40\log2\) along unbounded indices, with no bound on opposite support |
+| T4.13 | If $X=2^i3^j,\ i,j>0,\ Y=X\pm1$ is n-smooth, then $\limsup(\log X)(\log n)^2/n^2\le40\log2$ along unbounded indices, with no bound on opposite support |
 
 T4.3 and T4.7 are registered as computed; the other eleven numbered
 entries are registered as derived,
@@ -58,28 +58,28 @@ note](T4-summed-height-rank-three.md). For clarity, the following are
 **unregistered draft deductions**, not new entries in the claims
 database and not certified theorems:
 
-- For a two-prime member \(Y=u^rv^s\), sum the local estimates over
-  all prime divisors of its neighbour. For \(n\ge10000\) this gives
-  \(\log Y<2500n^2\log n\), with no support restriction on the other member.
+- For a two-prime member $Y=u^rv^s$, sum the local estimates over
+  all prime divisors of its neighbour. For $n\ge10000$ this gives
+  $\log Y<2500n^2\log n$, with no support restriction on the other member.
 - Opposite just one prescribed depth at 2,3 or 5, a two-prime member
-  gives \(n<2\cdot10^8\); opposite both depths, the composite-modulus
-  logarithm argument gives \(n<10^6\).
+  gives $n<2\cdot10^8$; opposite both depths, the composite-modulus
+  logarithm argument gives $n<10^6$.
 - Combining the height bounds with inherited T1/T4 evidence and new
   exact small-range checks would exclude a two-prime member opposite both depths in the
-  same-side case, and either two-prime member in the split-depth case, for all \(n\ge9\).
-  The pure deep member \(X=2^i3^j\) would require at least five
+  same-side case, and either two-prime member in the split-depth case, for all $n\ge9$.
+  The pure deep member $X=2^i3^j$ would require at least five
   opposite primes. Only the balanced three-versus-three allocation
   could then remain in the six-prime case.
-- The rank-three finite certificate would close \(304\le n\le1000\)
+- The rank-three finite certificate would close $304\le n\le1000$
   for that balanced case, given the six-prime real logarithm bound.
 - Summing Yu's quoted multivariate estimate yields a polynomial-log
-  height bound for fixed rank, a proposed \(n<10^{24}\) ceiling for
+  height bound for fixed rank, a proposed $n<10^{24}$ ceiling for
   three-prime members opposite one prescribed depth at 2,3 or 5,
-  and a sidewise lower bound of order \(\log n/\log\log n\).
+  and a sidewise lower bound of order $\log n/\log\log n$.
 
 The last deductions use the theorem as reproduced by Bugeaud, not a
 direct reading of Yu's original full paper. For split depths their
-asymptotic conclusion is at least \((2-o(1))\log n/\log\log n\)
+asymptotic conclusion is at least $(2-o(1))\log n/\log\log n$
 total supporting primes along any eligible unbounded sequence.
 
 ### Final source and logical self-check
@@ -166,13 +166,13 @@ PYTHONOPTIMIZE. Temporary outputs are deleted on exit.
    and decide which draft claims to register and at what statuses.
    Run the project-wide checks and build/audit the standalone Lean
    implication with the pinned toolchain.
-2. Close the small balanced six-prime interval \(101\le n\le303\).
+2. Close the small balanced six-prime interval $101\le n\le303$.
    The historical complete 100-smooth catalogue already covers
-   \(9\le n\le100\), and the new rank-three sweep covers the larger
-   range \(304\le n\le1000\) under the stated reductions. Do not infer
+   $9\le n\le100$, and the new rank-three sweep covers the larger
+   range $304\le n\le1000$ under the stated reductions. Do not infer
    anything about the missing interval from the larger-depth sweep.
 3. Sharpen the three-logarithm analytic cutoff for the balanced tail.
-   The draft ceiling \(10^{24}\) is not computationally practicable;
+   The draft ceiling $10^{24}$ is not computationally practicable;
    a cubic sweep to this ceiling is not a viable research plan.
    Develop simultaneous 2,3-adic bounds for three independent bases,
    or a scalable adaptive-precision rank-three exclusion method.

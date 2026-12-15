@@ -3,9 +3,11 @@
 Let $N_j=j!/4$ at any index $j\ge4$. For a Brown index choose either
 neighbor $D_j$ of the consecutive split of $N_j$, and call its partner
 $E_j$. Count the primes of $D_j$ satisfying
+
 $$
- p\equiv3,5,7\bmod8,\qquad 4\nmid v_p(N_j). \tag{S}
+p\equiv3,5,7\bmod8,\qquad 4\nmid v_p(N_j). \tag{S}
 $$
+
 Call this count $k_j$. Consider pairs $n<m$ tending to infinity with
 $k_j\le j^{s+o(1)}$ for both $j=n,m$ and a common $1/9\le s<1$.
 The orientations need not agree. Use natural logarithms. We improve
@@ -37,9 +39,11 @@ above $n$ cost $O(m)$ before division since their valuations are
 bounded and $\sum_{p\le m}\log p=O(m)$. Thus each support has
 weight $1/2+o(1)$ and the whole range has weight $1+o(1)$.
 The identity
+
 $$
- w(D_n\cap D_m)-w(E_n\cap E_m)=w(D_n)+w(D_m)-w(\text{all})
+w(D_n\cap D_m)-w(E_n\cap E_m)=w(D_n)+w(D_m)-w(\text{all})
 $$
+
 uses factors as shorthand for their supports through $n$.
 
 Take $x_j=D_j$ if it is smaller, and $x_j=-D_j$ otherwise.
@@ -89,11 +93,13 @@ probability on a line band is one fourth the probability of zero
 modulo four in the sum of $J$ independent copies of $b-a$, where
 $a,b$ are independent uniforms on $0,\ldots,A-1$ and $0,\ldots,B-1$.
 If either length is divisible by four this gives $1/16$ exactly.
-Otherwise put $u=A\bmod4$, $v=B\bmod4$ in $\{1,2,3\}$.
+Otherwise put $u=A\bmod4$, $v=B\bmod4$ in $\lbrace1,2,3\rbrace$.
 For $J=1$, counting equal residues gives
+
 $$
- \Pr(0,0)-1/16=(4\min(u,v)-uv)/(16d)\ge1/(16d).
+\Pr(0,0)-1/16=(4\min(u,v)-uv)/(16d)\ge1/(16d).
 $$
+
 For $J\ge2$, write $\lambda_j=\mathbb E[i^{j(b-a)}]$ for
 $j=1,2,3$. Fourier inversion gives excess
 $(\lambda_1^J+\lambda_2^J+\lambda_3^J)/16$.
@@ -150,9 +156,11 @@ neighbors. Their common weight must fit the budget $1/4$.
 
 **Proof.** The line for $r=1$ gives joint nonzero probability
 $3/4$ instead of $9/16$ above $\chi$. Thus
+
 $$
- \frac{27}{64}(1-s)+\frac9{64}(1-\max(s,\chi))\le\frac14.
+\frac{27}{64}(1-s)+\frac9{64}(1-\max(s,\chi))\le\frac14.
 $$
+
 This rearranges to the claimed inequality. Since $4s<20/9$,
 $\chi>s$ is necessary. A sequence violating the stated gap bound
 would have $m/n\to1$ and a subsequence contradicting this inequality.

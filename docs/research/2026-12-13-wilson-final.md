@@ -23,13 +23,17 @@ These statements do not exclude individual Brown indices. The advance is in the 
 ## 2. A uniform local prime-power budget (WF1)
 
 Fix 0<delta<1/2. Throughout this section N tends to infinity through positive integers and H is an integer with
+
 $$
 \sqrt N\le H\le N^{1-\delta}.
 $$
+
 Call an interval I of L consecutive integers inside (N,N+H] *bad* if no member is divisible by a prime in (H,N]. Then uniformly in H and I,
+
 $$
-\boxed{L\le (1+o_\delta(1))\,\frac{H}{\log(N/H)}.}       \tag{1}
+\boxed{L\le (1+o_\delta(1))\thinspace\frac{H}{\log(N/H)}.}       \tag{1}
 $$
+
 Here and below logs without subscripts are natural. The uniform error tends to zero for each fixed delta. The bound is about the particular near-N regime, and is not a literature-priority claim for smooth runs.
 
 **Proof.** If L<H/(log N)^2 then (1) holds with room to spare. Otherwise L tends to infinity uniformly. Because N+H<2N, a composite integer in I that has a prime factor exceeding H must have such a factor at most (N+H)/2<N; this is impossible in a bad interval. Thus all composite members are H-smooth. The only nonsmooth members can be primes greater than N.
@@ -37,47 +41,65 @@ Here and below logs without subscripts are natural. The uniform error tends to z
 There are o(L) primes in I uniformly. Indeed, for any fixed finite set of primes, all sufficiently large prime integers avoid every divisible residue class for that set. The Chinese remainder theorem bounds their number in I by L times the product of (1-1/p) plus an error bounded in terms of that fixed set alone. Take the large-N limit first, then enlarge the set of primes; the product tends to zero.
 
 Put
+
 $$
 S(I,H)=\sum_{n\in I}\sum_{p\le H}v_p(n)\log p.
 $$
+
 Smoothness of the composite members gives
+
 $$
 S(I,H)\ge (L-o(L))\log N.                                  \tag{2}
 $$
+
 We bound S from above more sharply than by allowing a separate error log N for every prime. Write it as the sum over prime powers p^a, weighted by log p. For a=1, the count of multiples in I is at most L/p+1, so the prime number theorem, partial summation, and H>=sqrt N give
+
 $$
 S_1\le L\sum_{p\le H}\frac{\log p}{p}+\sum_{p\le H}\log p
 =L(\log H+o(\log N))+(1+o(1))H.                           \tag{3}
 $$
+
 All asymptotics here are uniform as H varies within its stated range.
 
 For a>=2 separate primes at Y=sqrt(N)/(log N)^2. For p<=Y, the main terms of the multiples count contribute at most
+
 $$
 L\sum_p\frac{\log p}{p(p-1)}=O(L),
 $$
+
 and rounding errors are bounded by pi(Y)log(2N)=O(Y)=o(H). For p>Y one has p^3>2N for sufficiently large N, so only squares can occur. Write each multiple of such a square as n=p^2 m, where 1<=m<=2N/Y^2=2(log N)^4. If the interval has real left endpoint A>=N and right endpoint A+L, for a given m the allowable real p lie in an interval of length
+
 $$
 \sqrt{(A+L)/m}-\sqrt{A/m}
 \le \frac{L}{2\sqrt{mN}}.
 $$
+
 The number of possible integer p is at most one plus this length, irrespective of primality. Summing over m shows that the total number of these square incidences is
+
 $$
 O((\log N)^4+ L(\log N)^2/\sqrt N).
 $$
+
 Each has weight at most log(2N). Because L<=H and H>=sqrt N, the resulting contribution is o(H). Together with (3) this gives
+
 $$
 S(I,H)\le L(\log H+o(\log N))+(1+o(1))H.                  \tag{4}
 $$
+
 Combine (2) and (4):
+
 $$
 L(\log(N/H)-o(\log N))\le (1+o(1))H.
 $$
+
 Since log(N/H)>=delta log N, division proves (1). Endpoints, the prime count, and the square-power estimates have all been handled uniformly, including the shortest lengths that need consideration. QED.
 
 **Rank consequence.** Under the other hypotheses of WG1, notably H^2>N+H and the common prime q, a family of minimum spacing
+
 $$
 s\ge(1+\eta)H/\log(N/H),\qquad \eta>0\text{ fixed},
 $$
+
 has every gap good for large N. The suffix-row construction in WG1 gives an integer left inverse using only primes <=N. For H~c sqrt(N) with c>1, the spacing condition is of order sqrt(N)/log N, strictly below the exponent 21/40 prime-gap threshold from B3.53. This resolves the explicitly requested weaker milestone at square-root width; it does not cover all families in the wider natural scaling H~sqrt(sN) for arbitrary growing s.
 
 ## 3. The precise connection to maximal smooth runs (WF2)
@@ -91,16 +113,20 @@ Here is an exact transfer avoiding a possible false inference from a prime >N.
 **Proof.** The subinterval contains exactly F(H) even integers. Their halves are consecutive integers greater than N/2>H. By the definition of F(H), one half m has a prime divisor p>H. Since m< N, p<=m<N, and 2m belongs to the original subinterval. Thus 2m supplies the required composite. QED.
 
 The published survey A. Hildebrand and G. Tenenbaum, *Integers without large prime factors*, JTNB 5 (1993), 411--484, section 7, p. 466, [PDF](https://www.numdam.org/article/JTNB_1993__5_2_411_0.pdf#page=57), records the classical estimate due to Shorey (with related work of Ramachandra--Shorey and Jutila)
+
 $$
-F(y)\ll \frac{y\log\log\log y}{\log y\,\log\log y}.
+F(y)\ll \frac{y\log\log\log y}{\log y\thinspace\log\log y}.
 $$
+
 The possible one-unit difference between maximal run length and F(y) is immaterial. The survey page was read, including the formula in the original scan. The original Shorey proof was not independently reconstructed here; this is an explicitly attributed published input through the survey. The original Ramachandra and Shorey journal pages were located, but the full texts were not successfully retrieved via their publisher download links. The estimate is also recorded by the Erdos Problems catalogue; no claim that this is an exhaustive current literature review is made.
 
 Combining the published estimate with the exact transfer gives
+
 $$
-G_N(H)\ll \frac{H\log\log\log H}{\log H\,\log\log H}
+G_N(H)\ll \frac{H\log\log\log H}{\log H\thinspace\log\log H}
 \quad(2H<N),                                                \tag{5}
 $$
+
 where G_N(H) is the maximum length of a bad subinterval (zero if none). This improves the order of (1) when H is in its polynomial regime; (1) remains a direct proof with an explicit asymptotic coefficient using only the prime number theorem. Under WG1, any s>G_N(H) suffices for primitive rank. For example s divided by the right-hand order in (5) tending to infinity suffices with no numerical value for the implied constant.
 
 The transfer also identifies a precise obstruction to claiming a stronger result based on maximal smooth runs. A conjectural polylogarithmic bound on F(H) would imply primitive rank for families with polylogarithmic spacing in sublinear blocks (assuming H^2>N+H). But that is an open number-theoretic problem, not a deduction from mean smoothness. We do not assume it.
@@ -108,29 +134,37 @@ The transfer also identifies a precise obstruction to claiming a stronger result
 ## 4. Wider blocks from a published short-interval theorem (WF3)
 
 **Published input.** J. Merikoski, *Large prime factors on short intervals*, Math. Proc. Cambridge Philos. Soc. 170 (2021), 1--50, [DOI 10.1017/S0305004119000306](https://doi.org/10.1017/S0305004119000306), [arXiv:1805.05123v1, Theorem 1, p. 2](https://arxiv.org/pdf/1805.05123#page=2), proves that for all sufficiently large real x, some integer in
+
 $$
 [x,x+\sqrt x(\log x)^{1.39}]
 $$
+
 has a prime divisor exceeding x^(18/19). The arXiv theorem uses exponent beta+epsilon, beta=1.388..., which yields the displayed 1.39; the abstract and the published journal abstract give this specialization. Both primary pages of the preprint were read, together with the published abstract. No conjectural improvement of this theorem is needed. In particular this is not a claim about the existence of a prime in the same interval.
 
 **Theorem (WF3).** For all sufficiently large integer N, for every integer H and s satisfying
+
 $$
 0\le H\le \tfrac12 N^{18/19},\qquad
 s\ge4\sqrt N(\log N)^{1.39},
 $$
+
 and every set of indices in [N,N+H] with minimum spacing >=s, the signed rows W_j have primitive valuation rank, using primes <=N alone. Uniform in the signs, modulus, width, and family; no abc, GRH, or other unproved hypothesis.
 
 **Proof.** For one row a prime q between (N+H)/2 and N has valuation one by the prime number theorem (H=o(N)); the empty family is trivial. If there are at least two rows then H>=s, and therefore H^2>N+H for large N. Thus WG1 applies.
 
 Let consecutive selected indices be a<b. Set x=a/2+1. By Merikoski choose m in the indicated short interval and p|m with p>x^(18/19). Then a<2m, and
+
 $$
 2m\le a+2+2\sqrt x(\log x)^{1.39}<a+4\sqrt N(\log N)^{1.39}\le b
 $$
+
 for all sufficiently large N. The strict inequality follows uniformly from x<=N+1 and N->infinity. Moreover
+
 $$
 p>x^{18/19}>(N/2)^{18/19}>\tfrac12N^{18/19}\ge H,
 \quad p\le m\le b/2\le(N+H)/2<N.
 $$
+
 Thus 2m is a good increment and the gap is good. Every gap has such a witness, so WG1 supplies the integer left inverse. No assumption on the distribution of the witnesses across different gaps is required: p>H makes it impossible for the same prime to divide two distinct increments. QED.
 
 **Comparison and example.** The earlier B3.53 primitive-rank theorem using prime gaps works for spacing >=4N^(21/40) in a fixed multiplicative block [N,bN] with 1<b<2. The new spacing 4 sqrt(N)(log N)^1.39 is o(N^(21/40)); the trade-off is a sublinear width cap. For instance take s=ceil(4 sqrt(N)(log N)^1.39) and H=floor(N^(18/19)/2). Then H/s is asymptotic to N^(17/38)/(8(log N)^1.39), and H/sqrt(sN) tends to infinity with order N^(15/76)/(log N)^0.695. Both conclusions are uniform in starts, unlike WG5. These exponents are algebraic consequences of the stated scales, not asymptotics for the number of relations. The theorem does not settle s=N^alpha with alpha<1/2 at H~sqrt(sN).
@@ -138,18 +172,23 @@ Thus 2m is a good increment and the gap is good. Every gap has such a witness, s
 ## 5. Exact compression of old-prime rows (WF4)
 
 We return to the finite hypotheses of WG1: H<N, H^2>N+H, and a prime q with (N+H)/2<q<=N; take N+H>4. Let N<=j_1<...<j_k<=N+H and define
+
 $$
 P_i=\prod_{j_i<n\le j_{i+1}} n,\quad 1\le i<k.
 $$
+
 Let L_old be the subgroup of Z^k generated by valuation rows for p<=N. Write B for the bad gaps (as in WG1), b=|B|, and define the integer matrix M with columns i in B and rows p<=H prime, by M_{p,i}=v_p(P_i). Write L(M) for its row subgroup in Z^b. Then there is an integral isomorphism
+
 $$
 \boxed{\mathbb Z^k/L_{\rm old}\ \simeq\ \mathbb Z^b/L(M).}   \tag{6}
 $$
 
 **Proof.** Apply the unimodular column transformation which preserves the first column and replaces subsequent columns by original consecutive differences, i.e. transforms a row (r_1,...,r_k) into (r_1,r_2-r_1,...,r_k-r_{k-1}). For p<=N the signed shifted factor is a p-adic unit, so the transformed row is
+
 $$
 (v_p(j_1!),v_p(P_1),\ldots,v_p(P_{k-1})).
 $$
+
 The q-row is (1,0,...,0). Subtract multiples of it to clear the first coordinate in all other rows. For each good gap, a witnessing p>H has exactly one multiple in the whole increment interval and that multiple has valuation one. Its transformed row after clearing the first coordinate is precisely a unit coordinate in that gap. All rows with H<p<=N are either zero or such a unit coordinate: they have at most one multiple in the block. Clear every good coordinate by these unit rows. The remaining rows on bad coordinates are exactly M. The operations split off k-b independent unit coordinates and establish (6). For k=1 the quotient is zero; the same argument has no gap columns. QED.
 
 **Consequences.** Over any field K the exact rank is k-b+rank_K(M). Over Z/hZ the modular kernel of the old-prime matrix is isomorphic to the kernel of M on the bad gap coordinates. One can see the coordinates without the column transform: the all-ones row forces sum e_j=0, and the bad coordinates are the tails t_i=sum_{l>i}e_l; the old-prime equations are sum_i v_p(P_i)t_i=0. The inverse is e_i=t_{i-1}-t_i with t_0=t_k=0 and good tails zero. Thus (6) retains every old-prime restriction, not only the suffix rows. In particular the nonunit Smith factors of L_old (and its free quotient rank) are exactly those of L(M). Large primes p>N in the full matrix can reduce the quotient further, but (6) alone does not tell us by how much.
@@ -159,17 +198,20 @@ The q-row is (1,0,...,0). Subtract multiples of it to clear the first coordinate
 The next reduction uses some of the rows of M; it is deliberately an upper bound on the obstruction from all old primes, not an equality with the full quotient in (6).
 
 Take primes in the band
+
 $$
 \max(H/2,\sqrt{N+H})<p\le H.
 $$
+
 It can be empty. Because p>H/2 and p^2>N+H, at most two distinct increments in the whole block are divisible by p, each to exponent one. After dropping the good gap coordinates as in WF4, such a row of M is zero, a unit vector e_i, a sum e_i+e_j for distinct bad gaps, or 2e_i. Build a finite undirected graph with vertex set B:
 - a row e_i marks vertex i as anchored;
 - a row e_i+e_j inserts an edge between i and j;
 - a row 2e_i inserts a loop at i.
 
 Ignore zero rows and duplicate edges or marks. Include isolated vertices. Let u be the number of connected components which have no anchor and are bipartite (no loops); let v be the number which have no anchor and are nonbipartite (including loops). Let L_graph be the span of these band rows in Z^b. Then
+
 $$
-\boxed{\mathbb Z^b/L_{\rm graph}\ \simeq\
+\boxed{\mathbb Z^b/L_{\rm graph}\ \simeq\space
        \mathbb Z^u\oplus(\mathbb Z/2\mathbb Z)^v.}          \tag{7}
 $$
 

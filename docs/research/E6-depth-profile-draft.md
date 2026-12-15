@@ -28,13 +28,13 @@ the exact initial denominator rank $\rho_p$ and depth $\lambda_p$:
 if $\rho_p\mid r$, then $v_p(b_r)=\lambda_p+v_p(r/\rho_p)$,
 and otherwise it is zero. At good primes $\rho_p\le p/2$ and $\rho_p<p$.
 Put $k_p(n)=v_p(n!)$, $e_p=\lambda_p-1$, and
-$R_n=\min\{r\ge1:n!\mid b_r\}$. E6.3 and E6.9 give
+$R_n=\min\lbrace r\ge1:n!\mid b_r\rbrace$. E6.3 and E6.9 give
 $D_n=3n!/(\operatorname{rad}(n!)R_n)\in\mathbb Z_{>0}$ for $n\ge3$,
 and, at good primes $5\le p\le n$,
 
 $$
 d_p(n):=v_p(D_n)=k_p(n)-1-
- \max((k_p(n)-\lambda_p)_+,M_p(n)),
+ \max((k_p(n)-\lambda_p) _ +,M_p(n)),
 \qquad M_p(n)=\max_{5\le q\le n,\ q\ {\rm prime}}v_p(\rho_q).
 $$
 
@@ -48,28 +48,36 @@ All limits below are as the indicated integer or real variable tends to infinity
 ## Draft A. The cross-rank error is sublinear (unconditional)
 
 Set
-$$C(n)=\sum_{5\le p\le n}\min(k_p(n)-1,e_p)\log p.$$
+
+$$
+C(n)=\sum_{5\le p\le n}\min(k_p(n)-1,e_p)\log p.
+$$
+
 The exact deficit formula implies
+
 $$
 C(n)-\log D_n
-=\sum_{5\le p\le n}\big(M_p(n)-(k_p(n)-\lambda_p)_+\big)_+\log p.
+=\sum_{5\le p\le n}\big(M_p(n)-(k_p(n)-\lambda_p) _ +\big) _ +\log p.
 \tag{A1}
 $$
-Indeed $k-1-(k-\lambda)_+=\min(k-1,\lambda-1)$.
+
+Indeed $k-1-(k-\lambda) _ +=\min(k-1,\lambda-1)$.
 Thus the error is nonnegative and at most $T(n)=\sum_{p\le n}M_p(n)\log p$.
 The elementary bound $M_p(n)\le\lfloor\log_p(n/2)\rfloor$
 gives $T(n)\le\psi(n/2)=O(n)$, with $\psi$ the Chebyshev function.
 
 **Stronger conclusion:** $T(n)=o(n)$, so that
+
 $$
 \boxed{\log D_n=C(n)+o(n)},\qquad
 \boxed{\log R_n=\log(n!)-n-C(n)+o(n)}.
 \tag{A2}
 $$
+
 In the second formula use $\vartheta(n)=n+o(n)$.
 
 Here is the extra argument. For each fixed integer $t\ge1$, the set of good
-rational primes $q\le x$ with $\#E(\mathbb F_q)=t\ell$ for a rational prime
+rational primes $q\le x$ with $\operatorname{card}E(\mathbb F_q)=t\ell$ for a rational prime
 $\ell$ has size $o(x/\log x)$. Only this zero-density assertion, not the
 refined Koblitz conjecture, is used.
 
@@ -83,11 +91,11 @@ refined Koblitz conjecture, is used.
   are defined and $R=\mathbb Z[i]$. The adelic CM image is open in
   $\prod_s(R\otimes\mathbb Z_s)^\times$. In particular, away from a fixed
   finite exceptional set, for any finite set of distinct auxiliary
-  primes $S$ split in $K$, the mod-$\prod S$ image is the full product
+  primes $S$ split in $K$, the mod $\prod S$ image is the full product
   $\prod_{s\in S}(R/sR)^\times$. This follows from the open-image
   assertion in the proof of Zywina, Proposition 2.7 (pp. 5–6).
   Here $R/sR\cong\mathbb F_s\times\mathbb F_s$ and the representation on
-  $E[s]$ has rank one over that ring. The condition $s\nmid\#E$ says
+  $E[s]$ has rank one over that ring. The condition $s\nmid\operatorname{card}E$ says
   neither of the two nonzero coordinates of Frobenius is 1:
   use the determinant congruence in Zywina `2.1, p. 3, and the norm
   identification on p. 7. For fixed $S$, Chebotarev gives the relative
@@ -110,10 +118,10 @@ $x\to\infty$ at fixed $S$, then enlarge $S$.
 Now fix $0<\eta<1/2$. For $p\le\eta n$, the bound
 $M_p\log p\le\log n$ gives a total at most $\pi(\eta n)\log n$,
 whose ratio to $n$ has limsup at most $\eta$. For $p>\eta n$, at sufficiently
-large $n$ we have $p^2>n$, so $M_p\in\{0,1\}$.
-If $M_p=1$, some good $q\le n$ has $p\mid\rho_q\mid\#E(\mathbb F_q)$.
-Hasse's bound gives $\#E(\mathbb F_q)\le n+1+2\sqrt n<2n$, so
-$\#E(\mathbb F_q)=t p$ with $1\le t\le\lceil 2/\eta\rceil$.
+large $n$ we have $p^2>n$, so $M_p\in\lbrace0,1\rbrace$.
+If $M_p=1$, some good $q\le n$ has $p\mid\rho_q\mid\operatorname{card}E(\mathbb F_q)$.
+Hasse's bound gives $\operatorname{card}E(\mathbb F_q)\le n+1+2\sqrt n<2n$, so
+$\operatorname{card}E(\mathbb F_q)=t p$ with $1\le t\le\lceil 2/\eta\rceil$.
 Each such $q$ can contribute at most one distinct $p>\eta n$ for large $n$
 (since the product of two such primes exceeds $2n$). The union of the
 finitely many zero-density sets for these $t$ has size $o_\eta(n/\log n)$.
@@ -123,17 +131,25 @@ This proves (A2). The argument is asymptotic and makes no onset numerical.
 ## Draft B. Necessary and sufficient depth-distribution criterion (unconditional)
 
 Put $w_p=(\log p)/p$ and
+
 $$
 L(n)=\sum_{5\le p\le n} w_p\min(1,pe_p/n).
 $$
+
 Even without Draft A's stronger $o(n)$ error, the elementary $O(n)$
 error in (A1) suffices to give
-$$\boxed{\log D_n=nL(n)+O(n).}\tag{B1}$$
+
+$$
+\boxed{\log D_n=nL(n)+O(n).}\tag{B1}
+$$
+
 By Legendre's formula, $k_p(n)=n/(p-1)+O(1+\log_p n)$.
 Replacing $k_p(n)-1$ by $n/p$ in the cap costs at most the sum of
+
 $$
 O\left(1+\log_p n+\frac{n}{p(p-1)}\right)\log p
 $$
+
 over $p\le n$, which is $O(n)$: use $\pi(n)\log n=O(n)$,
 $\vartheta(n)=O(n)$ and convergence of $\sum_{p}(\log p)/(p(p-1))$.
 The cap is 1-Lipschitz in its first argument.
@@ -141,15 +157,19 @@ Consequently (B1) follows. Note that the Legendre replacement need
 not have $o(n)$ error; (A2) keeps the exact cap for second-order statements.
 
 Let
+
 $$
-W_\delta(x)=\sum_{\substack{5\le p\le x\\e_p\ge p^\delta}}w_p.
+W_\delta(x)=\sum_{\substack{5\le p\le x\cr e_p\ge p^\delta}}w_p.
 $$
+
 Then
+
 $$
 \boxed{\log R_n/\log(n!)\to1
-\ \Longleftrightarrow\
+\ \Longleftrightarrow\space
 W_\delta(x)=o(\log x)\text{ for every }\delta>0.}\tag{B2}
 $$
+
 Proof: by (B1), the left side is equivalent to $L(n)=o(\log n)$.
 If this holds, fix $\delta>0$ and $a=1/(1+\delta)$.
 For $p\in(n^a,n]$ counted by $W_\delta$, $pe_p\ge n$, so
@@ -168,16 +188,20 @@ has been proved. Positive density of bounded-depth exceptional primes
 would not by itself obstruct the leading coefficient 1.
 
 A stronger conditional characterization uses the empirical measures
+
 $$
-\mu_x=(\log x)^{-1}\sum_{5\le p\le x}w_p\,
+\mu_x=(\log x)^{-1}\sum_{5\le p\le x}w_p\thinspace
   \delta_{t_p},\qquad
 t_p=\frac{\log\max(1,e_p)}{\log p}.
 $$
+
 If these measures converge weakly to a probability measure $\mu$, then
+
 $$
 \boxed{\lim_n\frac{\log R_n}{\log(n!)}
-  =\int\frac{1}{1+t}\,d\mu(t).}\tag{B3}
+  =\int\frac{1}{1+t}\thinspace d\mu(t).}\tag{B3}
 $$
+
 To see this, let $u_p=\log p/\log n$ and form the weighted joint measure
 of $(u_p,t_p)$ for $p\le n$. For fixed $0<a\le1$, its restriction to
 $u\le a$, tested against any continuous bounded function of $t$, is
@@ -189,7 +213,7 @@ equals $\min(1,n^{u_p(1+t_p)-1})$, which tends uniformly to 0 or 1
 away from the boundary $u(1+t)=1$. The boundary has product measure
 zero, even if $\mu$ has atoms. For $e_p=0$ the cap is zero, and
 $t_p=0$ so it can differ from the limiting step only at $u=1$.
-Therefore $L(n)/\log n\to\int t/(1+t)\,d\mu(t)$. Equation (B1) proves (B3).
+Therefore $L(n)/\log n\to\int t/(1+t)\thinspace d\mu(t)$. Equation (B1) proves (B3).
 For a split/inert worst-case regime $t=1,2$ with half weight each,
 the coefficient is $5/12$. If $\mu$ is concentrated at zero it is one.
 These are implications of regimes, not measured limiting distributions.
@@ -206,9 +230,11 @@ This summability is an extra sufficient hypothesis, not a result of the scan.
 
 If all but finitely many exceptional primes have $\lambda_p=2$,
 E6.9 gives
+
 $$
-\log D_n=\sum_{\substack{5\le p\le n/2\\\lambda_p=2}}\log p+O(1).
+\log D_n=\sum_{\substack{5\le p\le n/2\cr\lambda_p=2}}\log p+O(1).
 $$
+
 For $p\ge17$, this is exactly the threshold $k_p(n)\ge2$,
 equivalent to $p\le n/2$; the smaller primes and finitely many other
 depths contribute bounded terms. Thus in this regime the second-order
@@ -223,7 +249,7 @@ divides $D_n$ eventually, so $D_n\to\infty$ (not necessarily monotonically).
 ## Draft C. Why the split Gaussian annihilator does not transfer (unconditional)
 
 For good inert $p\equiv3\bmod4$, work in $\mathbb F_{p^2}$ and write
-$\rho=\rho_p$. Let $I=\{\alpha\in\mathbb Z[i]:[\alpha]\bar Q=O\}$.
+$\rho=\rho_p$. Let $I=\lbrace\alpha\in\mathbb Z[i]:[\alpha]\bar Q=O\rbrace$.
 Frobenius fixes $\bar Q$ and sends $[i]\bar Q$ to $-[i]\bar Q$.
 If $a+bi\in I$, applying Frobenius and adding/subtracting gives
 $\rho\mid2a$ and $\rho\mid2b$.
@@ -234,10 +260,12 @@ When $A,B$ are both even the sum is zero. When exactly one is odd the
 sum is nonzero. When both are odd it is zero exactly if $[i]T=T$.
 Of the three nonzero 2-torsion points, only $(0,0)$ is fixed by $[i]$.
 Therefore the exact alternatives are
+
 $$
 I=(\rho)\quad\text{or}\quad I=((\rho/2)(1+i)),
 \qquad N(I)=\rho^2\quad\text{or}\quad\rho^2/2,
 $$
+
 where the second occurs precisely when $\rho$ is even and $T=(0,0)$.
 The same ideals give the corresponding minimum nonzero annihilator
 norms because $\mathbb Z[i]$ is Euclidean. At $p=211$ the certified
@@ -255,45 +283,59 @@ strengthening. They retain E6.1's full-group input for claims about
 all primitive tuples.
 
 Write $(a,b,c,d)=(a_r,b_r,c_r,d_r)$. The identity
-$$36b^4+c^2d^2=a^4$$
+
+$$
+36b^4+c^2d^2=a^4
+$$
+
 has coprime positive summands: $\gcd(a,b)=1$ and $\gcd(a,6)=1$
 by E6.1, hence $\gcd(a^4,36b^4)=1$. Also $cd<a^2$.
 Its radical is at most $6a^3\operatorname{rad}(b)$.
 Ordinary abc therefore gives
+
 $$
 \log\operatorname{rad}(b)\ge
 \left(1-\frac{4\epsilon}{1+\epsilon}\right)\log a
 -\log6-\frac{\log K_\epsilon}{1+\epsilon}.
 \tag{D1}
 $$
+
 Since $\operatorname{rad}(b)\le b<a$ and $\epsilon$ is arbitrary,
 E6.7 gives
+
 $$
 \log b_r=\frac{\kappa}{2}r^2+o(r^2),\qquad
 \log(b_r/\operatorname{rad}(b_r))=o(r^2).
 \tag{D2}
 $$
+
 If $S_r=\prod_{v_p(b_r)=1}p$, then
 $\log(b_r/S_r)\le2\log(b_r/\operatorname{rad}(b_r))$
 by $e\le2(e-1)$ for $e\ge2$. Thus $\log S_r\sim\log b_r$.
 
 We can separate the primitive primes exactly. Let
+
 $$
 G_r=\prod_{\rho_p=r}p^{\lambda_p},\qquad
 U_r=\prod_{\rho_p=r,\ \lambda_p=1}p.
 $$
+
 All products are finite since these primes divide $b_r$. The E6.2
 valuation law gives
+
 $$
 \log b_r=\sum_{d\mid r}\log G_d+\xi_r,\quad
 \xi_r=\sum_{\rho_p\mid r}v_p(r/\rho_p)\log p,\quad
 0\le\xi_r\le\log r.
 $$
+
 Möbius inversion and (D2) now give
+
 $$
 \log G_r=\frac{\kappa}{2}J_2(r)+o(r^2),\qquad
 J_2(r)=r^2\prod_{p\mid r}(1-p^{-2}).
 $$
+
 For the error, given any $\gamma>0$, the errors at sufficiently large
 divisors $d$ are bounded by $\gamma d^2$. Their sum is at most
 $\gamma\zeta(2)r^2$; the finitely many small divisors contribute a
@@ -301,9 +343,11 @@ bounded sum. The $\xi_d$ sum is also $o(r^2)$, since
 $\tau(r)\log r\le2\sqrt r\log r$. Finally
 $\log G_r-\log U_r\le2\log(b_r/\operatorname{rad}(b_r))$.
 We obtain the precise conditional primitive mass formula
+
 $$
 \boxed{\log U_r=\frac{\kappa}{2}J_2(r)+o(r^2).}\tag{D3}
 $$
+
 In particular, since $J_2(r)\ge r^2/\zeta(2)$, every sufficiently
 large index has a primitive divisor of valuation one, with the product
 of such primes at least $\exp(c r^2)$ for some fixed $c>0$.
@@ -330,10 +374,12 @@ We make no novelty claim for this explicit Jordan-totient mass formula.
 ## Draft E. A secondary improvement under ordinary abc, and an announced-abc lead
 
 For good $p$, apply (D2) at $r=\rho_p$:
+
 $$
 (\lambda_p-1)\log p\le
 \log(b_{\rho_p}/\operatorname{rad}(b_{\rho_p}))=o(\rho_p^2).
 $$
+
 Here $\rho_p\to\infty$ as $p\to\infty$, since the union of prime
 divisors of finitely many $b_r$ is finite. With $\rho_p\le p/2$,
 this yields $\lambda_p\log p=o(p^2)$. Keep E6.11's stronger $O(p)$
@@ -352,16 +398,20 @@ The inert cost is $o(y^3/\log y)=o_A(n)$ for fixed $A$:
 for any fixed small $\gamma>0$, eventually each depth cost is
 bounded by $\gamma p^2$, and the finite prefix contributes $O_\gamma(1)$.
 Thus
+
 $$
 \log R_n\ge \tfrac5{12}\log(n!)+\tfrac5{12}n\log\log n+
 \tfrac12n\log A-Cn-o_A(n)
 $$
+
 for a constant $C$ independent of $A$. Taking arbitrarily large fixed
 $A$ proves the strictly stronger secondary-scale statement
+
 $$
 \boxed{\frac{\log R_n-\frac5{12}\log(n!)-\frac5{12}n\log\log n}{n}
 \longrightarrow+\infty.}\tag{E1}
 $$
+
 Ordinary abc gives no specified rate in (E1); in particular it has not
 improved the leading coefficient in E6.11.
 
@@ -369,10 +419,12 @@ improved the leading coefficient in E6.11.
 
 Current main records E1.43 as an announced, unproved hypothesis:
 for every integer $j\ge0$, coprime positive $u+v=w$ satisfy
+
 $$
 w\le K_j\operatorname{rad}(uvw)^{1+1/(j+1)},
 \qquad K_j=2^{2^{2^{12j+90}}}.
 $$
+
 [Exact formulation on main](https://github.com/glorpware/brocard-problem/blob/main/branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality).
 The repository's source description was read, not the original
 Alpöge archive in this run. This is an explicit extra conjectural
@@ -381,15 +433,19 @@ does not contain that registered node; integration requires reconciling
 with current main and recording E1.43 as a dependency.
 
 Under that exact displayed hypothesis, choose for sufficiently large $r$
+
 $$
 j=\left\lfloor\frac{\log_2\log_2 r-90}{12}\right\rfloor\ge0.
 $$
+
 Then $\log K_j\le r\log2$, and $4/(j+2)=O(1/\log\log r)$.
 Substitute $\epsilon=1/(j+1)$ in (D1). With $\log a_r<2r^2$,
 this gives
+
 $$
 \log(b_r/\operatorname{rad}(b_r))=O(r^2/\log\log r).
 $$
+
 The function $z^2/\log\log z$ is eventually increasing, so by
 $\rho_p\to\infty$ and $\rho_p\le p/2$ this implies
 $\lambda_p\log p=O(p^2/\log\log p)$.
@@ -397,10 +453,12 @@ Use inert cutoff $y=(n\log n\log\log n)^{1/3}$ and the same split
 cutoff as above. The inert depth cost is
 $O(y^3/(\log y\log\log y))=O(n)$, by splitting the sum at $\sqrt y$
 and using $\pi(y)=O(y/\log y)$. The progression prime sums now yield
+
 $$
 \boxed{\log R_n\ge\tfrac5{12}\log(n!)+
  \tfrac5{12}n\log\log n+\tfrac16 n\log\log\log n-O(n).}\tag{E2}
 $$
+
 This depends on the entire family of inequalities of E1.43 with growing
 $j$, not merely its $j=0$ case. It supplies a quantitative secondary
 term but no practical onset or leading-exponent improvement. No
@@ -419,23 +477,29 @@ $\rho_{211}=53$, $\lambda_{211}=2$. This scan determines depths for
 all primes and exact ranks only for exceptions; it is not a full
 million-bound rank table or an enumeration of enormous $R_n$.
 E6.3 and E6.9 then imply the finite identity
+
 $$
 R_n=1\ (0\le n\le2),\quad
 R_n=\frac{3n!}{\operatorname{rad}(n!)}\ (3\le n\le421),\quad
 R_n=\frac{3n!}{211\operatorname{rad}(n!)}\ (422\le n\le10^6).
 $$
+
 No extrapolation beyond the bound is made.
 
 **Arithmetic method A:** a projective x-coordinate differential-addition
 ladder. With $x=X/Z$, doubling is
+
 $$
 (X:Z)\mapsto((X^2+36Z^2)^2:4XZ(X^2-36Z^2)).
 $$
+
 For adjacent multiples with coordinates $(X:Z),(Y:W)$, the coordinate
 of their sum is
+
 $$
 (4(XY+36ZW)^2:25(XW-YZ)^2).
 $$
+
 This is the chord-and-tangent identity
 $x(T+V)x(T-V)=(x(T)x(V)+36)^2/(x(T)-x(V))^2$
 and $x(T-V)=25/4$. The formulas extend to infinity. For $p\ge11$,

@@ -46,11 +46,11 @@ For odd `q | X`, the order `d = ord_q(u)` divides `2r` and `q-1`.
 Consequently neither `d` nor `2(q-1)/d` is divisible by `q`. Applying
 odd-prime LTE twice therefore gives the equality actually used:
 
-\[
+$$
 v_q(u^{2r}-1)
 =v_q(u^d-1)+v_q(r)
 =v_q(u^{2(q-1)}-1)+v_q(r).
-\]
+$$
 
 This holds whether `q` divides `u^r-1` or `u^r+1`; replacing `X` by
 the larger divisibility expression is only an upper bound on `v_q(X)`.
@@ -67,9 +67,9 @@ of the positive integer `u^(2(q-1))-1` is at most that integer, which is
 strictly smaller than `u^(2(q-1))`. Multiplication over the distinct
 prime divisors of `X` uses
 
-\[
+$$
 \prod_{q\mid X}q^{v_q(r)}\le r,
-\]
+$$
 
 not a separate factor `r` for every prime. This is essential to the
 sharper ceiling. The case `X=1` is handled before that multiplication.

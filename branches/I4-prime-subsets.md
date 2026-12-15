@@ -19,15 +19,19 @@ of $\mathcal P$ independently with probability $\beta=K/m$.
 Let $W$ be their product and $S=2\log W$, with mean $\mu$
 and standard deviation $\sigma$ for $S$. For $0<h\le1$ and
 fixed $a<A/\varphi(d)$ suppose
+
 $$
- \log B+\log(1/h)\le a\sqrt n.
+\log B+\log(1/h)\le a\sqrt n.
 $$
+
 Then $\mu\sim2KL$, $\sigma\sim2\sqrt K L$, and uniformly in
 $g\in G$ and real $x$,
+
 $$
- \frac{|G|\sigma}{h}\Pr(W\equiv g\bmod B,\ x<S<x+h)
+\frac{|G|\sigma}{h}\Pr(W\equiv g\bmod B,\ x<S<x+h)
  =\frac1{\sqrt{2\pi}}\exp(-(x-\mu)^2/(2\sigma^2))+o(1). \tag{1}
 $$
+
 Either endpoint may be included. For bounded $(x-\mu)/\sigma$
 the number of such subsets has logarithm asymptotic to
 $K\log(m/K)\sim n\log\log n/L^2$.
@@ -47,10 +51,12 @@ $2\beta\log p$ and $4\beta(1-\beta)(\log p)^2$.
 For a character $\psi$ of $G$, the transform
 $\mathbb E[\psi(W)e^{isS}]$ has factors
 $1-\beta+\beta\psi(p)p^{2is}$. Thus its magnitude is at most
+
 $$
- \exp\left(-\frac{\beta(1-\beta)}2
+\exp\left(-\frac{\beta(1-\beta)}2
  \sum_{p\in\mathcal P}|1-\psi(p)p^{2is}|^2\right).
 $$
+
 Fix small $\eta>0$ so $a+2\eta<A/\varphi(d)$ and take
 $T=h^{-1}e^{\eta\sqrt n}$. Apply I4.30 with $v=2s$ through
 $|s|\le T$, using $\log B+\log(2+2T)\le(a+2\eta)\sqrt n$.

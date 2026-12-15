@@ -7,7 +7,11 @@ All six results are unconditional AI deductions with independent AI review. The 
 ### C5.50 · How large must the least unit be?
 
 **Plain statement:** Let $R\ge n+1$, $n\ge10^9$, $L=\log n$, $B=\log(R-1)$ and $r=15+1.2\log(L/\log(10^9))$. For nonsquare $R$, with $H$ the logarithm of the least unit greater than one in $\mathbb Q(\sqrt R)$,
-$$ B\max(H,8)>n/(215r^2)>48 L^2. $$
+
+$$
+B\max(H,8)>n/(215r^2)>48 L^2.
+$$
+
 If $B\le6L^2$, square $R$ is impossible and $H$ is bounded above by $\sqrt D(\tfrac14\log D+\log2)/h_K$ with $D$ the squarefree part of $R$ and $h_K$ the ordinary class number.
 
 **Proof idea:** The signs of $x,y$ modulo the full power of seven in $n!$ make a quotient of two numbers of norm $1-R$ extremely close to one at seven. Multiplication by powers of a small unit gives a planar lattice of possible heights. Its two successive minima have bounded product. The logarithm estimate of Bugeaud and Laurent then contradicts that closeness below the stated threshold. A single vanishing exponent and multiplicatively dependent bases have separate elementary bounds. The class number inequality follows from Ramaré's bounds on real characters.
@@ -27,8 +31,12 @@ See also the [five-vertex classification](R-polynomial-unit-criterion.md).
 ### C5.52 · The four intersections of signs
 
 **Plain statement:** For $n\ge4$ and $R\ge2$ write
-$$\frac{x-1}2=AB,\quad \frac{x+1}2=CD,\quad
-\frac{y-1}2=pAC,\quad \frac{y+1}2=qBD,\qquad pq=R.$$
+
+$$
+\frac{x-1}2=AB,\quad \frac{x+1}2=CD,\quad
+\frac{y-1}2=pAC,\quad \frac{y+1}2=qBD,\qquad pq=R.
+$$
+
 One can choose pairwise coprime $A,B,C,D$. Then $k=qD^2-pA^2$ and $\ell=pC^2-qB^2$ are positive with $k\ell=R-1$, $U=(y-x)/2=\ell AD$ and $V=(y+x)/2=kBC$.
 
 **Proof idea:** Assign each prime-power block of $n!/4$ to its two neighboring factors, one for each root. The remaining factors on the second side multiply to $R$, including extra powers of primes already assigned. Subtract the two products in each pair to get $kC=A+qD$ and $\ell D=pC-B$. Multiplying out gives the two diagonals, and their product recovers $R-1$.

@@ -9,48 +9,48 @@ below are unconditional; no abc or announced conjectural hypothesis is used.
 
 Fix an integer `n >= 4`, and write
 
-\[
+$$
 F=n!,\qquad N=F/4,\qquad F=Ds^2,
-\]
+$$
 
 where `D > 1` is squarefree and `s > 0`. A prime in `(n/2,n]` occurs once
 in `F`, so `D > 1`. Also `8 | F`, and `2 | s`.
 
 Let
 
-\[
+$$
 \varepsilon=x+y\sqrt D>1
-\]
+$$
 
 be the generator of the positive norm-one units of the **integer order**
 `Z[sqrt(D)]`; this is not necessarily the maximal quadratic order. Write
 `epsilon^k = x_k + y_k sqrt(D)`, and let `h=t_s` be the least positive `k`
 with `s | y_k`. The scalar-order argument of A6.37 gives
 
-\[
+$$
 s\mid y_k\quad\Longleftrightarrow\quad h\mid k.
-\]
+$$
 
 Consequently
 
-\[
+$$
 \beta=\varepsilon^h=A+B\sqrt F,
 \qquad A=x_h,\quad B=y_h/s,
-\]
+$$
 
 generates the positive norm-one units of `Z[sqrt(F)]`. Both `A,B` are
 positive integers, `A^2-FB^2=1`, and `A` is odd. For `a >= 1` write
 
-\[
+$$
 \beta^a=A_a+B_a\sqrt F,
 \qquad r_a=(A_a-1)/2.
-\]
+$$
 
 Every positive integer solution of
 
-\[
+$$
 r(r+1)=Nt^2
-\]
+$$
 
 arises uniquely as `(r,t)=(r_a,B_a)`: one direction follows by taking
 `2r+1+t sqrt(F)`, and the other from the norm equation. In particular a
@@ -69,26 +69,26 @@ dilations.
 
 **Theorem 1.** For every integer `a >= 1`,
 
-\[
+$$
 \boxed{B_a\equiv aA^{a-1}B\pmod F,\qquad
 \gcd(B_a,F)=\gcd(aB,F).}
 \tag{1}
-\]
+$$
 
 If `g=gcd(B,F)` and `F'=F/g`, this gives
 
-\[
+$$
 \boxed{\gcd(B_a,F)=g\gcd(a,F').}
 \tag{2}
-\]
+$$
 
 Thus the attainable gcds are exactly `g*d`, for all positive divisors `d`
 of `F'`. For each such `d`, the natural density of their exponents `a` is
 
-\[
+$$
 \frac{\varphi(F'/d)}{F'}.
 \tag{3}
-\]
+$$
 
 **Proof.** In the binomial expansion of `(A+B sqrt(F))^a`, every term of
 the coefficient of `sqrt(F)` beyond the first contains a factor `F`.
@@ -102,11 +102,11 @@ proves (3), also when `F'=1` (then `phi(1)=1`).
 
 Equivalently, for each prime `p | F`,
 
-\[
+$$
 \min(v_p(B_a),v_p(F))
 =\min(v_p(a)+v_p(B),v_p(F)).
 \tag{4}
-\]
+$$
 
 The truncation is essential. No statement about valuations beyond
 `v_p(F)` is made. At `n=4`, `F=24`, `beta=5+sqrt(24)`, and `a=3`, the
@@ -125,10 +125,10 @@ smallest index is separated.
 integral norm-one unit with `A>0` and `B>0`. Then, for every prime `p<=n` and integer
 `a>=1`,
 
-\[
+$$
 \boxed{v_p(B_a)=v_p(B)+v_p(a).}
 \tag{4a}
-\]
+$$
 
 **Proof.** If `p` does not divide an exponent `m`, the coefficient in
 the `m`th power, after division by `B`, is `m A^(m-1) mod p` and is
@@ -139,11 +139,11 @@ positive unit in the same order.
 At two, `B_2=2AB` and `A` is odd. At an odd `p>=5`, the `p`th
 coefficient divided by `B` is
 
-\[
+$$
 pA^{p-1}+
 \sum_{j=1}^{(p-1)/2}
 \binom p{2j+1}A^{p-2j-1}F^jB^{2j}.
-\]
+$$
 
 The first term has valuation one because `p` does not divide `A`.
 Every intermediate term has valuation at least two from the factors
@@ -154,9 +154,9 @@ At three, `B_3/B=3A^2+FB^2`. When `n>=6`, one has `9|F`, so
 again the first term has valuation one and the second at least two.
 For `n=5`, `F=120` and the norm equation instead gives
 
-\[
+$$
 \frac{B_3}{3B}=1+160B^2\equiv1+B^2\pmod3,
-\]
+$$
 
 which is either one or two modulo three. These arguments apply to
 every intermediate unit, whose norm and radicand remain the same.
@@ -165,10 +165,10 @@ Iteration of the prime step and then the coprime step proves (4a).
 Define the `n`-smooth part of a positive integer `z` by
 `[z]_n=product(p^v_p(z):p<=n)`. A direct consequence is
 
-\[
-\boxed{[B_a]_n=[B]_n[a]_n\qquad(n\ge5).}
+$$
+\boxed{[B_a] _ n=[B] _ n[a] _ n\qquad(n\ge5).}
 \tag{4b}
-\]
+$$
 
 The attainable internal valuation vectors are exactly
 `(v_p(B)+e_p:p<=n)` with arbitrary nonnegative integer `e_p`.
@@ -176,17 +176,17 @@ For a prescribed vector, put `d=product(p^e_p:p<=n)`. It is
 attained exactly at exponents `a=d c`, `gcd(c,F)=1`. Its density
 among target-order exponents is
 
-\[
+$$
 \frac1d\prod_{p\le n}(1-1/p).
 \tag{4c}
-\]
+$$
 
 This is a full valuation statement, stronger than the capped identity
 (4), with the additional hypothesis `n>=5` proved above.
 
 At `n=4`, the generator `beta=5+sqrt(24)` has instead the exact law
 
-\[
+$$
 v_2(B_a)=v_2(a),\qquad
 v_3(B_a)=
 \begin{cases}
@@ -194,7 +194,7 @@ v_3(B_a)=
 v_3(a)+1,&3\mid a.
 \end{cases}
 \tag{4d}
-\]
+$$
 
 For the second formula, reduction modulo three excludes divisibility
 when `3` does not divide `a`. The cube is `485+99 sqrt(24)`,
@@ -217,10 +217,10 @@ at three is impossible in this exceptional case.
 
 When these conditions hold, all their exponents in the base order are
 
-\[
+$$
 \boxed{k=ha,\qquad a\ge1,\qquad \gcd(a,F)=1.}
 \tag{5}
-\]
+$$
 
 If `gcd(B,F)>1`, there are none at any height. In that case the original
 factorial equation is excluded as well, since it would give `t=1`.
@@ -237,12 +237,12 @@ least exponent after it is the first prime `q>n`. Indeed any integer
 There is therefore no coprime dilation with target-order exponent between
 2 and `q-1`. Its next multiplier satisfies the explicit growth bound
 
-\[
+$$
 \frac{B_q}{B}
 =\beta^{q-1}\frac{1-\beta^{-2q}}{1-\beta^{-2}}
->\beta^{q-1}>(2A-1)^{q-1}.
+\gt\beta^{q-1}>(2A-1)^{q-1}.
 \tag{6}
-\]
+$$
 
 This is a gap between dilations at a fixed factorial index; it is not a
 bound on the distance between distinct Brocard indices.
@@ -253,36 +253,36 @@ Put `S={p prime: p<=n/2}`, so `p | s` exactly for `p in S`. For these
 primes let `w_p=v_p(s)>0`, and use the fundamental base-order scalar
 ranks and depths of A6.48:
 
-\[
-r_p=\min\{k\ge1:p\mid y_k\},\qquad
+$$
+r_p=\min\lbrace k\ge1:p\mid y_k\rbrace,\qquad
 b_p=v_p(y_{r_p}),\qquad
-R=\operatorname{lcm}_{p\in S}r_p,
+R=\operatorname{lcm} _ {p\in S}r_p,
 \qquad e_p=w_p-b_p+v_p(r_p).
-\]
+$$
 
 By A6.48 the positive target valuations are compatible exactly when
 
-\[
+$$
 b_p\le w_p,\qquad v_p(R)\le e_p
 \quad(p\in S).
 \tag{7}
-\]
+$$
 
 If they are compatible, its `k_min` equals `h=t_s`, and it gives
 `k=h a`, `gcd(a,s)=1`. Explicitly,
 
-\[
+$$
 h=R\prod_{p\in S}p^{e_p-v_p(R)}.
 \tag{8}
-\]
+$$
 
 Without assuming compatibility, the scalar-order formula is still
 
-\[
-h=\operatorname{lcm}_{p\in S}
+$$
+h=\operatorname{lcm} _ {p\in S}
   \bigl(r_p p^{\max(w_p-b_p,0)}\bigr).
 \tag{9}
-\]
+$$
 
 **Lemma.** Every prime factor of `h` is at most `n/2`.
 
@@ -300,18 +300,18 @@ uses only prime factors at most the largest prime of `S`.
 **Theorem 3.** A coprime square dilation exists if and only if (7) holds
 and
 
-\[
+$$
 \boxed{q\nmid y\quad\hbox{for every prime }n/2<q\le n.}
 \tag{10}
-\]
+$$
 
 **Proof.** The primes in that terminal interval occur exactly once in
 `F`, hence divide `D` and do not divide `s`. Their required coefficient
 valuation in the base order is zero. As in the lemma,
 
-\[
+$$
 y_k\equiv kx^{k-1}y\pmod q.
-\]
+$$
 
 If `q | y`, every coefficient has an unwanted factor `q`. This is a
 global obstruction at every height. If `q` does not divide `y`, then
@@ -339,9 +339,9 @@ dilation exists. These indices are already within known finite Brocard
 exclusions; the added conclusion rules out their dilations at **all**
 heights. At `n=10`, by contrast, the target-order generator is
 
-\[
+$$
 8193151+4301\sqrt{10!},
-\]
+$$
 
 and `gcd(4301,10!)=1`. All its admissible powers have exponents
 coprime to `10!`; the resulting infinite family does not contain a
@@ -351,11 +351,11 @@ Brocard solution because its least multiplier is already `4301>1`.
 
 Use precisely A6.39/A6.49's narrow normalization
 
-\[
+$$
 H(f)=h^+(4Df^2),\qquad
 C_D(f)=f\prod_{p\mid f}(1-\chi_{4D}(p)/p),
 \qquad H(f)/H(1)=C_D(f)/t_f.
-\]
+$$
 
 The conductor of `Z[f sqrt(D)]` in the maximal order is `f_0 f`,
 where `f_0=2` if `D=1 mod 4` and `f_0=1` otherwise. The formula
@@ -364,10 +364,10 @@ units is required.
 
 For every prime `p<=n`,
 
-\[
+$$
 C_D(ps)/C_D(s)=p.
 \tag{11}
-\]
+$$
 
 If `p | s` this follows by raising an already present prime exponent.
 If `p` does not divide `s`, its factorial exponent is one, hence
@@ -377,31 +377,31 @@ The least positive `a` with `p | B_a` is one if `p | B` and is `p`
 otherwise, by (1) modulo `p`. It is also the index `t_{ps}/t_s`.
 Consequently
 
-\[
+$$
 \boxed{\frac{H(ps)}{H(s)}=
 \begin{cases}
 p,&p\mid B,\\
 1,&p\nmid B.
 \end{cases}}
 \tag{12}
-\]
+$$
 
 **Theorem 4.** A coprime square dilation exists if and only if
 
-\[
+$$
 \boxed{H(ps)=H(s)\quad\hbox{for every prime }p\le n.}
 \tag{13}
-\]
+$$
 
 A single growth ratio `H(ps)=p H(s)` excludes both all coprime dilations
 and the original factorial equation. At primes dividing `s` this recovers
 A6.49. At a terminal prime `q`, there is a smaller independent-order test:
 
-\[
+$$
 \boxed{H(q)=qH(1)\quad\Longrightarrow\quad
 \text{no coprime square dilation and no Brocard solution}.}
 \tag{14}
-\]
+$$
 
 Indeed `q | D`, so `H(q)/H(1)=q/r_q`, and the equality in (14) is
 equivalent to `r_q=1`, or `q | y`. Conversely the terminal obstruction
@@ -419,11 +419,11 @@ obstruction criterion.
 **Theorem 5.** Suppose `n>=5`. For every positive integer `d` whose
 prime factors are at most `n`,
 
-\[
-\boxed{t_{sd}=h\,\frac{d}{\gcd(d,B)},\qquad
+$$
+\boxed{t_{sd}=h\thinspace\frac{d}{\gcd(d,B)},\qquad
 \frac{H(sd)}{H(s)}=\gcd(d,B).}
 \tag{14a}
-\]
+$$
 
 **Proof.** By (4a), `d|B_a` holds exactly when
 `v_p(a)>=max(v_p(d)-v_p(B),0)` for all primes of `d`. Hence it is
@@ -438,11 +438,11 @@ Thus, for `n>=5`, the following are equivalent: existence of a coprime
 square dilation; all immediate equalities (13); and the entire family
 of equalities
 
-\[
+$$
 \boxed{H(sd)=H(s)\quad
 \text{for every positive }n\text{-smooth }d.}
 \tag{14b}
-\]
+$$
 
 More generally the factorial-smooth conductor class numbers have an
 explicit independent-prime growth profile determined by the valuations
@@ -454,9 +454,9 @@ not a claim that the coefficient or class numbers are cheap to compute.
 The exclusion of `n=4` is necessary. At that index `s=2`, `h=1`,
 and `B=1`, so all immediate ratios are one. Nevertheless
 
-\[
+$$
 t_{18}=3,\qquad H(18)/H(2)=3,
-\]
+$$
 
 because `B_3=99` is divisible by nine and `C_D(18)/C_D(2)=9`.
 In contrast, `H(6)=H(2)`. Thus immediate flatness does not imply
@@ -465,7 +465,7 @@ flatness at every later conductor level for all `n>=4`.
 The complete exceptional profile follows from (4d). For
 `d=2^u3^v`,
 
-\[
+$$
 t_{2d}=
 \begin{cases}
 2^u,&v=0,\\
@@ -478,7 +478,7 @@ t_{2d}=
 3,&v\ge2.
 \end{cases}
 \tag{14c}
-\]
+$$
 
 These formulas cover the smallest factorial case without making a
 false unqualified conductor-cone inference.
@@ -488,16 +488,16 @@ false unqualified conductor-cone inference.
 Assume the compatible case. Every allowed exponent `a` is odd because
 `2 | F`. The scalar coefficient in the binomial expansion satisfies
 
-\[
+$$
 A_a\equiv A^a\pmod F.
-\]
+$$
 
 Since `A^2=1 mod F`, oddness gives `A_a=A mod F`. Therefore
 
-\[
+$$
 \boxed{r_a\equiv r_1\pmod{F/2}.}
 \tag{15}
-\]
+$$
 
 In particular all admissible dilations have exactly the same full
 factorial-block assignment. To spell this out, `gcd(r_a,r_a+1)=1`,
@@ -510,10 +510,10 @@ dilations at that factorial index.
 
 Equation (1), again with `a` odd, gives
 
-\[
+$$
 \boxed{B_a\equiv aB\pmod F.}
 \tag{16}
-\]
+$$
 
 Because `B` is invertible modulo `F`, the multipliers of admissible
 dilations attain every invertible residue modulo `F`. More precisely,
@@ -528,53 +528,53 @@ remain constrained by (15).
 Let `P=rad(F)=product(p:p<=n)`. In the nonempty case, the number of
 admissible base-order exponents `k<=K` is exactly
 
-\[
+$$
 \boxed{\sum_{d\mid P}\mu(d)
 \left\lfloor\frac{K}{h d}\right\rfloor.}
 \tag{17}
-\]
+$$
 
 This is inclusion-exclusion for the exponents (5). Their natural density
 among all positive base-order exponents is
 
-\[
+$$
 \boxed{\frac1h\frac{\varphi(P)}P
 =\frac1h\prod_{p\le n}(1-1/p).}
 \tag{18}
-\]
+$$
 
 For the full gcd spectrum (2), the number of target-order exponents
 `a<=L` with `gcd(B_a,F)=g d`, where `d|F'`, is
 
-\[
+$$
 \sum_{e\mid \operatorname{rad}(F'/d)}
 \mu(e)\left\lfloor\frac{L}{d e}\right\rfloor.
 \tag{19}
-\]
+$$
 
 Still assuming the compatible case, for a real lower-coordinate bound `R>=0`, define
 
-\[
+$$
 L_R=\left\lfloor
 \frac{\log(2R+1+2\sqrt{R(R+1)})}{\log\beta}
 \right\rfloor.
-\]
+$$
 
 The identity `A_a=(beta^a+beta^(-a))/2` shows that
 `r_a<=R` if and only if `a<=L_R`. Thus the exact number of coprime
 dilations up to that height is
 
-\[
+$$
 \boxed{\sum_{d\mid P}\mu(d)\left\lfloor L_R/d\right\rfloor.}
 \tag{20}
-\]
+$$
 
 For a fixed compatible `n` and `R` tending to infinity this is
 
-\[
+$$
 \frac{\varphi(P)}{P\log\beta}\log R+O_n(1).
 \tag{21}
-\]
+$$
 
 Indeed inclusion-exclusion differs from `(phi(P)/P)L_R` by at most
 `2^pi(n)`, and the logarithm defining `L_R` is `log R+log 4+o(1)`.

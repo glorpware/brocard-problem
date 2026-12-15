@@ -175,7 +175,7 @@ For every r ∈ {0,1,...,n}, the number of rank-r matrices is [n r]_q A_r(q), wh
 - Already solvable on a subset of density α_t in 𝒟_t from r_2(C)=0; enlarge by considering r_2(C)=1 [21], [25].
 - (10.e) β_t=density of {D ∈ 𝒟_t:r_2(C)=1} in 𝒟_t = α_t if t even, (1-2^(1-t))α_t if t odd <= Proposition 9. lim_(t->inf) β_t=lim_(t->inf) α_t=α_inf.
 - Exactly one nontrivial second-kind decomposition D=D_1 D_2 for such D (unordered). The printed matrix is
-  (10.f) $R_2=\begin{pmatrix}(D_1/D_2)_4&(D_1/D_2)_4\\(D_1/D_2)_4&(D_2/D_1)_4\end{pmatrix}$,
+  (10.f) $R_2=\begin{pmatrix}(D_1/D_2) _ 4&(D_1/D_2) _ 4\cr(D_1/D_2) _ 4&(D_2/D_1) _ 4\end{pmatrix}$,
   interpreting biquadratic symbols ±1 as elements of F_2. [note: as printed the first column and first row repeat (D_1/D_2)_4; this matrix can have rank 2 for unequal symbols, contradicting the rank-one claim and singularity above. Kept literally.]
 - Four possibilities for the two symbols, each of density β_t/4 inside 𝒟_t. [omitted: derivation of the displayed R_2 and equidistribution of the two biquadratic symbols, asserted without proof, p. 12.]
 - If both symbols +1, R_2=0 and H_2 is strictly smaller than H. Otherwise rank R_2=1 and H=H_2 <= 8-rank formula. [note: the printed text repeats (D_1/D_2)_4 twice in its condition; subsequent cases refer to the two distinct symbols.]

@@ -2,19 +2,23 @@
 
 We use the fixed-congruence lemma of [the explicit next-prime proof](2026-12-11-explicit-next-prime.md). The argument is independent of the finite certificate computations.
 
-Fix an integer $m\ge1$ and a reduced class $a\bmod m$. Call $g$ good if it is even and for **each** $e\in\{\pm1\}$ there are infinitely many consecutive primes $p,q=p+g$ with $p\equiv q\equiv a\bmod m$, $p!+1$ nonsquare and
+Fix an integer $m\ge1$ and a reduced class $a\bmod m$. Call $g$ good if it is even and for **each** $e\in\lbrace\pm1\rbrace$ there are infinitely many consecutive primes $p,q=p+g$ with $p\equiv q\equiv a\bmod m$, $p!+1$ nonsquare and
+
 $$
- \left(\frac{p!+1}{q}\right)=e.
+\left(\frac{p!+1}{q}\right)=e.
 $$
+
 Write $P=\prod_{\ell\le47,\ \ell\nmid m}\ell$ over primes, $\delta=\varphi(P)/P$. Then
+
 $$
- \liminf_{D\to\infty}
- \frac{\#\{g\le mD:g\text{ good}\}}{D}
+\liminf_{D\to\infty}
+ \frac{\operatorname{card}\lbrace g\le mD:g\text{ good}\rbrace}{D}
  \ \ge\ \frac{\delta}{98}.
 $$
+
 In particular for $m=1$ the lower relative density among even gaps is at least $\delta/49$. The prime pairs giving the two signs at a fixed gap need not be the same. Removing true Brown indices uses C5.17 only.
 
-**Generic simultaneous control.** Take 50 distinct uniformly sampled elements $t_i$ of $V=\{1\le t\le D:(t,P)=1\}$ and set $h_i=mt_i$. The offsets are admissible, by their common residue at primes dividing $m$, the omission of zero at the remaining primes through 47, and cardinality thereafter. All differences are even. For each unordered pair put $d=|h_i-h_j|-1$, $f_d=d!+1$, $W_d=d!f_d$.
+**Generic simultaneous control.** Take 50 distinct uniformly sampled elements $t_i$ of $V=\lbrace1\le t\le D:(t,P)=1\rbrace$ and set $h_i=mt_i$. The offsets are admissible, by their common residue at primes dividing $m$, the omission of zero at the remaining primes through 47, and cardinality thereafter. All differences are even. For each unordered pair put $d=|h_i-h_j|-1$, $f_d=d!+1$, $W_d=d!f_d$.
 
 With probability $1-o(1)$ as $D\to\infty$, all $d>D^{0.7}$ and distinct pairs have their $d$ separated by more than $D^{0.7}$. Indeed one can condition on every position except one occurring on just one side of the comparison. Each condition excludes $O_m(D^{0.7})$ choices from $\gg_m D$. For every possible $d>D^{0.7}$ fix a prime $z(d)\in(d-D^{0.6},d]$ by Baker–Harman–Pintz, Theorem 1, using $d\le mD$. We may also suppose with probability $1-o(1)$ that $z(d)$ divides no $f_{d'}$ at a smaller selected $d'$. To see this, condition on every position except one in the second pair absent from the first. For fixed $z=z(d)$ all roots $z\mid f_u$ have $u<z$. Two at $u,u+r$ give $\prod_{j=1}^r(u+j)\equiv1\bmod z$, with at most $r$ possible $u$ by degree. Counting consecutive gaps up to $D^{1/3}$ this way and larger gaps by length gives $O_m(D^{2/3})$ roots. Each permits at most two choices of the last position. There are only constantly many comparisons.
 

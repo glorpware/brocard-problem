@@ -5,7 +5,7 @@ $ab=N=n!/4$ with $\log a,\log b\sim \tfrac12\log N$. Write $P$ for
 the odd primes of $a$, and $Q$ for the odd primes of $b$ that are
 $1\bmod4$ or have odd exponent $e_p=v_p(N)$. Call an odd prime
 meeting this disjunction eligible. The matrix has entries $[q/p]$,
-the binary Legendre symbols. Put $l=\operatorname{rank}_{\mathbb F_2}L_0$
+the binary Legendre symbols. Put $l=\operatorname{rank} _ {\mathbb F_2}L_0$
 for this rectangle. At a Brown index $n\ge8$ take $a$ to be the lower neighbor
 and $b=a+1$. Then $l\le\operatorname{rank}L$ in the Selmer manuscript.
 In the curve notation $C_m$, $m=2a+1$ is the square root. The letter
@@ -75,14 +75,16 @@ $(1-v)/8$. Use the moving law
 valuations and four for the primes. In a full-torus band the joint
 probability is $1/4$. For a rational limiting ratio $A/B$ in lowest
 terms, the correlation of one pair of parity signs on the line is
+
 $$
- \int_0^1(-1)^{\lfloor2At\rfloor+\lfloor2Bt\rfloor}\,dt
- =
+\int_0^1(-1)^{\lfloor2At\rfloor+\lfloor2Bt\rfloor}\thinspace dt
+ {}=
  \begin{cases}
   0 & 2\mid AB,\\
   1/(AB)& 2\nmid AB .
  \end{cases}
 $$
+
 In the even case translate by $1/2$. In the odd case divide into
 $2AB$ equal intervals indexed by $h=0,\ldots,2AB-1$. The sign is
 $(-1)^{(h\bmod A)+(h\bmod B)}$, so the Chinese remainder theorem
@@ -147,8 +149,9 @@ prime factors of odd valuation in one specified neighbor is at most
 $n^{v+o(1)}$. If that neighbor is $a$ and $0\le v<1$, then
 $t\sim(\log2)n/(2\log n)$. If it is $b$ and $0\le v<1/2$, then
 for each $\epsilon>0$ the regular rank eventually satisfies
+
 $$
- j\ge n^{(1-2v)/(2-2v)-\epsilon}.
+j\ge n^{(1-2v)/(2-2v)-\epsilon}.
 $$
 
 **Proof idea:** When $a$ has few odd valuations, the exceptional

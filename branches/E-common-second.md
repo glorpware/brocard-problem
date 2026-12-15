@@ -3,12 +3,14 @@
 Keep $B,b=B^2,a=B^2-1$ and $A_\pm$ from
 [E3.128](E-square-pairing.md). Thus $B\ge2$ and $32\mid ab$.
 For $D=\pm1$ write
+
 $$
- E_D:y^2=x(x+Da)(x+Db),\quad
+E_D:y^2=x(x+Da)(x+Db),\quad
  C_D:y^2=x(x^2-2D(2a+1)x+1).
 $$
+
 Use $\beta_2^D$ for the ordinary Cassels–Tate pairing on
-$\operatorname{Sel}_2(E_D)$ with values in $\{1,-1\}$. The
+$\operatorname{Sel} _ 2(E_D)$ with values in $\lbrace1,-1\rbrace$. The
 calculation works without the odd prime hypothesis in E3.102.
 Transferring it to $C_-$ by E3.127 will require that hypothesis.
 
@@ -19,8 +21,9 @@ $d$ supported on primes $1\bmod4$ in $A_-\cup A_+$, with
 $d\equiv1\bmod8$ and $(d/q)=1$ at **every** odd $q\mid B$.
 The triples $(d,d,1)$ belong to both two-Selmer groups, with
 the roots in the order $0,-Da,-Db$. For $d,e\in H_0$,
+
 $$
- \beta_2^+(d,e)=\beta_2^-(d,e)=\prod_{p\in A_+}(d,e)_p.     \tag{1}
+\beta_2^+(d,e)=\beta_2^-(d,e)=\prod_{p\in A_+}(d,e) _ p.     \tag{1}
 $$
 
 **Proof idea:** The correction of E3.128 disappears on $H_0$.
@@ -37,9 +40,11 @@ even when their coefficients become singular on reduction.
 
 **Proof.** Only the negative sign remains by E3.128. Its two
 quadrics, on setting the denominator to one, are
+
 $$
- dY^2=w^2+1,\qquad dX^2=w^2+B^2.                           \tag{2}
+dY^2=w^2+1,\qquad dX^2=w^2+B^2.                           \tag{2}
 $$
+
 They represent $(d,d,1)$ by the same full two-descent as
 [E3.73, §15](../docs/research/web-frey-two-selmer-growth.md).
 We check local solubility before evaluating. At infinity, at two
@@ -74,10 +79,12 @@ and squarefreeness gives coprimality. Include $d=1$.
 The two rational tangency points in $(Y,w)$ and $(X,w)$ are
 $(1/s,t/s)$ and $(B/s,Bt/s)$, taking $s\ne0$. For $c=1,B$ put
 $U_1=Y,U_B=X$ and
+
 $$
- L_c=dU_c-tw-cs,\qquad
+L_c=dU_c-tw-cs,\qquad
  L_c(dU_c+tw+cs)=(sw-ct)^2.                                \tag{3}
 $$
+
 These are the two tangents, indexed here by $c$. The geometric
 argument of [E3.126](E-second-pairing.md) uses only distinct
 rational roots and the soluble covering, so applies unchanged to
@@ -105,9 +112,9 @@ We now treat each odd $p\nmid B$.
    and the common sign can be chosen to make their common
    value nonzero, by (3) and the preceding nonvanishing.
    Thus $F$ is square. For $B\equiv-1\bmod p$,
-   $$
-     F\equiv(dY-tw)^2-s^2=d(w-tY)^2\bmod p.
-   $$
+
+   $$F\equiv(dY-tw)^2-s^2=d(w-tY)^2\bmod p.$$
+
    Here $t$ is a unit since $d$ is a nonsquare unit, and
    $w,Y$ cannot both vanish. Choose the common sign to make
    $w-tY$ nonzero modulo $p$. Thus $F$ has class $d$.
@@ -118,18 +125,17 @@ We now treat each odd $p\nmid B$.
    possible since $w^2\equiv-1$ and $t^2\equiv-s^2$.
    If $B\equiv1\bmod p$, both lines are $-2s$ modulo $p$.
    If $B\equiv-1\bmod p$, the identity
-   $$
-      (tw+Bs)(tw-Bs)=d(t^2X^2-B^2)
-   $$
+
+   $$(tw+Bs)(tw-Bs)=d(t^2X^2-B^2)$$
+
    gives
-   $$
-      L_B/d=X-\frac{t^2X^2-B^2}{tw-Bs}
-            \equiv\frac{(sX+1)^2}{2s}\pmod p .
-   $$
+
+   $$L_B/d=X-\frac{t^2X^2-B^2}{tw-Bs} \equiv\frac{(sX+1)^2}{2s}\pmod p .$$
+
    Choose the sign of $X$ for nonzero numerator. Since
    $L_1\equiv-2s\bmod p$ and $-1$ is square, $F/d$ is
    a square unit. Thus even with $p\mid e$ the symbol is
-   exactly $(d,e)_p$.
+   exactly $(d,e) _ p$.
 
 These cases give (1), using the odd Hilbert symbol formula in
 [Sutherland, Lecture 10, Theorem 10.7](https://math.mit.edu/classes/18.782/2013fa/LectureNotes10.pdf#page=2)

@@ -18,10 +18,10 @@ verification and does not certify a priority claim in the literature.
 
 For fixed k >= 2, the statement prescribes any pair
 
-\[
+$$
 0\le\gamma\le1,\qquad
 1-1/k+\gamma/k\le\delta\le1.
-\]
+$$
 
 It constructs powers strictly above and below F = n!, with power-to-factorial
 ratio tending to one, logarithmic gap exponent delta, and logarithmic gcd
@@ -91,9 +91,9 @@ J7.1 supplies r_n(D) >= (H/g)^{a-1/k}/(K^aR), for every fixed a below one
 and above 1/k. Since every prime divisor of g is at most n, r_n(D) divides
 D/g. Multiplication by g gives
 
-\[
+$$
 D\ge H^{a-1/k}g^{1-a+1/k}/(K^aR).
-\]
+$$
 
 For a sequence with m^k/F tending to one, log H/log F tends to one. Taking
 the limit first for a fixed a, then sending a to one, yields

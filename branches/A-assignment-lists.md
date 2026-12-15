@@ -5,7 +5,7 @@
 **Precise link.** Factor $N>1$ into pairwise coprime blocks $F_i>1$ and choose a positive divisor $Q\mid N$. A binary row $y$ assigns blocks with bit one to $b$ and the rest to $a$. A list fixes either $b-a\bmod Q$ or the following unit residues, one for each $Q_i=\gcd(Q,F_i)>1$.
 
 $$
- \Phi_i(y)=\prod_{j\ne i}F_j^{y_j}(-N/F_i)^{-y_i}\pmod{Q_i}.
+\Phi_i(y)=\prod_{j\ne i}F_j^{y_j}(-N/F_i)^{-y_i}\pmod{Q_i}.
 $$
 
 With $N=n!/4$, $Q=N$ and full prime power blocks, the all-one residue target is [A4.1](A-arithmetic.md) with one empty assignment to discard. No choice of primitive roots is required. See [the full proofs](../docs/research/2026-12-11-assignment-lists.md).
@@ -32,7 +32,7 @@ Lean: [`Brocard.assignment_card_le_five`](../lean/Brocard/Arithmetic/AssignmentB
 
 ### A4.6 A large squarefree part on the common blocks
 
-**Plain statement:** For $N=n!/4$ in full prime power blocks and a full $\Phi$ collision, the odd part $d$ of $\operatorname{sf}(C)$ satisfies $\log_n d\ge P_*(n)-O(1)$ as $n\to\infty$, with $P_*$ as in A5.29.
+**Plain statement:** For $N=n!/4$ in full prime power blocks and a full $\Phi$ collision, the odd part $d$ of $\operatorname{sf}(C)$ satisfies $\log_n d\ge P_\ast(n)-O(1)$ as $n\to\infty$, with $P_\ast$ as in A5.29.
 
 **Proof idea:** The negative squareclass of $C$ gives a nonprincipal quadratic character. Odd-valuation primes in $C$ ramify, while those in $AB$ split by A4.3. The conductor divides $8d$ and has no inert mass at odd valuations. The conductor bound in A5.29 then forces the stated size.
 
@@ -178,7 +178,7 @@ The [triple restrictions](../docs/research/2026-12-11-triple-restrictions.md) an
 
 ### A4.27 Extreme products determine the middle ratios
 
-**Plain statement:** Any triple has $D^2<B$. For fixed $G,B,C$ the integer $D$ and the unordered pair $\{x,y\}$ are unique across all triples, even with varying targets and block systems.
+**Plain statement:** Any triple has $D^2<B$. For fixed $G,B,C$ the integer $D$ and the unordered pair $\lbrace x,y\rbrace$ are unique across all triples, even with varying targets and block systems.
 
 **Proof idea:** If $D^2\ge B$ then $G>C>D^3B$ and $G<B^3$ imply $h,r<B/D$. Both terms in the congruence of A4.24 are then smaller than $B^2$ and positive. Equality forces $D\mid h$, impossible. For two triples, eliminate $r^2$ from their congruences. The determinant $sD'-s'D$ has size less than $B^2$, so the reduced fractions $s/D$ agree. This fixes both the sum and the product of $x,y$.
 

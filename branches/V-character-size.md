@@ -1,6 +1,6 @@
 # V5 · Extending trace tables and measuring their cost
 
-**Precise link.** Let $n\ge4$, $G=A_n$ and $N=|G|$. The degree $m\in\mathbb Z$ and the signs $\epsilon_p$ for primes $p\le n$ satisfy $m\equiv\epsilon_p$ modulo the full $p$-part of $N$. By [V5.2](V-alternating-characters.md) this is exactly what is needed to realize the signs on nonidentity elements of prime power order by a degree-$m$ virtual character. A common-sign subgroup is a nontrivial subgroup for which every prime dividing its order has the same sign. The [mark construction](V-permutation-marks.md) also prescribes the fixed-point counts of such subgroups.
+**Precise link.** Let $n\ge4$, $G=A_n$ and $N=|G|$. The degree $m\in\mathbb Z$ and the signs $\epsilon_p$ for primes $p\le n$ satisfy $m\equiv\epsilon_p$ modulo the full $p$-part of $N$. By [V5.2](V-alternating-characters.md) this is exactly what is needed to realize the signs on nonidentity elements of prime power order by a degree $m$ virtual character. A common-sign subgroup is a nontrivial subgroup for which every prime dividing its order has the same sign. The [mark construction](V-permutation-marks.md) also prescribes the fixed-point counts of such subgroups.
 
 ## One odd cycle and an arbitrary power of two
 
@@ -58,24 +58,24 @@
 
 ### V5.42 The most likely partition at random size
 
-**Plain statement:** Give partitions of arbitrary size $j$ the probabilities $e^{-n}n^j(f^\lambda/j!)^2$, where $f^\lambda$ is the corresponding irreducible degree. The logarithm of the largest probability is $-(2d_*+o(1))\sqrt n$ with $d_*=\pi\int_0^1 C(r)\sin(\pi r)\,dr$.
+**Plain statement:** Give partitions of arbitrary size $j$ the probabilities $e^{-n}n^j(f^\lambda/j!)^2$, where $f^\lambda$ is the corresponding irreducible degree. The logarithm of the largest probability is $-(2d_\ast+o(1))\sqrt n$ with $d_\ast=\pi\int_0^1 C(r)\sin(\pi r)\thinspace dr$.
 
 **Proof idea:** Encode a partition by its occupied integer positions $\lambda_i-i$. Use the local kernel theorem of Borodin, Okounkov and Olshanski on compact interior intervals. Fourier projections on short blocks approximate the kernel in mean square by Parseval and the expected size identity. Apply V5.40 and V5.41 and take Riemann sums. A factorial estimate controls partitions leaving the finite window, even relative to the small largest probability.
 
 ### V5.43 The largest degree at fixed size
 
-**Plain statement:** For the largest irreducible degree $D_n$ of $S_n$, $\log(\sqrt{n!}/D_n)=(d_*+o(1))\sqrt n$, with $2/3<d_*<3/4$ and $d_*$ given by V5.42.
+**Plain statement:** For the largest irreducible degree $D_n$ of $S_n$, $\log(\sqrt{n!}/D_n)=(d_\ast+o(1))\sqrt n$, with $2/3<d_\ast<3/4$ and $d_\ast$ given by V5.42.
 
 **Proof idea:** Compare a maximizing partition in V5.42 with the Poisson mass at its size. This puts its size within $o(n^{3/4})$ of $n$. Principal minor bounds give many adjacent particle-vacancy pairs of each orientation near the center. The logarithmic interaction formula for the hook product lets one move a sparse collection of particles to reach the exact target size at cost $o(\sqrt n)$. The symmetry and interpolation bound in V5.41 give explicit rational bounds on the integral. The proof does not obtain the quantitative error term of Aggarwal and Elboim.
 
 ### V5.44 A two-sided energy inequality
 
-**Plain statement:** Let $B$ be the elements with both signs among the prime divisors of their order, or all mixed-order elements, and let $b$ count their symmetric-group cycle types. Among degree-$m$ virtual characters taking the prescribed traces off $B$ away from identity, the minimum of $N^{-1}\sum_{g\in B}|\chi(g)|^2$ lies between $|m|/D_n-m^2/N-1$ and $n^2b/4$. The upper bound can hold with every absolute multiplicity at most $\sqrt{m^2/N+1}+n\sqrt{\log(8(n+1)^4)}$.
+**Plain statement:** Let $B$ be the elements with both signs among the prime divisors of their order, or all mixed-order elements, and let $b$ count their symmetric-group cycle types. Among degree $m$ virtual characters taking the prescribed traces off $B$ away from identity, the minimum of $N^{-1}\sum_{g\in B}|\chi(g)|^2$ lies between $|m|/D_n-m^2/N-1$ and $n^2b/4$. The upper bound can hold with every absolute multiplicity at most $\sqrt{m^2/N+1}+n\sqrt{\log(8(n+1)^4)}$.
 
 **Proof idea:** Integer multiplicities force the full squared norm to be at least $|m|/D_n$. For an upper bound, mark one or two cycle lengths and induce arbitrary irreducibles on the remaining letters. The corrections span the mixed types and satisfy a uniform squared norm estimate by orthogonality. Randomly round the coordinates in a basis. A local lemma argument keeps every multiplicity small while bounding the conditional expectation of the energy.
 
 ### V5.45 An unavoidable cost at Brown degree
 
-**Plain statement:** For either choice of $B$ at sufficiently large Brown indices, the minimum in V5.44 is at least $\exp((d_*-o(1))\sqrt n)$ and at most $\exp((\pi\sqrt{2/3}+o(1))\sqrt n)$.
+**Plain statement:** For either choice of $B$ at sufficiently large Brown indices, the minimum in V5.44 is at least $\exp((d_\ast-o(1))\sqrt n)$ and at most $\exp((\pi\sqrt{2/3}+o(1))\sqrt n)$.
 
 **Proof idea:** Here $m^2=n!+1$ makes the subtracted terms bounded. Insert V5.43 in the lower bound. Bound $b$ by the partition count, using its generating function and the sum of inverse squares. This compares total energy over the whole group with the separate pointwise restrictions on a few cycle types.

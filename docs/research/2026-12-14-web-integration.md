@@ -43,7 +43,7 @@ $j=N,\ldots,N+H$. By [B3.76](../../branches/B-wilson-smooth-density.md)
 **no nonempty product** of the integers
 
 $$
- W_j=j!\,(j!+\sigma_j)
+W_j=j!\thinspace(j!+\sigma_j)
 $$
 
 is a square. Previously the upper endpoint for $c$ was
@@ -87,7 +87,7 @@ to one side. The hard step is keeping the gap exactly one.
 In the maximal order of $\mathbb Q(\sqrt D)$ write
 $m+\sqrt F=\eta^h$ for the least totally positive unit $\eta>1$.
 The reviewed [A6.116–119](../../branches/A-signed-exponents.md) give
-$h\in\{1,2,3,6\}$ and upper cutoffs for the cases divisible by three.
+$h\in\lbrace1,2,3,6\rbrace$ and upper cutoffs for the cases divisible by three.
 
 - **The order of the unit.** [A6.147–170](../../branches/A-web-factorial-order.md)
   pass from the class group of the order $\mathbb Z[\sqrt F]$ to
@@ -194,7 +194,7 @@ retain full row rank after keeping any fixed share above half of the
 log weight. Full rank
 does not bound the smallest eigenvalue of the relevant Gram matrix.
 The reviewed global upper bound remains
-[$0.532706(\log X)^3+O((1+\log X)^2)$](../../ai/C10.3.md).
+$0.532706(\log X)^3+O((1+\log X)^2)$ ([C10.3](../../ai/C10.3.md)).
 Even a sharper count could allow one isolated fourth index.
 
 ## Next tests

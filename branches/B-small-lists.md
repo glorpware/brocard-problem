@@ -7,11 +7,13 @@ guesses let $c_{i,p}\in[-1,1]$ be the signed fraction of
 available precision in guess $i$. At depth $j-1$ the values
 $c_{i,p}=\xi_p g_p/(j e_p)$ include $0,1,-1$. For any nonempty
 family $\mathcal F$ define its guaranteed score
+
 $$
- D_q(\mathcal F)=\max_{\text{lists of }q}
+D_q(\mathcal F)=\max_{\text{lists of }q}
  \min_{\epsilon\in\mathcal F}
  \max_{1\le i\le q}\left|\sum_{p\le n}c_{i,p}b_p\epsilon_p\right|.
 $$
+
 The notation suppresses $n,j$. A list of at most $q$ guesses covering the family at
 threshold $u$ exists exactly when $D_q(\mathcal F)>u$.
 A list may repeat guesses.
@@ -48,11 +50,13 @@ steps. Apply the triangle inequality to the last rounding.
 **Plain statement:** Let $w_1\ge w_2\ge\cdots$ be the factorial
 weights $b_p$ in decreasing order padded with zeros. For all
 assignments $\mathcal A$, every $n\ge4$ and every depth,
+
 $$
- D_1(\mathcal A)=w_1,\qquad
+D_1(\mathcal A)=w_1,\qquad
  D_2(\mathcal A)=D_3(\mathcal A)=w_1+w_2,\qquad
  D_4(\mathcal A)=w_1+w_2+w_3.
 $$
+
 All are attained using only full or zero precisions.
 
 **Proof idea:** Guess every relative sign pattern of the first
@@ -72,7 +76,7 @@ vertices of their cube unless the closest vertex already works.
 the first $r$ signs up to simultaneous reversal with all later
 weights omitted. Ignore padded coordinates or repeat guesses.
 For upper bounds apply B8.140 starting at all coefficients
-zero, with columns $(c_{i,p}b_p)_{i=1}^q$. For $q=1,2$
+zero, with columns $(c_{i,p}b_p) _ {i=1}^q$. For $q=1,2$
 the rounding bound suffices. For $q=3,4$ it suffices unless
 exactly $q$ coordinates remain free.
 
@@ -101,10 +105,12 @@ remaining vertex to obtain the upper bound $W\le\sum_{i<q}w_i$.
 
 **Plain statement:** For $q\le2$ and any shifts $d_i\in[-1,1]$
 there are signs $\epsilon_p$ with
+
 $$
- \left|\sum_p(c_{i,p}-d_i)b_p\epsilon_p\right|\le2w_1
+\left|\sum_p(c_{i,p}-d_i)b_p\epsilon_p\right|\le2w_1
  \qquad(1\le i\le q).
 $$
+
 This also holds on any subset of the primes.
 
 **Proof idea:** Shifted row coefficients at distinct primes
@@ -141,21 +147,25 @@ the possible error, giving $2w_1$.
 
 **Plain statement:** Fix $q\ge1$ and write $a_p=\log p/(p-1)$.
 For real $P\ge2$ define
+
 $$
- C_q(P)=\max_{|d_i|,|c_{i,p}|\le1}
+C_q(P)=\max_{|d_i|,|c_{i,p}|\le1}
  \min_{\epsilon_p=\pm1}\max_{i\le q}
  \left|\sum_{p\le P}(c_{i,p}-d_i)a_p\epsilon_p\right|,
  \qquad C_q=\sup_{P\ge2} C_q(P).
 $$
+
 Take $\mathcal F$ from B8.137 with any $h\to0$ in the
 unconditional range of [I4.32](I4-tilted-congruences.md) or,
 **assuming Dirichlet GRH**, in the conditional range. Here
 neither $u$ nor $t$ is required. Then $C_q<\infty$, and for
 some fixed $\delta>0$, uniformly in targets and $j\ge1$,
+
 $$
- C_q-h-O_q(1/j+n^{-\delta})\le D_q(\mathcal F)
+C_q-h-O_q(1/j+n^{-\delta})\le D_q(\mathcal F)
        \le C_q+O_q(n^{-\delta}). \tag{1}
 $$
+
 In particular $D_q(\mathcal F)\to C_q$ whenever $j\to\infty$.
 
 **Proof idea:** On a narrow window the same constant may be
@@ -176,9 +186,11 @@ since only finitely many sign patterns occur. The constants
 are nondecreasing in $P$ by extending $c_{i,p}=d_i$ at new
 primes. They are bounded by $2q\log2$ by B8.140 starting at
 zero and using $a_p\le a_2$. More precisely
+
 $$
- 0\le C_q-C_q(P)\le 2q\log P/(P-1). \tag{2}
+0\le C_q-C_q(P)\le 2q\log P/(P-1). \tag{2}
 $$
+
 For any longer list of primes first choose signs on the
 initial primes attaining the minimum for their given rows.
 Then use B8.140 from zero for the remainder.
@@ -188,8 +200,9 @@ for $\alpha$ in I4.31 and take $\delta=\alpha/4$.
 Under Dirichlet GRH in the larger range take $Y=n^{7/8}$
 and $\delta=1/8$. Set $P=Y^{1/3}$. The following use
 [I4.27](I4-tilted-splits.md) and its elementary estimates:
+
 $$
- \sum_{p\le P}|a_p-b_p|\ll P(\log n)/n=o(n^{-\delta}),
+\sum_{p\le P}|a_p-b_p|\ll P(\log n)/n=o(n^{-\delta}),
  \quad \max_{p>P}b_p\ll(\log P)/P=o(n^{-\delta}).
 $$
 
@@ -246,10 +259,12 @@ dividing $B$ through $Y$.
 
 **Plain statement:** In the filtered families of B8.143,
 using **Dirichlet GRH** only in its larger range,
+
 $$
- D_1(\mathcal F)=2\log2+o(1),\qquad
+D_1(\mathcal F)=2\log2+o(1),\qquad
  D_2(\mathcal F)=2\log2+o(1)
 $$
+
 uniformly over all depths. In contrast a third guess can
 guarantee at least $\log3+(\log5)/2-o(1)>2\log2$.
 For one or two guesses the least sufficient $j$ is asymptotic

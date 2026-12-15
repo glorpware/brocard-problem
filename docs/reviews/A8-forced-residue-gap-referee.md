@@ -76,9 +76,9 @@ theorem.
 For `n=p-1`, Wilson gives `n! = -1 mod p`. From the proposed integer
 equation one obtains
 
-\[
+$$
 (2t^3-1)^2=4(t^6-t^3)+1\equiv0\pmod p.
-\]
+$$
 
 Because the modulus is prime, `2t^3=1 mod p`, so `t` is a unit. Raising to
 `(p-1)/3` and applying Fermat gives the forbidden equality
@@ -100,10 +100,10 @@ multiple of three, both larger than their respective small prime factors.
 I expanded both identities independently. With
 `p=1+3q^2=x^2+3d^2`, they are
 
-\[
+$$
 3((qx)^2-d^2)=p(x^2-1),\qquad
 p^2-3(qx\pm d)^2=(x\mp3qd)^2.
-\]
+$$
 
 The first gives divisibility of `(qx-d)(qx+d)` by `p`, because `p!=3`.
 The second gives `|qx±d|<=p/sqrt(3)<p`. Primality therefore forces one
@@ -127,11 +127,11 @@ The AM–GM chain in the note is valid. The inequality
 `7^6<2^17` makes the final comparison strict. The needed exponent margin
 is exactly
 
-\[
+$$
 n(m+5/6)\le(n-4)(m+1)
 \quad\Longleftrightarrow\quad
 2^{m-1}\ge4(m+1).
-\]
+$$
 
 At `m=6` it is `32>=28`. Doubling the left side preserves the inequality
 at the next integer because `8(m+1)>=4(m+2)` in this range. Therefore
@@ -220,11 +220,11 @@ valid. The quantifiers in the final draft correctly let `N` vary with `K`.
 I independently checked the near-threshold example by exact trial
 division and lifting:
 
-\[
+$$
 N=16777972=4\cdot4194493,\quad
 r_{12}=16777213,\quad
 r_{13}=50331645,\quad s_{13}=16777219.
-\]
+$$
 
 The odd factor is prime and one modulo three, so `D=4` is the full forced
 divisor. At depth twelve the size and uniqueness inequalities pass, but

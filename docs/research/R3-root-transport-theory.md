@@ -6,8 +6,8 @@ Scope: exact transport along the **factorial index**, the finite candidate paths
 in R3.17, and the algebra needed to certify their death. This note does not claim
 a resolution of the Brocard–Ramanujan conjecture or mathematical novelty.
 
-**Main research finding.** A candidate for target \(N=138\), whose minimal
-anchor is \(h=80\), survives four subsequent transitions and dies at the
+**Main research finding.** A candidate for target $N=138$, whose minimal
+anchor is $h=80$, survives four subsequent transitions and dies at the
 fifth, index 85. Thus a universal extension of the previously observed
 four-step bound is false. This does not contradict the recorded finite
 observation for targets at most 110.
@@ -38,229 +38,229 @@ factorial indices.
 
 ## 2. Definitions
 
-For an integer index \(n\ge4\), put
+For an integer index $n\ge4$, put
 
-\[
- M_n=\frac{n!}{4},\qquad
- \mathcal R_n=\{x\in\mathbb Z:0\le x<M_n,
-                          \ M_n\mid x(x+1)\}.
-\]
+$$
+M_n=\frac{n!}{4},\qquad
+ \mathcal R_n=\lbrace x\in\mathbb Z:0\le x<M_n,
+                          \ M_n\mid x(x+1)\rbrace.
+$$
 
-The zero residue is included in \(\mathcal R_n\), because it can have a
+The zero residue is included in $\mathcal R_n$, because it can have a
 nonzero lift at a later prime step. It is excluded from candidate solutions to
-\(x(x+1)=M_N>0\). The least **positive** congruence root is a different
+$x(x+1)=M_N>0$. The least **positive** congruence root is a different
 object; keeping only that root would lose valid later branches.
 
-For a transition to \(s=n+1\ge5\), write \(M=M_{s-1}\). Every integer
-\(y\) in the canonical interval \(0\le y<sM\) has a unique representation
+For a transition to $s=n+1\ge5$, write $M=M_{s-1}$. Every integer
+$y$ in the canonical interval $0\le y<sM$ has a unique representation
 
-\[
- y=x+tM,\qquad 0\le x<M,\quad 0\le t<s.
-\]
+$$
+y=x+tM,\qquad 0\le x<M,\quad 0\le t<s.
+$$
 
-If \(y\in\mathcal R_s\), then reduction modulo \(M\) shows that
-\(x\in\mathcal R_{s-1}\). For such an \(x\), define the nonnegative
-integer \(j=x(x+1)/M\). The exact identity R3.11 gives
+If $y\in\mathcal R_s$, then reduction modulo $M$ shows that
+$x\in\mathcal R_{s-1}$. For such an $x$, define the nonnegative
+integer $j=x(x+1)/M$. The exact identity R3.11 gives
 
-\[
- y(y+1)=M\bigl(j+(2x+1)t+Mt^2\bigr).                 \tag{2.1}
-\]
+$$
+y(y+1)=M\bigl(j+(2x+1)t+Mt^2\bigr).                 \tag{2.1}
+$$
 
-Consequently the admissible digits are exactly the roots modulo \(s\) of
+Consequently the admissible digits are exactly the roots modulo $s$ of
 
-\[
- j+(2x+1)t+Mt^2\equiv0\pmod s.                    \tag{2.2}
-\]
+$$
+j+(2x+1)t+Mt^2\equiv0\pmod s.                    \tag{2.2}
+$$
 
-All residues used below are represented in \(\{0,\ldots,s-1\}\).
+All residues used below are represented in $\lbrace0,\ldots,s-1\rbrace$.
 
 ## 3. R3.29: complete canonical lift classification
 
-**Theorem.** For every \(s\ge5\) and every
-\(x\in\mathcal R_{s-1}\), all canonical lifts to \(\mathcal R_s\) are
+**Theorem.** For every $s\ge5$ and every
+$x\in\mathcal R_{s-1}$, all canonical lifts to $\mathcal R_s$ are
 given by the following table. Every listed digit produces a root, and no other
 digit does.
 
-| Transition index \(s\) | Digits \(t\pmod s\) | Number of lifts |
+| Transition index $s$ | Digits $t\pmod s$ | Number of lifts |
 | --- | --- | --- |
-| Prime \(s\ge5\) | \(4x\), \(4(x+1)\) | Exactly two |
-| Composite \(s\ne8\) | \(-j(2x+1)\) | Exactly one |
-| \(s=8\) | \(-j(2x+5)\) | Exactly one |
+| Prime $s\ge5$ | $4x$, $4(x+1)$ | Exactly two |
+| Composite $s\ne8$ | $-j(2x+1)$ | Exactly one |
+| $s=8$ | $-j(2x+5)$ | Exactly one |
 
 ### 3.1 Prime step
 
-Let \(s=p\ge5\) be prime. Wilson's theorem gives
-\(4M=(p-1)!\equiv-1\pmod p\), so \(M\) is invertible modulo \(p\)
-and \(M^{-1}\equiv-4\pmod p\). A lift is a root exactly when
+Let $s=p\ge5$ be prime. Wilson's theorem gives
+$4M=(p-1)!\equiv-1\pmod p$, so $M$ is invertible modulo $p$
+and $M^{-1}\equiv-4\pmod p$. A lift is a root exactly when
 
-\[
- (x+tM)(x+tM+1)\equiv0\pmod p.
-\]
+$$
+(x+tM)(x+tM+1)\equiv0\pmod p.
+$$
 
-Because \(\mathbb F_p\) is a field, this is equivalent to either
-\(x+tM=0\) or \(x+tM=-1\). Solving those two linear equations gives
-\(t=4x\) or \(t=4(x+1)\), respectively. Their difference is four,
+Because $\mathbb F_p$ is a field, this is equivalent to either
+$x+tM=0$ or $x+tM=-1$. Solving those two linear equations gives
+$t=4x$ or $t=4(x+1)$, respectively. Their difference is four,
 which is nonzero modulo a prime at least five. Thus the two canonical digits
 are distinct.
 
-The reduction from divisibility by \(pM\) to the condition modulo \(p\)
-is valid here because \(M\mid y(y+1)\) already follows from
-\(x\in\mathcal R_{p-1}\) and \(y\equiv x\pmod M\), while
-\(\gcd(p,M)=1\).
+The reduction from divisibility by $pM$ to the condition modulo $p$
+is valid here because $M\mid y(y+1)$ already follows from
+$x\in\mathcal R_{p-1}$ and $y\equiv x\pmod M$, while
+$\gcd(p,M)=1$.
 
 ### 3.2 Composite steps other than eight
 
-For \(s=6\), \(M=5!/4=30\), so \(s\mid M\). For every composite
-\(s\ge9\), the existing factorial-specific theorem R3.16 gives
-\(s\mid M\). These are exactly the composite transitions under consideration
+For $s=6$, $M=5!/4=30$, so $s\mid M$. For every composite
+$s\ge9$, the existing factorial-specific theorem R3.16 gives
+$s\mid M$. These are exactly the composite transitions under consideration
 other than eight.
 
 Equation (2.2) therefore reduces to
 
-\[
- j+(2x+1)t\equiv0\pmod s.
-\]
+$$
+j+(2x+1)t\equiv0\pmod s.
+$$
 
 Moreover,
 
-\[
- (2x+1)^2=1+4x(x+1)=1+4Mj\equiv1\pmod s.
-\]
+$$
+(2x+1)^2=1+4x(x+1)=1+4Mj\equiv1\pmod s.
+$$
 
-Thus \(2x+1\) is a unit and is its own inverse, even though the modulus
-\(s\) is composite. Multiplication by this inverse gives the unique digit
-\(t\equiv-j(2x+1)\pmod s\). No primality assumption was used in this
+Thus $2x+1$ is a unit and is its own inverse, even though the modulus
+$s$ is composite. Multiplication by this inverse gives the unique digit
+$t\equiv-j(2x+1)\pmod s$. No primality assumption was used in this
 linear step.
 
 ### 3.3 The exceptional step eight
 
-Here \(M=7!/4=1260\equiv4\pmod8\), so discarding the quadratic term
-in (2.2) would be an error. For every integer \(t\), the product
-\(t(t-1)\) is even. Therefore
+Here $M=7!/4=1260\equiv4\pmod8$, so discarding the quadratic term
+in (2.2) would be an error. For every integer $t$, the product
+$t(t-1)$ is even. Therefore
 
-\[
- 4t^2\equiv4t\pmod8,
-\]
+$$
+4t^2\equiv4t\pmod8,
+$$
 
 and (2.2) becomes
 
-\[
- j+(2x+5)t\equiv0\pmod8.
-\]
+$$
+j+(2x+5)t\equiv0\pmod8.
+$$
 
-The coefficient \(2x+5\) is odd. Every odd integer has square congruent
-to one modulo eight: writing it as \(2u+1\) gives
-\((2u+1)^2-1=4u(u+1)\), which is divisible by eight. Hence that
+The coefficient $2x+5$ is odd. Every odd integer has square congruent
+to one modulo eight: writing it as $2u+1$ gives
+$(2u+1)^2-1=4u(u+1)$, which is divisible by eight. Hence that
 coefficient is its own inverse modulo eight. The unique digit is
-\(t\equiv-j(2x+5)\pmod8\), as asserted.
+$t\equiv-j(2x+5)\pmod8$, as asserted.
 
 ### 3.4 Completeness and absence of duplicate roots
 
 Every canonical root at the new modulus reduces to a canonical root at the old
-modulus, and every canonical integer has a unique pair \((x,t)\) in the
+modulus, and every canonical integer has a unique pair $(x,t)$ in the
 displayed ranges. The solved digit equations therefore establish both
 surjectivity and injectivity of the enumeration. This proves a complete
 recurrence, rather than a test that might discard some residue classes.
 
 ### 3.5 Root count and reflection
 
-At index four, \(M_4=6\) and
-\(\mathcal R_4=\{0,2,3,5\}\). The theorem doubles the root count at
+At index four, $M_4=6$ and
+$\mathcal R_4=\lbrace0,2,3,5\rbrace$. The theorem doubles the root count at
 each subsequent prime and leaves it unchanged at each composite. It follows by
 induction that
 
-\[
- |\mathcal R_n|=2^{\pi(n)}\qquad(n\ge4),           \tag{3.1}
-\]
+$$
+|\mathcal R_n|=2^{\pi(n)}\qquad(n\ge4),           \tag{3.1}
+$$
 
-where \(\pi(n)\) counts primes at most \(n\). This also follows
+where $\pi(n)$ counts primes at most $n$. This also follows
 independently from the Chinese remainder theorem: each full prime-power factor
-of \(M_n\) must divide exactly one of the coprime integers \(x,x+1\),
-and all primes at most \(n\) occur in \(M_n\) for \(n\ge4\).
+of $M_n$ must divide exactly one of the coprime integers $x,x+1$,
+and all primes at most $n$ occur in $M_n$ for $n\ge4$.
 
 There is a useful additional consistency check. The map
-\(x\mapsto M_n-1-x\) preserves the root set, since
+$x\mapsto M_n-1-x$ preserves the root set, since
 
-\[
- (M_n-1-x)(M_n-x)-x(x+1)=M_n(M_n-1-2x).
-\]
+$$
+(M_n-1-x)(M_n-x)-x(x+1)=M_n(M_n-1-2x).
+$$
 
-It is a fixed-point-free involution: \(M_n\) is even for \(n\ge4\),
-whereas a fixed point would require the even number \(2x\) to equal the
-odd number \(M_n-1\). There are therefore \(2^{\pi(n)-1}\)
-reflection pairs. In particular, zero must be paired with \(M_n-1\), not
+It is a fixed-point-free involution: $M_n$ is even for $n\ge4$,
+whereas a fixed point would require the even number $2x$ to equal the
+odd number $M_n-1$. There are therefore $2^{\pi(n)-1}$
+reflection pairs. In particular, zero must be paired with $M_n-1$, not
 removed before a complete root-count comparison.
 
 ## 4. R3.25: an exact finite survivor certificate
 
-Fix a target \(N\ge4\). Let
+Fix a target $N\ge4$. Let
 
-\[
- h=h(N)=\min\{k\ge4:M_k^2\ge M_N\}
-\]
+$$
+h=h(N)=\min\lbrace k\ge4:M_k^2\ge M_N\rbrace
+$$
 
-be its minimal factorial anchor. It exists and satisfies \(h\le N\).
+be its minimal factorial anchor. It exists and satisfies $h\le N$.
 Define the integer bound
 
-\[
- B_N=\left\lfloor\frac{\sqrt{1+4M_N}-1}{2}\right\rfloor
-\]
+$$
+B_N=\left\lfloor\frac{\sqrt{1+4M_N}-1}{2}\right\rfloor
+$$
 
 and the complete initial candidate set
 
-\[
- C_{N,h}=\{x\in\mathcal R_h:1\le x\le B_N\}.
-\]
+$$
+C_{N,h}=\lbrace x\in\mathcal R_h:1\le x\le B_N\rbrace.
+$$
 
-The bound is precisely equivalent to \(0<x\) and
-\(x(x+1)\le M_N\). Every candidate satisfies \(x<M_h\): otherwise
-\(x(x+1)\ge M_h(M_h+1)>M_h^2\ge M_N\).
+The bound is precisely equivalent to $0<x$ and
+$x(x+1)\le M_N$. Every candidate satisfies $x<M_h$: otherwise
+$x(x+1)\ge M_h(M_h+1)>M_h^2\ge M_N$.
 
-For \(h\le s\le N\), put
+For $h\le s\le N$, put
 
-\[
- A_{h,s}=\frac{s!}{h!},\qquad
- S_{N,s}=\{x\in C_{N,h}:A_{h,s}\mid x(x+1)/M_h\}.
+$$
+A_{h,s}=\frac{s!}{h!},\qquad
+ S_{N,s}=\lbrace x\in C_{N,h}:A_{h,s}\mid x(x+1)/M_h\rbrace.
                                                                \tag{4.1}
-\]
+$$
 
-Thus \(A_{h,h}=1\) and \(S_{N,h}=C_{N,h}\). The cancellation
-identity \(M_s=M_h A_{h,s}\) proves that (4.1) is exactly
+Thus $A_{h,h}=1$ and $S_{N,h}=C_{N,h}$. The cancellation
+identity $M_s=M_h A_{h,s}$ proves that (4.1) is exactly
 
-\[
- S_{N,s}=\{x\in C_{N,h}:M_s\mid x(x+1)\}.       \tag{4.2}
-\]
+$$
+S_{N,s}=\lbrace x\in C_{N,h}:M_s\mid x(x+1)\rbrace.       \tag{4.2}
+$$
 
 The survivor sets are decreasing. In a successive quotient implementation,
-the surviving quotient at index \(s-1\) must be divisible by \(s\)
-and is then divided by \(s\). In a separate implementation one may check
+the surviving quotient at index $s-1$ must be divisible by $s$
+and is then divided by $s$. In a separate implementation one may check
 the exact divisibility in (4.2) without reusing that recurrence.
 
 **Certificate theorem.** The final survivor set is exactly
 
-\[
- S_{N,N}=\{x\in\mathbb N:x(x+1)=M_N\}.          \tag{4.3}
-\]
+$$
+S_{N,N}=\lbrace x\in\mathbb N:x(x+1)=M_N\rbrace.          \tag{4.3}
+$$
 
 **Proof.** If a candidate survives, its positive product is a multiple of
-\(M_N\) and is at most \(M_N\), so it equals \(M_N\).
-Conversely, a solution has \(x>0\), satisfies the candidate bound, is
-strictly less than \(M_h\), and is a root modulo every intermediate
+$M_N$ and is at most $M_N$, so it equals $M_N$.
+Conversely, a solution has $x>0$, satisfies the candidate bound, is
+strictly less than $M_h$, and is a root modulo every intermediate
 factorial modulus. It therefore belongs to every survivor set. This proves
 both directions.
 
 Equation (4.3) also certifies the original positive square roots:
-\(m=2x+1\), since \(m^2=4x(x+1)+1=N!+1\). No square-root
-approximation is used in the divisibility argument; the bound \(B_N\)
+$m=2x+1$, since $m^2=4x(x+1)+1=N!+1$. No square-root
+approximation is used in the divisibility argument; the bound $B_N$
 can be computed with exact integer square root.
 
 ### 4.1 Why lifted digits cannot rescue a dead candidate
 
-At every intermediate index \(s\ge h\), a nonzero lift of a fixed
-canonical candidate has size at least \(M_s\ge M_h\). Its consecutive
-product is therefore larger than \(M_h^2\), and hence larger than the
-target \(M_N\). Every possible target solution is already one of the
-fixed integers in \(C_{N,h}\); survival after the anchor is the retention
+At every intermediate index $s\ge h$, a nonzero lift of a fixed
+canonical candidate has size at least $M_s\ge M_h$. Its consecutive
+product is therefore larger than $M_h^2$, and hence larger than the
+target $M_N$. Every possible target solution is already one of the
+fixed integers in $C_{N,h}$; survival after the anchor is the retention
 of the zero digit. It is not permission to select a later nonzero lift.
 
 This observation is the reason that the finite death experiment can be much
@@ -271,37 +271,37 @@ the requirement that the initial anchor root set be complete.
 
 For a non-solution candidate, define
 
-\[
- d_{N,h}(x)=\min\{s:h<s\le N,\ M_s\nmid x(x+1)\}.
-\]
+$$
+d_{N,h}(x)=\min\lbrace s:h<s\le N,\ M_s\nmid x(x+1)\rbrace.
+$$
 
 The set is nonempty by (4.3). A solution is recorded separately, without an
 artificial finite death time. The statement “dies within four steps” means
-exactly \(d_{N,h}(x)-h\le4\) for every non-solution candidate in the
+exactly $d_{N,h}(x)-h\le4$ for every non-solution candidate in the
 specified finite target range.
 
 There is also a valuation description, useful for an independent audit. For a
-positive integer \(z=4x(x+1)\), divisibility by \(M_s\) is equivalent
-to divisibility of \(z\) by \(s!\). Thus the first failed index is the
-first \(s\) for which at least one prime satisfies
-\(v_p(s!)>v_p(z)\). This includes primes absent from \(z\), whose
+positive integer $z=4x(x+1)$, divisibility by $M_s$ is equivalent
+to divisibility of $z$ by $s!$. Thus the first failed index is the
+first $s$ for which at least one prime satisfies
+$v_p(s!)>v_p(z)$. This includes primes absent from $z$, whose
 threshold valuation is zero. Omitting those primes would give an incorrect
 death-time calculation.
 
 ### 4.3 Direct small-index boundary checks
 
-At \(N=4\), the anchor is \(h=4\) and the only initial candidate is
-\(x=2\); it is the solution and there are no transitions. At \(N=5\),
-the anchor is again four and the candidates are \(2,3,5\). Their initial
-quotients are \(1,2,5\). Only the last is divisible by five, leaving
-\(x=5\). At \(N=6\), the anchor is five and the candidates are
-\(5,9\), with quotients \(1,3\); both die at transition six. These
+At $N=4$, the anchor is $h=4$ and the only initial candidate is
+$x=2$; it is the solution and there are no transitions. At $N=5$,
+the anchor is again four and the candidates are $2,3,5$. Their initial
+quotients are $1,2,5$. Only the last is divisible by five, leaving
+$x=5$. At $N=6$, the anchor is five and the candidates are
+$5,9$, with quotients $1,3$; both die at transition six. These
 cases check the treatment of the empty transition interval, positive roots,
 and the small composite step.
 
 ## 5. R3.30: a factorial candidate requiring five steps
 
-Consider target \(N=138\) and the following exact integer:
+Consider target $N=138$ and the following exact integer:
 
 ```text
 x = 8824195153084505919819572064341221899743825966106073977512708946209619265752502587838332831614894079999999999999999999
@@ -309,32 +309,32 @@ x = 8824195153084505919819572064341221899743825966106073977512708946209619265752
 
 Exact integer evaluation establishes
 
-\[
- M_{79}^2<M_{138}\le M_{80}^2,
+$$
+M_{79}^2<M_{138}\le M_{80}^2,
  \qquad 0<x<M_{80},\qquad
  M_{137}<x(x+1)<M_{138}.                            \tag{5.1}
-\]
+$$
 
-The minimal anchor is therefore 80, and \(x\) is a non-solution
+The minimal anchor is therefore 80, and $x$ is a non-solution
 candidate for target 138. Direct factorial divisibility gives
 
-\[
- M_s\mid x(x+1)\quad(80\le s\le84),\qquad
+$$
+M_s\mid x(x+1)\quad(80\le s\le84),\qquad
  M_{85}\nmid x(x+1).                              \tag{5.2}
-\]
+$$
 
-In particular, its death time minus its anchor is \(85-80=5\).
+In particular, its death time minus its anchor is $85-80=5$.
 The last failure can be isolated without a large factorial comparison:
 
-\[
- v_5(x(x+1))=19=v_5(84!),\qquad v_5(85!)=20.
-\]
+$$
+v_5(x(x+1))=19=v_5(84!),\qquad v_5(85!)=20.
+$$
 
 Equivalently, the quotient at index 84 has residue
 
-\[
- \frac{x(x+1)}{M_{84}}\equiv34\pmod{85},
-\]
+$$
+\frac{x(x+1)}{M_{84}}\equiv34\pmod{85},
+$$
 
 so it is divisible by 17 but not by 5. The transition to 85 requires one
 additional factor of five and rejects the candidate.
@@ -348,8 +348,8 @@ The reproduction script and evidence file on this branch record those checks.
 **What this proves.** The proposed unrestricted statement “every non-solution
 candidate dies within four steps of its minimal factorial anchor” is false.
 The candidate is not a Brocard solution, since its product is strictly smaller
-than \(M_{138}\). The finite statement in R3.17 remains a separate claim
-about its stated range. The inequality involving \(M_{137}\) shows only
+than $M_{138}$. The finite statement in R3.17 remains a separate claim
+about its stated range. The inequality involving $M_{137}$ shows only
 that this particular integer first becomes a size-admissible target candidate
 at 138; a claim that 138 is the first failing target for **all** candidates
 requires a complete independent search of the preceding targets.
@@ -363,7 +363,7 @@ The exact modular two-sum search in
 then checks targets 135–138. An independent
 [`root_transport_boundary.py`](../../scripts/models/root_transport_boundary.py)
 calculation enumerates all 16,777,216 CRT assignments across the two boundary
-moduli \(M_{83}\) and \(M_{84}\), using direct factorization and Gray
+moduli $M_{83}$ and $M_{84}$, using direct factorization and Gray
 order. Both boundary methods obtain the same least positive roots and show no
 four-step survivor at targets 135, 136, or 137; target 138 has the displayed
 five-step candidate. Together these finite checks establish that **138 is the
@@ -383,45 +383,45 @@ imply a universal bound of four on candidate lifetime. The following
 construction gives arbitrarily long non-solution candidate paths for a
 divisibility chain with consecutive integer multipliers.
 
-**Theorem.** Fix integers \(h\ge4\) and \(L\ge1\), and set
+**Theorem.** Fix integers $h\ge4$ and $L\ge1$, and set
 
-\[
- P=\prod_{i=1}^{L}(h+i),\quad q=h+L,\quad
+$$
+P=\prod_{i=1}^{L}(h+i),\quad q=h+L,\quad
  x=2qP-1,\quad M=2x,\quad J=qP,\quad A=(q+1)P.
-\]
+$$
 
-Then \(0<x<M\), \(0<A\le M\),
-\(x(x+1)=MJ<MA\), and this candidate survives all of the first
-\(L\) consecutive multipliers \(h+1,\ldots,h+L\). It dies at the
-next multiplier \(q+1=h+L+1\). It gives no exact hit at any of these
+Then $0<x<M$, $0<A\le M$,
+$x(x+1)=MJ<MA$, and this candidate survives all of the first
+$L$ consecutive multipliers $h+1,\ldots,h+L$. It dies at the
+next multiplier $q+1=h+L+1$. It gives no exact hit at any of these
 targets.
 
-**Proof.** Since \(x+1=2qP\) and \(M=2x\), direct multiplication
-gives \(x(x+1)=MqP=MJ\). Positivity and \(x<M\) are immediate.
+**Proof.** Since $x+1=2qP$ and $M=2x$, direct multiplication
+gives $x(x+1)=MqP=MJ$. Positivity and $x<M$ are immediate.
 Also
 
-\[
- M-A=(4qP-2)-(q+1)P=(3q-1)P-2\ge0.
-\]
+$$
+M-A=(4qP-2)-(q+1)P=(3q-1)P-2\ge0.
+$$
 
-Since \(qP<(q+1)P\), the candidate product lies below the final
-target. Every prefix of the first \(L\) multipliers divides \(P\)
-and hence divides \(J\). After those \(L\) steps the remaining
-quotient is \(q\), which is not divisible by \(q+1\). The candidate
+Since $qP<(q+1)P$, the candidate product lies below the final
+target. Every prefix of the first $L$ multipliers divides $P$
+and hence divides $J$. After those $L$ steps the remaining
+quotient is $q$, which is not divisible by $q+1$. The candidate
 therefore dies at exactly the next step. Every earlier prefix is at most
-\(P<J\), while the final multiplier product is \(A>J\), so none
+$P<J$, while the final multiplier product is $A>J$, so none
 of the tested target multiples equals its product.
 
-For a concrete path longer than four, take \(h=4\), \(L=5\). Then
+For a concrete path longer than four, take $h=4$, $L=5$. Then
 
-\[
- P=15120,\quad q=9,\quad x=272159,\quad M=544318,
+$$
+P=15120,\quad q=9,\quad x=272159,\quad M=544318,
  \quad J=136080,\quad A=151200.
-\]
+$$
 
 It survives multipliers five through nine and dies at ten.
 
-**Scope of this limitation.** The constructed \(M\) is not \(h!/4\).
+**Scope of this limitation.** The constructed $M$ is not $h!/4$.
 This is not a counterexample to the factorial-specific finite observation
 R3.17, and it does not satisfy all factorial-specific assumptions in
 R3.12–R3.16. Its conclusion is narrower: a proof of a uniform short lifetime
@@ -433,11 +433,11 @@ reported with its actual target range elsewhere on this research branch.
 
 The complete lift classification supplies an enumeration method independent of
 CRT assembly. Equality of the two complete root lists, together with the count
-\(2^{\pi(n)}\), checks that neither implementation silently drops a
+$2^{\pi(n)}$, checks that neither implementation silently drops a
 root. The finite certificate then explains why the recorded death lists suffice
 to exclude the target indices they cover.
 
-The factor \(2^{\pi(h)}\) is also a computational limitation: a full
+The factor $2^{\pi(h)}$ is also a computational limitation: a full
 canonical root list grows rapidly even though its integers can be manipulated
 exactly. Increasing the finite target range therefore requires recording both
 the range and the method, rather than presenting a larger experiment as an

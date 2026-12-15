@@ -20,10 +20,12 @@ implies p^2 > n and e_p = floor(n/p) <= k. In particular 2 is not in
 this interval.
 
 Define the exact logarithmic capacity of all low-depth odd blocks by
+
 $$
- C_k(n)=\sum_{y<p\le n}\lfloor n/p\rfloor\log p
+C_k(n)=\sum_{y<p\le n}\lfloor n/p\rfloor\log p
        =\sum_{j=1}^k\vartheta(n/j)-k\vartheta(y).
 $$
+
 The second identity counts each prime p once for every j <= floor(n/p).
 All endpoints, including integral y and prime y, use strict p>y and
 non-strict p<=n/j. Multiplicatively the tail is the product of the
@@ -35,9 +37,11 @@ gives C_k(n)/n -> H_k-k/(k+1) as n grows. The subtraction term must not
 be dropped if aiming for a strong explicit bound.
 
 Every normalized neighbor d satisfies a <= d, a+1 <= 2a and
+
 $$
- \log d/n\ge \tfrac12(\log n-1)-\tfrac{3\log 2}{2n}.
+\log d/n\ge \tfrac12(\log n-1)-\tfrac{3\log 2}{2n}.
 $$
+
 This uses n!/4=a(a+1)<=2a^2 and log(n!)>=n(log n-1). The bound is
 strictly increasing in n.
 
@@ -63,15 +67,19 @@ not hypotheses concerning unproved prime distribution conjectures.
 Take U=1.00000002 and L=.99. For n>=N0=10^9 and the nine k values below,
 N0 >= (k+1)^2 and N0 >= 32768(k+1), so the bounds apply uniformly.
 Put B_k=U H_k-.99k/(k+1) and
+
 $$
- W_r^{odd}=\sum_{j=1}^{r}\frac{\log q_j}{q_j-1},
+W_r^{odd}=\sum_{j=1}^{r}\frac{\log q_j}{q_j-1},
 $$
+
 where q_j is the j-th odd prime. Set W_0=0. For each neighbor let
 delta=1 if even and 0 if odd. If it has at most r odd primes with
 v_p(d)>k then
+
 $$
- \log d/n \le \delta\log2+B_k+W_r^{odd}.
+\log d/n \le \delta\log2+B_k+W_r^{odd}.
 $$
+
 The 2-block weighs at most n log2; low odd blocks have total weight
 C_k(n); the remaining r blocks each weigh at most n log(p)/(p-1)
 by Legendre. The weight function decreases on x>1 since
@@ -135,27 +143,33 @@ k+1 <= .911 sqrt(n) < sqrt(n). Hence y >= sqrt(n)/.911 >
 32768 (since sqrt(n)>31000). Use the lower theta bound from section 2.
 Put t=(log n)/2>10. For j<=k, log(n/j)>=t. The sharper upper theta
 bound in (3.38) gives
+
 $$
- C_k(n)/n\le H_k + 0.024334 H_k/t^3 - .99 k/(k+1).
+C_k(n)/n\le H_k + 0.024334 H_k/t^3 - .99 k/(k+1).
 $$
+
 For k>=1000,
 H_k<=log k+H_1000-log 1000<log k+.578<=t+log c+.578.
 The inequality follows by integrating 1/x from 1000 to k.
 The error term is <=.024334(t+.578)/t^3 <.000258:
 the last function decreases on t>=10. Also .99 k/(k+1)>.989.
 Since log c+delta log2=log(.91)<-.0943, the assumed depth cap yields
+
 $$
- \log d/n < t-.0943+.578+.000258-.989
+\log d/n < t-.0943+.578+.000258-.989
            =t-.505042.
 $$
+
 But the universal height lower bound exceeds t-.5-1.5/10^9.
 Contradiction. The rational certificate checks all numerical
 inequalities used here. Thus, writing K_odd(d) for the maximum
 odd-prime exponent (zero if there is none),
+
 $$
- K_{odd}(d_o)>.91\sqrt n,\qquad K_{odd}(d_e)>.455\sqrt n
+K_{odd}(d_o)>.91\sqrt n,\qquad K_{odd}(d_e)>.455\sqrt n
  \quad(n\ge10^9).
 $$
+
 These explicit bounds are not optimized. The fixed-k result of
 section 2 gives a slightly stronger bound at n=10^9.
 
@@ -164,9 +178,11 @@ section 2 gives a slightly stronger bound at n=10^9.
 Let c_*=exp(gamma-1/2), as in R3.20/R4.7. For any fixed C>0,
 the log mass of the complete normalized factorial blocks with
 p<=C sqrt(n) is
+
 $$
- n(\log(C\sqrt n)-\gamma)+o(n).
+n(\log(C\sqrt n)-\gamma)+o(n).
 $$
+
 This follows from Legendre, the weighted prime sum in R4.7 and
 the floor-error estimate in R3.20: O(pi(y)log n)=o(n) here.
 Since the total mass is n(log n-1)+o(n), the mass above the cutoff
@@ -182,10 +198,12 @@ C>c_* exp(W(T_d)), eventually. Uniformity over subsets of a fixed
 T follows because there are only finitely many.
 
 Consequently at least one prime outside T in d has valuation
+
 $$
- \max_{p\mid d,\ p\notin T} v_p(d)
- \ \ge\ (c_*^{-1}\exp(-W(T_d))-o(1))\sqrt n,
+\max_{p\mid d,\ p\notin T} v_p(d)
+ \ \ge\ (c_\ast^{-1}\exp(-W(T_d))-o(1))\sqrt n,
 $$
+
 with the usual quantified interpretation: subtract any fixed epsilon
 and take n sufficiently large. A prime outside T selected at the cutoff
 is odd when T includes 2, and its valuation is at least floor(n/p).
@@ -198,9 +216,11 @@ primes to one factor. For a fixed r>=1, if fewer than r odd primes
 of d lie below C sqrt(n), their total weighted mass is at most
 W_{r-1}^{odd}. Add delta log2 for p=2 and repeat the comparison.
 Thus the r-th largest odd exponent in d is at least
+
 $$
- (c_*^{-1}e^{-\delta\log2-W_{r-1}^{odd}}-o(1))\sqrt n.
+(c_\ast^{-1}e^{-\delta\log2-W_{r-1}^{odd}}-o(1))\sqrt n.
 $$
+
 Missing order statistics are interpreted as zero; the conclusion
 forces existence. This uses a uniform bound on the weight of r-1
 arbitrarily selected primes rather than treating a moving set as fixed.
@@ -219,11 +239,13 @@ asymptotic to the first r odd primes gives
 W_r^{odd}=log q_r-gamma-log2+o(1). Therefore
 q_r >= (sqrt(e) 2^(1-delta)-o(1)) n^(1/2-beta),
 and PNT gives
+
 $$
- \#\{p\mid d:\ p\text{ odd},\,v_p(d)\ge\lceil n^\beta\rceil\}
- \ge \left(\frac{\sqrt e\,2^{1-\delta}}{1/2-\beta}-o(1)\right)
+\operatorname{card}\lbrace p\mid d:\ p\text{ odd},\thinspace v_p(d)\ge\lceil n^\beta\rceil\rbrace
+ \ge \left(\frac{\sqrt e\thinspace2^{1-\delta}}{1/2-\beta}-o(1)\right)
        \frac{n^{1/2-\beta}}{\log n}.
 $$
+
 All statements are necessary conditions on solutions, with fixed
 beta, not uniform in beta approaching either endpoint. The lower
 count may be far smaller than the available number of primes.

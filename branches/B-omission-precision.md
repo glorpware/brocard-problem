@@ -49,7 +49,7 @@ B8.42. All sharpness examples vary $F$ outside the factorials.
 
 **Plain statement:** For each prime $q\ge7$ and each row, keeping $E$ fixed where it occurs in the bound, there are full capacities with $v=q^e\to\infty$ and $d/v^2\to4/\delta$.
 
-**Proof idea:** For $w=\delta$ put $D_0=q^2-w$, $a=|4q^2D_0-1|^j$. Choose $y$ in the fixed progression of §5 so $b=y^2-D_0$ satisfies $b/a\to w/4$ from above. For each $j$ choose large $e$ returning $q^e$ to $q$ modulo $ab$ and the prime-to-$q$ part of $y$. Then $d=a(v^2-w-y^2)/b$ is integral. At its primes $v^2-w$ is a unit square represented by $(2qD_0)^2$ or $y^2$. For sufficiently large $e$ one has $R T(d)>w$ and B8.50 applies.
+**Proof idea:** For $w=\delta$ put $D_0=q^2-w$, $a=|4q^2D_0-1|^j$. Choose $y$ in the fixed progression of §5 so $b=y^2-D_0$ satisfies $b/a\to w/4$ from above. For each $j$ choose large $e$ returning $q^e$ to $q$ modulo $ab$ and the $\text{prime-to-}q$ part of $y$. Then $d=a(v^2-w-y^2)/b$ is integral. At its primes $v^2-w$ is a unit square represented by $(2qD_0)^2$ or $y^2$. For sufficiently large $e$ one has $R T(d)>w$ and B8.50 applies.
 
 ### B8.53 Second precision on the largest half suffices
 
@@ -62,13 +62,17 @@ B8.42. All sharpness examples vary $F$ outside the factorials.
 **Extension to arbitrary precision.** Let $Y=t^2$, $D=Ad^2+1$,
 $N=AC^2$. Thus $Y=D+G$ and $Y^2=Y+N+YG$. Put $b_0=0$ and
 $b_{j+1}=b_j^2-N$. For each $j\ge0$ and every $M\mid Y^{j+1}$,
+
 $$
-            D\equiv b_j\pmod M \quad\Longleftrightarrow\quad M\mid G .
+D\equiv b_j\pmod M \quad\Longleftrightarrow\quad M\mid G .
 $$
+
 Indeed $Y\mid b_j$ by induction. The identity
+
 $$
- D-b_{j+1}=(D-b_j+G)(Y+b_j)-(Y+1)G
+D-b_{j+1}=(D-b_j+G)(Y+b_j)-(Y+1)G
 $$
+
 propagates a representation $D-b_j=Y^{j+1}a+G(Yc-1)$ for integers
 $a,c$, starting from $a=1,c=0$. The coefficient $Yc-1$ is coprime
 to $M$, even if $G$ is positive.

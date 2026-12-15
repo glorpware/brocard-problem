@@ -11,24 +11,27 @@ count.
 
 Write $L=\log n$, $M=\log L$, $H_0=L^2/M$ and
 $H_1=L^{5/2}/M^{3/2}$. For $A\ge1$ fixed put
+
 $$
- d_*=\frac1{2(A+1)},\qquad
- c_A(b)=\sqrt{2/133.66}\,(d_*-b)^{3/2}
- \quad(0\le b<d_*).
+d_\ast=\frac1{2(A+1)},\qquad
+ c_A(b)=\sqrt{2/133.66}\thinspace(d_\ast-b)^{3/2}
+ \quad(0\le b<d_\ast).
 $$
 
 ### I4.24 A longer range of frequencies
 
-**Plain statement:** Fix $0\le b<d_*$. Let $\mathcal P$ be any set of at least
+**Plain statement:** Fix $0\le b<d_\ast$. Let $\mathcal P$ be any set of at least
 $\kappa n/L^A$ primes in $(.6n,.9n]$, for fixed $\kappa>0$.
 For any positive integer $B$ prime to them with $\log B\le bH_0$,
 any Dirichlet character $\chi\bmod B$, any real $\theta$ and
 $1\le|\tau|\le\exp(aH_1)$, where $0<a<c_A(b)$ is fixed,
+
 $$
- \prod_{p\in\mathcal P}
+\prod_{p\in\mathcal P}
  \left|\frac{1+e^{i\theta}\chi(p)p^{2i\tau}}2\right|
  \le \exp(-n^\delta)
 $$
+
 for some fixed $\delta>0$ and all sufficiently large $n$.
 The trivial character modulo one is allowed.
 
@@ -49,32 +52,39 @@ Riemann zeta function*, Proc. London Math. Soc. (3) 85 (2002),
 [Corollary 2A, author text p. 4](https://www.ford126.web.illinois.edu/wwwpapers/zetabd.pdf#page=4).
 For integers $B<H$, $2\le H\le Bt$, $t>0$ and any character
 $\psi\bmod B$, this bounds
+
 $$
- \left|\sum_{H<m\le 2H}\psi(m)m^{-it}\right|
+\left|\sum_{H<m\le 2H}\psi(m)m^{-it}\right|
  \le10.463 H\frac{\varphi(B)}B
  \exp\left(-\frac{\log^3(H/B)}{133.66\log^2 t}\right).
 $$
+
 We use $t>1$. Conjugation allows the other sign.
 
-**Proof.** Take $b<d<d_*$ sufficiently near $d_*$ and then
+**Proof.** Take $b<d<d_\ast$ sufficiently near $d_\ast$ and then
 choose $\eta$ such that
+
 $$
- (A+1)d<\eta<\min\{1/2,(d-b)^3/(133.66 a^2)\}.
+(A+1)d<\eta<\min\lbrace1/2,(d-b)^3/(133.66 a^2)\rbrace.
 $$
+
 Put $u=\lfloor d L/M\rfloor$, $\Delta=n^{-\eta}$. Suppose
 at least half the primes have principal argument of
 $e^{i\theta}\chi(p)p^{2i\tau}$ of magnitude at most $\Delta/u$.
 For $r=u$ or $u-3$, their products of $r$ distinct members
 are distinct integers $m$ by unique factorization. There are
 at least
+
 $$
- \left(\frac{\kappa n}{2r L^A}\right)^r
+\left(\frac{\kappa n}{2r L^A}\right)^r
  = n^{r-(A+1)d+o(1)}
 $$
+
 of them, by the binomial coefficient bound. All are units
 modulo $B$, in $((.6n)^r,n^r]$, and satisfy
+
 $$
- |\arg(e^{ir\theta}\chi(m)m^{2i\tau})|\le\Delta. \tag{1}
+|\arg(e^{ir\theta}\chi(m)m^{2i\tau})|\le\Delta. \tag{1}
 $$
 
 First let $B|\tau|\le n^{u-2}$ and take $r=u$.
@@ -89,9 +99,11 @@ gives $O(n^u\Delta+uL n^{u-2})$, too few.
 
 Otherwise take $r=u-3$. For any dyadic interval meeting the
 product range, with $H$ a power of two, we have
+
 $$
- \log(H/B)\ge(d-b+o(1))H_0,\qquad H\le n^{u-3}<B|\tau|.
+\log(H/B)\ge(d-b+o(1))H_0,\qquad H\le n^{u-3}<B|\tau|.
 $$
+
 Set $J=\lfloor n^\eta\rfloor$. On the arc $|\lambda|\le\Delta$
 each term of $\sum_{j=0}^{J-1}e^{ij\lambda}$ has real part at
 least $1/2$. Majorize (1) on the units by four times the squared
@@ -115,9 +127,11 @@ any $0<\delta<1-2\eta$.
 
 **Plain statement:** Write $N=n!/4$. Both joint local laws in
 [I4.23](I4-interval-search.md) hold for every $h=h_n\to0$ with
+
 $$
- h\ge\exp(-a H_1),\qquad 0<a<c_1(b),\quad 0\le b<1/4
+h\ge\exp(-a H_1),\qquad 0<a<c_1(b),\quad 0\le b<1/4
 $$
+
 at fixed $a,b$. As there, allow any positive integer $B$ with
 $\log B\le bH_0$ supported on primes through $cLM$ for fixed
 $0<c<1/(2\log 2)$. The assertion is uniform in the modulus,
@@ -136,14 +150,16 @@ errors are small even after normalization by the number of targets.
 
 **Quantifiers.** In a uniform ordered coprime split $uv=N$,
 write $Z=\log(v/u)$ and $\mathcal R=v-u$ or the
-[map $\Phi$](A-assignment-lists.md) modulo $B$. Each prime power
+[map](A-assignment-lists.md) $\Phi$ modulo $B$. Each prime power
 of $B$ divides the corresponding prime power of $N$ eventually
 by the first floor in the factorial valuation. For every unit
 $w\bmod B$,
+
 $$
- \Pr(\mathcal R=w,\ |Y-z|\le h)
+\Pr(\mathcal R=w,\ |Y-z|\le h)
  =\frac{2h}{\varphi(B)}(F(z)+o(1)). \tag{2}
 $$
+
 For $Y=Z/n$ use the positive density $F=f$ of
 [I4.4](I4-random-coprime-splits.md). Alternatively there is a
 fixed $\alpha>0$ such that we can first prescribe any sides
@@ -168,9 +184,11 @@ radius $h_0$. By I4.23 each has mass $O(h_0)$ uniformly.
 
 Fix $a<a'<c_1(b)$ and put $T=\exp(a'H_1)$.
 For $n^2\le|t|\le T$, we have
+
 $$
- |\widehat\nu(t)|\le\varphi(B)\exp(-n^\delta)
+|\widehat\nu(t)|\le\varphi(B)\exp(-n^\delta)
 $$
+
 for some $\delta>0$. To see this, expand the target by character
 orthogonality as in [the joint law, §3](../docs/research/2026-12-11-joint-local.md).
 Condition on the sides of the modulus primes. On the terminal
@@ -208,7 +226,7 @@ divided by $2h$ tend to one, proving (2).
 
 For example, with target $v-u\equiv1\bmod B$, the unrestricted
 count with $0<Z<2nh$ is asymptotic to
-$2^{\pi(n)}\,2h f(0)/\varphi(B)$. It tends to infinity
+$2^{\pi(n)}\thinspace2h f(0)/\varphi(B)$. It tends to infinity
 since $H_1=o(n/L)$. At most one of these splits has gap one.
 The scale $1/(n\sqrt N)$ in [I4.9](I4-random-coprime-splits.md)
 is far smaller than the permitted radii.
@@ -242,16 +260,20 @@ with $K=o(n/L)$. Move each block independently with probability
 $\beta=K/m$. Let $W$ be the product moved, $S=2\log W$,
 $\mu=\mathbb E S$, and $\sigma^2=\operatorname{Var}S$.
 Then $\mu\sim2lKL$ and $\sigma\sim2l\sqrt K L$. For fixed
+
 $$
- 0<a<\lambda/\sqrt{32\cdot133.66},\qquad
+0<a<\lambda/\sqrt{32\cdot133.66},\qquad
  e^{-aH_1}\le h\to0,
 $$
+
 uniformly in $w\in G$ and real $z$,
+
 $$
- \Pr\left(W\equiv w\bmod B,\ \left|(S-\mu)/\sigma-z\right|\le h\right)
+\Pr\left(W\equiv w\bmod B,\ \left|(S-\mu)/\sigma-z\right|\le h\right)
  =\frac{2h}{|G|}\left(\frac{e^{-z^2/2}}{\sqrt{2\pi}}+o(1)\right).
  \tag{3}
 $$
+
 For bounded centers the logarithm of the number of subsets in
 (3) is $(1+o(1))K\log(m/K)$. All those subsets have
 $(1+o(1))K$ members. Open endpoints work as well.
@@ -263,7 +285,7 @@ The subgroup order at least halves. At most $\log_2 B$ steps
 suffice, so $m\sim|\mathcal P_0|$. Each character of $G$
 extends to the ambient finite abelian group. Indeed to adjoin a
 generator $g$ of order $r$ modulo the current subgroup, choose
-an $r$th root of the value assigned to $g^r$ as the value at
+an $r$-th root of the value assigned to $g^r$ as the value at
 $g$. The minimality of $r$ makes the extension well defined.
 
 Set $w_p=2l\log p=2l(L+O(1))$, giving the mean and variance
@@ -271,10 +293,12 @@ assertions by independence. At frequency $t$ for $(S-\mu)/\sigma$,
 write $\tau=t/\sigma$. For a character $\psi$ of $G$, apart
 from a centering factor of absolute value one, its transform
 has factors
+
 $$
- 1-\beta+\beta e^{i\theta_p},\qquad
+1-\beta+\beta e^{i\theta_p},\qquad
  e^{i\theta_p}=\psi(p^l)e^{2il\tau\log p},\quad |\theta_p|\le\pi.
 $$
+
 Their squared absolute values are $1-4\beta(1-\beta)\sin^2(\theta_p/2)$.
 Hence the product is bounded by
 $\exp(-c\beta\sum\theta_p^2)$ for some absolute $c>0$ eventually.
@@ -299,16 +323,18 @@ multiplying by the number of values this is $o(n/L)$. Hence
 $\beta\sum\theta_p^2\gg K n^{-3\lambda/4}$.
 * For $1\le|\tau|\le\exp(a'H_1)$ take $a'>a$ still below
 $\lambda/\sqrt{32\cdot133.66}$. Apply the small-angle count
-in the proof of I4.24 with $A=1$ and the $l$th power of
+in the proof of I4.24 with $A=1$ and the $l$-th power of
 an extension of $\psi$. The interval now starts at $\xi n$,
 which changes $\log H$ in that proof only by $O(u)$ relative
 to $rL$. The extra factor $l$ in the frequency is absorbed by a
 slight increase from $a'$ to $a''$ below the same limit.
 Choose $d<\lambda/4$ close enough to $\lambda/4$, $b>0$
 small enough and then
+
 $$
- 2d<\eta<\min\{\lambda/2,(d-b)^3/(133.66(a'')^2)\}.
+2d<\eta<\min\lbrace\lambda/2,(d-b)^3/(133.66(a'')^2)\rbrace.
 $$
+
 This is possible by the strict bound on $a''$.
 At least half the angles have magnitude above $n^{-\eta}/u$,
 where $u=\lfloor dL/M\rfloor$. Hence

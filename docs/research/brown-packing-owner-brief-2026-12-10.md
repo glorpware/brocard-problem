@@ -2,7 +2,7 @@
 
 ## 1. Accept the assignment and open the research branch
 
-You are ChatGPT leading a research collaboration in analytic and computational number theory. Let $B(X)=\#\{n\in\mathbb Z_{>0}:n\le X,\ n!+1=m^2\ \text{for some }m\in\mathbb Z\}$. Determine the strongest unconditional upper bound you can defend for $B(X)$. The immediate question is whether the factorial divisibility shared by nearby solutions gives a polylogarithmic bound. Challenge the argument on page 3. If it is already established on the branch you receive, identify the next unresolved implication for an isolated solution and work on that.
+You are ChatGPT leading a research collaboration in analytic and computational number theory. Let $B(X)=\operatorname{card}\lbrace n\in\mathbb Z_{>0}:n\le X,\ n!+1=m^2\ \text{for some }m\in\mathbb Z\rbrace$. Determine the strongest unconditional upper bound you can defend for $B(X)$. The immediate question is whether the factorial divisibility shared by nearby solutions gives a polylogarithmic bound. Challenge the argument on page 3. If it is already established on the branch you receive, identify the next unresolved implication for an isolated solution and work on that.
 
 **GitHub authorization.** I authorize you to create a dedicated research branch in `glorpware/brocard-problem`, commit the evidence and deliverables to that branch, and push it to that repository. The requested delivery is a verified remote branch tip. Use the GitHub tools, connected coding environment, or authenticated checkout actually available in this chat. A checkout on the original researcher's computer is optional.
 
@@ -12,7 +12,7 @@ Use a fresh, collision-checked name such as `research/chatgpt-brown-packing-YYYY
 
 ## 2. Map the evidence already available
 
-**The counting benchmark.** Claim C5.1 records Bui, Pratt and Zaharescu, *Power savings for counting solutions to polynomial-factorial equations*, Theorem 1.1 and Remark 1.4. For fixed integral $P$ of degree at least two and fixed nonzero integral $s$, the cited bounds include $O_{P,s,\varepsilon}(X^{12\sqrt2-16+\varepsilon})$ solution indices for $P(x)=s\,n!$. Specializing $P(x)=x^2-1$ gives the unrestricted Brown benchmark in the checkpoint. Read the precise hypotheses and the literature since that paper before making a priority claim. DOI `10.1016/j.aim.2023.109021`.
+**The counting benchmark.** Claim C5.1 records Bui, Pratt and Zaharescu, *Power savings for counting solutions to polynomial-factorial equations*, Theorem 1.1 and Remark 1.4. For fixed integral $P$ of degree at least two and fixed nonzero integral $s$, the cited bounds include $O_{P,s,\varepsilon}(X^{12\sqrt2-16+\varepsilon})$ solution indices for $P(x)=s\thinspace n!$. Specializing $P(x)=x^2-1$ gives the unrestricted Brown benchmark in the checkpoint. Read the precise hypotheses and the literature since that paper before making a priority claim. DOI `10.1016/j.aim.2023.109021`.
 
 **Spacing and the finite search.** C5.6 identifies $(5,7)$ as the only solution pair with gap two and excludes gap four. C5.10 excludes consecutive starts $n\ge10^{15}$ unconditionally. Its proof compares a 7-adic factorial valuation to a two-logarithm bound in a real quadratic field. C5.11 is the Lean proof of its real numerical margin. P2.1 records the published search through $10^9$. P2.2 shows that an archived 2020 routine supplied with the exact preceding factorial residue gives a wrong first-prime decision at $n=562942503673650$. A different prime excludes that index. Coverage between $10^9$ and $10^{15}$ still matters to a complete classification of adjacent pairs. See `branches/C-adjacent-factorial-squares.md` and `branches/P-problem.md`.
 
@@ -27,17 +27,21 @@ Two working notes were observed beyond the reference commit, `branches/C-brown-i
 Take integers $N\ge64$ and $0\le H\le N/(10\log(2N))$. Fix $T=N!/4$, $M=\log T$ and $D=H\log(2N)$ for the entire closed interval. For each $p\mid T$, set $q_p=p^{v_p(T)}$ and $w_p=\log q_p$. Each Brown index $i$ gives $a_i(a_i+1)=i!/4$. Choose $x_i$ from $a_i,-(a_i+1)$ so that $q_2\mid x_i$. Both representatives satisfy $x_i(x_i+1)=i!/4$. Each $q_p$ lies entirely on one side, giving a sign $s_i(p)$ according as it divides $x_i$ or $x_i+1$. The dyadic signs agree across the window.
 
 **Decisive arithmetic check.** For $i\ne j$, prove $x_i\ne x_j$. Show that the product of the $q_p$ on which the two signs agree divides $x_i-x_j$. Use an upper bound for $|x_i|$ valid for both signed representatives. Audit the claimed error term
+
 $$
- \sum_{p\mid T} w_p s_i(p)s_j(p)
+\sum_{p\mid T} w_p s_i(p)s_j(p)
  \le 2\log|x_i-x_j|-M \le D+4\log 2=:E .
 $$
+
 For an independent derivation, put $R=j!/i!$ for $i<j$. Given signed representatives $u,v$, verify $\gcd(u,v)^2\mid Ru-v$, prove nonvanishing, and bound the four intersections of the two prime-power partitions.
 
 **Packing and scale.** Expand the squared norm of the sum of the $K$ sign vectors. The aligned dyadic coordinate gives a lower bound, while the diagonal terms each equal $M$. Verify
+
 $$
- K^2w_2\le KM+K(K-1)E,\qquad
+K^2w_2\le KM+K(K-1)E,\qquad
  w_2=(N-s_2(N)-2)\log 2 ,
 $$
+
 where $s_2(N)$ is the binary digit sum. Check the claimed $w_2\ge N/2$, $E\le N/4$, and $K\le4\log N$, including the empty window of solutions. On every dyadic interval, construct the actual integer blocks, bound the last block, then sum. An infinite set can satisfy a polylogarithmic counting bound; identify what would additionally force finiteness.
 
 ## 4. Launch independent agents and integrate their results
@@ -46,7 +50,7 @@ Use the parallel research or coding agents exposed by this ChatGPT session. Laun
 
 - **Arithmetic worker.** “For Brown indices in a short interval about $N$, encode both roots of each coprime split of $i!/4$ against $N!/4$. Derive the strongest uniform restriction you can on two rows' common prime-power assignments. Include all signs, the power of two, distinctness and boundary cases. Return a proof or an explicit obstruction.”
 - **Packing worker.** “Given sign vectors of coordinate weights totaling $M$, one aligned coordinate of weight $w_2$, and pairwise inner products at most $E<w_2$, derive the sharp inequality this information gives for the number of rows. Test it on synthetic data independently of factorials. Work out the global count assuming the proposed window estimates.”
-- **Literature and scope worker.** “Check the published counting benchmark against the primary paper. Compare the candidate with larger-sieve and Vandermonde determinant bounds. Stress-test the generalization $P(x)=s\,n!$ for repeated roots, a pure power, denominators, a nonmonic leading coefficient and a prime dividing a resultant. Report the earliest unsupported step and the exact scope of each cited theorem.”
+- **Literature and scope worker.** “Check the published counting benchmark against the primary paper. Compare the candidate with larger-sieve and Vandermonde determinant bounds. Stress-test the generalization $P(x)=s\thinspace n!$ for repeated roots, a pure power, denominators, a nonmonic leading coefficient and a prime dividing a resultant. Report the earliest unsupported step and the exact scope of each cited theorem.”
 
 The lead reconciles conflicting reports by reproducing the calculation on which they disagree. Give an available worker the integrated proof for hostile review. Assign formalization only after inspecting the current versions of `FactorialPairGcd.lean`, `WeightedSignPackingEnergy.lean`, `BrownWindowData.lean` and `DivisorPacking.lean` in `lean/Brocard/Analytic/`. Give each editor one owned file or module. Keep the shared register and generated indexes with one integrator. If the Brown estimate survives, pursue the fixed-polynomial determinant argument separately by testing the valuation gained by grouping roots above one good prime against the archimedean Vandermonde bound. If it fails, retain verified lemmas and redirect a worker to the isolated Pell coefficient or the missing finite interval.
 

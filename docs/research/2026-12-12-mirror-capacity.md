@@ -2,14 +2,18 @@
 
 For every integer $2\le n\le10^8$, and separately for all sufficiently
 large $n$, both cubics
+
 $$
- h_s(Z)=Z^2(Z-3)-4sF,\qquad F=n!,\qquad s\in\{1,-1\},
+h_s(Z)=Z^2(Z-3)-4sF,\qquad F=n!,\qquad s\in\lbrace1,-1\rbrace,
 $$
+
 are irreducible over the rationals. In the corresponding quadratic fields
+
 $$
- E_s=\mathbb Q(\sqrt{F(F+s)}),\qquad
+E_s=\mathbb Q(\sqrt{F(F+s)}),\qquad
  \xi_s=2F+s+2\sqrt{F(F+s)},
 $$
+
 neither $\xi_s$ is an odd prime power. For $n\ge9$ in these ranges
 and every divisor $m>1$ of $M$ in §4, the two constructions together
 give a class group quotient $(\mathbb Z/m\mathbb Z)^2$ over a field
@@ -26,10 +30,12 @@ abc hypothesis. See the [claim index](../../INDEX.md) for review status.
 ## 1. What the prime powers force
 
 Write $e_p=v_p(F)$ for primes $p$, and put
+
 $$
- W=\prod_{\substack{p\ge5\\ e_p\ {\rm odd}}}p^{e_p},\qquad
+W=\prod_{\substack{p\ge5\cr e_p\ {\rm odd}}}p^{e_p},\qquad
  C=2^{e_2+2}3^{e_3}W,\qquad B=2^a3^bW,
 $$
+
 where $a=e_2+2$ when $e_2$ is odd and $a=0$ otherwise.
 Take $b=e_3-2$ when $e_3\ge4$ is even and $b=0$ otherwise.
 Thus $W\mid B\mid C$. The factors of $C$ at 2 and 3 include
@@ -39,7 +45,7 @@ Two sufficient tests will be useful.
 
 * If $B^3\ge4F$, the positive-sign cubic has no rational root.
   For both signs it suffices that $B^3>16F$.
-* If $C^3\ge4F$, neither unit is an $\ell$th power in its own field
+* If $C^3\ge4F$, neither unit is an $\ell$-th power in its own field
   for any prime $\ell\ge5$.
 
 For the first test, a rational root $z$ is integral by monicity.
@@ -75,14 +81,18 @@ The unit $\xi_s$ is totally positive of norm one, so $\beta>1$ is
 also a totally positive algebraic integer of norm one. Set
 $t=\beta+\beta^{-1}\in\mathbb Z$, $r=st$ and $A=t-2s$.
 In particular $t>2$. Define integer polynomials
+
 $$
- c_0=2,\quad c_1=X,\quad c_{j+1}=Xc_j-c_{j-1},\qquad
+c_0=2,\quad c_1=X,\quad c_{j+1}=Xc_j-c_{j-1},\qquad
  U_\ell=1+\sum_{j=1}^{(\ell-1)/2}c_j.
 $$
+
 Since $c_j(r)=(s\beta)^j+(s\beta)^{-j}$, a geometric sum gives
+
 $$
- 4F=A U_\ell(r)^2,\qquad 4F>(t-2)^\ell. \tag{1}
+4F=A U_\ell(r)^2,\qquad 4F>(t-2)^\ell. \tag{1}
 $$
+
 Indeed $(r-2)U_\ell(r)^2=(s\beta)^\ell+(s\beta)^{-\ell}-2=4sF$.
 For the strict bound use
 $\beta^\ell+\beta^{-\ell}-2s\ge\beta^\ell(1-\beta^{-\ell})^2$
@@ -108,17 +118,20 @@ Thus $2^{e_2+2}3^{e_3}\mid A$.
 For each $p\mid W$, (1) gives $p\mid A$, hence $r\equiv2\bmod p$.
 Since $U_\ell(2)=\ell$, the full block $p^{e_p}$ divides $A$ when
 $p\ne\ell$. If $\ell\mid W$, the recurrence gives $c_j(2)=2$
-and $c'_j(2)=j^2$ by induction. Consequently
+and $c' _ j(2)=j^2$ by induction. Consequently
+
 $$
- U'_\ell(2)=\ell(\ell^2-1)/24\equiv0\pmod\ell,\qquad
+U' _ \ell(2)=\ell(\ell^2-1)/24\equiv0\pmod\ell,\qquad
  U_\ell(r)\equiv\ell\pmod{\ell^2}.
 $$
+
 The second congruence uses $r\equiv2\bmod\ell$ and the integral
 Taylor expansion. In this case $e_\ell=v_\ell(A)+2\ge3$, which
 requires $n\ge3\ell$ since $\ell^2>3\ell$. Put $q=\ell$ in this
 case and $q=1$ otherwise. We have the divisibility and bound
+
 $$
- C/q^2\mid A,\qquad C<q^2\big((4F)^{1/\ell}+2-2s\big). \tag{2}
+C/q^2\mid A,\qquad C<q^2\big((4F)^{1/\ell}+2-2s\big). \tag{2}
 $$
 
 To prove the second test, assume $C^3\ge4F$. For $n=2,3$ we have
@@ -128,9 +141,11 @@ $q=1$. At $q=\ell$, use $(3\ell)!>\ell^{3\ell}\ge\ell^{15}$.
 Here $k!>(k/3)^k$ follows by induction from
 $(1+1/k)^k<3$, by the binomial theorem and $\sum_{j\ge0}1/j!<3$.
 As $4^{2/15}>8/7$, it follows that
+
 $$
- t-2\ge\frac{7C}{8q^2}\ge\frac{7(4F)^{1/3}}{8q^2}>(4F)^{1/5}.
+t-2\ge\frac{7C}{8q^2}\ge\frac{7(4F)^{1/3}}{8q^2}>(4F)^{1/5}.
 $$
+
 This contradicts (1) for every $\ell\ge5$.
 
 **A short proof for the original test.** On the positive side alone,
@@ -139,9 +154,11 @@ $W^3\ge4F$ already suffices for every odd prime, improving (5) of
 For $\ell=3$ use §1. For $\ell\ge5$, retain the whole block at 2 as
 above and discard at most the largest block $P$ of $W$, taking
 $P=1$ if necessary. Legendre's formula gives
+
 $$
- P\le5^{n/4}<2^{3n/4}\le2^{e_2+2}
+P\le5^{n/4}<2^{3n/4}\le2^{e_2+2}
 $$
+
 because $\log p/(p-1)$ decreases and
 $e_2\ge\lfloor n/2\rfloor+\lfloor n/4\rfloor$.
 Thus $t-2\ge2^{e_2+2}W/P\ge W$, already impossible in (1).
@@ -173,9 +190,11 @@ $W^3\ge4F$. If $F+1=m_0^2$, put $\alpha=m_0+\sqrt F$ with $m_0>0$.
 Then $\xi_+=\alpha^2$, with $\alpha$ totally positive. If $\alpha$
 were the fourth power of a totally positive unit of trace $v>2$,
 subtracting its conjugate would give
+
 $$
- 4F=(v^2-4)v^2(v^2-2)^2.
+4F=(v^2-4)v^2(v^2-2)^2.
 $$
+
 Every prime of $W$ must divide $v^2-4$, and all its powers in $F$
 go there since the other factors are coprime to it at odd primes.
 Thus $4F>(v^2-4)^4\ge W^4$, impossible. Together with the odd-power
@@ -209,20 +228,24 @@ $\sqrt F$ do not transfer to the positive twist.
 ## 4. Two independent quotients after killing the small primes
 
 Take $n\ge9$ for which neither unit is an odd prime power. Put
+
 $$
- M=3^{\lfloor(e_3-2)/2\rfloor}\prod_{5\le p\le n}p^{\lfloor(e_p-1)/2\rfloor},
+M=3^{\lfloor(e_3-2)/2\rfloor}\prod_{5\le p\le n}p^{\lfloor(e_p-1)/2\rfloor},
  \qquad 1<m\mid M.
 $$
+
 The product runs over primes and $e_3\ge4$. For each sign let
 $K_s$ be the fixed field in $E_s(\zeta_m)$ of simultaneous quadratic
 conjugation and inversion of the primitive root $\zeta_m$. Write
 $K=K_+K_-$ and use the ordinary class group modulo the prime ideals
 above all rational primes through $n$. Then
+
 $$
- [K:\mathbb Q]=2\varphi(m),\qquad
- \mathrm{Cl}_{\le n}(K)\twoheadrightarrow(\mathbb Z/m\mathbb Z)^2.
+[K:\mathbb Q]=2\varphi(m),\qquad
+ \mathrm{Cl} _ {\le n}(K)\twoheadrightarrow(\mathbb Z/m\mathbb Z)^2.
  \tag{3}
 $$
+
 An automorphism acting upstairs on the two square roots by
 $\epsilon_+,\epsilon_-$ and on $\zeta_m$ by the exponent $b$ acts on
 the quotient by $(\epsilon_+ b,\epsilon_- b)$ coordinatewise.
@@ -377,7 +400,7 @@ numerical search for Brown indices.
   Reihen*](https://doi.org/10.1007/BF01201368), Mathematische
   Zeitschrift **39**, 473–491, §15, p. 491.
 * Bruce C. Berndt and William F. Galway (2000),
-  [*On the Brocard–Ramanujan Diophantine Equation $n!+1=m^2$*](https://doi.org/10.1023/A:1009873805276),
+  [On the Brocard–Ramanujan Diophantine Equation](https://doi.org/10.1023/A:1009873805276) $n!+1=m^2$,
   The Ramanujan Journal **4**, 41–42, p. 41, paragraph 2 and (2).
 * Andrew V. Sutherland (2021), *Number Theory I*, MIT 18.785,
   [Lecture 9, Lemma 9.16](https://math.mit.edu/classes/18.785/2021fa/LectureNotes9.pdf#page=6),

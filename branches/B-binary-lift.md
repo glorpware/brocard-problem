@@ -9,16 +9,20 @@ also works for coprime reference factors.
 ### B8.126 An integral lift including the prime two
 
 **Plain statement:** Define
+
 $$
- F(x,y)=Vx^2-xy-Uy^2,\qquad
- (x,y)*(u,v)=(Vxu+Uyv,\; V(xv+yu)-yv).
+F(x,y)=Vx^2-xy-Uy^2,\qquad
+ (x,y)\ast(u,v)=(Vxu+Uyv,\mkern5mu V(xv+yu)-yv).
 $$
-For $k\ge1$ take $(x,y)$ to be the $(k+1)$st power of
-$(0,1)$ under $*$. Then $y$ is a unit modulo $V$ and
+
+For $k\ge1$ take $(x,y)$ to be the $(k+1)$-st power of
+$(0,1)$ under $\ast$. Then $y$ is a unit modulo $V$ and
+
 $$
- F(x,y)=V^k(-U)^{k+1},\qquad
+F(x,y)=V^k(-U)^{k+1},\qquad
  v_p(by-xz)=k v_p(V)+(k+1)v_p(U)\quad(p\mid q)
 $$
+
 for every prime indicated, including two. One can compute the
 residue $xy^{-1}\bmod V^k$ with $O(\log(k+1))$ products of
 pairs and one modular inversion.
@@ -39,17 +43,21 @@ coefficient would fail.
 
 **Proof.** The product is commutative and associative. For instance,
 the assignment
+
 $$
- (x,y)\longmapsto
- \begin{pmatrix}Vx&Uy\\Vy&Vx-y\end{pmatrix}
+(x,y)\longmapsto
+ \begin{pmatrix}Vx&Uy\cr Vy&Vx-y\end{pmatrix}
 $$
-is injective and multiplication of matrices gives exactly $*$.
+
+is injective and multiplication of matrices gives exactly $\ast$.
 The determinant is $V F(x,y)$, so
-$F((x,y)*(u,v))=V F(x,y) F(u,v)$. Induction gives the displayed
+$F((x,y)\ast(u,v))=V F(x,y) F(u,v)$. Induction gives the displayed
 error and $y\equiv(-1)^k\bmod V$. Next
+
 $$
- z F(x,y)=(by-xz)\bigl(y-q(by+xz)\bigr)
+z F(x,y)=(by-xz)\bigl(y-q(by+xz)\bigr)
 $$
+
 since $qb^2-b=Uz$. The second factor is prime to $q$, as is $z$.
 The error is nonzero, giving the exact valuation at each prime
 of $q$. This equality is for the **integral** pair before any

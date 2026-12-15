@@ -24,9 +24,9 @@ contains `(a^(2) e p^kappa)^k`, with Euler's number `e`. I independently checked
 the corrected coefficient chain against the original source and found that
 the replacement
 
-\[
+$$
 C_k=2^{10k+18}(k+1)^5
-\]
+$$
 
 is sufficient. I do not endorse the withdrawn derivation of the smaller
 constant. Failure of that earlier derivation does not, by itself, prove that
@@ -128,11 +128,11 @@ source (1.10). Combining (1.10), (1.26), and (1.27), the coefficient before
 `Omega` and the last maximum is exactly the one displayed in the repaired
 audit, with
 
-\[
+$$
 t=f_p\log p,\qquad
 F_k=\frac{(k+1)^{k+1}}{(k-1)!},\qquad
 D_k=1+\frac{4+\log(2(k+1))}{\log2}.
-\]
+$$
 
 In particular, the first maximum contains both `p^(f_p)/delta` and
 `e^k t^(k+1)/k^k`. Neither term has disappeared.
@@ -154,9 +154,9 @@ I checked each simplification independently:
 
 The resulting coefficient is
 
-\[
+$$
 5944(104e)^k(k+1)^2F_kD_k.
-\]
+$$
 
 For `k>=2`, the factorial estimate and the inequality
 `(1+2/(k-1))^(k-1)<=e^2` give
@@ -164,14 +164,14 @@ For `k>=2`, the factorial estimate and the inequality
 Writing `z=log(2(k+1))`, the bounds `log 2>2/3`, `z>4/3`, and
 `z<=k+1` give `D_k<7(k+1)`. Therefore
 
-\[
+$$
 \begin{aligned}
 5944(104e)^k(k+1)^2F_kD_k
 &<41608e(104e^2)^k(k+1)^5\\
-&<124824\,936^k(k+1)^5\\
+&<124824\thinspace936^k(k+1)^5\\
 &<2^{10k+18}(k+1)^5.
 \end{aligned}
-\]
+$$
 
 The final domination follows from `124824<2^18` and `936<2^10`; it does
 not require a large-rank limit. The factor `1/4000` available at rank one
@@ -214,10 +214,10 @@ For odd `p<=n`, the bound
 `E_n(p)>=floor(n/p)>=n/(2p)` uses a finite inequality valid for every
 `n/p>=1`, rather than an asymptotic with fixed `p`. For `p=2`,
 
-\[
+$$
 E_n(2)\ge\lfloor n/2\rfloor+\lfloor n/4\rfloor-2
 \ge3n/4-4\ge n/4\quad(n\ge8).
-\]
+$$
 
 Combining this lower bound with the strict local upper bound gives the
 factor 4 in (3) with the displayed powers of `log p` unchanged.
@@ -266,10 +266,10 @@ On a subsequence with bounded
 estimate. Hence `log p~L/2`, `p` tends to infinity, and `n/p` tends to
 infinity. The digit-sum form of Legendre's formula gives
 
-\[
+$$
 E_n(p)\ge\frac{n}{p-1}-\frac{L}{\log p}-1-2\mathbf1_{p=2}
 =(1-o(1))\frac np
-\]
+$$
 
 as a lower estimate on that subsequence. The discarded terms are of
 constant order there and are negligible relative to `n/p`.
@@ -289,11 +289,11 @@ For an odd prime `ell` dividing `X=q^r±1`, one has `ell!=q` and
 `2` nor `d`, the lifting identity has exactly the claimed additional term
 `v_ell(r)`. It yields
 
-\[
+$$
 \ell^{v_\ell(X)}
 \le\ell^{v_\ell(q^{2r}-1)}
 <q^{\ell-1}\ell^{v_\ell(r)}.
-\]
+$$
 
 For `ell=2`, the prime `q` is odd and `q^2` is 1 modulo 8, so the
 dyadic lifting identity with `v_2(r)` is valid without an extra exceptional

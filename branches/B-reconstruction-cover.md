@@ -6,10 +6,11 @@ An ordered coprime split $DE=N$ gives signs $\epsilon_p=1$
 on $E$, $-1$ on $D$. Fix a positive integer $j$.
 One guess at depth $j-1$ as in [B8.130](B-signed-neighbor.md)
 chooses a precision $0\le g_p\le j e_p$ and side
-$\xi_p\in\{-1,1\}$ at each prime, with all $g_p$ integral.
+$\xi_p\in\lbrace-1,1\rbrace$ at each prime, with all $g_p$ integral.
 Put
+
 $$
- S(\epsilon)=\sum_{p\le n}\epsilon_p\xi_p
+S(\epsilon)=\sum_{p\le n}\epsilon_p\xi_p
               \frac{g_p}{j e_p} b_p,\qquad
  u_j=\frac{\log(2R)}{jn}.
 $$
@@ -63,11 +64,13 @@ a nonempty family $\mathcal F$. Write
 $p_Y(u)=\Pr(|\sum_{p\le Y}\epsilon_p b_p|>u)$ under independent
 fair signs. If $2\le Y\le n$ and $p_Y(u)>0$, we have
 $\sum_{p\le n} b_p\ge\sum_{p\le Y} b_p>u$. Thus $p_n(u)>0$ and
+
 $$
- \frac{|\mathcal F|}{2^{\pi(n)}\,2p_n(u)}
- \ \le\ Q_j(u,\mathcal F)\
+\frac{|\mathcal F|}{2^{\pi(n)}\thinspace2p_n(u)}
+ \ \le\ Q_j(u,\mathcal F)\space
  \le\left\lceil\frac{(\pi(Y)+1)\log2}{p_Y(u)}\right\rceil. \tag{1}
 $$
+
 The upper bound uses only full precision through $Y$ and zero
 precision beyond.
 
@@ -91,10 +94,12 @@ fair signs. Sort $r_i=g_p/(j e_p)$ in nonincreasing order with
 a fixed tie break, writing $m=\pi(n)$ and $r_{m+1}=0$. Let $A_i$
 be the sum of the first $i$ terms including $b_p$ and the sign,
 before weighting by $r_i$. Then
+
 $$
- S=\sum_{i=1}^m (r_i-r_{i+1})A_i,\qquad
+S=\sum_{i=1}^m (r_i-r_{i+1})A_i,\qquad
  |S|\le\max_{1\le i\le m}|A_i|.
 $$
+
 On the event that some $|A_i|>u$, take the first such index.
 Conditionally on that prefix the remaining sum is symmetric
 and independent of the observed signs. It has the same weak
@@ -117,11 +122,13 @@ $y=(\pi/4)e^u=o(n)$. Write $\mathcal A$ for all patterns.
 Uniformly in $j\ge1$, the largest fraction of $\mathcal A$
 covered by a single guess is $(1+o(1))p_n(u)$. For
 $Y=\min(y^2,n)$,
+
 $$
- \frac{1-o(1)}{p_n(u)}
+\frac{1-o(1)}{p_n(u)}
  \le Q_j(u,\mathcal A)
  \le\frac{(1+o(1))(\pi(Y)+1)\log2}{p_n(u)}. \tag{2}
 $$
+
 In particular, with $t,I$ from [I4.28](I4-tilted-splits.md),
 $\log Q_j(u,\mathcal A)=I+O(\log y)\sim y/\log y$.
 
@@ -141,11 +148,13 @@ The maximal fraction follows immediately by taking all
 precisions full and using $\Delta\ge0$ for the upper bound.
 This also gives the lower bound for lists by addition. The
 truncation to $Y=y^2<n$ loses at most
+
 $$
- \Delta=\sum_{Y<p\le n}\log\cosh(t b_p)
+\Delta=\sum_{Y<p\le n}\log\cosh(t b_p)
  \le \tfrac12 t^2\sum_{p>Y}(\log p/(p-1))^2
  \ll t^2\log Y/Y=o(1)
 $$
+
 by integrating $\tanh x\le x$ for $x\ge0$ and using I4.27.
 For $Y=n$ there is no loss. Thus $p_Y(u)\sim p_n(u)$.
 Apply (1) to obtain (2) and take logarithms, using (3)
@@ -155,21 +164,25 @@ of I4.28.
 
 **Plain statement:** Use $u,y,t,I$ of B8.136 and $ht\to0$.
 Keep the family $\mathcal F$ of assignments with
+
 $$
- 0<X=\log(E/D)/n<h,\qquad \mathcal R=w\bmod B
+0<X=\log(E/D)/n<h,\qquad \mathcal R=w\bmod B
 $$
+
 for either map and any unit target of
 [I4.32](I4-tilted-congruences.md). Use its unconditional
 range, or its larger range **assuming Dirichlet GRH**.
-Let $P_*$ be the largest fraction of $\mathcal F$ covered by
+Let $P_\ast$ be the largest fraction of $\mathcal F$ covered by
 one guess at threshold $u$. Uniformly in $j\ge1$,
+
 $$
- P_* \sim \frac{2\sqrt t\, e^{-I}}{\sqrt{2\pi}\, f(0)}
+P_\ast \sim \frac{2\sqrt t\thinspace e^{-I}}{\sqrt{2\pi}\thinspace f(0)}
  \sim \frac{t}{f(0)}p_n(u). \tag{3}
 $$
+
 In the unconditional range (3) requires $y\le n^{\alpha/2}$
 or $B=1$. Without this extra condition we still have
-$P_*\le n^{O(1)}e^{-I}$.
+$P_\ast\le n^{O(1)}e^{-I}$.
 
 **Proof idea:** Weight a pattern exponentially by its score.
 The local law bounds how much of the filtered family can
@@ -188,10 +201,12 @@ $(f(0)+o(1))h/\varphi(B)$ by I4.32, with $f(0)>0$.
 For a guess with score $S$ let $\Pr_r$ be the law with
 density $e^{tS-K_r(t)}$ relative to the fair signs.
 For the positive tail,
+
 $$
- \Pr(\mathcal F,\ S>u)\le e^{-I-\Delta}\Pr_r(\mathcal F),
+\Pr(\mathcal F,\ S>u)\le e^{-I-\Delta}\Pr_r(\mathcal F),
  \qquad \Delta=K_n(t)-K_r(t)\ge0. \tag{4}
 $$
+
 For the negative tail negate the guess. In I4.32 use the
 scale $y'$ with $t=y'/\log y'$ and $y'>e$, so $y'\sim y$
 by I4.28. Its upper bounds give both claimed upper estimates
@@ -200,20 +215,24 @@ not assume symmetry of $\mathcal F$.
 
 To attain (3) choose a set $P$ through $Z=2y^{3/4}$ by
 [I4.33](I4-fine-prefix.md) so that
+
 $$
- W=\sum_{p\in P} b_p=u/2+h+o(1/t),\qquad W>u/2+h .
+W=\sum_{p\in P} b_p=u/2+h+o(1/t),\qquad W>u/2+h .
 $$
+
 Use full precision, with $\xi_p=-1$ on $P$ and $+1$
-elsewhere. For each $\sigma\in\{-1,1\}$ consider separately
+elsewhere. For each $\sigma\in\lbrace-1,1\rbrace$ consider separately
 the tilt by $t\sigma S$. The probability that every prime
 through $Z$ has $\epsilon_p=\sigma\xi_p$ is $1-o(1)$
 under this tilt. Indeed each error has probability at most
 $e^{-2t b_p}$ and $t b_p\gg y^{1/4}$ there. Conditional on
 this exact prefix the mean of $X$ is
+
 $$
- \sigma\left(u-2W+\sum_{p\le Z} b_p(1-\tanh(t b_p))\right)
+\sigma\left(u-2W+\sum_{p\le Z} b_p(1-\tanh(t b_p))\right)
  =o(1/t)
 $$
+
 by $K_n'(t)=u$ and $\sum_{p\le Z} b_p=O(\log y)$.
 With this prefix, I4.32 gives the conditional probability
 of $\mathcal F$ as $(1+o(1))h\sqrt{t/(2\pi)}/\varphi(B)$
@@ -234,16 +253,20 @@ leading order, proving (3).
 Take all patterns or the filtered family of B8.137 with
 $ht\to0$, in the entire unconditional range or the larger
 range **under Dirichlet GRH**. Uniformly in $j\ge1$,
+
 $$
- \log Q_j(u,\mathcal F)=I+O(\log y)\sim y/\log y. \tag{5}
+\log Q_j(u,\mathcal F)=I+O(\log y)\sim y/\log y. \tag{5}
 $$
+
 At the actual reconstruction threshold $u=u_j$ for positive
 integers $j=o(\log n)$ this yields
+
 $$
- \log Q_j(u_j,\mathcal F)
+\log Q_j(u_j,\mathcal F)
  \sim \frac{\pi j}{2}e^{-1/(2j)}
        \frac{n^{1/(2j)}}{\log n}. \tag{6}
 $$
+
 The filtered example with $E-D\equiv1\bmod B$ and
 $h=e^{-a H_1}$ in the unconditional range includes the
 oriented signs of any Brown split for large $n$.
@@ -261,7 +284,7 @@ pattern gives the upper bound in both cases.
 **Proof.** Use (2) for the upper bound and the unrestricted
 case. In (3) the reciprocal of the covered fraction gives
 a lower bound with logarithm $I-O(\log y)$. In the remaining
-range use the upper bound $P_*\le n^{O(1)}e^{-I}$ and
+range use the upper bound $P_\ast\le n^{O(1)}e^{-I}$ and
 $\log n\le(2/\alpha)\log y$. This proves (5) since
 $\log y=o(I)$. The factorial integral estimate gives
 $\log(2R)/n=(\log n-1+o(1))/2$. Thus at the stated threshold
@@ -276,19 +299,23 @@ requires the existence of such factors.
 
 **Plain statement:** Allow at most $Q$ guesses, with
 $q=\log Q\to\infty$ and $q\log q=o(n)$. Put
+
 $$
- U_*=\log q+\log\log q+\log(4/\pi).
+U_\ast=\log q+\log\log q+\log(4/\pi).
 $$
+
 Take all patterns or the filtered family of B8.138 with
 $h q\to0$, observing the **Dirichlet GRH** assumption in its
 larger range. For any fixed $\epsilon>0$ and all sufficiently
-large $n$, coverage is possible if $u_j\le U_*-\epsilon$ and
-impossible if $u_j\ge U_*+\epsilon$. In particular if
+large $n$, coverage is possible if $u_j\le U_\ast-\epsilon$ and
+impossible if $u_j\ge U_\ast+\epsilon$. In particular if
 $Q=\lfloor n^a\rfloor$ for fixed $a>0$, the least admissible
 $j$ satisfies
+
 $$
- j=\frac{\log n-1}{2(\log\log n+\log\log\log n+\log(4a/\pi)+o(1))}.
+j=\frac{\log n-1}{2(\log\log n+\log\log\log n+\log(4a/\pi)+o(1))}.
 $$
+
 The lift depth is $j-1$.
 
 **Proof idea:** Evaluate the list cost just above and below
@@ -300,7 +327,7 @@ allows an arbitrary sequence of integer depths.
 
 - [`Brocard.Draft.Cover.depth_bracket`](../lean/drafts/CoverDepth.lean) — The two-sided bracket with integer rounding, given uniform threshold tests.
 
-**Proof.** At $u=U_*\pm\epsilon$ the scale $y$ in (5) equals
+**Proof.** At $u=U_\ast\pm\epsilon$ the scale $y$ in (5) equals
 $e^{\pm\epsilon}q\log q$. Thus $t\sim e^{\pm\epsilon} q$
 and $ht\to0$ in the filtered case. By (5) the required
 logarithm of the list size is $(e^{\pm\epsilon}+o(1))q$.
@@ -308,8 +335,8 @@ For fixed $j$ the size is nondecreasing in $u$, so uniformity
 in $j$ proves both assertions without comparing the precision
 grids at distinct depths. For polynomial $Q$, write
 $L=\log n$ and $M=\log L$. We have
-$U_*=M+\log M+\log(4a/\pi)+o(1)$.
-The least $j$ is greater than $\log(2R)/(n(U_*+\epsilon))$
-and at most $\lceil\log(2R)/(n(U_*-\epsilon))\rceil$.
+$U_\ast=M+\log M+\log(4a/\pi)+o(1)$.
+The least $j$ is greater than $\log(2R)/(n(U_\ast+\epsilon))$
+and at most $\lceil\log(2R)/(n(U_\ast-\epsilon))\rceil$.
 Rounding costs $O(M^2/L)=o(1)$ in the denominator after
 inversion. Now let $\epsilon$ decrease to zero.

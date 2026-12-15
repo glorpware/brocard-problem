@@ -12,9 +12,11 @@ Put $F=n!$, $H=F/4$, $e=v_2(H)$, for $n\ge4$. An odd unitary divisor of
 $H$ is a product of a subset of the complete blocks $p^{v_p(F)}$ for odd
 primes $p\le n$. Let $\mathcal U_n$ be the set of these products,
 including the empty product $1$. Define
+
 $$
-d_n=\max_{D\in\mathcal U_n,\ D>1}\max\{v_2(D-1),v_2(D+1)\}.
+d_n=\max_{D\in\mathcal U_n,\ D>1}\max\lbrace v_2(D-1),v_2(D+1)\rbrace.
 $$
+
 This maximum exists, since the set is finite and contains the block at 3.
 If $d_n<e$, the Brocard equation has no solution at $n$.
 
@@ -132,11 +134,13 @@ SHA-256: 645ec4f8c06109fe95c64a3944bd670f73a472900d85bd29edb7fa50f116b2b1.
 
 ## N4.22 Size-sensitive residues and all-gcd gap certificates
 
-Define $\|D\|_{2^k}=\min(D\bmod2^k,2^k-(D\bmod2^k))$ for
+Define $\Vert D\Vert_{2^k}=\min(D\bmod2^k,2^k-(D\bmod2^k))$ for
 $1\le k\le e$, and let
+
 $$
-R_n(k)=\min\{\|D\|_{2^k}:D\in\mathcal U_n,\ D>2^{k-1}\}.
+R_n(k)=\min\lbrace\Vert D\Vert_{2^k}:D\in\mathcal U_n,\ D>2^{k-1}\rbrace.
 $$
+
 An empty set is represented by the sentinel $2^{k-1}+1$.
 The size restriction matters: a small block product may have
 a small residue simply because it is small, not because it is
@@ -150,8 +154,9 @@ $D\equiv\pm t\pmod{2^e}$ and $t<2^{e-1}$, if $D\le2^{e-1}$
 then its signed residue is $D=t$, a contradiction. Therefore
 $R_n(e)\le t$. It follows that every primitive shift parameter
 exceeds the computable threshold
+
 $$
-P_n=\min\left(R_n(e)-1,\ 2^{e-1}-1,\
+P_n=\min\left(R_n(e)-1,\ 2^{e-1}-1,\space
 \left\lfloor\sqrt{(H-1)/4}\right\rfloor\right).
 $$
 
@@ -167,24 +172,30 @@ with $E$ even, $D$ odd. Now $2^k\mid E$ and $|E-D|=d$.
 
 Lift the odd factor to an odd *full-block* divisor of the original
 $H$: set
+
 $$
 h=\prod_{p\mid D}p^{v_p(g)},\qquad D_0=D h^2.
 $$
+
 Here the prime product is over the odd primes dividing $D$.
 Because the factorization of $K$ is coprime, $D$ uses every
 remaining power of each of those primes. Hence $D_0\in\mathcal U_n$,
 and $h\mid g/2^r$. Multiplying the congruence for $D$ by $h^2$
 gives
+
 $$
 D_0\equiv\pm s\pmod{2^k},\qquad s=d h^2
 \le \frac{t g}{2^{2r}}\le (t/2^r)^2<2^{k-1}.
 $$
+
 Also $\sqrt K=\sqrt H/g>2d$ and $\sqrt K\le D+d$, so $D>d$ and
 $D_0>s$. If $D_0\le2^{k-1}$, the signed residue would be $D_0=s$,
 impossible. Thus $D_0$ belongs to the size-filtered set, and
+
 $$
 R_n(e-2r)\le (t/2^r)^2. \tag{1}
 $$
+
 No bound on the odd part of $g$ beyond $g\le t$ is assumed.
 The strict size and modulus hypotheses prevent both wraparound
 ambiguity and the case where removing $g^2$ exhausts the power of 2.
@@ -192,16 +203,20 @@ ambiguity and the case where removing $g^2$ exhausts the power of 2.
 Write $\operatorname{osqrt}(a)$ for the least positive odd integer
 whose square is at least $a$. Since $t/2^r$ is odd, (1) implies
 $t\ge 2^r\operatorname{osqrt}(R_n(e-2r))$. Define
+
 $$
-C_n=\min\left(\left\lfloor\sqrt{2^{e-1}-1}\right\rfloor,\
+C_n=\min\left(\left\lfloor\sqrt{2^{e-1}-1}\right\rfloor,\space
 \left\lfloor\sqrt{(H-1)/4}\right\rfloor\right).
 $$
+
 If $C_n=0$ put $A_n=0$; otherwise put
+
 $$
-A_n=\min\left(C_n,\
+A_n=\min\left(C_n,\space
 \min_{0\le r\le\lfloor\log_2 C_n\rfloor}
 2^r\operatorname{osqrt}(R_n(e-2r))-1\right). \tag{2}
 $$
+
 Every positive shift parameter $t$ for $m^2-t^2=n!$ is strictly
 greater than $A_n$. Indeed, if $t\le A_n$, its $r$ belongs to the
 displayed range and (1) contradicts (2).

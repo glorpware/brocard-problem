@@ -66,30 +66,30 @@ Galois-group hypothesis is used.
 
 Let n=2k>=6, c=2k+1, and
 
-\[
- a_j=j(c-j)\ (1\le j\le k),\quad
+$$
+a_j=j(c-j)\ (1\le j\le k),\quad
  G(X)=\prod_{j=1}^{2k}(X-j)+1,\quad
  H(Y)=\prod_{j=1}^k(Y-a_j)+(-1)^k.
  \tag{1.1}
-\]
+$$
 
 Put N=n!+1. For a root alpha of G define
 
-\[
- \beta=\alpha(c-\alpha),\quad L=\mathbb Q(\beta),\quad
+$$
+\beta=\alpha(c-\alpha),\quad L=\mathbb Q(\beta),\quad
  K=\mathbb Q(\alpha),\quad d=c^2-4\beta.
  \tag{1.2}
-\]
+$$
 
 The fields are totally real, [L:Q]=k, [K:L]=2, and K=L(sqrt(d)).
 All ideal valuations are normalized at a local uniformizer and concern
 maximal orders unless explicitly stated otherwise. Define
 
-\[
- A_k=(2k-1)!!,\quad T_k=A_k^2+(-4)^k,\quad
+$$
+A_k=(2k-1)!!,\quad T_k=A_k^2+(-4)^k,\quad
  D_n=\frac{n!}{n+1}\sum_{j=1}^n\frac1j=|H'(0)|\in\mathbb Z.
  \tag{1.3}
-\]
+$$
 
 Let C(L;2) be the ordinary ideal class group modulo the subgroup generated
 by the classes of primes above 2, and let
@@ -99,17 +99,17 @@ r_2(L;2)=dim over F_2 of C(L;2)/2C(L;2).
 
 One has
 
-\[
- G(X)=(-1)^kH(X(c-X)),\quad
+$$
+G(X)=(-1)^kH(X(c-X)),\quad
  N_{K/L}(\alpha)=\beta,\quad N_{L/\mathbb Q}(\beta)=N,
  \tag{1.4}
-\]
+$$
 
-\[
- N_{L/\mathbb Q}(d)=T_k,\qquad
+$$
+N_{L/\mathbb Q}(d)=T_k,\qquad
  \operatorname{disc}(G)=T_k\operatorname{disc}(H)^2.
  \tag{1.5}
-\]
+$$
 
 For every k>=3, T_k is a positive nonsquare integer and every prime divisor
 exceeds n. The extension K/L is unramified above rational primes at most n
@@ -146,22 +146,22 @@ This describes the quartic over L, not the full Galois group of G over Q.
 Let n>=160 be 6 modulo 8, and suppose n+1 has a prime divisor 1 modulo 4.
 Then
 
-\[
- \boxed{\gcd(N,D_n)=1,\quad r_2(L;2)=0
+$$
+\boxed{\gcd(N,D_n)=1,\quad r_2(L;2)=0
  \quad\Longrightarrow\quad n!+1\text{ is not a square}.}
  \tag{1.6}
-\]
+$$
 
 More generally, for every n>=6 congruent to 6 modulo 8, the conclusion
 follows from gcd(N,D_n)=1, r_2(L;2)=0, and beta nonsquare in L.
 
 For n=2 modulo 8 put U_j=beta-a_j and
 
-\[
- \gamma_r=\beta U_{2r}U_{2r+1},\qquad
+$$
+\gamma_r=\beta U_{2r}U_{2r+1},\qquad
  1\le r\le(k-1)/2.
  \tag{1.7}
-\]
+$$
 
 Each gamma_r is totally positive, has norm N, and is square in every
 dyadic completion. The same sufficient criterion applies if at least
@@ -191,10 +191,10 @@ The norm of alpha is beta, and H(0)=(-1)^kN gives the absolute norm.
 
 The elements U_j are units of norm one, since
 
-\[
- N_{L/\mathbb Q}(\beta-a_j)=(-1)^kH(a_j)=1.
+$$
+N_{L/\mathbb Q}(\beta-a_j)=(-1)^kH(a_j)=1.
  \tag{2.1}
-\]
+$$
 
 ### 2.2 Real root positions
 
@@ -204,11 +204,11 @@ factorial product is B_j B_{2k-j}. Its consecutive ratio is
 Adding one preserves the alternating half-integer signs. Hence G has
 one root alpha_j in each (j-1/2,j+1/2), and
 
-\[
- \alpha_j>j\quad(j\text{ odd}),\qquad
+$$
+\alpha_j>j\quad(j\text{ odd}),\qquad
  \alpha_j<j\quad(j\text{ even}).
  \tag{2.2}
-\]
+$$
 
 Uniqueness follows from the degree; the product sign next to j gives the
 indicated side. For j<=k the map x -> x(c-x) is strictly increasing on
@@ -226,28 +226,28 @@ Over a splitting field of H, write G as the product of
 Q_i(X)=X^2-cX+beta_i. Their discriminants are c^2-4beta_i, and
 Res(Q_i,Q_j)=(beta_i-beta_j)^2. Thus
 
-\[
- \operatorname{disc}(G)
+$$
+\operatorname{disc}(G)
  =N_{L/\mathbb Q}(d)\operatorname{disc}(H)^2.
-\]
+$$
 
 Moreover
 
-\[
- N_{L/\mathbb Q}(d)=4^kH(c^2/4)
+$$
+N_{L/\mathbb Q}(d)=4^kH(c^2/4)
  =\prod_{j=1}^k(c-2j)^2+(-4)^k=T_k.
  \tag{3.1}
-\]
+$$
 
 These are polynomial discriminants; field discriminants require order
 indices.
 
 For k=3,4, respectively,
 
-\[
- 12^2<15^2-4^3<13^2,\qquad
+$$
+12^2<15^2-4^3<13^2,\qquad
  106^2<105^2+4^4<107^2.
-\]
+$$
 
 For k=5, 4^5<2(9!!)-1. Induction using A_{k+1}=(2k+1)A_k gives
 4^k<2A_k-1 for every k>=5. Hence T_k lies between (A_k-1)^2 and A_k^2
@@ -261,11 +261,11 @@ p of L, removing square factors from d shows that K/L is ramified
 exactly when v_p(d) is odd; the ramification is tame quadratic and has
 discriminant exponent one. Therefore
 
-\[
- \mathfrak d_{K/L}
+$$
+\mathfrak d_{K/L}
  =\prod_{v_{\mathfrak p}(d)\ {\rm odd}}\mathfrak p.
  \tag{3.2}
-\]
+$$
 
 Its rational support exceeds n. If it were empty the norm T_k would be
 a square, so it is nonempty. This proves Theorem A.
@@ -280,11 +280,11 @@ The ideal identity (beta,d)=(beta,c^2) does not imply a corresponding
 rational norm coprimality: distinct prime ideals above one rational prime
 may carry beta and d. The valid rational identity is
 
-\[
- \gcd(N,T_k)=
+$$
+\gcd(N,T_k)=
  \gcd\bigl(N,\ 1+(-1)^k(4^k k!)^2\bigr),
  \tag{3.3}
-\]
+$$
 
 obtained by multiplying T_k by (2^k k!)^2 and using N-1=2^k k!A_k.
 
@@ -298,13 +298,14 @@ Brownness.
 
 Each a_j is even. Set e_1=sum a_j and e_2=sum_{i<j}a_i a_j. Then
 
-\[
- e_1=k(k+1)(2k+1)/3,\qquad 4\mid e_2,
-\]
-\[
- H(Y)\equiv Y^k-e_1Y^{k-1}+e_2Y^{k-2}+(-1)^k\pmod8.
+$$
+e_1=k(k+1)(2k+1)/3,\qquad 4\mid e_2,
+$$
+
+$$
+H(Y)\equiv Y^k-e_1Y^{k-1}+e_2Y^{k-2}+(-1)^k\pmod8.
  \tag{4.1}
-\]
+$$
 
 The omitted elementary symmetric coefficients are divisible by eight.
 
@@ -332,31 +333,31 @@ Since c=3 modulo four, a_j/2 is odd exactly for j=1,2 modulo four.
 The parity of e_2/4 is the parity of the number of pairs of such j.
 Together with the e_1 formula this gives
 
-\[
+$$
 \begin{array}{c|cc}
-k&e_1\bmod8&e_2\bmod8\\ \hline
+k&e_1\bmod8&e_2\bmod8\cr \hline
 4s+1&2+4s&4s\\
 4s+3&4(s+1)&4(s+1).
 \end{array}
-\]
+$$
 
 Expansion at zeta gives
 
-\[
- \beta\equiv
+$$
+\beta\equiv
  \begin{cases}
  \zeta+2+4s(1+\zeta^{-1}) &(k=4s+1),\\
  \zeta+4(s+1)(1+\zeta^{-1}) &(k=4s+3)
  \end{cases}\pmod8.
  \tag{4.2}
-\]
+$$
 
 To check the first line put beta=zeta+2+4t. Multiplying H(beta)=0
 by zeta gives, modulo eight,
 
-\[
- 4kt+(2k-e_1)+(4\binom{k}{2}+e_2)\zeta^{-1}=0.
-\]
+$$
+4kt+(2k-e_1)+(4\binom{k}{2}+e_2)\zeta^{-1}=0.
+$$
 
 After division by four this says t=s(1+zeta^{-1}) modulo two.
 For the second line put beta=zeta+4t; the corresponding equation is
@@ -375,10 +376,10 @@ lift zeta in the associated unramified extension E/Q_2. The
 degree-D Hensel block above b reduces to (Y-b)^D; the complementary
 block is a unit at zeta. Modulo four,
 
-\[
- H(\zeta)\equiv2-e_1\zeta^{-1}.
+$$
+H(\zeta)\equiv2-e_1\zeta^{-1}.
  \tag{4.3}
-\]
+$$
 
 If 4|k, e_1=0 modulo four, so H(zeta) has valuation one for every b.
 If k=2 modulo four, e_1=2 modulo four, and the valuation is one for
@@ -404,9 +405,9 @@ equivalent to irreducibility of H(Y^2), completing the local theorem.
 
 For j=2r,
 
-\[
- a_j+a_{j+1}=2k+8r(k-r)\equiv2\pmod8,\qquad 8\mid a_j a_{j+1}.
-\]
+$$
+a_j+a_{j+1}=2k+8r(k-r)\equiv2\pmod8,\qquad 8\mid a_j a_{j+1}.
+$$
 
 Hence gamma_r=beta(beta-a_j)(beta-a_{j+1}) is congruent to
 beta^2(beta-2) modulo eight. The latter is a square unit by 4.2;
@@ -425,9 +426,9 @@ b!=1 of Y^k-1. The corresponding completion L_v is unramified,
 beta=t^2 in L_v, and bar(t)!=1. Each completion K_w above v is
 unramified over L_v or equal to it, by Section 3. The identity
 
-\[
- (\alpha+t)^2=\alpha(c+2t)
-\]
+$$
+(\alpha+t)^2=\alpha(c+2t)
+$$
 
 identifies alpha's squareclass with c+2t. Since c=3 modulo four,
 c+2t=1+2(1+t) modulo four, with nonzero second term. In an unramified
@@ -458,10 +459,10 @@ x+ty modulo p. The difference (u,v) of two pairs is nonzero,
 
 Write c=ep. Then j=e min(u^2,v^2) lies between 1 and k, and
 
-\[
- j(c-j)=(euv)^2.
+$$
+j(c-j)=(euv)^2.
  \tag{5.1}
-\]
+$$
 
 Conversely, if j(c-j) is square, divide j and c-j by their gcd.
 The resulting positive coprime factors are r^2 and s^2. The odd
@@ -475,72 +476,72 @@ This proves the equivalence.
 Suppose beta is square in L. Its integral square root generates L,
 so its monic minimal polynomial V has degree k and
 
-\[
- H(Z^2)=(-1)^k V(Z)V(-Z).
+$$
+H(Z^2)=(-1)^k V(Z)V(-Z).
  \tag{5.2}
-\]
+$$
 
 The roots of V are epsilon_i sqrt(beta_i), with one sign epsilon_i
 for each conjugate. If a_j=t^2, with t a positive integer, then
 H(t^2)=(-1)^k, and (5.2) forces
 
-\[
- |V(t)|=|V(-t)|=1.
+$$
+|V(t)|=|V(-t)|=1.
  \tag{5.3}
-\]
+$$
 
 We show that one of these absolute values is larger than one.
 
 At alpha_j the unshifted product has absolute value one. From its
 half-integer window,
 
-\[
- |\alpha_j-j|
+$$
+|\alpha_j-j|
  <\frac1{B_{j-1}B_{2k-j}}
  \le\frac1{B_{k-1}B_k}.
-\]
+$$
 
 The last inequality follows by consecutive ratios; the smallest product
 with total index 2k-1 is the central one. Since j<=k and alpha_j lies
 in its window,
 
-\[
- |\beta_j-a_j|
- =|\alpha_j-j|\,|c-\alpha_j-j|
+$$
+|\beta_j-a_j|
+ =|\alpha_j-j|\thinspace|c-\alpha_j-j|
  <\frac{2k}{B_{k-1}B_k}.
  \tag{5.4}
-\]
+$$
 
 All beta_i and a_j lie strictly between 0 and c^2/4 by Section 2.
 For i!=j,
 
-\[
- |-\epsilon_jt-\epsilon_i\sqrt{\beta_i}|
+$$
+|-\epsilon_jt-\epsilon_i\sqrt{\beta_i}|
  \ge |t-\sqrt{\beta_i}|
  =\frac{|a_j-\beta_i|}{t+\sqrt{\beta_i}}
- >\frac{|a_j-\beta_i|}{c}.
-\]
+ \gt\frac{|a_j-\beta_i|}{c}.
+$$
 
 The jth factor is t+sqrt(beta_j)>sqrt n because a_j>=a_1=n.
 Moreover H(a_j)=(-1)^k implies
 prod_{i!=j}|a_j-beta_i|=1/|a_j-beta_j|. Hence
 
-\[
- |V(-\epsilon_jt)|
- >\frac{\sqrt n}{c^{k-1}|\beta_j-a_j|}
- >\frac{\sqrt n\,B_{k-1}B_k}{2k\,c^{k-1}}.
+$$
+|V(-\epsilon_jt)|
+ \gt\frac{\sqrt n}{c^{k-1}|\beta_j-a_j|}
+ \gt\frac{\sqrt n\thinspace B_{k-1}B_k}{2k\thinspace c^{k-1}}.
  \tag{5.5}
-\]
+$$
 
 Using B_r>=r!/2^r gives
 
-\[
- |V(-\epsilon_jt)|
- >\frac{\sqrt n\,((k-1)!)^2}{4^k c^{k-1}}
- >\frac{\sqrt n}{4}
+$$
+|V(-\epsilon_jt)|
+ \gt\frac{\sqrt n\thinspace((k-1)!)^2}{4^k c^{k-1}}
+ \gt\frac{\sqrt n}{4}
    \left(\frac{(k-1)^2}{36c}\right)^{k-1}.
  \tag{5.6}
-\]
+$$
 
 The elementary integral estimate for log(r!) gives r!>(r/3)^r,
 which justifies the second inequality. For k>=80,
@@ -557,10 +558,10 @@ We prove the elementary classification used here; it agrees with
 [C-Q, Corollary 4.5]. Write alpha'=c-alpha and
 u=sqrt(alpha), v=sqrt(alpha'). The splitting field of P over L is
 
-\[
- E=L(u,v)=K(u,\sqrt\beta).
+$$
+E=L(u,v)=K(u,\sqrt\beta).
  \tag{6.1}
-\]
+$$
 
 Section 4.5 gives [K(u):L]=4. An element b in L* becomes square
 in K=L(sqrt d) exactly when b or b/d is square in L: expand
@@ -579,19 +580,19 @@ and reflection give D_4.
 
 At a Brown index N=m^2, a square beta/d would have rational norm
 
-\[
- N_{L/\mathbb Q}(\beta/d)=m^2/T_k
-\]
+$$
+N_{L/\mathbb Q}(\beta/d)=m^2/T_k
+$$
 
 equal to a rational square, contrary to Theorem A. Thus C_4 is
 impossible. The nonsquare alternatives in Theorem B force D_4,
 proving Theorem C. Also,
 
-\[
- N=m^2\quad\Longrightarrow\quad
+$$
+N=m^2\quad\Longrightarrow\quad
  \bigl(\beta\in K^{\times2}\iff\beta\in L^{\times2}\bigr).
  \tag{6.2}
-\]
+$$
 
 The Brown norm hypothesis is essential to this last statement and
 to the exclusion of C_4; neither has been asserted for arbitrary n.
@@ -600,10 +601,10 @@ to the exclusion of C_4; neither has been asserted for arbitrary n.
 
 Differentiating the reflection identity at zero gives
 
-\[
- H'(0)=(-1)^{k-1}\frac{n!}{c}\sum_{j=1}^n\frac1j.
+$$
+H'(0)=(-1)^{k-1}\frac{n!}{c}\sum_{j=1}^n\frac1j.
  \tag{7.1}
-\]
+$$
 
 This proves the integrality of D_n. Suppose gcd(N,D_n)=1.
 Every p|N exceeds n, and zero is a simple root of H modulo p.
@@ -611,17 +612,17 @@ Coprime Hensel factorization gives exactly one local factor on which
 beta is nonunit: a linear factor over Q_p. The other factors have
 unit beta. If b is this root, expansion at zero gives
 
-\[
- H(0)=-b\bigl(H'(0)+bQ(b)\bigr),
-\]
+$$
+H(0)=-b\bigl(H'(0)+bQ(b)\bigr),
+$$
 
 with Q p-integral and the parenthesis a unit. Hence v_p(b)=v_p(N).
 If N=m^2, every prime-ideal valuation of beta is even, and
 
-\[
- (\beta)=J^2,\qquad N_{L/\mathbb Q}(J)=m.
+$$
+(\beta)=J^2,\qquad N_{L/\mathbb Q}(J)=m.
  \tag{7.2}
-\]
+$$
 
 This is where square norm is legitimately strengthened to square ideal.
 Without the derivative condition the step is unjustified; Section 9
@@ -664,10 +665,10 @@ This exceptional case is not silently included in Theorem D.
 Beta is square in L if and only if there are polynomials A,B in Z[Y]
 such that
 
-\[
- H(Y)=(-1)^k(A(Y)^2-YB(Y)^2),
+$$
+H(Y)=(-1)^k(A(Y)^2-YB(Y)^2),
  \tag{8.1}
-\]
+$$
 
 with these degree conditions:
 
@@ -684,11 +685,11 @@ B(beta)!=0. This gives a square root of beta in L.
 
 Evaluation at zero and at the nodes gives
 
-\[
- A(0)^2=N,\qquad
+$$
+A(0)^2=N,\qquad
  A(a_j)^2-a_jB(a_j)^2=1\quad(1\le j\le k).
  \tag{8.2}
-\]
+$$
 
 At a square node a_j=t^2, the two integer factors
 A(a_j)-tB(a_j) and A(a_j)+tB(a_j) multiply to one.
@@ -711,22 +712,22 @@ an actual new Brown solution.
 Let p=2k+1 be prime, k>=3, n=p-1, and write
 mathcal H_n=sum_{j=1}^n 1/j. Suppose
 
-\[
- v_p(N)=2a,\qquad v_p(\mathcal H_n)=2,\qquad a\ge1.
+$$
+v_p(N)=2a,\qquad v_p(\mathcal H_n)=2,\qquad a\ge1.
  \tag{9.1}
-\]
+$$
 
 Then L tensor Q_p is Q_p times a totally ramified field of degree k-1.
 The valuations of beta in these components, normalized separately,
 are 2a-1 and 1. In particular (beta) is not an ideal square.
 For every a,
 
-\[
- v_p(\operatorname{Disc}L)=k-2,\quad
+$$
+v_p(\operatorname{Disc}L)=k-2,\quad
  v_p(\operatorname{disc}H)=k,\quad
  v_p[\mathcal O_L:\mathbb Z[\beta]]=1.
  \tag{9.2}
-\]
+$$
 
 The upper field has the following exact local invariants. Every
 nontrivial field factor is totally ramified.
@@ -749,16 +750,16 @@ are nonsquare elements under (9.1), even if N is assumed globally square.
 Modulo p the nodes are a_j=-j^2, and j^2 for 1<=j<=k run through
 the nonzero quadratic residues once. Thus
 
-\[
- \prod_{j=1}^k(Y+j^2)=Y^k-(-1)^k,\qquad H(Y)=Y^k\pmod p.
+$$
+\prod_{j=1}^k(Y+j^2)=Y^k-(-1)^k,\qquad H(Y)=Y^k\pmod p.
  \tag{9.3}
-\]
+$$
 
 Equation (7.1) gives v_p H'(0)=1. Set r=2a-1. The polynomial
 
-\[
- J(Z)=H(p^r Z)/p^{2a}
-\]
+$$
+J(Z)=H(p^r Z)/p^{2a}
+$$
 
 is p-integral. Its constant and linear coefficients are units; its
 ith coefficient for 2<=i<k is divisible by p^{(i-1)r}, and its
@@ -777,10 +778,10 @@ contribution has valuation at least two. The Eisenstein factor is
 p-maximal, so its polynomial discriminant has the tame field exponent
 k-2. Therefore
 
-\[
- \operatorname{disc}H=\operatorname{disc}Q\cdot Q(b)^2,\qquad
+$$
+\operatorname{disc}H=\operatorname{disc}Q\cdot Q(b)^2,\qquad
  Q(b)=H'(b)
-\]
+$$
 
 give exponent k. Comparing field and polynomial discriminants gives
 the index exponent one in (9.2). The local Eisenstein and tame
@@ -797,9 +798,9 @@ In the rational component, if a=1 then b has valuation one, as does d.
 This gives a ramified quadratic factor, alpha valuation one, and
 discriminant exponent one. If a>=2, then
 
-\[
- d=p^2(1-4b/p^2)
-\]
+$$
+d=p^2(1-4b/p^2)
+$$
 
 is a square in Q_p because the parenthesized unit is one modulo p.
 Writing its square root as p s with s=1 modulo p, the two roots
@@ -826,10 +827,10 @@ N to be a rational square; it does not contradict Brownness.
 For completeness v_p(mathcal H_{p-1})>=2 for p>=5 follows without
 a search. Pair j with p-j to obtain
 
-\[
- \mathcal H_{p-1}\equiv
+$$
+\mathcal H_{p-1}\equiv
  -p\sum_{j=1}^{(p-1)/2}j^{-2}\pmod{p^2}.
-\]
+$$
 
 The full sum of inverse squares is zero modulo p, by multiplication
 by an element whose square is not one. It is twice the half sum,
@@ -848,17 +849,17 @@ square-norm argument would otherwise overlook.
 
 Let U=prod_{j=1}^k(alpha-j). Each factor is a unit and
 
-\[
- N_{K/L}(U)=\prod_{j=1}^k(\beta-a_j)=(-1)^{k+1}.
+$$
+N_{K/L}(U)=\prod_{j=1}^k(\beta-a_j)=(-1)^{k+1}.
  \tag{10.1}
-\]
+$$
 
 The elements
 
-\[
- b=U+\sigma(U),\qquad
+$$
+b=U+\sigma(U),\qquad
  w=(U-\sigma(U))/(2\alpha-c)
-\]
+$$
 
 belong to Z[beta]. An invariant integer polynomial under X -> c-X
 is an integer polynomial in X(c-X), by removing its highest even
@@ -866,10 +867,10 @@ term successively. The difference of a polynomial at X and c-X
 is divisible by 2X-c over Z[X], and the quotient is invariant.
 These facts prove the membership assertions. They give
 
-\[
- b^2-dw^2=4(-1)^{k+1}.
+$$
+b^2-dw^2=4(-1)^{k+1}.
  \tag{10.2}
-\]
+$$
 
 For even k there is a unit of relative norm -1. At each odd
 ramified prime the residue of -1 must then be a square. At the
@@ -913,14 +914,15 @@ proved or assumed here**:
 For every n=2k>=160 with n=6 modulo eight and every prime divisor
 of n+1 congruent to 3 modulo four, there are no A,B in Z[Y] with
 
-\[
- \deg A\le(k-1)/2,\quad B\text{ monic of degree }(k-1)/2,
-\]
-\[
- A(Y)^2-YB(Y)^2
+$$
+\deg A\le(k-1)/2,\quad B\text{ monic of degree }(k-1)/2,
+$$
+
+$$
+A(Y)^2-YB(Y)^2
  =1-\prod_{j=1}^k(Y-j(n+1-j)).
  \tag{11.1}
-\]
+$$
 
 This is exactly the residual beta-square case, with its degree and
 factorial-node conditions retained. Proving it would establish global
@@ -1104,10 +1106,10 @@ Write k=p^a h, where a>=1 and p does not divide h; h is odd.
 Because p divides n, the nodes 1,...,n contain every residue class
 exactly n/p times. Therefore over F_p,
 
-\[
- \bar G(X)=(X^p-X)^{2k/p}+1
+$$
+\bar G(X)=(X^p-X)^{2k/p}+1
           =\big((X^p-X)^{2h}+1\big)^{p^{a-1}}. \tag{14.1}
-\]
+$$
 
 The inner polynomial is squarefree: its derivative is
 -2h (X^p-X)^{2h-1}, and its roots have X^p-X nonzero.
@@ -1116,10 +1118,10 @@ Every root of bar G thus has odd multiplicity p^{a-1}.
 Choose i in F_{p^2} with i^2=-1. Since p=3 mod 4,
 i does not lie in F_p and i^p=-i. For x in F_p put
 
-\[
- A_x=\frac{1+x+i}{2},\qquad b_x=A_x(1-A_x)
+$$
+A_x=\frac{1+x+i}{2},\qquad b_x=A_x(1-A_x)
              =\frac{2-x^2-2ix}{4}. \tag{14.2}
-\]
+$$
 
 Here A_x^p-A_x=-i and k/p is odd. Hence bar G(A_x)=0.
 As c=1 in F_p, the exact reflection identity (1.4) gives
@@ -1132,10 +1134,10 @@ pairs {x,-x} of nonzero residues.
 
 The field norm of b_x down to F_p is
 
-\[
- N_{\mathbb F_{p^2}/\mathbb F_p}(b_x)
+$$
+N_{\mathbb F_{p^2}/\mathbb F_p}(b_x)
        =\frac{x^4+4}{16}. \tag{14.3}
-\]
+$$
 
 In a finite extension of finite fields an element is square if
 and only if its norm is square: raising the norm to half the
@@ -1195,12 +1197,12 @@ therefore settle exactly the residue class left open in
 Section 4. By that section, the other even residue classes
 were already settled. We obtain
 
-\[
- \boxed{\quad
+$$
+\boxed{\quad
  n=2k\ge6\ \Longrightarrow\ \beta\notin L^{\times2}
  \quad\text{and}\quad H(Y^2)\text{ is irreducible over }\mathbb Q.
  \quad} \tag{14.4}
-\]
+$$
 
 For the latter equivalence, a root sqrt(beta) generates a
 field containing L, of degree 2 over L when beta is nonsquare.
@@ -1229,20 +1231,20 @@ In this section k is odd, k>=3, p=3 mod 4 divides k, and
 P_x is chosen as in Section 14.2 for each nonzero pair
 {x,-x}. Write
 
-\[
- U_j=\beta-a_j,\qquad V_r=U_{2r}U_{2r+1},\qquad
+$$
+U_j=\beta-a_j,\qquad V_r=U_{2r}U_{2r+1},\qquad
  1\le r\le (k-1)/2.
-\]
+$$
 
 Each V_r is a totally positive unit by Section 2. Let chi
 be the Legendre symbol of F_p. Set, for x in F_p,
 
-\[
- h_0(x)=\chi(x^2+1),\qquad
+$$
+h_0(x)=\chi(x^2+1),\qquad
  g(x)=h_0(x-1)h_0(x+1)=\chi(x^4+4),\qquad
  (-1)^{f(x)}=g(x),\quad f(x)\in\mathbb F_2.
  \tag{15.1}
-\]
+$$
 
 Here h_0 takes only the values +/-1 because -1 is nonsquare.
 The function f is even, f(0)=0, and f is nonzero by
@@ -1254,36 +1256,36 @@ odd degree over it.
 
 For j between 1 and k, put t=2j-1 modulo p. We have
 
-\[
- b_x-a_j=(A_x-j)(1-A_x-j)
+$$
+b_x-a_j=(A_x-j)(1-A_x-j)
        =-(A_x-j)(A_x-(1-j)).
-\]
+$$
 
 The two factors on the right, apart from -1, are
 (x-t+i)/2 and (x+t+i)/2. Taking norms and then Legendre
 symbols yields
 
-\[
- \chi_{\mathbb F_{p^2}}(b_x-a_j)
+$$
+\chi_{\mathbb F_{p^2}}(b_x-a_j)
        =h_0(x-t)h_0(x+t).
-\]
+$$
 
 These are nonzero units: b_x is outside F_p when x is nonzero.
 For beta the formula is g(x), by (14.3). For the two indices
 2r and 2r+1, multiplication gives the character
 
-\[
- g(x-4r)g(x+4r).
-\]
+$$
+g(x-4r)g(x+4r).
+$$
 
 Equivalently, in additive squareclass notation the joint
 evaluation at the chosen P_x maps
 
-\[
- [\beta]\longmapsto f,\qquad
+$$
+[\beta]\longmapsto f,\qquad
  [V_r]\longmapsto (T_{4r} f)(x)=f(x-4r)+f(x+4r).
  \tag{15.2}
-\]
+$$
 
 Both sides are understood as even binary functions of x
 with value zero at x=0. Only the nonzero pairs correspond
@@ -1298,16 +1300,16 @@ linear map on their subspace of L^*/L^{*2}.
 
 Write d_p=(p-1)/2 and
 
-\[
- o_p=\min\{e\ge1:2^e\equiv 1\text{ or }-1\pmod p\}.
-\]
+$$
+o_p=\min\lbrace e\ge1:2^e\equiv 1\text{ or }-1\pmod p\rbrace.
+$$
 
 Identify even binary functions with their coefficient
 polynomials in R_p=F_2[X]/(X^p-1). Define the subalgebra
 
-\[
- {\cal A}_p=\{F\in R_p:F(X^{-1})=F(X),\ F(1)=0\}.
-\]
+$$
+{\cal A} _ p=\lbrace F\in R_p:F(X^{-1})=F(X),\ F(1)=0\rbrace.
+$$
 
 It has basis T_a=X^a+X^{-a}, one for each nonzero pair
 {a,-a}. Indeed inversion fixes the constant coefficient
@@ -1315,9 +1317,9 @@ and pairs all other coefficients; the augmentation condition
 F(1)=0 sets the constant coefficient to zero. The identity
 of this subalgebra is
 
-\[
- e_p=\sum_{a=1}^{p-1}X^a=\sum_{\{a,-a\}}T_a.
-\]
+$$
+e_p=\sum_{a=1}^{p-1}X^a=\sum_{\lbrace a,-a\rbrace}T_a.
+$$
 
 To verify the identity property, write e_p=1+sum_{a=0}^{p-1}X^a.
 Multiplication of the full sum by a polynomial of augmentation
@@ -1333,25 +1335,25 @@ of the nontrivial pth roots. Frobenius acts on these pairs
 by squaring, and each orbit has length o_p. By descending
 the evaluations fixed by Frobenius,
 
-\[
- {\cal A}_p\simeq
+$$
+{\cal A} _ p\simeq
        \prod_{j=1}^{d_p/o_p}\mathbb F_{2^{o_p}}.
  \tag{15.3}
-\]
+$$
 
 This also proves o_p divides d_p. Define
 
-\[
- R(p)=\dim_{\mathbb F_2}({\cal A}_p f).
-\]
+$$
+R(p)=\dim_{\mathbb F_2}({\cal A} _ p f).
+$$
 
 By (15.3), this rank is exactly o_p times the number of
 nonzero components of f. In particular
 
-\[
- \boxed{R(p)\ge o_p\ge\log_2(p-1),\qquad R(p)\le d_p.}
+$$
+\boxed{R(p)\ge o_p\ge\log_2(p-1),\qquad R(p)\le d_p.}
  \tag{15.4}
-\]
+$$
 
 The second inequality on the left follows because p divides
 2^{o_p}-1 or 2^{o_p}+1, so 2^{o_p}>=p-1.
@@ -1371,10 +1373,10 @@ Let W be the subspace of L^*/L^{*2} generated by all
 [V_r V_s], with r,s in their stated range.
 These elements are all totally positive. Furthermore
 
-\[
- a_{2r}+a_{2r+1}=2k+8r(k-r),\qquad
+$$
+a_{2r}+a_{2r+1}=2k+8r(k-r),\qquad
  8\mid a_{2r}a_{2r+1},
-\]
+$$
 
 so every V_r is congruent to beta^2-2k beta modulo eight.
 Since k is odd, the dyadic completions are unramified
@@ -1409,9 +1411,9 @@ For k=p, the V_r images have one basis-indexed column
 for every pair. Their pair products generate the image
 of the codimension-one subspace
 
-\[
- {\cal A}_p^0=\{\sum_a c_a T_a:\ \sum_a c_a=0\}.
-\]
+$$
+{\cal A} _ p^0=\lbrace\sum_a c_a T_a:\ \sum_a c_a=0\rbrace.
+$$
 
 The parity functional P(z)=sum c_a equals the algebra
 trace Tr_{A_p/F_2}(z) (the trace of multiplication by z).
@@ -1431,8 +1433,8 @@ Thus this kernel contains an element of parity one,
 and the even-parity subspace maps onto A_p f. In this
 case the detected dimension is R(p). We have proved
 
-\[
- \boxed{
+$$
+\boxed{
  \dim(\operatorname{image} W)=
  \begin{cases}
  R(p),&k>p,\\
@@ -1440,7 +1442,7 @@ case the detected dimension is R(p). We have proved
  d_p-1,&k=p,\ R(p)=d_p .
  \end{cases}}
  \tag{15.5}
-\]
+$$
 
 These are exact ranks of the **specified residue map**,
 not assertions that W itself has precisely these dimensions
@@ -1455,11 +1457,11 @@ whole A_p f. Indeed f=e_p f; when k=p and f is a unit,
 e_p has odd parity d_p, so it lies outside A_p^0.
 Consequently
 
-\[
- \boxed{n=6\bmod8,\ (\beta)=J^2
+$$
+\boxed{n=6\bmod8,\ (\beta)=J^2
        \quad\Longrightarrow\quad r_2(L;2)\ge R(p)
        \quad(p=3\bmod4,\ p\mid k).} \tag{15.6}
-\]
+$$
 
 In particular (15.6) applies to a Brown index with the
 derivative coprimality condition of Section 7. For k>p
@@ -1476,12 +1478,12 @@ If k=p, then p>=7 and o_p>=2, since 2=+/-1 mod p is
 impossible. The rank of the unit-ratio image is at least
 o_p-1>=1. Thus in every case
 
-\[
- \boxed{n\ge14,\ n=6\bmod8
+$$
+\boxed{n\ge14,\ n=6\bmod8
        \ \Longrightarrow\ r_2(L;2)\ge1,
        \quad\text{independently of }N\text{ being square}.}
  \tag{15.7}
-\]
+$$
 
 This is an unconditional theorem about the actual
 quotient field, not a heuristic class-number estimate.
@@ -1499,9 +1501,9 @@ Suppose k=p is prime with p=3 mod 4, and suppose
 R(p)=d_p, equivalently f is a unit in A_p. A simple
 sufficient condition is
 
-\[
- o_p=d_p. \tag{16.1}
-\]
+$$
+o_p=d_p. \tag{16.1}
+$$
 
 Indeed (15.3) is then a single field, in which the
 nonzero f is invertible. In general the condition
@@ -1518,10 +1520,10 @@ linearly independent in L^*/L^{*2}: their images
 T_{4r} f are a basis of A_p. Consider the following
 p units:
 
-\[
- -1,\quad U_{2r}\ (1\le r\le d_p),\quad
+$$
+-1,\quad U_{2r}\ (1\le r\le d_p),\quad
              V_r\ (1\le r\le d_p). \tag{16.2}
-\]
+$$
 
 The signatures of the U_{2r} in the ordered real
 embeddings beta_i are negative at i<=2r and
@@ -1566,11 +1568,11 @@ is totally positive and dyadically square.
 It would belong to W, contradicting the
 residue images. Therefore
 
-\[
- \boxed{\ \beta\notin O_L^\times L^{\times2}
+$$
+\boxed{\ \beta\notin O_L^\times L^{\times2}
        \quad\text{when }k=p=3\bmod4,\ R(p)=d_p.\ }
  \tag{16.3}
-\]
+$$
 
 This does not require a Brown assumption. If
 (beta)=J^2, then [J] has exact order two in the
@@ -1583,19 +1585,19 @@ condition follows from Section 7. In this case
 S_L contains W and the independent class [beta],
 so
 
-\[
- r_2(L;2)\ge d_p. \tag{16.4}
-\]
+$$
+r_2(L;2)\ge d_p. \tag{16.4}
+$$
 
 The earlier unconditional unit contribution is
 exactly d_p-1, and no other unramified squareclasses
 have been classified. Thus the correct replacement
 for the old odd-order test is, in this prime-half family,
 
-\[
- \boxed{\gcd(N,D_n)=1,\ r_2(L;2)=d_p-1
+$$
+\boxed{\gcd(N,D_n)=1,\ r_2(L;2)=d_p-1
               \ \Longrightarrow\ N\text{ nonsquare}.} \tag{16.5}
-\]
+$$
 
 No field in this family has been shown here to
 satisfy both hypotheses of (16.5). In particular
@@ -1638,12 +1640,12 @@ the beta-character together with those unit
 characters supplies the full dual matrix.
 Therefore
 
-\[
- \boxed{\text{Under the hypotheses of (16.3) and the
+$$
+\boxed{\text{Under the hypotheses of (16.3) and the
  derivative gate, a Brown index requires all }d_p
  \text{ specified prime classes to be independent in }
  C(L;2)/2C(L;2).} \tag{16.6}
-\]
+$$
 
 In particular any nonempty product of distinct
 P_x having square class in C(L;2) excludes
@@ -1654,9 +1656,9 @@ There is a single possible nonzero relation
 consistent with all the explicit unit-character
 tests. It can be specified exactly. In A_p let
 
-\[
- \ell(z)=\operatorname{Tr}_{A_p/\mathbb F_2}(z f^{-1}).
-\]
+$$
+\ell(z)=\operatorname{Tr} _ {A_p/\mathbb F_2}(z f^{-1}).
+$$
 
 Its value on every T_{4r} f is one, and its
 value on f is the trace of e_p, equal to
@@ -1665,10 +1667,10 @@ image of W, a hyperplane. Since T_x is the
 coordinate vector for the nonzero pair {x,-x},
 the ideal
 
-\[
- {\mathfrak B}=\prod_{\{x,-x\}}\mathfrak P_x^{\ell(T_x)}
+$$
+{\mathfrak B}=\prod_{\lbrace x,-x\rbrace}\mathfrak P_x^{\ell(T_x)}
  \tag{16.7}
-\]
+$$
 
 annihilates all unit characters in W and
 has beta-character -1 whenever that
@@ -1680,9 +1682,9 @@ vector in this one-dimensional annihilator.
 It follows that the following targeted test
 is equivalent to failure of their independence:
 
-\[
- [\mathfrak B]\in 2C(L;2).
-\]
+$$
+[\mathfrak B]\in 2C(L;2).
+$$
 
 Together with the derivative gate, this
 condition suffices to exclude N square. This
@@ -1704,10 +1706,10 @@ are totally positive, have norm N, and are square
 at every dyadic place by Section 4.4. The identity
 prod_{j=1}^k U_j=1 (since k is odd) gives
 
-\[
- \prod_{r=1}^{d_0}\gamma_r
+$$
+\prod_{r=1}^{d_0}\gamma_r
       =\beta^{d_0}/U_1. \tag{17.1}
-\]
+$$
 
 Thus nonsquareness of U_1 implies nonsquareness of
 at least one gamma_r. Also U_1=beta-a_1=beta-n is
@@ -1730,9 +1732,9 @@ as beta, since p divides n; U_1 too is nonsquare.
 Use the shifted quotient polynomial H(Y+n).
 Its nodes are 0 and
 
-\[
- b_j=a_j-a_1=(j-1)(n-j),\quad 2\le j\le k.
-\]
+$$
+b_j=a_j-a_1=(j-1)(n-j),\quad 2\le j\le k.
+$$
 
 As in Section 5.1 applied to the odd integer
 n-1, at least one nonzero b_j is an integer
@@ -1752,12 +1754,12 @@ between zero and c^2/4, and the jth factor
 in the opposite-sign evaluation exceeds
 t>=sqrt(n-2). Consequently
 
-\[
- |V(-\epsilon_jt)|>
+$$
+|V(-\epsilon_jt)|>
  \frac{\sqrt{n-2}}4
        \left(\frac{(k-1)^2}{36c}\right)^{k-1}>1
  \qquad(k\ge80).
-\]
+$$
 
 The last inequality follows from the same
 factorial lower bound and base comparison
@@ -1770,9 +1772,9 @@ contradiction. Hence U_1 is nonsquare and
 when j=1 mod 3, and are zero otherwise.
 Set B=(k+1)/3=8s+2 and A=k-B. Then
 
-\[
- \bar H(Y)=Y^A(Y-1)^B-1.
-\]
+$$
+\bar H(Y)=Y^A(Y-1)^B-1.
+$$
 
 In F_9 choose i^2=-1. We have
 (i-1)^2=i, i^4=1, A=3 mod 4 and B=2 mod 8.
@@ -1827,18 +1829,18 @@ claim about G.
 Write P(X)=prod_{j=1}^{p-1}(X-j), G=P+1, and
 T(X)=X P(X). Modulo p, T=X^p-X, so
 
-\[
- C(X)=\frac{T'(X)+1}{p}=\frac{(XG(X))'}p
-\]
+$$
+C(X)=\frac{T'(X)+1}{p}=\frac{(XG(X))'}p
+$$
 
 is an integral monic polynomial of degree 2k.
 If every coefficient of G below degree k were
 divisible by p^2, then X^k would divide bar C.
 The identity
 
-\[
- T(X+1)-T(X)=pP(X+1)
-\]
+$$
+T(X+1)-T(X)=pP(X+1)
+$$
 
 follows by factoring their common consecutive
 product. Differentiate and reduce modulo p
@@ -1852,11 +1854,11 @@ would be binom(k,2)=3/8 modulo p. Directly
 from the coefficient of X^{p-2} in T, the
 same coefficient is
 
-\[
- \frac{p-2}{p}\sum_{1\le i<j<p}ij
+$$
+\frac{p-2}{p}\sum_{1\le i<j<p}ij
  =\frac{(p-1)(p-2)^2(3p-1)}{24}
  \equiv\frac16\pmod p.
-\]
+$$
 
 The symmetric sum formula follows by
 subtracting the sum of squares from the
@@ -1893,11 +1895,11 @@ index of its completion in L. Because e<=k,
 we must have t=1 and e>k/2. The residue
 degree is one because ef<=k. In particular
 
-\[
- \boxed{v_{\mathfrak p}(\beta)=1,\quad
+$$
+\boxed{v_{\mathfrak p}(\beta)=1,\quad
        e_{\mathfrak p}>k/2,\quad f_{\mathfrak p}=1.}
  \tag{18.1}
-\]
+$$
 
 The corresponding irreducible local factor
 Q has degree e, reduces to Y^e, and constant
@@ -1918,9 +1920,9 @@ in lower degrees contain more than e
 roots of positive valuation, hence have
 valuation greater than one. Thus
 
-\[
- e=k-j_0,\qquad 0\le j_0<k/2. \tag{18.2}
-\]
+$$
+e=k-j_0,\qquad 0\le j_0<k/2. \tag{18.2}
+$$
 
 In K/L at this distinguished place,
 d=p^2-4beta has normalized valuation
@@ -1989,13 +1991,13 @@ valuation 1/j_0>1/e, hence each of
 their e*j_0 differences has valuation
 1/e. Consequently
 
-\[
- \begin{aligned}
+$$
+\begin{aligned}
  v_p(\operatorname{Disc}L)&=k-2,\\
  v_p(\operatorname{disc}H)&=k-2+2j_0,\\
  v_p[O_L:\mathbb Z[\beta]]&=j_0.
  \end{aligned} \tag{18.3}
-\]
+$$
 
 Also T_k=4^k H(p^2/4) has valuation two:
 its constant term has that valuation,
@@ -2005,13 +2007,13 @@ the leading term has valuation 2k>=6.
 Using (1.5) and the two upper field
 degrees, we obtain
 
-\[
- \begin{aligned}
+$$
+\begin{aligned}
  v_p(\operatorname{Disc}K)&=n-2,\\
  v_p(\operatorname{disc}G)&=n-2+4j_0,\\
  v_p[O_K:\mathbb Z[\alpha]]&=2j_0 .
  \end{aligned} \tag{18.4}
-\]
+$$
 
 The norm of the relative discriminant
 of K/L has p-valuation two, one from
@@ -2039,12 +2041,12 @@ from gcd(n!,N)=1.
 
 Put
 
-\[
- A_r=a_{2r}a_{2r+1}
- =2r(2r+1)\,2(k-r)(2(k-r)+1),\qquad
+$$
+A_r=a_{2r}a_{2r+1}
+ =2r(2r+1)\thinspace2(k-r)(2(k-r)+1),\qquad
  \chi(z)=\left(\frac{z}{m}\right),
  \tag{19.1}
-\]
+$$
 
 the ordinary Jacobi symbol on integers prime to m.
 We use the quadratic character theta_u of C(L;2)
@@ -2059,10 +2061,10 @@ the Legendre symbol of the unit, even if the
 extension splits. Multiply these signs with
 exponents v_q(m) in J to obtain
 
-\[
- \boxed{\theta_{V_r V_s}([J])=\chi(A_r A_s).}
+$$
+\boxed{\theta_{V_r V_s}([J])=\chi(A_r A_s).}
  \tag{19.2}
-\]
+$$
 
 For beta itself one must divide away its
 even valuation before applying this rule.
@@ -2075,18 +2077,18 @@ modulo q. This is the correct leading unit,
 not the zero residue of beta. If n=6 mod 8,
 beta belongs to S_L by Section 15, so
 
-\[
- \boxed{\theta_\beta([J])=\chi(D_n)\qquad(n=6\bmod8).}
+$$
+\boxed{\theta_\beta([J])=\chi(D_n)\qquad(n=6\bmod8).}
  \tag{19.3}
-\]
+$$
 
 If n=2 mod 8, the same argument with beta V_r
 and the unit residue A_r yields
 
-\[
- \boxed{\theta_{\gamma_r}([J])=\chi(D_n A_r)
+$$
+\boxed{\theta_{\gamma_r}([J])=\chi(D_n A_r)
                   \qquad(n=2\bmod8).} \tag{19.4}
-\]
+$$
 
 Here every gamma_r belongs to S_L under the
 ideal-square hypothesis by its proved local
@@ -2111,17 +2113,17 @@ its image in C may vanish.
 
 For n=2 mod 8, (k-1)/2 is even and
 
-\[
- \prod_r A_r=\prod_{j=2}^k a_j=(n-1)! .
-\]
+$$
+\prod_r A_r=\prod_{j=2}^k a_j=(n-1)! .
+$$
 
 Since n!=m^2-1 is -1 modulo m, multiplying
 (19.4) over r gives
 
-\[
- \prod_r\theta_{\gamma_r}([J])
+$$
+\prod_r\theta_{\gamma_r}([J])
        =\chi((n-1)!)=\chi(-n).
-\]
+$$
 
 Thus if chi(-n)=-1, one of the twist
 characters is negative and detects
@@ -2463,9 +2465,9 @@ the precise remaining limitations.
 
 Throughout this section k is odd, and
 
-\[
- {\cal P}_k=\{p:p\mid k,\ p\equiv3\pmod4\}.
-\]
+$$
+{\cal P} _ k=\lbrace p:p\mid k,\ p\equiv3\pmod4\rbrace.
+$$
 
 For each p in this set use the chosen primes P_x, the
 binary function f_p, and the semisimple paired algebra A_p
@@ -2481,10 +2483,10 @@ classes in L^*/L^{*2}.
 
 Define the joint residue evaluation map
 
-\[
- E: W+\langle[\beta]\rangle
-        \longrightarrow \bigoplus_{p\in{\cal P}_k}{\cal A}_p
-\]
+$$
+E: W+\langle[\beta]\rangle
+        \longrightarrow \bigoplus_{p\in{\cal P} _ k}{\cal A} _ p
+$$
 
 by the same local characters as (15.2) in every component.
 These are well-defined on the indicated squareclasses:
@@ -2496,10 +2498,10 @@ each pair x,-x. Write R(p)=dim(A_p f_p) as in (15.4).
 
 For any odd k define
 
-\[
- {\cal A}_k=\{F\in\mathbb F_2[X]/(X^k-1):
-                 F(X^{-1})=F(X),\ F(1)=0\}.
-\]
+$$
+{\cal A} _ k=\lbrace F\in\mathbb F_2[X]/(X^k-1):
+                 F(X^{-1})=F(X),\ F(1)=0\rbrace.
+$$
 
 Its basis consists of T_a=X^a+X^{-a} for the d_k
 nonzero inverse pairs modulo k. The element
@@ -2514,10 +2516,10 @@ Each orbit gives a field F_{2^o}, with o its length.
 
 For every p dividing k there is a natural algebra map
 
-\[
- \pi_p:{\cal A}_k\longrightarrow {\cal A}_p,\qquad
+$$
+\pi_p:{\cal A} _ k\longrightarrow {\cal A} _ p,\qquad
  F(X)\longmapsto F(X)\bmod (X^p-1).
-\]
+$$
 
 The target coordinates are exactly the evaluations
 at inverse pairs of nontrivial pth roots; hence the
@@ -2529,12 +2531,12 @@ identified with T_{4r} in A_k (multiplication by 4
 permutes the nonzero inverse pairs since k is odd).
 By (15.2) the map on all V_r is precisely the map
 
-\[
- M:{\cal A}_k\longrightarrow
-             \bigoplus_{p\in{\cal P}_k}{\cal A}_p f_p,
- \qquad z\longmapsto(\pi_p(z) f_p)_p.
+$$
+M:{\cal A} _ k\longrightarrow
+             \bigoplus_{p\in{\cal P} _ k}{\cal A} _ p f_p,
+ \qquad z\longmapsto(\pi_p(z) f_p) _ p.
  \tag{22.1}
-\]
+$$
 
 It is surjective, regardless of zero divisors among
 the f_p.
@@ -2565,12 +2567,12 @@ also maps onto the full target of (22.1).
 Even products of the V_r generate precisely its
 image. We have proved the exact joint rank formula
 
-\[
- \boxed{\quad
+$$
+\boxed{\quad
  k\ \text{odd composite}\quad\Longrightarrow\quad
- \dim E(W)=\sum_{p\in{\cal P}_k}R(p).
+ \dim E(W)=\sum_{p\in{\cal P} _ k}R(p).
  \quad} \tag{22.2}
-\]
+$$
 
 When the set of primes is empty, the right side
 and image are zero. For k prime with k=3 mod 4,
@@ -2585,14 +2587,14 @@ C(L;2) in the sense of Section 15.3, its
 dimension is at least the dimension of its
 joint residue image. Hence
 
-\[
- \boxed{
- r_2(L;2)\ \ge\
- \sum_{p\in{\cal P}_k} R(p)\
- \ge\sum_{p\in{\cal P}_k}\log_2(p-1)
+$$
+\boxed{
+ r_2(L;2)\ \ge\space
+ \sum_{p\in{\cal P} _ k} R(p)\space
+ \ge\sum_{p\in{\cal P} _ k}\log_2(p-1)
  \qquad(k\ \text{odd composite}).
  }\tag{22.3}
-\]
+$$
 
 The second bound is (15.4) applied separately.
 The local rank is exact; the class-group rank
@@ -2628,21 +2630,21 @@ be independent globally.
 For n=2 mod 8 we have gamma_r=beta V_r.
 At p in P_k its image is
 
-\[
- (e_p+T_{4r})f_p .
+$$
+(e_p+T_{4r})f_p .
  \tag{22.4}
-\]
+$$
 
 For p>=7, e_p+T_a is a unit of A_p for
 every a modulo p. If a=0, this is e_p.
 Otherwise a zero evaluation at a nontrivial
 pth root zeta would give
 
-\[
- 1+\zeta^a+\zeta^{-a}=0
+$$
+1+\zeta^a+\zeta^{-a}=0
  \quad\Longrightarrow\quad
  (\zeta^a)^2+\zeta^a+1=0
-\]
+$$
 
 in characteristic two. This would make
 zeta^a a nontrivial cube root of unity,
@@ -2685,9 +2687,9 @@ in the power order.
 
 For k even put h=k/2 and
 
-\[
- V_r=U_{2r}U_{2r+1},\qquad 1\le r\le h-1.
-\]
+$$
+V_r=U_{2r}U_{2r+1},\qquad 1\le r\le h-1.
+$$
 
 These units are totally positive by (2.2),
 as is U_1=beta-n. They all have rational
@@ -2723,20 +2725,20 @@ proof includes arbitrary ramification.
 
 The exact identities
 
-\[
- a_{2r}+a_{2r+1}=2k+8r(k-r),\qquad
+$$
+a_{2r}+a_{2r+1}=2k+8r(k-r),\qquad
  a_{2r}a_{2r+1}=4r(k-r)(2r+1)(2(k-r)+1)
  \tag{23.1}
-\]
+$$
 
 give, because k is even,
 
-\[
- \frac{V_r}{\beta^2}
+$$
+\frac{V_r}{\beta^2}
  \equiv1+4\left(-\frac{n}{4\beta}
                     +\frac{r}{\beta^2}\right)\pmod{8\mathcal O_E}.
  \tag{23.2}
-\]
+$$
 
 Let b be the residue of beta in E, and
 write tau_E=Tr_{k_E/F_2}(b^{-1}), where
@@ -2744,13 +2746,13 @@ k_E is the residue field. Trace is unchanged
 by squaring, so Section 23.1 gives the
 exact local squareclass test
 
-\[
- \boxed{
+$$
+\boxed{
  V_r\text{ is square in }E
  \quad\Longleftrightarrow\quad
  (n/4+r)\tau_E=0\text{ in }\mathbb F_2.
  }\tag{23.3}
-\]
+$$
 
 Every V_r defines a split or unramified
 quadratic algebra at two, and the
@@ -2783,10 +2785,10 @@ It follows that a product of the
 V_r is square at every dyadic
 completion if and only if
 
-\[
- \sum_r (n/4+r)e_r=0\pmod2
+$$
+\sum_r (n/4+r)e_r=0\pmod2
  \tag{23.4}
-\]
+$$
 
 for the exponents e_r in {0,1}.
 This is a nontrivial parity constraint:
@@ -2803,9 +2805,9 @@ is a uniformizer. Here use the normalized
 integral valuation with v_E(uniformizer)=1.
 The element zeta is square and
 
-\[
- v_E(U_1/\zeta-1)=1.
-\]
+$$
+v_E(U_1/\zeta-1)=1.
+$$
 
 Indeed U_1=beta-n, v_E(beta-zeta)=1,
 and n is divisible by four, so
@@ -2838,8 +2840,8 @@ squareclasses.
 Define the following single element eta
 in each even congruence class:
 
-\[
- \boxed{
+$$
+\boxed{
  \eta=
  \begin{cases}
    \beta U_1,&n=0\bmod8,\\
@@ -2848,7 +2850,7 @@ in each even congruence class:
    \beta,&n=6\bmod8 .
  \end{cases}
  }\tag{23.5}
-\]
+$$
 
 All the indicated indices exist for
 n>=6: the n=4 mod 8 case starts at
@@ -2865,13 +2867,13 @@ from Sections 4.2 and 4.4.
 
 We have proved for every even n>=6
 
-\[
- \eta\ \text{totally positive},\qquad
+$$
+\eta\ \text{totally positive},\qquad
  N_{L/\mathbb Q}(\eta)=N,\qquad
  (\eta)=(\beta),\qquad
  \eta\in L_v^{\times2}\quad(v\mid2).
  \tag{23.6}
-\]
+$$
 
 The equality of principal ideals
 uses only that the U_j are units.
@@ -2892,17 +2894,17 @@ Let R=Z[beta] in L and let T be any
 order R contained in T contained in O_L.
 For k>=4 put
 
-\[
- r_0=\lceil k/2\rceil,\qquad C_k=c/2=k+1/2,\qquad
+$$
+r_0=\lceil k/2\rceil,\qquad C_k=c/2=k+1/2,\qquad
  B_k=\frac{(r_0!)^2}
      {(32/9)^{r_0} C_k^{\lfloor k/2\rfloor+1}} .
  \tag{24.1}
-\]
+$$
 
 We prove:
 
-\[
- \boxed{
+$$
+\boxed{
  [T:R]<B_k\quad\Longrightarrow\quad
  \begin{array}{l}
  -1,U_1,\ldots,U_{k-1}\text{ form a basis of }
@@ -2911,7 +2913,7 @@ We prove:
               \quad(\epsilon\in T^\times,\ z\in T).
  \end{array}
  }\tag{24.2}
-\]
+$$
 
 The corresponding basis omitting any
 one of the U_j holds as well.
@@ -2942,13 +2944,13 @@ Thus |alpha_i-i|<1/8 for every i.
 
 For 1<=i<j<=k,
 
-\[
- \begin{aligned}
+$$
+\begin{aligned}
  \beta_j-\beta_i
    &=(\alpha_j-\alpha_i)(c-\alpha_i-\alpha_j)\\
    &>\frac9{16}(j-i)(c-i-j).
  \end{aligned}\tag{24.3}
-\]
+$$
 
 Indeed the two integer factors on the
 right before the factor 9/16 are positive,
@@ -2963,12 +2965,12 @@ value. All beta_i and a_j are in
 Suppose there is a square relation
 of the following form, in the order T:
 
-\[
- z^2=f(\beta),\qquad
+$$
+z^2=f(\beta),\qquad
  f(Y)=\pm Y^e\prod_{j\in S}(Y-a_j),
- \quad e\in\{0,1\},\quad S\subseteq\{1,\ldots,k\}.
+ \quad e\in\lbrace0,1\rbrace,\quad S\subseteq\lbrace1,\ldots,k\rbrace.
  \tag{24.4}
-\]
+$$
 
 Since prod_j U_j=(-1)^{k+1}, replace
 S by its complement if necessary:
@@ -2986,10 +2988,10 @@ when considering any k-1 of the U_j.
 Let D be any positive integer such
 that Dz belongs to R. Then
 
-\[
- Dz=P(\beta),\qquad P\in\mathbb Z[Y],
+$$
+Dz=P(\beta),\qquad P\in\mathbb Z[Y],
  \quad \deg P=r<k.
-\]
+$$
 
 If 2r<k, the polynomial P^2-D^2 f
 would have degree <k and vanish at
@@ -3002,8 +3004,8 @@ the first r+1 ordered conjugates
 and using |P(beta_i)|=D sqrt(|f(beta_i)|)
 gives
 
-\[
- \begin{aligned}
+$$
+\begin{aligned}
  1
  &\le D C_k^{\lfloor k/2\rfloor+1}
      \sum_{i=1}^{r+1}\frac{1}{
@@ -3011,11 +3013,11 @@ gives
  &<D C_k^{\lfloor k/2\rfloor+1}
      \left(\frac{16}{9}\right)^r
      \sum_{i=1}^{r+1}
-       \frac{1}{(i-1)!(r+1-i)!\,r!}\\
+       \frac{1}{(i-1)!(r+1-i)!\thinspace r!}\\
  &=D C_k^{\lfloor k/2\rfloor+1}
                  \frac{(32/9)^r}{(r!)^2}.
  \end{aligned}\tag{24.5}
-\]
+$$
 
 The new factorial in the denominator
 comes from the r distinct positive
@@ -3076,12 +3078,12 @@ r!>(r/3)^r for positive r (using
 exp(1)<3). Since r_0>=k/2 and
 floor(k/2)+1<=r_0+1, (24.1) implies
 
-\[
- \boxed{
+$$
+\boxed{
  B_k>\frac{1}{C_k}
        \left(\frac{k^2}{64(2k+1)}\right)^{r_0}.
  }\tag{24.6}
-\]
+$$
 
 The base is greater than k/192,
 because 2k+1<3k for k>1.
@@ -3098,10 +3100,10 @@ for k>=1024.
 A stronger comparison, used below,
 is
 
-\[
- \boxed{ B_k>2k\,16^k\qquad(k\ge131072=2^{17}).}
+$$
+\boxed{ B_k>2k\thinspace16^k\qquad(k\ge131072=2^{17}).}
  \tag{24.7}
-\]
+$$
 
 Here k/192>512, so the lower bound
 in (24.6) exceeds 2^{9k/2}/C_k.
@@ -3119,19 +3121,19 @@ candidates.
 Suppose now that N=m^2 at an even
 index. Let x=-beta, and put
 
-\[
- Q(X)=(-1)^k H(-X)=m^2+Xg(X),\qquad
+$$
+Q(X)=(-1)^k H(-X)=m^2+Xg(X),\qquad
  g(X)=D_n+Xw(X).
-\]
+$$
 
 This is monic, and Q'(0)=D_n by
 (7.1). In particular R=Z[x].
 Define
 
-\[
- I=(m,x)_R,\quad d=\gcd(m,D_n),\quad
+$$
+I=(m,x) _ R,\quad d=\gcd(m,D_n),\quad
  S=(I:I),\quad \mathfrak f=(R:S).
-\]
+$$
 
 The generic multiplier-order identities
 are those of [R1, field-squares,
@@ -3143,10 +3145,10 @@ of ideal unique factorization in R.
 Write b=m/d, a=D_n/d, u=g(x)/d.
 Then
 
-\[
- xu=-bm,\qquad d(u-a)=xw(x),\qquad
+$$
+xu=-bm,\qquad d(u-a)=xw(x),\qquad
  u^2=au-b^2 w(x).
-\]
+$$
 
 In particular uI is contained in I.
 The power basis gives I=m Z+
@@ -3157,11 +3159,11 @@ with integer coefficients. With
 Q(X)=sum q_j X^j, comparing
 the coefficients of xz in I gives
 
-\[
- m\mid D_n z_{k-1},\qquad
+$$
+m\mid D_n z_{k-1},\qquad
  z_{j-1}\equiv q_j z_{k-1}\pmod m
                        \quad(2\le j<k).
-\]
+$$
 
 Thus z_{k-1}=bt for an integer t,
 and z-tu belongs to R. Conversely
@@ -3169,10 +3171,10 @@ u stabilizes I. Because g is monic
 of degree k-1, u+R has exact
 additive order d, and we obtain
 
-\[
- S=R+\mathbb Z u,\qquad [S:R]=d .
+$$
+S=R+\mathbb Z u,\qquad [S:R]=d .
  \tag{24.8}
-\]
+$$
 
 This multiplier ring is an order:
 its elements stabilize a full
@@ -3192,10 +3194,10 @@ all in S. This contains b and a
 which are coprime, so the product
 is S. Finally
 
-\[
- I^2=x(g(x),m,x)_S=x(d,x)_S=x\mathfrak f .
+$$
+I^2=x(g(x),m,x) _ S=x(d,x) _ S=x\mathfrak f .
  \tag{24.9}
-\]
+$$
 
 In particular the conductor is
 invertible over S. These statements
@@ -3212,11 +3214,11 @@ is a unit and multiplication by
 n+1 can only increase the valuation
 of the sum. Thus
 
-\[
- d\le n\,\operatorname{lcm}(1,\ldots,n)
+$$
+d\le n\thinspace\operatorname{lcm}(1,\ldots,n)
       \le n4^n=2k16^k .
  \tag{24.10}
-\]
+$$
 
 For the elementary second inequality,
 write L_N=lcm(1,...,N). Every prime
@@ -3286,9 +3288,9 @@ actual field L.
 If k is odd, put h=(k-1)/2.
 The unit basis
 
-\[
- -1,\ U_{2r},\ V_r\quad(1\le r\le h)
-\]
+$$
+-1,\ U_{2r},\ V_r\quad(1\le r\le h)
+$$
 
 is obtained from (24.2) by omitting
 U_1 and changing pairs. The signs
@@ -3310,10 +3312,10 @@ of dimension h-1.
 If k is even, put h=k/2. A unit
 basis from (24.2) is
 
-\[
- -1,\ U_{2r}\ (1\le r\le h-1),\ U_1,\
+$$
+-1,\ U_{2r}\ (1\le r\le h-1),\ U_1,\space
                             V_r\ (1\le r\le h-1).
-\]
+$$
 
 Here the omitted unit is U_k,
 and the signs of -1 and the even
@@ -3332,15 +3334,15 @@ We have established the following
 exact dimension in the order
 unit squareclass group:
 
-\[
- \boxed{
+$$
+\boxed{
  w(k)=
  \begin{cases}
  (k-3)/2,& k\text{ odd},\\
  k/2-2,& k\text{ even}.
  \end{cases}
  }\tag{25.1}
-\]
+$$
 
 This assertion is conditional
 on the basis hypothesis (24.2)
@@ -3375,14 +3377,14 @@ is a square ideal, eta lies in
 S_L and is independent of the
 entire unit part. Hence
 
-\[
- \boxed{
+$$
+\boxed{
  [O_L:R]<B_k,\quad(\beta)=J^2
  \quad\Longrightarrow\quad
  r_2(L;2)\ge w(k)+1,\quad
  [J]\ne1\text{ in }\operatorname{Cl}(L).
  }\tag{25.2}
-\]
+$$
 
 Here [J] has exact order two in
 the ordinary class group. It
@@ -3395,12 +3397,12 @@ In particular an explicit sufficient
 exclusion criterion for any even
 n=2k with k>=4 is
 
-\[
- [O_L:R]<B_k,\qquad r_2(L;2)=w(k),\qquad
+$$
+[O_L:R]<B_k,\qquad r_2(L;2)=w(k),\qquad
                          \gcd(N,D_n)=1
  \quad\Longrightarrow\quad N\text{ nonsquare}.
  \tag{25.3}
-\]
+$$
 
 Indeed if N=m^2 then Section 7
 gives the square ideal, contradicting
@@ -3425,11 +3427,11 @@ that can be silently combined.
 If only [T:R]<B_k is known for
 a nonmaximal order, let
 
-\[
- \delta_T=\dim_{\mathbb F_2}\ker
+$$
+\delta_T=\dim_{\mathbb F_2}\ker
    (T^\times/T^{\times2}
          \longrightarrow O_L^\times/O_L^{\times2}).
-\]
+$$
 
 Equivalently this is the dimension
 lost in passage to field squareclasses.
@@ -3440,9 +3442,9 @@ delta_T dimensions on passage
 to the field. Its image lies
 in S_L. Therefore
 
-\[
- \boxed{ r_2(L;2)+\delta_T\ge w(k). }\tag{25.4}
-\]
+$$
+\boxed{ r_2(L;2)+\delta_T\ge w(k). }\tag{25.4}
+$$
 
 For T=R this holds at all k>=1024,
 independently of Brownness. For
@@ -3473,23 +3475,23 @@ N. Necessarily q>n, because N=1
 modulo every prime at most n.
 Write
 
-\[
- H(Y)=\sum_{i=0}^k h_iY^i,\quad h_k=1,\quad
+$$
+H(Y)=\sum_{i=0}^k h_iY^i,\quad h_k=1,\quad
  t=v_q(N)>0,\quad
- r=\min\{i\ge1:q\nmid h_i\}.
+ r=\min\lbrace i\ge1:q\nmid h_i\rbrace.
  \tag{26.1}
-\]
+$$
 
 Thus r is the exact multiplicity
 of zero in bar H. Coprime Hensel
 lifting gives
 
-\[
- H=F_q U_q\quad\text{over }\mathbb Z_q,\qquad
+$$
+H=F_q U_q\quad\text{over }\mathbb Z_q,\qquad
  \deg F_q=r,\quad\overline F_q=Y^r,\quad
  U_q(0)\in\mathbb Z_q^\times,
  \tag{26.2}
-\]
+$$
 
 with both factors monic. Here U_q
 is a polynomial, not one of the
@@ -3540,10 +3542,10 @@ divisible by b, because its
 root valuation is a/b.
 At such a factor
 
-\[
- v_{\mathfrak P}(\beta)=a(e/b).
+$$
+v_{\mathfrak P}(\beta)=a(e/b).
  \tag{26.3}
-\]
+$$
 
 Thus if a is even, every ideal
 valuation in that block is
@@ -3570,12 +3572,12 @@ root has valuation a/b.
 The residue polynomial is
 of the form
 
-\[
- R_0(Z^b),\qquad
+$$
+R_0(Z^b),\qquad
  R_0\in\mathbb F_q[Z],\quad
  \deg R_0=l/b,\quad R_0(0)\ne0,
  \tag{26.4}
-\]
+$$
 
 and is monic. To see this,
 the coefficient at Y^i has
@@ -3617,11 +3619,11 @@ degree is divisible by f_0,
 and e is divisible by b.
 Summing degrees gives
 
-\[
- \sum_{\mathfrak P\text{ in this group}}
+$$
+\sum_{\mathfrak P\text{ in this group}}
                 (e_{\mathfrak P}/b)(f_{\mathfrak P}/f_0)=M .
  \tag{26.5}
-\]
+$$
 
 If a and M are odd, some
 e/b is odd, so (26.3)
@@ -3632,8 +3634,8 @@ This proves the following
 finite necessary and sufficient
 tests of different strengths:
 
-\[
- \boxed{
+$$
+\boxed{
  \begin{array}{l}
  \text{All reduced slope numerators even}
        \ \Longrightarrow\ \text{all ideal valuations even};\\
@@ -3642,7 +3644,7 @@ tests of different strengths:
          \text{ is a square for every odd-numerator slope}.
  \end{array}
  }\tag{26.6}
-\]
+$$
 
 The second condition means a
 square as a polynomial over
@@ -3673,10 +3675,10 @@ for the local theorem.
 
 Put
 
-\[
- s=\min\{1\le i<r:v_q(h_i)=1\},
+$$
+s=\min\lbrace1\le i<r:v_q(h_i)=1\rbrace,
  \tag{26.7}
-\]
+$$
 
 with s=infinity if the set
 is empty. The first valuation-
@@ -3723,13 +3725,13 @@ discriminants of the degree-r
 local block, the exact
 exponents are
 
-\[
- \begin{aligned}
+$$
+\begin{aligned}
  v_q(\operatorname{Disc}\text{ of its field algebra})&=r-2,\\
  v_q(\operatorname{disc}F_q)&=r-2+2s.
  \end{aligned}
  \tag{26.8}
-\]
+$$
 
 Indeed the two field factors
 are tame, with discriminant
@@ -3763,12 +3765,12 @@ integral valuation two.
 Thus the ideal is square
 above q. In this case
 
-\[
- \begin{aligned}
+$$
+\begin{aligned}
  v_q(\operatorname{Disc}\text{ of its field algebra})&=r-1,\\
  v_q(\operatorname{disc}F_q)&=2(r-1).
  \end{aligned}\tag{26.9}
-\]
+$$
 
 For the second equality,
 scale Y=pi^2 Z with
@@ -3807,12 +3809,12 @@ not a residue degree).
 The residual polynomial
 of (26.4) is
 
-\[
- R_0(Z)=Z^2+AZ+B,\qquad
+$$
+R_0(Z)=Z^2+AZ+B,\qquad
  A=\overline{f_b/q},\quad
  B=\overline{f_0/q^2}\ne0.
  \tag{26.10}
-\]
+$$
 
 The divisions are integral
 and use the known coefficient
@@ -3847,10 +3849,10 @@ The sole unresolved
 residual case at this
 level of precision is
 
-\[
- A^2=4B.
+$$
+A^2=4B.
  \tag{26.11}
-\]
+$$
 
 Then there are exactly
 three possible local
@@ -3870,16 +3872,16 @@ nonunit prime. The
 tame discriminant
 distinguishes them:
 
-\[
- \boxed{
+$$
+\boxed{
  \begin{aligned}
  \text{ideal square above }q
- &\ \Longleftrightarrow\
+ &\ \Longleftrightarrow\space
  v_q(\operatorname{Disc}\text{ of its field algebra})=r-1\\
  &\text{in Case C under (26.11).}
  \end{aligned}
  }\tag{26.12}
-\]
+$$
 
 In the other two patterns
 the exponent is r-2.
@@ -3921,17 +3923,17 @@ elementary symmetric
 function of their inverses,
 and write
 
-\[
- P_j=\sum_{i=1}^k a_i^{-j}
+$$
+P_j=\sum_{i=1}^k a_i^{-j}
  \qquad(1\le j\le k).
-\]
+$$
 
 The exact polynomial identity
 
-\[
- H(Y)=(-1)^k\left(n!\prod_{i=1}^k
+$$
+H(Y)=(-1)^k\left(n!\prod_{i=1}^k
                           (1-Y/a_i)+1\right)
-\]
+$$
 
 gives h_j=(-1)^{k+j}n! E_j
 for 1<=j<=k. Since q>k,
@@ -3983,10 +3985,10 @@ q>n+1 and l=q-1-n,
 put C(X)=prod_{i=1}^l(X+i)
 over F_q. Then
 
-\[
- \overline G(X)\,C(X)
+$$
+\overline G(X)\thinspace C(X)
        =X^{q-1}-1+C(X).
-\]
+$$
 
 This follows by multiplying
 the products over the
@@ -4067,11 +4069,11 @@ theta_u on C(L;2)
 is defined by class
 field theory. Write
 
-\[
- u=\epsilon\prod_j U_j^{e_j},\qquad
+$$
+u=\epsilon\prod_j U_j^{e_j},\qquad
  u(0)=\epsilon\prod_j(-a_j)^{e_j},
  \quad \epsilon=\pm1,\quad e_j\in\mathbb Z.
-\]
+$$
 
 Negative exponents
 are allowed; the
@@ -4102,11 +4104,11 @@ Using
 sum_{P|q} f_P v_P(J)=v_q(m)
 gives the exact formula
 
-\[
- \boxed{\theta_u([J])
+$$
+\boxed{\theta_u([J])
                =\left(\frac{u(0)}{m}\right).}
  \tag{27.1}
-\]
+$$
 
 The symbol for rational
 u(0) is defined
@@ -4144,9 +4146,9 @@ For both parities
 of k, expansion at
 zero gives
 
-\[
- \frac{\beta}{m^2}\equiv\frac1{D_n}\pmod q
-\]
+$$
+\frac{\beta}{m^2}\equiv\frac1{D_n}\pmod q
+$$
 
 in that component:
 use h_0=(-1)^k m^2
@@ -4161,10 +4163,10 @@ the exponents in J
 gives, for eta=beta u
 as in (23.5),
 
-\[
- \theta_\eta([J])
+$$
+\theta_\eta([J])
       =\left(\frac{D_n u(0)}m\right).
-\]
+$$
 
 With A_r=a_{2r}a_{2r+1}
 as in (19.1), this yields
@@ -4216,10 +4218,10 @@ Since the ideal is
 square, write in
 L_P
 
-\[
- \beta=\varpi^{2b}v,\quad b\ge1,\quad
+$$
+\beta=\varpi^{2b}v,\quad b\ge1,\quad
  v\in\mathcal O_{L_P}^\times
-\]
+$$
 
 for a uniformizer
 varpi. Denote by
@@ -4230,12 +4232,12 @@ The quadratic character
 of the residue of v
 is
 
-\[
- \boxed{
+$$
+\boxed{
  \chi_{k_P}(\bar v)
-  =\left(\frac{\,\overline{M_P/q^{2bf}}\,}{q}\right).
+  =\left(\frac{\thinspace\overline{M_P/q^{2bf}}\thinspace}{q}\right).
  }\tag{27.2}
-\]
+$$
 
 Here f is the
 residue degree,
@@ -4295,10 +4297,10 @@ Since U_q(0)
 reduces to h_r
 in (26.2),
 
-\[
- \frac{N_{L_P/\mathbb Q_q}(\beta)}{q^2}
+$$
+\frac{N_{L_P/\mathbb Q_q}(\beta)}{q^2}
   \equiv\frac{(-1)^{k+r}(m/q)^2}{h_r}\pmod q .
-\]
+$$
 
 The integer m/q is
 a q-adic unit.
@@ -4311,13 +4313,13 @@ The Artin sign of
 eta at this prime
 of J is therefore
 
-\[
- \boxed{\displaystyle
+$$
+\boxed{\displaystyle
  \theta_\eta(\mathfrak P)
      =\left(\frac{(-1)^{k+r}h_r u(0)}q\right)
  \quad\text{in Case B with }v_q(N)=2.}
  \tag{27.3}
-\]
+$$
 
 This is the
 replacement for

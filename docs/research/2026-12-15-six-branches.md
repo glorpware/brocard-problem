@@ -110,9 +110,11 @@ isogeny Selmer spaces defined in
 [E3.102](../../branches/E-signed-radical.md).
 
 For every sufficiently large hypothetical Brown index put
+
 $$
- L=\log n,\quad l=\log L,\quad G=l^2/L^3.
+L=\log n,\quad l=\log L,\quad G=l^2/L^3.
 $$
+
 Of the primes $3\bmod4$ through $n$, let $U$ count those of odd
 valuation in $n!$ and $Z$ those of even valuation. They have sizes
 $(\log 2+o(1))n/(2L)$ and $(1-\log 2+o(1))n/(2L)$.
@@ -122,7 +124,7 @@ $(\log 2+o(1))n/(2L)$ and $(1-\log 2+o(1))n/(2L)$.
 | $\rho_D$ for **each** sign | $\gg n^{2-\sqrt3}l^e/L^{1+e}$, $e=1+1/\sqrt3$ |
 | $\rho_++\rho_-$ | At least $U+c n^{1/3}G$ for an absolute $c>0$ |
 | $w_++w_-$ | At least $Z+2$ |
-| $\rho_D,w_D$ for the **same** sign, which may vary | $\rho_D\gg\sqrt n\,G$ and $w_D\ge Z/2+1$ |
+| $\rho_D,w_D$ for the **same** sign, which may vary | $\rho_D\gg\sqrt n\thinspace G$ and $w_D\ge Z/2+1$ |
 
 Each rank supplies an orthogonal elementary summand in the
 two-primary Tate–Shafarevich group of that curve. Every nonzero
@@ -130,12 +132,14 @@ class in the summand is locally soluble and has no rational
 representative on its covering. The radical measures what the
 pairing leaves unresolved. The image of the four-Selmer group
 in the two-Selmer group of $C_D$ has dimension $w_D-1$ and
+
 $$
- \sum_{D=\pm1}
+\sum_{D=\pm1}
  \left(\operatorname{rank} C_D(\mathbb Q)+
        \dim_{\mathbb F_2} 2\operatorname{Sha}(C_D)[4]\right)
  \ge Z-2.
 $$
+
 This leaves open how much comes from rational points. No upper
 bound in these arguments conflicts with the displayed inequalities.
 See the [signed forms and their radicals](../../branches/E-signed-radical.md),
@@ -154,12 +158,12 @@ An induction on the shorter length then absorbs the divisor costs
 [above a moving threshold](../../branches/E-sieve-threshold.md).
 For disjoint sets of odd primes of sizes $\gg n^x/L,\gg n^y/L$
 through $n^x,n^y$, respectively, this yields
-[rank $\gg n^{xy/(x+y)}G$](../../branches/E-rank-endpoint.md)
+[rank](../../branches/E-rank-endpoint.md) $\gg n^{xy/(x+y)}G$
 when $x,y$ stay in a fixed compact subinterval of $(0,1]$.
 The [factorial estimates](../../branches/E-factorial-endpoint.md)
 give $r\gg n^{1/4}G$ with balance error $O(n)$ in the logarithms,
 allowing deletions of total weight $O(n)$. For weaker balance
-the earlier fixed-$\epsilon$ result continues to apply.
+the earlier fixed $\epsilon$ result continues to apply.
 
 A [general twist](../../branches/E-twist-pairing.md) changes a
 binary diagonal. For a [single auxiliary prime](../../branches/E-prime-twist.md)
@@ -175,10 +179,12 @@ estimate is a bound for a prescribed twist.
 
 The [459-knot spline](../../branches/C-autocorrelation-bounds.md)
 in C10.59 gives an unconditional estimate for all Brown indices
+
 $$
- \#\{n\le X:n!+1\text{ is a square}\}
+\operatorname{card}\lbrace n\le X:n!+1\text{ is a square}\rbrace
  \le 0.532687(\log X)^3+O((1+\log X)^2).
 $$
+
 This improves the coefficient $0.532706$ in C10.3. The signed
 autocorrelation is a sum of translates of one cubic spline.
 Grouping equal shifts before taking absolute values gives a
@@ -187,7 +193,7 @@ of $\rho_f$. The lower bound $\rho_f>0.81073054$ follows by
 integer arithmetic. It also applies in the table below.
 
 [The grid argument](../../branches/C-autocorrelation-grid.md)
-estimates the best ratio $\rho_*$ available in C10.2.
+estimates the best ratio $\rho_\ast$ available in C10.2.
 A positive semidefinite matrix with constant diagonals gives
 a bound for every profile, by extending it to a sequence of
 inner products and averaging over shifted grid cells. Conversely
@@ -196,7 +202,7 @@ Its step profile gives a lower bound with loss at most $1/(3q^2)$
 at grid spacing $1/q$. This gives matching limits with a stated error.
 
 At $q=128$, **assuming the three finite tests of C10.57**, we get
-$0.81073054<\rho_*\le0.81075$. The infimum of leading coefficients
+$0.81073054<\rho_\ast\le0.81075$. The infimum of leading coefficients
 from C10.2 is then strictly between $0.532674$ and $0.532687$.
 This limits that particular argument. It says nothing about a lower
 bound on the number of Brown indices. The signed spline estimate
@@ -219,7 +225,7 @@ The threshold is fixed before taking the limit.
 
 | Threshold | Scale | Upper coefficient |
 | --- | --- | --- |
-| $C\sqrt n\,G/L^\kappa$, $C,\kappa>0$ | $(\log X)^3/(\log\log X)^2$ | $1/(3\rho_f(2\kappa+1/4)^2)$ |
+| $C\sqrt n\thinspace G/L^\kappa$, $C,\kappa>0$ | $(\log X)^3/(\log\log X)^2$ | $1/(3\rho_f(2\kappa+1/4)^2)$ |
 | $n/L^{1+\delta+o(1)}$, $0<\delta\le1$ | $(\log X)^3/(\log\log X)^2$ | $16/(3\rho_f\delta^2)$ |
 | Any prescribed $o(n/L)$ | $(\log X)^3$ | $0$ |
 | $n/(2048L)$ | $(\log X)^3$ | strictly below $1/(6\rho_f)<0.206$ |
@@ -262,9 +268,11 @@ in the two-primary Tate–Shafarevich group of $C_D$. This
 argument needs no finiteness conjecture.
 
 In the related family $b=B^2$, $a=B^2-1$ the curves are
+
 $$
- C_D(B):y^2=x(x^2-2D(2B^2-1)x+1),\quad D=\pm1 .
+C_D(B):y^2=x(x^2-2D(2B^2-1)x+1),\quad D=\pm1 .
 $$
+
 Here a [simpler local formula](../../branches/E-square-pairing.md)
 on the positive sign gives a
 [common subspace](../../branches/E-common-second.md) for the two
@@ -273,11 +281,13 @@ then controls summands of both orders. For fixed
 $\alpha,\gamma\ge0$ with $0<\alpha+\gamma<1/2$, at least
 $X^{1-3(\alpha+\gamma)/2-o(1)}$ integers $B\in[X/2,X]$
 have a perfect orthogonal summand
+
 $$
- (\mathbb Z/2\mathbb Z)^{s_1}\oplus(\mathbb Z/4\mathbb Z)^{s_2},
+(\mathbb Z/2\mathbb Z)^{s_1}\oplus(\mathbb Z/4\mathbb Z)^{s_2},
  \qquad
  (s_1,s_2)\ \ge\ (\alpha,\gamma)\frac{\log X}{\log\log X}
 $$
+
 coordinatewise at **both signs**. The proof counts
 [prime minors](../../branches/E-many-minors.md) and
 [distinct parameters](../../branches/E-many-order-four.md).
@@ -412,9 +422,11 @@ answer. Let $K$ bound the number of mistakes among selected
 primes and allow *every* placement of those errors. For fixed
 $k\ge1$ and $b=1-1/(2\rho(k+1))>0$, the critical value of
 $K\log n/n^b$ for the sufficient test using whole blocks is
+
 $$
- C_k=\frac{\rho}{4b}\exp\!\left(\frac{\kappa+1/(2(k+1))}{\rho}\right),
+C_k=\frac{\rho}{4b}\exp\negthinspace\left(\frac{\kappa+1/(2(k+1))}{\rho}\right),
 $$
+
 with the selector constant $\kappa$ of JVR (6.1). Using partial
 prime powers **doubles** this value. Roughly, trim the heaviest
 blocks to the weight at position $2K$. Strictly below the
@@ -442,25 +454,25 @@ The test is exactly $Z>u_j=\log(2R)/(jn)$.
 [B8.134–135](../../branches/B-reconstruction-cover.md)
 
 For example, restrict to coprime splits $DE=N$ with
+
 $$
- 0<\log(E/D)/n<h,\quad E-D\equiv1\bmod B,\qquad
+0<\log(E/D)/n<h,\quad E-D\equiv1\bmod B,\qquad
  h=\exp(-L^{5/2}/(1000M_1^{3/2})).
 $$
+
 Take $B$ the least common multiple of the integers through $LM_1/2$
 and $2^{\lfloor L^2/(32M_1\log2)\rfloor}$. These conditions retain
 any consecutive split ordered by size for large $n$. For this
 example and also with **no filters** the following hold.
 
 - If $j=o(L)$, the smallest list size $Q$ has
-  $$
-    \log Q\sim \frac{\pi j}{2}e^{-1/(2j)}
-                \frac{n^{1/(2j)}}{\log n}.
-  $$
+
+  $$\log Q\sim \frac{\pi j}{2}e^{-1/(2j)} \frac{n^{1/(2j)}}{\log n}.$$
+
 - With a budget of $\lfloor n^a\rfloor$ guesses for fixed $a>0$,
   the least sufficient $j$ is
-  $$
-    \frac{L-1}{2(M_1+\log M_1+\log(4a/\pi)+o(1))}.
-  $$
+
+  $$\frac{L-1}{2(M_1+\log M_1+\log(4a/\pi)+o(1))}.$$
 
 The key change occurs for **short lists**. With one guess, reversing
 just the assignment at two in a constant guess uses the balance
@@ -497,9 +509,11 @@ Fix any selector of fraction $\rho>1/2$ and use the **same**
 $B$ and $h$ as above. For every sufficiently large $n$ and
 every unit $w\bmod B$, many coprime splits $DE=N$ attain the
 sharp leading support count of B8.86 and simultaneously satisfy
+
 $$
- B\mid D,\qquad E-D\equiv w\bmod B,\qquad h<\log(E/D)<2h.
+B\mid D,\qquad E-D\equiv w\bmod B,\qquad h<\log(E/D)<2h.
 $$
+
 For $w=1$ this passes every gap test through $LM_1/2$ and
 the deep power of two on the same assignments. The relative
 error is smaller than every fixed inverse power of $n$, yet
@@ -602,9 +616,11 @@ three indices of span at most eight, the sharp prime bound is 54,767.
 
 For positive $m$, a prime $p$ and a fixed nonzero residue, the number
 of hits of $(i!)^m$ on an integer interval of span $H$ is at most
+
 $$
- 1+\tfrac{3^{2/3}}2 m^{1/3}H^{2/3}.
+1+\tfrac{3^{2/3}}2 m^{1/3}H^{2/3}.
 $$
+
 At each gap $d$ a polynomial bounds the number of pairs by $md$.
 Overlapping translates of the hit set then give the result, including
 the rounding for short intervals. The finite inequality also bounds

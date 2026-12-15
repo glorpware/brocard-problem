@@ -6,9 +6,9 @@ For a fixed sign, write $X_D$ for the two-primary Tate–Shafarevich
 group of $C_D$ and $r_D$ for the common Mordell–Weil rank.
 Write $\rho_D$ for the first pairing rank on the full dual-isogeny
 Selmer group and $s_D$ for the ordinary pairing rank on
-$\operatorname{Sel}_2(E_D)$, both binary. As in
+$\operatorname{Sel} _ 2(E_D)$, both binary. As in
 [E3.127](E-order-four.md), $L_j$ is the image from
-$\operatorname{Sel}_{2^j}(C_D)$ in $\operatorname{Sel}_2(C_D)$.
+$\operatorname{Sel} _ {2^j}(C_D)$ in $\operatorname{Sel} _ 2(C_D)$.
 These are results on the consecutive family, without a factorial
 condition.
 
@@ -19,9 +19,11 @@ number of distinct primes in $a$. Then $\rho_+=2$. The full second
 rank $s_+$ is the rank of the pairing of
 [E3.128](E-square-pairing.md) on positive squarefree divisors
 of $a$ congruent to one modulo eight. We have
+
 $$
- r_+ +\dim (4X_+[8])=c-2-s_+ .                              \tag{1}
+r_+ +\dim (4X_+[8])=c-2-s_+ .                              \tag{1}
 $$
+
 For $k\ge4$ odd or divisible by four the right side is positive.
 In fact the squareclass of $B+1$ lies in the radical of that
 restricted matrix and is nonzero.
@@ -52,7 +54,7 @@ above. Reduction modulo eight on positive divisors, with
 multiplication of squareclasses, is onto the units modulo eight
 since $3$ and the class of $a\equiv7\bmod8$ give both generators.
 Thus $\dim H=c-2$. By E3.73 the group $H$ lifts to the triples
-$(d,d,1)$ in $\operatorname{Sel}_2(E_+)$. The rational Kummer
+$(d,d,1)$ in $\operatorname{Sel} _ 2(E_+)$. The rational Kummer
 classes $[-b]=[-1]$, $[-a]$ from the two-torsion of $E_+$ are
 independent modulo $H$, by the sign and residue of $a$. They
 therefore complete $H$ to the whole first radical. Rational
@@ -70,9 +72,11 @@ The part from $d_+$ in E3.128 is one by Hilbert reciprocity
 since $B+1$ is positive and square at two, and both arguments
 are units at every other odd prime outside $B+1$.
 The part from $d_-$ is
+
 $$
- \prod_{p\mid d_-}((B+1)/p)=\prod_{p\mid d_-}(2/p)
+\prod_{p\mid d_-}((B+1)/p)=\prod_{p\mid d_-}(2/p)
 $$
+
 by the same product law and the odd symbol formula. See
 [Sutherland, Lecture 10, Theorems 10.7 and 10.11](https://math.mit.edu/classes/18.782/2013fa/LectureNotes10.pdf#page=2).
 
@@ -91,9 +95,11 @@ is $3\bmod4$. Then $\rho_+=0$ and $L_2=L_1$ on the positive
 sign. In particular the exponents in
 [E3.135](E-power-neighbors.md) for $B=3^{4m}$ give this
 vanishing together with
+
 $$
- \dim L_2-\dim L_3 = s_+\ \ge\ \gamma\log X/\log\log X
+\dim L_2-\dim L_3 = s_+\ \ge\ \gamma\log X/\log\log X
 $$
+
 for the stated number of $m\in[X/2,X]$. No nonzero nondegenerate
 elementary summand splits off $X_+$.
 

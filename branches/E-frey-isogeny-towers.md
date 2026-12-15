@@ -36,9 +36,11 @@ increase/decrease pattern. The middle quotient XY decreases everywhere.
 These statements follow from the models and invariants in E3.20.
 
 For a semistable curve C/K define
-\[
+
+$$
 H_K(C)=\frac{\log N_{K/\mathbb Q}\mathfrak D_C}{[K:\mathbb Q]},
-\]
+$$
+
 where the ideal is the minimal discriminant. At a finite prime of good
 reduction the contribution is zero. At a multiplicative prime the
 minimal c4 is a unit, so v_\mathfrak p(\mathfrak D_C)=-v_\mathfrak p(j(C)).
@@ -90,11 +92,13 @@ initial increasing edge the all-increasing path has relative ratio
 2^r and multiplicity one. If the first decrease occurs at step
 i in 1,...,r, there are 2^(r-i) continuations and the ratio is
 2^(2i-r-2). Its mean over all paths is
-\[
+
+$$
 \frac{2^r+\sum_{i=1}^{r}2^{r-i}2^{2i-r-2}}{2^r}
 =1+\frac{\sum_{i=1}^{r}2^{i-2}}{2^r}
 =\frac32-2^{-r-1}.
-\]
+$$
+
 This holds for r=0 too. After an initial decrease all continuations
 have ratio 2^-r.
 
@@ -105,9 +109,11 @@ tree, so the preceding local path sum is valid for this embedding.
 Average over the embeddings and sum over p. H_L equals H over
 each individual path field by base invariance. Hence the mean of H
 over all geometric paths is exactly
-\[
- (3/2-2^{-r-1})U+2^{-r}V.
-\]
+
+$$
+(3/2-2^{-r-1})U+2^{-r}V.
+$$
+
 At least one path attains or exceeds this average. Its own path
 field K has degree at most 2^r, as required. No claim is made that
 a single path simultaneously maximizes every local valuation.
@@ -115,15 +121,19 @@ a single path simultaneously maximizes every local valuation.
 Specialize to the first Frey quotient X^4Y. Then U=4 log X and
 V=log Y. Put d0=2^r (the degree cap, not necessarily the actual
 degree). There exists a target C/K with
-\[
+
+$$
 \exp H_K(C)\ \ge X^{6-2/d0}Y^{1/d0}
- > 2^{-10}F^{3-1/(2d0)}.
-\]
+ \gt 2^{-10}F^{3-1/(2d0)}.
+$$
+
 For the last inequality, take logs of the quotient of the middle
 expression by F^(3-1/(2d0)), using F=4EO:
-\[
+
+$$
 (3-3/(2d0))\log(O/E)-(6+3/d0)\log2.
-\]
+$$
+
 Here O/E>=31/32 and (31/32)^3>1/2. The quotient is strictly
 larger than 2^-10, uniformly for d0>=1. This bound requires no square
 or fourth-power assumption on a or b.
@@ -145,10 +155,12 @@ Every ramification index in the tower is a power of two, at most
 2^r. Hence every ramified odd prime is tame. If e_v,f_v are local
 indices, and w_v is the exponent of the different at v, then at
 odd p|P, w_v=e_v-1 (including e_v=1). Thus
-\[
-v_p(N\mathfrak f_C\,|D_K|)=\sum_{v|p}f_v(1+w_v)
+
+$$
+v_p(N\mathfrak f_C\thinspace|D_K|)=\sum_{v|p}f_v(1+w_v)
 =\sum_{v|p}e_v f_v=d .
-\]
+$$
+
 At 2, use w_v<=e_v-1+e_v v_2(e_v). For completeness, pass to the
 maximal unramified subfield of the local completion; the remaining
 totally ramified extension is generated integrally by a uniformizer
@@ -159,13 +171,17 @@ distinct exponents from 0 to e_v-1), so the derivative valuation is
 at most that of its leading term, e_v-1+e_v v_2(e_v).
 The unramified subextension has trivial different. This proves the
 upper bound, without assuming the tower normal. It gives
-\[
-v_2(N\mathfrak f_C\,|D_K|)\le d(1+r).
-\]
+
+$$
+v_2(N\mathfrak f_C\thinspace|D_K|)\le d(1+r).
+$$
+
 Outside P both terms are unramified/good. Therefore
-\[
-\boxed{(N\mathfrak f_C\,|D_K|)^{1/d}\le 2^r P.}
-\]
+
+$$
+\boxed{(N\mathfrak f_C\thinspace|D_K|)^{1/d}\le 2^r P.}
+$$
+
 The product's normalized odd-prime exponents are exactly those of P.
 This does NOT say N f_C=P^d; the conductor norm loses mass at
 ramified primes, precisely compensating the tame field discriminant.
@@ -198,10 +214,12 @@ has an odd decreasing valuation at a prime of Y, and XY^4 has one
 at a prime of X. The quotient XY has one since XY is not square.
 Apply the lemma separately to all three initial edges. At depth r
 their normalized discriminants are respectively
-\[
- X^{6-2/d0}Y^{1/d0},\quad
+
+$$
+X^{6-2/d0}Y^{1/d0},\quad
  Y^{6-2/d0}X^{1/d0},\quad (XY)^{1/d0},\qquad d0=2^r .
-\]
+$$
+
 Because X>Y>=2 and Y<X², the first is the largest and strictly
 increases with d0. The starting value (XY)^2 is smaller than X^4Y.
 Over any number field of degree at most D, a path of rational
@@ -212,9 +230,11 @@ over Q because the original Frey curve has full rational 2-torsion.
 Any nonempty reduced path therefore has length r+1 with
 2^r <= D by the forced-degree lemma, and the maximum is attained
 using a tower of degree d0=2^floor(log2 D). Thus the exact envelope is
-\[
+
+$$
 \boxed{\mathcal M_D=X^{6-2/d0}Y^{1/d0}.}
-\]
+$$
+
 This result concerns targets of 2-isogeny chains, not arbitrary
 odd-degree isogenies over K. The supremum over finite D is X^6,
 not attained: Y/X²<1, and
@@ -233,19 +253,23 @@ degree-bounded envelope in the square-factor cases is left open.
 Assume, separately, that for all semistable curves at the ends of the
 constructed towers of length at most r, with a uniform constant
 K_r independent of n, the following inequality holds:
-\[
- (N\mathfrak D_C)^{1/[K:\mathbb Q]}
- \le K_r (N\mathfrak f_C\,|D_K|)^{7/[K:\mathbb Q]}.
-\]
+
+$$
+(N\mathfrak D_C)^{1/[K:\mathbb Q]}
+ \le K_r (N\mathfrak f_C\thinspace|D_K|)^{7/[K:\mathbb Q]}.
+$$
+
 This is a numerical hypothesis, not a constant extracted from
 ordinary integer abc, E1.43, or an announced Szpiro statement.
 We have not opened and audited the exact announced number-field
 Szpiro source in this turn, and do not invoke it.
 
 Every hypothetical solution n>=8 must then satisfy
-\[
- (n!)^{3-2^{-r-1}} < 2^{10+7r} K_r P_n^7.
-\]
+
+$$
+(n!)^{3-2^{-r-1}} < 2^{10+7r} K_r P_n^7.
+$$
+
 Using n!>(n/3)^n and P_n<=4^n (E3.2), the following table gives
 sufficient uniform constants K_r <=10^B to exclude ALL Brown
 indices n>=n0. Unlike E3.22, no power subclass restriction is

@@ -6,42 +6,44 @@
 and [strict characters](../docs/research/2026-12-12-strict-mirror.md).
 Use [A6.110–119](A-signed-exponents.md) with $n\ge9$.
 Let $D=\operatorname{sf}(F)$, $S$ the primes through $n$ and
-$\mathrm{Cl}_S$ the ordinary ideal class group modulo the classes
+$\mathrm{Cl} _ S$ the ordinary ideal class group modulo the classes
 of all primes above $S$. Use $m>1$ dividing
+
 $$
- M(n)=3^{\lfloor(e_3-2)/2\rfloor}\prod_{5\le p\le n}p^{\lfloor(e_p-1)/2\rfloor}.
+M(n)=3^{\lfloor(e_3-2)/2\rfloor}\prod_{5\le p\le n}p^{\lfloor(e_p-1)/2\rfloor}.
 $$
+
 For each sign let $K_s$ be the subfield of $E_s(\zeta_m)$ fixed
 by simultaneous quadratic conjugation and inversion of $\zeta_m$.
 Each has degree $\varphi(m)$.
 
 ### A6.120 A cubic whose ramified base primes all split upstairs
 
-**Plain statement:** If $h_+$ has no integer root then its splitting field is unramified cyclic cubic over $J=\mathbb Q(\sqrt{-3F(F+1)})$ and split above every prime of $F(F+1)$. At a Brown index this forces a quotient of order three of $\mathrm{Cl}_S(\mathbb Q(\sqrt{-3D}))$.
+**Plain statement:** If $h_+$ has no integer root then its splitting field is unramified cyclic cubic over $J=\mathbb Q(\sqrt{-3F(F+1)})$ and split above every prime of $F(F+1)$. At a Brown index this forces a quotient of order three of $\mathrm{Cl} _ S(\mathbb Q(\sqrt{-3D}))$.
 
 **Proof idea:** The discriminant is $-432F(F+1)$, giving the group $S_3$ and quadratic subfield $J$. At primes dividing $F$ other than three lift the root three, and at primes of $F+1$ lift minus one. At three substitute $3u$ and divide by 27 before lifting one. Each local decomposition group fixes a letter and meets $A_3$ trivially. Outside the discriminant inertia is trivial.
 
 ### A6.121 The imaginary quotient at a growing level
 
-**Plain statement:** When $3\nmid k_+$ one has a cyclic quotient of order $m$ of $\mathrm{Cl}_S(K_+)$. The upstairs automorphism with quadratic sign $\epsilon$ and cyclotomic exponent $b$ acts by $\epsilon b$. At a solution replace $E_+$ by $\mathbb Q(\sqrt D)$.
+**Plain statement:** When $3\nmid k_+$ one has a cyclic quotient of order $m$ of $\mathrm{Cl} _ S(K_+)$. The upstairs automorphism with quadratic sign $\epsilon$ and cyclotomic exponent $b$ acts by $\epsilon b$. At a solution replace $E_+$ by $\mathbb Q(\sqrt D)$.
 
 **Proof idea:** A missing odd degree of the positive radical of $\xi_+$ would give an odd root in the abelian cyclotomic compositum, hence in the real quadratic field by uniqueness of the real root. The factorial valuations allow local extraction at every prime of $m$, and Hensel lifting suffices at the other support primes. Descend by the simultaneous involution. Odd degree preserves splitting and unramifiedness after descent. Restriction gives reduction on quotients under the ideal norm.
 
 ### A6.122 The pair of quotients loses at most one factor of three
 
-**Plain statement:** Put $d_s=\gcd(k_s,m)$, $K=K_+K_-$. Then $[K:\mathbb Q]=2\varphi(m)$ and $\mathrm{Cl}_S(K)$ surjects equivariantly onto $d_+(\mathbb Z/m)\times d_-(\mathbb Z/m)$. The quotient order is at least $m^2/\gcd(3,m)$ and at $m=M(n)$ its logarithm is $\log F+O(n)$.
+**Plain statement:** Put $d_s=\gcd(k_s,m)$, $K=K_+K_-$. Then $[K:\mathbb Q]=2\varphi(m)$ and $\mathrm{Cl} _ S(K)$ surjects equivariantly onto $d_+(\mathbb Z/m)\times d_-(\mathbb Z/m)$. The quotient order is at least $m^2/\gcd(3,m)$ and at $m=M(n)$ its logarithm is $\log F+O(n)$.
 
 **Proof idea:** On each side take the positive radical of degree $m/d_s$ after cancelling common powers. The local argument still applies to the original polynomial of degree $m$. The signed quadratic fields are independent of each other and the cyclotomic base as verified in the paired descent. In the compositum both projections stay surjective. A flip on just one side and division by two isolate each factor. A6.115 bounds the total loss.
 
 ### A6.123 The exact kernel of the map to real torsion
 
-**Plain statement:** For an odd prime power $m=\ell^a$, a real quadratic $E$ disjoint from $\mathbb Q(\zeta_m)$ and a finite $S$ containing $\ell$, form $K$ by simultaneous conjugation. The $\epsilon b$-equivariant characters $\mathrm{Cl}_S(K)\to\mathbb Z/m$ correspond to classes in $E^\times/E^{\times m}$ with valuations divisible by $m$ and local $m$th powers at $S$. Mapping $(\beta)=\mathfrak a^m$ to $[\mathfrak a]\in\mathrm{Cl}(E)[m]$ has kernel the classes represented by units.
+**Plain statement:** For an odd prime power $m=\ell^a$, a real quadratic $E$ disjoint from $\mathbb Q(\zeta_m)$ and a finite $S$ containing $\ell$, form $K$ by simultaneous conjugation. The $\epsilon b$-equivariant characters $\mathrm{Cl} _ S(K)\to\mathbb Z/m$ correspond to classes in $E^\times/E^{\times m}$ with valuations divisible by $m$ and local $m$-th powers at $S$. Mapping $(\beta)=\mathfrak a^m$ to $[\mathfrak a]\in\mathrm{Cl}(E)[m]$ has kernel the classes represented by units.
 
 **Proof idea:** Apply the Kummer pairing over $E(\zeta_m)$. The prescribed action cancels cyclotomic twisting and gives the quadratic sign on radicals. Cyclic descent for the cyclotomic subgroup works even at three by the local calculation in §2. Away from $S$ the valuation condition is exactly unramifiedness. At $S$ the local class must vanish. A principal $\mathfrak a$ leaves a unit after division. No surjectivity to the real class group is needed.
 
 ### A6.124 Where a Brown character must occur
 
-**Plain statement:** At a Brown index take $E=\mathbb Q(\sqrt D)$ and $m=\ell^a\mid M(n)$. If $\ell\nmid h$, its least totally positive generator above one must be an $m$th power locally everywhere over $S$. The unit kernel then has order $m$.
+**Plain statement:** At a Brown index take $E=\mathbb Q(\sqrt D)$ and $m=\ell^a\mid M(n)$. If $\ell\nmid h$, its least totally positive generator above one must be an $m$-th power locally everywhere over $S$. The unit kernel then has order $m$.
 
 **Proof idea:** The local extraction for $\xi_+$ uses the factorial valuations even if a global root exists. Since $\xi_+=\eta^{2h}$ and $2h$ is a unit modulo $m$, the local image of $\eta$ vanishes. The unit group modulo odd powers is generated by $\eta$. At level three a nonzero character and a failed unit test therefore force genuine real 3-torsion. Higher powers require accounting for local roots of unity.
 

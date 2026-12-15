@@ -50,10 +50,12 @@ ones. Of the possible starts just one gives residue $-1$.
 
 **Reduction.** In fact start with **any** repeated nonzero factorial
 residue. Then $p>k$. Write $g=j-i$, $h=k-j$, $s=g+h\le8$ and
+
 $$
- P(X)=\prod_{a=1}^g(X+a)-1,\qquad
+P(X)=\prod_{a=1}^g(X+a)-1,\qquad
  Q(X)=\prod_{a=g+1}^s(X+a)-1 .
 $$
+
 Cancelling units gives $P(i)=Q(i)=0$ modulo $p$, and conversely.
 If $h=1$ this gives $j=0\bmod p$, impossible. If $g=1$ then $i=0$
 and $p\mid k!-1\le40319$. The common residue is $1$, distinct
@@ -66,10 +68,12 @@ One can obtain them by the Euclidean algorithm over the rationals,
 clearing denominators. To verify an identity, subtract $D$ and
 substitute $X=0,\ldots,s-1$ into this polynomial of degree $<s$.
 For instance for $(4,4)$ the identity is
+
 $$
- (55225+23093X+3225X^2+150X^3)P
+(55225+23093X+3225X^2+150X^3)P
  -(737+1493X+825X^2+150X^3)Q=32752.
 $$
+
 Thus $p\mid D$. Here are all the prime factors $p>s$ and the remaining
 arithmetic. Each triple in the last column gives $(p,i,i!\bmod p)$.
 For $g,h\ge2$ the following gcd argument avoids a search over

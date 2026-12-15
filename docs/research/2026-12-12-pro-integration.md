@@ -36,14 +36,14 @@ can be tested before constructing the neighbors.
    Those survivors explain why the implication cannot be reversed.
 2. **Four exponents, with two bounded cases.** Let $\eta>1$ generate
    the totally positive units in the maximal order of $\mathbb Q(\sqrt D)$.
-   If $m+\sqrt F=\eta^h$ then $h\in\{1,2,3,6\}$. An even $h$ is
+   If $m+\sqrt F=\eta^h$ then $h\in\lbrace1,2,3,6\rbrace$. An even $h$ is
    equivalent to $b$ being square. For $h=6$ one needs $\log n<550$,
    and for $3\mid h$ one needs $\log n<6000$, with natural logarithms.
    These are finite ranges with no practical exhaustive search here.
    The remaining $h=1,2$ require exact coefficient equalities.
    [A6.116–119](../../branches/A-signed-exponents.md)
 3. **Thousands of required prime divisors.** Count distinct primes in
-   the even and odd members of $\{a,b\}$, in that order. The table
+   the even and odd members of $\lbrace a,b\rbrace$, in that order. The table
    gives separate simultaneous lower bounds for every further solution.
    The first row uses the previously Lean-verified prefix. The second
    uses the [published search](https://doi.org/10.1023/A:1009873805276)
@@ -188,7 +188,7 @@ A large enough capacity alone does not give a solution.
 
 | Manuscript | Project assessment |
 |---|---|
-| L1, L3–5, L9 | [B8.40–41, B8.45–47](../../branches/B-upper-omission.md) keep both outer labels, split the finite check from the tail, and require at least 25 distinct central primes beyond seven, 44 if $t$ is odd, 69 if also prime to three. Only seven works in $4\le n\le10\,000$. |
+| L1, L3–5, L9 | [B8.40–41, B8.45–47](../../branches/B-upper-omission.md) keep both outer labels, split the finite check from the tail, and require at least 25 distinct central primes beyond seven, 44 if $t$ is odd, 69 if also prime to three. Only seven works in $4\le n\le10\thinspace000$. |
 | L6–8, L10–11 | B8.42–44 and [A9.38](../../ai/A9.38.md) reduce each mode to one endpoint. Write $F=4AC^2$. The omitted integer $d=C/t$ must be the greatest integer with $Ad^4<C^2$. It must be odd and unitary in $C$. |
 | L2, L12–14 | [B3.62–66](../../branches/B-wilson-quartics.md) compare the first offsets with PRO-02. At offset two no fixed congruence table suffices. The two-index and three-index density tables agree on their shared events. |
 
@@ -318,7 +318,7 @@ of a fixed-field, fixed-curve finiteness theorem.
 | L10 | E2.9 and [E2.12–14](../../branches/E-height-and-radicals.md) separate a broad height question from its factorial restriction. |
 
 Here $h$ denotes an integer height instead of a unit exponent. For
-$h\ge2$ write $D=\operatorname{fr}_4(h(h-1))$, reducing all
+$h\ge2$ write $D=\operatorname{fr} _ 4(h(h-1))$, reducing all
 prime exponents modulo four. In $\log h\le C\log(2D)+O(1)$
 the necessary strict inequality **$C>3/2$** improves the polynomial
 example's $7/6$. The iteration $h\mapsto(2h-1)^4$ defeats even
@@ -326,7 +326,7 @@ a correction $\beta\log\log h$ for $\beta<5/4$ at the endpoint.
 Ordinary abc suffices for every $C>3/2$. For each fixed $n$, examples
 can match **every** valuation residue through $n$ and still have a
 prime above $n$. An upper bound restricted to
-$D=\operatorname{fr}_4(n!/4)$, including all the missing zero residues,
+$D=\operatorname{fr} _ 4(n!/4)$, including all the missing zero residues,
 remains open. See [the height argument](2026-12-12-quartic-endpoint.md).
 
 [The same comparison](../../branches/E-height-and-radicals.md) in

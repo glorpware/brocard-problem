@@ -6,7 +6,9 @@ Continuation of 28fba1fcf3b4c1f52604a40dde41644f0eef2dfd, original main base fbb
 
 For squarefree D>1, let Delta be the fundamental discriminant of Q(sqrt(D)), chi its primitive real quadratic character, xi>1 a generator of maximal-order units modulo sign, and h the ordinary maximal-order class number. Normalize v_p(p)=1 and use the Iwasawa logarithm. The classical formula, for any prime p, is
 
-$$ L_p(1,\chi)=(1-\chi(p)/p)\frac{2h\log_p\xi}{\sqrt{\Delta}}. $$
+$$
+L_p(1,\chi)=(1-\chi(p)/p)\frac{2h\log_p\xi}{\sqrt{\Delta}}.
+$$
 
 Washington, Introduction to Cyclotomic Fields, Theorem 5.24, as quoted in Fellini, arXiv:2410.20934v3, Theorems 2.3 and 2.6 (https://arxiv.org/abs/2410.20934). For p=2 see Kazalicki, 2-adic and 3-adic part of class numbers and properties of central values of L-functions, Acta Arithmetica 147 (2011), 51–72, pp.70–71 (https://doi.org/10.4064/aa147-1-3, author PDF https://web.math.pmf.unizg.hr/~mkazal/reprints/values.pdf). Kazalicki gives the displayed dyadic formula for squarefree $D\equiv1\pmod4$. The general dyadic formula appears on p. 1244 of [Shanks, Sime and Washington (1999), §1](https://doi.org/10.1090/S0025-5718-99-01046-7). This input is used symbolically, not to evaluate a regulator.
 
@@ -14,15 +16,21 @@ Washington, Introduction to Cyclotomic Fields, Theorem 5.24, as quoted in Fellin
 
 Knospe and Washington, Dirichlet series expansions of p-adic L-functions, Abh. Math. Semin. Univ. Hambg. 91 (2021), 325–334, equation (2), Theorem 3.1, https://doi.org/10.1007/s12188-021-00244-0, give the regularized Bernoulli measure. Choose c>=2 prime to p Delta with chi(c)=-1 (exists by CRT). Write $d=\Delta/p^{v_p(\Delta)}$. Take $F=dp^j$ divisible by $\Delta$ and by $p$ (by four for $p=2$). For $0\le a<F$, the cylinder weight is
 
-$$ E_{1,c}(a+F X)=(c-1)/2-\{-aF^{-1}\}_c, $$
+$$
+E_{1,c}(a+F X)=(c-1)/2-\lbrace-aF^{-1}\rbrace_c,
+$$
 
 where braces take the least nonnegative residue modulo c. At s=1 their integral expression specializes to
 
-$$ -2L_p(1,\chi)=\int\frac{\chi(a)}a\,dE_{1,c}(a) $$
+$$
+-2L_p(1,\chi)=\int\frac{\chi(a)}a\thinspace dE_{1,c}(a)
+$$
 
 over p-adic units with the tame conductor component; nonunits at tame conductor primes contribute zero. For integer m>=1 the Kubota–Leopoldt interpolation (Fellini, Theorem 2.3) is
 
-$$ L_p(1-m,\chi)=-(1-\psi(p)p^{m-1})B_{m,\psi}/m, $$
+$$
+L_p(1-m,\chi)=-(1-\psi(p)p^{m-1})B_{m,\psi}/m,
+$$
 
 where psi is the primitive character underlying chi omega^{-m}. These give distinct computation routes.
 
@@ -32,28 +40,44 @@ Write n!=D s^2, u=v_2(s), w_p=v_p(s). Let H=h^+(Delta) be the maximal narrow cla
 
 Suppose beta=x+y sqrt(D)=epsilon^k is a positive integral norm-one unit with v_p(y)=w>0. The exact identity beta^2-1=2y sqrt(D) beta gives valuation v_p(2)+w+v_p(D)/2, strictly greater than 1/(p-1) for every prime, including 2. On this ball the logarithm has the same valuation as its argument minus one (first term dominates); division by 2 then gives
 
-$$ v_p(\log_p\beta/\sqrt D)=w. $$
+$$
+v_p(\log_p\beta/\sqrt D)=w.
+$$
 
 Since log_p(beta)=a e k log_p(xi), the published formula yields
 
-$$ L_p(1,\chi)=(1-\chi(p)/p)\frac{H\log_p\beta}{ek\sqrt\Delta}. $$
+$$
+L_p(1,\chi)=(1-\chi(p)/p)\frac{H\log_p\beta}{ek\sqrt\Delta}.
+$$
 
 For odd p, sqrt(Delta)/sqrt(D) is a unit. The Euler factor has valuation 0 when p divides D and -1 otherwise. For p=2 the combined valuation of the Euler factor divided by sqrt(Delta)/sqrt(D) is always -1 (even Delta: ratio 2; odd Delta: Euler loss); e is odd. Hence the exact locks are
 
-$$ v_p(k)=w+v_p(H)-v_p(e)-[p\nmid D]-\ell_p\quad(p\text{ odd}), $$
-$$ v_2(k)=w+v_2(H)-1-\ell_2. $$
+$$
+v_p(k)=w+v_p(H)-v_p(e)-[p\nmid D]-\ell_p\quad(p\text{ odd}),
+$$
+
+$$
+v_2(k)=w+v_2(H)-1-\ell_2.
+$$
 
 These apply for w>0, in particular to a Brown unit with y=s. They also apply to the first scalar power epsilon^{r_p}, with w=b_p. In the 3-tower the first plateau at positive level is b_3 by A6.39; rank r_3 is prime to 3 when unramified and divides 3 when ramified. Consequently
 
-$$ b_3=\ell_3-v_3(H)+v_3(e)+[3\nmid D]+v_3(r_3)
-       \le\ell_3+1+[D\equiv5\bmod8]. $$
+$$
+b_3=\ell_3-v_3(H)+v_3(e)+[3\nmid D]+v_3(r_3)
+       \le\ell_3+1+[D\equiv5\bmod8].
+$$
 
 This includes D=6 mod9, with no assumption that a shallow local unit has a primitive logarithm. The positive coefficient valuation is crucial. The bound is not an assertion that the exceptional residue always has depth at most two. The orders O0=Z[sqrt(D)] and O_{3,j}=Z[3^j sqrt(D)] have discriminant 4D 3^{2j}; their absolute conductors are f0 3^j, f0=2 for D=1 mod4 and 1 otherwise. For odd ramified p>=5 one likewise gets b_p<=ell_p+1.
 
 The dyadic genus divisor is 2^{omega(Delta)-1} | H (omega counts distinct primes). Thus independently certified L-valuations yield necessary divisors of the Brown exponent:
 
-$$ B_2=2^{\max(0,u+\omega(\Delta)-2-\ell_2)}, $$
-$$ B_p=p^{\max(0,w_p-\ell_p-[p\nmid D]-[p=3,\ D\equiv5\bmod8])}\quad(p\text{ odd}). $$
+$$
+B_2=2^{\max(0,u+\omega(\Delta)-2-\ell_2)},
+$$
+
+$$
+B_p=p^{\max(0,w_p-\ell_p-[p\nmid D]-[p=3,\ D\equiv5\bmod8])}\quad(p\text{ odd}).
+$$
 
 A prime with w_p=0 is omitted. For a finite selection use lcm(B_p). A6.37's exact integer Chebyshev cap K (c=ceil(sqrt(D+1)); T_K(c)^2<=n!+1<T_{K+1}(c)^2) excludes the index when lcm(B_p)>K, including Pell index one. An upper bound for ell_p suffices; exact ell_p with independently counted H,e can instead give an impossible negative lock. A zero residue at chosen precision is inconclusive.
 
@@ -61,15 +85,19 @@ A prime with w_p=0 is omitted. For a finite selection use lcm(B_p). A6.37's exac
 
 With F=lcm(Delta,p^t), t>=1 for odd p, the measure formula gives
 
-$$ L_p(1,\chi)\equiv-\frac12\sum_{0\le a<F,\ p\nmid a}\chi(a)a^{-1}
-  \left((c-1)/2-\{-aF^{-1}\}_c\right)\pmod{p^t}. $$
+$$
+L_p(1,\chi)\equiv-\frac12\sum_{0\le a<F,\ p\nmid a}\chi(a)a^{-1}
+  \left((c-1)/2-\lbrace-aF^{-1}\rbrace_c\right)\pmod{p^t}.
+$$
 
 The character and reciprocal are constant modulo p^t on each cylinder; the measure is integral. At 2 take F=lcm(Delta,2^{t+1}); c odd makes the weights integers, and compute the numerator modulo 2^{t+1} before dividing by 2. Integrality of L_2 follows from the lock applied to r_2: if r_2=1 then b_2>=1; if r_2=2 the seed y is odd, D=3 mod4 and x even by the norm equation mod4, giving b_2=v_2(2xy)>=2. Since v_2(H)>=0, ell_2>=0. These sums do not evaluate a real unit.
 
 At odd p take m divisible by p^{t-1}. In the integral at s=1-m the integrand acquires a factor <a>^m congruent to 1 modulo p^t and the regularization factor is congruent to -2. This proves L_p(1-m,chi)=L_p(1,chi) mod p^t. Choose m=(p-1)p^{t-1}/2 or twice that integer; the first twist is quadratic by p*=(-1)^((p-1)/2)p and the second leaves chi unchanged. For the first, the primitive squarefree radicand is D p* if p does not divide D and D p*/p^2 otherwise. If f is its absolute fundamental discriminant (or Delta for the second), evaluate
 
-$$ B_{m,\psi}/m=\frac1{mf}\sum_{a=0}^{f-1}\psi(a)
-       \sum_{j=0}^m {m\choose j}B_j f^j a^{m-j}. $$
+$$
+B_{m,\psi}/m=\frac1{mf}\sum_{a=0}^{f-1}\psi(a)
+       \sum_{j=0}^m {m\choose j}B_j f^j a^{m-j}.
+$$
 
 Clear rational denominators; if their p-part is p^d compute the numerator mod p^{t+d}, divide that part and invert the prime-to-p denominator. Incorporate the Euler factor in the numerator BEFORE division. A split mirror Euler factor at m=1 may be zero: a prime-to-p mirror class number alone is not sufficient. At 3 use degrees 1,3,9,27 and companions 2,6,18,54; at 5 the first pair is 2,4.
 

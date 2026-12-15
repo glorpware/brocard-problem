@@ -10,7 +10,7 @@ are reviewed written consequences. The lower-limit part of E1.9 and the explicit
 in E1.10 are unconditional. Ordinary abc supplies no numerical cutoff for a last Brocard
 solution. In particular, Browkin’s stronger quality bound in Theorem 6.1 is a separate input.
 
-The project also assumes the explicit rational abc inequality announced in December 2026, recorded as the hypothesis [E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality). It has no published proof. Conditional on it there is a [numerical cutoff](E-conditional-abc.md#e122-an-explicit-last-index-bound). See also the [two-prime reduction](E-two-prime-obstruction.md) and [exact conductor at the factorial $j$-invariant](E-factorial-conductors.md).
+The project also assumes the explicit rational abc inequality announced in December 2026, recorded as the hypothesis [E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality). It has no published proof. Conditional on it there is a [numerical cutoff](E-conditional-abc.md#e122-an-explicit-last-index-bound). See also the [two-prime reduction](E-two-prime-obstruction.md) and [exact conductor](E-factorial-conductors.md) at the factorial $j$-invariant.
 
 Write $F=n!$. For a positive integer $u$, let $\operatorname{rad}(u)$ be the product of
 its distinct prime factors, with $\operatorname{rad}(1)=1$. The branch assumes the
@@ -78,7 +78,7 @@ $$
 $$
 
 Proof idea: For $n\ge2$, Bertrand's postulate gives a prime in $(n/2,n]$ (use $2$
-at $n=2,3$), so some prime occurs exactly once in $F$ and $F$ cannot be a $k$th
+at $n=2,3$), so some prime occurs exactly once in $F$ and $F$ cannot be a $k$-th
 power. Choose $\varepsilon$ small enough that $a>\max(1/2,1-\eta/2)$. The last
 $\lfloor n/2\rfloor$ factors give $F\ge(n/2)^{\lfloor n/2\rfloor}$, so
 $\log(F)/n\to\infty$. Since $R\le4^n$, eventually $K^a R\le F^{\eta/2}$.
@@ -91,7 +91,7 @@ Lean: `Brocard.eventually_factorial_power_gap_of_abc` uses the factorial exclusi
 ### E1.4 The distance exponent for a fixed degree
 
 Plain statement: For a fixed integer $k\ge2$, let $d_k(n)$ be the distance from $n!$
-to the nearest positive integer $k$th power. Assuming abc,
+to the nearest positive integer $k$-th power. Assuming abc,
 
 $$
 \lim_{n\to\infty}\frac{\log d_k(n)}{\log(n!)}=1-\frac1k .
@@ -134,14 +134,18 @@ Status: derived under abc. The independent review is recorded below.
 Plain statement: Assume abc and let $K\ge1$ be its constant for $\varepsilon=1/999$.
 For positive integers $x,y$ and any $k\ge5$, either equation $n!=x^k+y^k$
 or $n!+y^k=x^k$ implies
-$$n<\max(363058741,\ 125\log K).$$
+
+$$
+n<\max(363058741,\ 125\log K).
+$$
+
 Thus the possible higher degrees at sufficiently large factorial indices are restricted to
 3 and 4, with one threshold for all degrees. This does not classify the small cases.
 
-Proof idea: Remove the common $k$th power of the bases before applying abc. Compare
+Proof idea: Remove the common $k$-th power of the bases before applying abc. Compare
 the resulting factorial quotient's height with its radical. For each prime the exponent
 in that quotient is congruent to its factorial valuation modulo $k$, so removing an
-additional $k$th power cannot improve the necessary radical-to-height inequality beyond
+additional $k$-th power cannot improve the necessary radical-to-height inequality beyond
 the least residue. In the prime intervals where the factorial valuation equals $j$, the
 explicit Chebyshev estimate gives lower bounds on the logarithmic mass. Separate degrees
 5, 6, and the entire range $k\ge7$; rational certificates show that the resulting defect is
@@ -156,15 +160,19 @@ $T=F/g^k$, and $H=\max(T,u^k,v^k)$. The triple consisting of $T,u^k,v^k$ is
 positive and pairwise coprime; in the difference case the larger power is the sum
 of $T$ and the smaller power. Let $a=999/1000$ and $b_k=a-2/k$. Apply the abc
 inequality as stated in Luca, L11, equation (4), to this triple:
+
 $$
- H^a \le K^a\operatorname{rad}(T)\operatorname{rad}(u)\operatorname{rad}(v)
+H^a \le K^a\operatorname{rad}(T)\operatorname{rad}(u)\operatorname{rad}(v)
  \le K^a\operatorname{rad}(T)H^{2/k}.
 $$
+
 For $k\ge3$, $b_k>0$; in particular
+
 $$
- D_k(T):=b_k\log T-\log\operatorname{rad}(T)\le a\log K.
+D_k(T):=b_k\log T-\log\operatorname{rad}(T)\le a\log K.
  \tag{1}
 $$
+
 This first inequality also bounds the primitive bases: $H^{b_k}\le K^a\operatorname{rad}(T)$.
 Since $\operatorname{rad}(T)\le\operatorname{rad}(F)\le4^n$, it gives
 $\log(g^k)\ge\log F-(a\log K+n\log4)/(a-2/3)$ uniformly in $k\ge3$.
@@ -172,7 +180,7 @@ This gives a conditional estimate for the common divisor studied in J5.7.
 
 For a prime $p\le n$, set $e=v_p(F)$, $e'=v_p(T)=e-kv_p(g)$, and
 $r=e\bmod k$. Its coefficient in the defect (1) is
-$f_b(e')=be'-\mathbf{1}_{e'>0}$, where $b=b_k$. We have $e'=r+hk$ for some
+$f_b(e')=be'-\mathbf{1} _ {e'>0}$, where $b=b_k$. We have $e'=r+hk$ for some
 integer $h\ge0$. If $r>0$, monotonicity on the positive integers gives
 $f_b(e')\ge f_b(r)$; if $r=0$, the same follows from $bk>1$ when $k\ge5$.
 Thus every prime contributes at least $f_b(r)\log p$. The unrestricted tail
@@ -181,24 +189,28 @@ contribution per prime is at least $(b-1)\log p$, including $e'=0$.
 For an integer $J\ge1$, when $n>(J+1)^2$ all primes in
 $(n/(j+1),n/j]$, $1\le j\le J$, exceed $\sqrt n$ and have $e=j$ by
 Legendre's formula. Write $\theta(z)=\sum_{p\le z}\log p$. For $k=5,6$ use
-$J=100,6$ respectively, $w_j=b_k(j\bmod k)-\mathbf{1}_{j\bmod k>0}$,
+$J=100,6$ respectively, $w_j=b_k(j\bmod k)-\mathbf{1} _ {j\bmod k>0}$,
 and $t=b_k-1$. For every $k\ge7$ use $J=6$, $w_j=b_7 j-1$ and $t=-1$:
 here $j<k$, so $e'=e=j$, and $b_k\ge b_7$. In each case
+
 $$
- D_k(T)\ \ge\ \sum_{j=1}^J w_j\bigl(\theta(n/j)-\theta(n/(j+1))\bigr)
-             +t\,\theta(n/(J+1)). \tag{2}
+D_k(T)\ \ge\ \sum_{j=1}^J w_j\bigl(\theta(n/j)-\theta(n/(j+1))\bigr)
+             +t\thinspace\theta(n/(J+1)). \tag{2}
 $$
+
 Dusart (L152, Theorem 4.2, p. 237, row with degree 2 and coefficient 0.2)
 gives $|\theta(z)-z|<0.2z/(\log z)^2$ for $z\ge3594641$.
 For such $z$, $\log z>21\log2>21(56/81)$, whose square exceeds 200.
 Therefore $|\theta(z)-z|<z/1000$. Set $N_0=101\cdot3594641=363058741$.
 For $n\ge N_0$ all endpoints of (2) meet this bound and $n>101^2$.
 Accounting for either sign of each weight in (2), we get $D_k(T)\ge nL$ with
+
 $$
- L=\sum_{j=1}^J\frac{w_j}{j(j+1)}+\frac{t}{J+1}
+L=\sum_{j=1}^J\frac{w_j}{j(j+1)}+\frac{t}{J+1}
  -\frac1{1000}\left(\sum_{j=1}^J|w_j|
        \left(\frac1j+\frac1{j+1}\right)+\frac{|t|}{J+1}\right).
 $$
+
 The following lower bounds on $L$ are rational numbers, not floating-point estimates.
 
 | Degrees | J | Certified floor of $10^6L$ |
@@ -251,13 +263,15 @@ Lean: no declaration.
 
 ### E1.8 The factorial quotient by its largest power divisor
 
-Plain statement: Fix $k\ge2$. Let $G_k$ be the largest integer whose $k$th
+Plain statement: Fix $k\ge2$. Let $G_k$ be the largest integer whose $k$-th
 power divides $n!$, and put $C_k=n!/G_k^k$. Then
+
 $$
 \frac{\log C_k}{n}\longrightarrow\log k,\qquad
 \frac{\log\operatorname{rad}(C_k)}n\longrightarrow
-s_k=\sum_{\substack{j\ge1\\k\nmid j}}\frac1{j(j+1)}.
+s_k=\sum_{\substack{j\ge1\cr k\nmid j}}\frac1{j(j+1)}.
 $$
+
 For $k=3,4$ this quotient satisfies the scalar abc bound from E1.6 for every
 sufficiently large $n$, even at the formal endpoint $a=1$.
 
@@ -274,10 +288,12 @@ Lean: no declaration.
 
 To evaluate the first series, let $r_j=j\bmod k$ and $H_m=\sum_{i=1}^m1/i$,
 with $H_0=0$. Since $r_j-r_{j-1}=1-k\mathbf 1_{k\mid j}$, summation by parts gives
+
 $$
 \sum_{j=1}^M\frac{r_j}{j(j+1)}
 =H_M-H_{\lfloor M/k\rfloor}-\frac{r_M}{M+1}\longrightarrow\log k.
 $$
+
 For the radical, weights are $\mathbf 1_{k\nmid j}$. Its first $k-1$ terms
 give $s_k\ge1-1/k$. The limiting defect
 $[(1-2/k)\log C_k-\log\operatorname{rad}(C_k)]/n$ is therefore strictly
@@ -294,6 +310,7 @@ small example that realizes the quotient, with $G_4=\gcd(48,36)=12$ (J5.6).
 Plain statement: Suppose $n!=x^3+y^3$ or $n!=x^3-y^3$ with positive bases.
 Write $G=G_3$, $C=C_3$, $g=\gcd(x,y)$ and $h=G/g$. Along every sequence of
 representations with $n\to\infty$,
+
 $$
 \liminf\frac{\log h}{n}\ge\frac{\log3}{6}.
 \qquad
@@ -305,9 +322,11 @@ supported on primes congruent to 2 modulo 3. Divide the bases by $g$ to obtain
 coprime $u,v$ and $T=u^3\pm v^3=Ch^3$. All primes of $I(T)$ occur in
 $u\pm v$, whose cube is at most $dT$, with $d=4$ for a sum and $d=1$ for
 a difference. It follows that
+
 $$
 \frac{h}{I(h)^3}\ \ge\ \frac{I(C)}{(dC)^{1/3}}.
 $$
+
 The valuation bands in E1.8 carry half their limiting prime mass in the class
 $2\bmod3$, giving $\log I(C)/n\to(\log3)/2$. Taking logs proves the stated
 lower bound, even with $h/I(h)^3$ in place of $h$.
@@ -359,12 +378,14 @@ $(c_1,\ldots,c_6)=(1,1,-2,1,1,-2)$ and zero coefficient at $n/7$.
 The sums of $c_d/d$ and $|c_d|/d$ are $19/20$ and $59/20$ respectively.
 All endpoints satisfy $n/d\ge10^6$, including the tail endpoint $d=7$.
 Using the weaker sum constant 4 for both signs gives
+
 $$
 \log\frac h{I(h)^3}
-\ \ge\
+\ \ge\space
 n\left[\frac{19}{120}-\frac{59}{10000}
 -\frac{2}{21}\left(\frac12+\frac1{500}\right)\right]-\frac{\log36}{3}.
 $$
+
 The coefficient is $21971/210000>1/10+1/250$, and $n/250>2>\log(36)/3$.
 Run `python3 scripts/geometry/cubic_gcd_bound.py` to check the coefficient
 both from the collected weights and by minimizing over the endpoints of the
@@ -409,7 +430,7 @@ squared restriction to consecutive triples. [Proof and definitions](../lean/Broc
 ### E1.12 A factorial tail with an adjustable constant
 
 **Plain statement:** For natural numbers $s$ and $n\ge100001+s$,
-$4(10^{137979}\cdot39^s)^2\,64^n<n!$.
+$4(10^{137979}\cdot39^s)^2\thinspace64^n<n!$.
 
 **Proof idea:** At $s=0$ and $n=100001$, Lean compares two integers exactly,
 evaluating the factorial as a balanced product. At each subsequent index, the

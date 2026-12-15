@@ -34,30 +34,40 @@ Galois, so $t=r+s$ and $u=rs$ belong to $\mathbb Q$, with $u\ne0$.
 
 For $Q=(x,y)$ with $y\ne0$ the tangent has slope
 $(3x^2+2Ax+B)/(2y)$. Subtracting $A+2x$ from its square gives
+
 $$
- x(2Q)=\frac{(x^2-B)^2}{4x(x^2+Ax+B)}.
+x(2Q)=\frac{(x^2-B)^2}{4x(x^2+Ax+B)}.
 $$
+
 This follows by comparing the quadratic coefficient after substituting
 the tangent line in the cubic. Apply it at $P$ and $2P$. Both $r,s$
 annihilate
+
 $$
- X^4-(2B+4u)X^2-4AuX+B^2-4uB.
+X^4-(2B+4u)X^2-4AuX+B^2-4uB.
 $$
+
 Divide by $X^2-tX+u$. The quotient is $X^2+tX+w$, and the
 remainder vanishes because it has two distinct roots. Consequently
+
 $$
- w=B^2/u-4B,\quad t^2=w+2B+5u,\quad 4Au=t(w-u).
+w=B^2/u-4B,\quad t^2=w+2B+5u,\quad 4Au=t(w-u).
 $$
+
 Set $z=B/u$. Then $t^2=u(z^2-2z+5)$ and
 $4A=t(z^2-4z-1)$. Since $A^2/B=4+1/N$,
+
 $$
- \frac{16z}{N}=(z^2-2z+5)(z^2-4z-1)^2-64z=(z-1)^5(z-5).
+\frac{16z}{N}=(z^2-2z+5)(z^2-4z-1)^2-64z=(z-1)^5(z-5).
 $$
+
 Here $z\ne0$, so $z\ne1$. Put $h=4/(1-z)$. Clearing denominators
 yields
+
 $$
- h^5(h-4)=256N(h+1). \tag{1}
+h^5(h-4)=256N(h+1). \tag{1}
 $$
+
 This polynomial is monic in $h$, so the rational root is an integer.
 For $h\le-1$ the left side is positive and the right side nonpositive.
 For $0\le h\le4$ the left side is nonpositive and the right side
@@ -94,7 +104,7 @@ adjoin $u=C^{1/4}$. Units there have fourth roots by Hensel lifting.
 The odd valuation gives ramification degree four, and inertia can
 send $u$ to $iu$ for a primitive fourth root $i$. Rescaling by
 $x=u^2X$, $y=u^3Y$ gives good reduction
-$Y^2=X^3+\bar N X$ since $p\nmid 2N$. Via reduction on prime-to-$p$
+$Y^2=X^3+\bar N X$ since $p\nmid 2N$. Via reduction on $\text{prime-to-}p$
 torsion, the scaling thus acts by $(X,Y)\mapsto(-X,\pm iY)$, whose
 square is negation. An invariant line would give a scalar in
 $\mathbb F_\ell$ squaring to $-1$, impossible for either prime.
@@ -106,7 +116,7 @@ This argument is independent of the earlier mod-three resolvent proposal.
 ### E7.58 Full odd image without a square assumption
 
 **Plain statement:** At every $n\ge8$ the curve of E7.57 has full
-image $\mathrm{GL}_2(\mathbb Z/M\mathbb Z)$ for every odd $M>1$.
+image $\mathrm{GL} _ 2(\mathbb Z/M\mathbb Z)$ for every odd $M>1$.
 In particular the degree-twelve base in the five-torsion class
 group test is available at every such index.
 

@@ -6,7 +6,7 @@ Let $n\ge100000$ and let $p,q,t\in[5,n]$ be distinct primes. There
 are no positive integers $i,j,k,r_0,s_0$ satisfying
 
 $$
- X=2^i3^j t^k,\quad Y=p^{r_0}q^{s_0},\quad |X-Y|=1,\qquad
+X=2^i3^j t^k,\quad Y=p^{r_0}q^{s_0},\quad |X-Y|=1,\qquad
  i\ge v_2(n!)-2,\quad j\ge v_3(n!).
 $$
 
@@ -41,7 +41,7 @@ Indeed the real logarithm bound gives
 $H<2^{68}\log 2$ and
 
 $$
- (r_0+s_0)\min(\log p,\log q)\le H
+(r_0+s_0)\min(\log p,\log q)\le H
  <1.4\cdot30^8 5^{9/2}\log2\log3\log p\log q\log t
       (1+68\log2).
 $$
@@ -63,7 +63,7 @@ Write $d=\gcd(r_0,s_0)$. If $d$ is even, $Y=Z^2$ for an odd
 integer $Z$ and $X=Y-1$ by reduction modulo 8. The consecutive coprime
 integers $(Z-1)/2,(Z+1)/2$ have product $X/4$. Both exceed 1 by the
 lower bound on $i$. At least one is a prime power $a^m$, since
-the union of their prime divisors is $\{2,3,t\}$. The opposite member
+the union of their prime divisors is $\lbrace2,3,t\rbrace$. The opposite member
 contains at least one of 2 or 3, say $\ell$, with its entire valuation
 in $X/4$. Thus $\ell\ne a$ and
 $v_\ell(a^{2m}-1)\ge\min(i-2,j)>49000$.
@@ -72,19 +72,19 @@ if $\ell=2$, and 1 modulo 3 if $\ell=3$. Elementary valuation lifting
 therefore gives
 
 $$
- v_\ell(a^{2m}-1)=v_\ell(a^2-1)+v_\ell(m)<154+75,
+v_\ell(a^{2m}-1)=v_\ell(a^2-1)+v_\ell(m)<154+75,
 $$
 
 using $2\log n<106<154\log2$. This is impossible.
 
 Consequently $d$ is odd. Write $u=r_0/d,\ v=s_0/d,\ W=p^u q^v$,
-and choose $\sigma\in\{1,-1\}$ so that $Y-\sigma=X$.
+and choose $\sigma\in\lbrace1,-1\rbrace$ so that $Y-\sigma=X$.
 Every unit modulo 24 squares to 1, so $W\equiv W^d=Y\equiv\sigma\bmod24$.
 Since $d$ is odd, $(\sigma W)^d=\sigma Y$. Lifting from
 $\sigma W\equiv1\bmod24$, and using $v_3(d)<47$, yields
 
 $$
- v_2(\sigma W-1)\ge n-200,\qquad
+v_2(\sigma W-1)\ge n-200,\qquad
  v_3(\sigma W-1)\ge n/2-200.                                    \tag{1}
 $$
 
@@ -113,7 +113,7 @@ powers. The choice can differ between the two places.
 Take $L=32$, and $a,K$ from the table at the end. Define
 
 $$
- N=KL,\quad R=a+3,\quad S=2R,\quad
+N=KL,\quad R=a+3,\quad S=2R,\quad
  x_{rs}=b_2r+b_1s,\quad y_{rs}=\alpha^r\beta^s.
 $$
 
@@ -121,7 +121,7 @@ Use the $N$ rows $0\le k<K,\ 0\le l<L$, and the $RS$ columns
 $0\le r<R,\ 0\le s<S$, with entries
 
 $$
-                        \binom{x_{rs}}k y_{rs}^{\,l}.
+\binom{x_{rs}}k y_{rs}^{\thinspace l}.
 $$
 
 The full grid is the sum of the two zero-based rectangular grids
@@ -136,17 +136,17 @@ $0<|\sigma W-1|\le2W$.
 
 A nonzero linear dependence among the rows would give a nonzero polynomial
 $P(X,Y)=\sum_{l\in J}Q_l(X)Y^l$, where $\deg Q_l<K$ and the nonzero
-coefficients have indices $J\subseteq\{0,\ldots,L-1\}$. The binomial
+coefficients have indices $J\subseteq\lbrace0,\ldots,L-1\rbrace$. The binomial
 polynomials are a basis in degree below $K$. This polynomial would vanish
 at every column point. From $E_1$ select a set $I$ of $|J|$ points
-such that the matrix $(y_e^l)_{e\in I,l\in J}$ is nonsingular. Such
+such that the matrix $(y_e^l) _ {e\in I,l\in J}$ is nonsingular. Such
 rows exist since the complete Vandermonde matrix on $E_1$ is invertible.
 Form the determinant of
-$(Q_l(X+x_e)y_e^l)_{e,l}$. Its leading coefficient is the selected
+$(Q_l(X+x_e)y_e^l) _ {e,l}$. Its leading coefficient is the selected
 minor times the product of the leading coefficients of the $Q_l$,
 so it is nonzero and its degree is at most $(K-1)L$.
 At each $X=x_f$ for $f\in E_2$, however, this matrix annihilates
-the nonzero vector $(y_f^l)_{l\in J}$ by the sum-grid property.
+the nonzero vector $(y_f^l) _ {l\in J}$ by the sum-grid property.
 There are $a(2a-1)>(K-1)L$ distinct such roots, a contradiction.
 
 Fix any nonzero $N\times N$ minor and write $D$ for its determinant.
@@ -160,7 +160,7 @@ lower endpoint of the numerical row. In particular $V$ is integral.
 Choose $z\equiv1\bmod\ell^c$ such that
 
 $$
- \alpha\equiv z^{b_2},\qquad \beta\equiv z^{b_1}\pmod{\ell^V}.
+\alpha\equiv z^{b_2},\qquad \beta\equiv z^{b_1}\pmod{\ell^V}.
 $$
 
 To see this, if $\ell\nmid b_2$, let $z=\alpha^m$ with $m b_2$
@@ -176,7 +176,7 @@ $\binom{x}{k} z^{lx}$ and an error row divisible by $\ell^V$.
 The main row has a finite expansion on the selected columns
 
 $$
- \binom{x}{k}z^{lx}
+\binom{x}{k}z^{lx}
    =\sum_{m\ge0}(z^l-1)^m\binom{x}{k}\binom{x}{m}.
 $$
 
@@ -191,7 +191,7 @@ $(N-h)(N-h-1)/2$. The sum of $k$ over all rows is $N(K-1)/2$.
 Every such term has valuation at least
 
 $$
- hV+\frac c2\big((N-h)(N-h-1)-N(K-1)\big).
+hV+\frac c2\big((N-h)(N-h-1)-N(K-1)\big).
 $$
 
 No analytic convergence or division by factorials is involved in this
@@ -199,7 +199,7 @@ local estimate. Taking the minimum over $h$, discarding the nonnegative
 term $ch$ after doubling, and completing the square gives
 
 $$
- \frac{2v_\ell(D)}{N}\ \ge\
+\frac{2v_\ell(D)}{N}\ \ge\space
  cK(L-1)-\frac{\max(0,cN-V)^2}{cN}.                              \tag{2}
 $$
 
@@ -214,7 +214,7 @@ the upper endpoint of the index interval. All $x_{rs}<T$.
 For a nonzero binomial entry one has
 
 $$
- \log\binom{x}{k}\le k\log(T/K)+K.
+\log\binom{x}{k}\le k\log(T/K)+K.
 $$
 
 For $k>0$ use $k!\ge(k/e)^k$ by integrating $\log x$, then
@@ -227,21 +227,21 @@ column write $|y_{rs}|=p^{f_p(r,s)}q^{f_q(r,s)}$. In cases I and II
 respectively the two linear forms are
 
 $$
-       (-s,\ 2r+s),\qquad (-r-s,\ 2r).
+(-s,\ 2r+s),\qquad (-r-s,\ 2r).
 $$
 
 For any form $f=Ar+Cs$, let
-$\|f\|_*=\sqrt{(A R/S)^2+C^2}$. For a permutation assigning row
+$\Vert f\Vert_\ast=\sqrt{(A R/S)^2+C^2}$. For a permutation assigning row
 indices $l_j$ to the selected columns indexed by $j$, write
 
 $$
- M_f=\frac{L-1}{2}\sum_j f_j,\qquad
+M_f=\frac{L-1}{2}\sum_j f_j,\qquad
  E_f=\sum_j l_j f_j-M_f,\qquad
- J_*=\frac{NLS}{12}\sqrt{RS/N}.
+ J_\ast=\frac{NLS}{12}\sqrt{RS/N}.
 $$
 
 The center $M_f$ depends only on the selected columns, and
-$|E_f|\le J_*\|f\|_*$. Indeed subtract the full-grid mean of $f$
+$|E_f|\le J_\ast\Vert f\Vert_\ast$. Indeed subtract the full-grid mean of $f$
 before applying Cauchy–Schwarz, since the coefficients
 $l_j-(L-1)/2$ sum to zero. Their sum of squares is $N(L^2-1)/12$.
 The selected centered values have sum of squares at most the full-grid
@@ -249,14 +249,14 @@ sum $RS(A^2(R^2-1)+C^2(S^2-1))/12$, proving the bound.
 
 The only possible denominator primes of $D$ are $p,q$.
 Write $P=\log p,\ Q=\log q$. Every nonzero permutation term has
-$p$-valuation at least $M_{f_p}-J_*\|f_p\|_*$ and likewise at $q$.
+$p$-valuation at least $M_{f_p}-J_\ast\Vert f_p\Vert_\ast$ and likewise at $q$.
 Thus the same is true of the sum. At infinity, the column contribution
 to the logarithm of the absolute value of each term is at most
-$P M_{f_p}+Q M_{f_q}+J_*\|P f_p+Q f_q\|_*$.
+$P M_{f_p}+Q M_{f_q}+J_\ast\Vert P f_p+Q f_q\Vert_\ast$.
 Since only $p,q$ can divide the denominator, the quantity
 
 $$
- \log|D|-P v_p(D)-Q v_q(D)
+\log|D|-P v_p(D)-Q v_q(D)
 $$
 
 is the logarithm of the absolute numerator of $D$ after removing
@@ -267,14 +267,14 @@ cancels both centers. The remaining contribution from the column powers
 is at most
 
 $$
- J_*\left(P\|f_p\|_*+Q\|f_q\|_*+\|P f_p+Q f_q\|_*\right)
- \le J_*(2+\sqrt2)\log M .
+J_\ast\left(P\Vert f_p\Vert_\ast+Q\Vert f_q\Vert_\ast+\Vert P f_p+Q f_q\Vert_\ast\right)
+ \le J_\ast(2+\sqrt2)\log M .
 $$
 
 For the last step, the expression in parentheses is convex in
 $(P,Q)$ and is bounded by its largest corner value on
 $[0,\log M]^2$. After dividing by $\log M$, the four values are
-$0,2\|f_p\|_*,2\|f_q\|_*,\|f_p\|_*+\|f_q\|_*+\|f_p+f_q\|_*$.
+$0,2\Vert f_p\Vert_\ast,2\Vert f_q\Vert_\ast,\Vert f_p\Vert_\ast+\Vert f_q\Vert_\ast+\Vert f_p+f_q\Vert_\ast$.
 Since $R/S=1/2$, their maximum in case I is $2+\sqrt2$, and in
 case II it is $1+\sqrt5$.
 
@@ -282,9 +282,9 @@ Finally there are at most $N!\le N^N$ permutation terms. The resulting
 upper bound is
 
 $$
- \frac2N\big(v_2(D)\log2+v_3(D)\log3\big)
+\frac2N\big(v_2(D)\log2+v_3(D)\log3\big)
  \le 2\log N+(K-1)\log(T/K)+2K+G\log M,\quad
- G\ge\frac{LS}{6}\sqrt{RS/N}\,(2+\sqrt2).                       \tag{3}
+ G\ge\frac{LS}{6}\sqrt{RS/N}\thinspace(2+\sqrt2).                       \tag{3}
 $$
 
 ## Numerical contradiction

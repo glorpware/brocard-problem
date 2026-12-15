@@ -111,7 +111,7 @@ Plain statement: fix a real base $b>1$. Uniformly for $0\le d<1$, the number of
 $1\le n\le N$ with some integer $j\ge0$ satisfying $|b^j-n!|\le d n!$ is
 
 $$
-N\min\!\left(1,\frac{\log((1+d)/(1-d))}{\log b}\right)+O_b(N^{2/3}).
+N\min\negthinspace\left(1,\frac{\log((1+d)/(1-d))}{\log b}\right)+O_b(N^{2/3}).
 $$
 
 At $d=0$ the limiting frequency is zero. At $d\ge(b-1)/(b+1)$ every index
@@ -125,7 +125,7 @@ crossing zero. [Complete argument, §3](../docs/research/K4-factorial-phase-laws
 ### K4.2 Quantitative discrepancy (derived)
 
 Plain statement: for every fixed real $b>1$, the normalized interval
-discrepancy of $\{\log_b(n!)\}_{n=1}^N$ is $O_b(N^{-1/3})$. The corresponding
+discrepancy of $\lbrace\log_b(n!)\rbrace_{n=1}^N$ is $O_b(N^{-1/3})$. The corresponding
 unnormalized count error is $O_b(N^{2/3})$.
 
 Proof idea: the exact trigamma series bounds the second derivative of
@@ -178,7 +178,7 @@ Decimal logarithm.
 Plain statement: for fixed $b>1$, $c>0$ and $0<\alpha<1/3$,
 
 $$
-\#\{n\le N:\exists j\ge0,\ |b^j-n!|\le c n^{-\alpha}n!\}
+\operatorname{card}\lbrace n\le N:\exists j\ge0,\ |b^j-n!|\le c n^{-\alpha}n!\rbrace
 =\frac{2c}{(1-\alpha)\log b}N^{1-\alpha}
 +O_{b,c,\alpha}(N^{2/3}+N^{1-3\alpha}).
 $$
@@ -202,7 +202,7 @@ empirical law of $(\log_b(n!),\ldots,\log_b((n+r-1)!))\bmod1$, for uniformly
 sampled starting indices $1\le n\le N_k$, converges to
 
 $$
-\bigl(U+j(\tau+\log_b T)\bmod1\bigr)_{j=0}^{r-1},
+\bigl(U+j(\tau+\log_b T)\bmod1\bigr) _ {j=0}^{r-1},
 $$
 
 where $U,T$ are independent uniforms on $[0,1)$. These are all cluster laws.
@@ -259,7 +259,7 @@ This helper does not formalize the analytic distribution proofs.
 
 Plain statement: weighting starting index $n$ by $1/(nH_N)$, where
 $H_N=\sum_{n\le N}1/n$, gives a global limiting block law
-$(U+jV\bmod1)_{j=0}^{r-1}$ with independent uniform circle variables $U,V$.
+$(U+jV\bmod1) _ {j=0}^{r-1}$ with independent uniform circle variables $U,V$.
 Any two distinct positions are independent in this limiting law. Blocks of
 three or more positions remain constrained by their arithmetic progression
 and are not mutually independent. In particular, adjacent proximity events
@@ -279,7 +279,7 @@ all circular arcs $I,J$, including locations, lengths and endpoints depending
 on the horizon,
 
 $$
-\left|\frac1N\#\{n\le N:(x_n,x_{n+1})\in I\times J\bmod1\}
+\left|\frac1N\operatorname{card}\lbrace n\le N:(x_n,x_{n+1})\in I\times J\bmod1\rbrace
              -\mu_{\tau_N}(I\times J)\right|
 \ll_b N^{-1/3}(\log(2N))^{2/3}.
 $$
@@ -306,7 +306,7 @@ $N^{-1/3}(\log(2N))^{2/3}$, this is a relative asymptotic. In particular,
 for $d_N=cN^{-\alpha}$, $c>0$, $0<\alpha<1/6$,
 
 $$
-\operatorname{Clust}_{N\to\infty}
+\operatorname{Clust} _ {N\to\infty}
 \frac{A_N(d_N,d_N)}{N^{1-2\alpha}}
 =\left[\frac{4c^2}{(\log b)(b-1)},
        \frac{4bc^2}{(\log b)(b-1)}\right].
@@ -326,15 +326,15 @@ and integrate the density against the difference of two uniform arc points.
 
 Plain statement: for any finite fixed real bases $b_i>1$, set
 $a_i=1/\log b_i$ and
-$\Lambda=\{h\in\mathbb Z^r:\sum_i h_i a_i=0\}$. The factorial phase vector
+$\Lambda=\lbrace h\in\mathbb Z^r:\sum_i h_i a_i=0\rbrace$. The factorial phase vector
 converges to Haar measure on
 
 $$
-H=\{z\in\mathbb T^r:h\cdot z=0\bmod1\text{ for every }h\in\Lambda\}.
+H=\lbrace z\in\mathbb T^r:h\cdot z=0\bmod1\text{ for every }h\in\Lambda\rbrace.
 $$
 
 This is a connected torus of dimension
-$\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}\{a_i\}$.
+$\dim_{\mathbb Q}\operatorname{span} _ {\mathbb Q}\lbrace a_i\rbrace$.
 Full joint independence holds exactly when the reciprocal logarithms are
 rationally independent. Pairwise irrational log ratios do not suffice:
 reciprocal logs $(1,\sqrt2,1+\sqrt2)$ give the law $(U,V,U+V\bmod1)$.
@@ -355,8 +355,7 @@ It yields a uniform simultaneous relative-proximity count error
 $O_{b_1,b_2}(N/\log N)$.
 
 Proof idea: distinct integer powers give
-$|h_1/\log b_1+h_2/\log b_2|\ge
-(b_1b_2)^{-H}/(\log b_1\log b_2)$ for nonzero frequencies of size at most
+$|h_1/\log b_1+h_2/\log b_2|\ge (b_1b_2)^{-H}/(\log b_1\log b_2)$ for nonzero frequencies of size at most
 $H$. Combine an explicit second derivative bound with a two-dimensional
 arc approximation. The effective constants are conservative.
 
@@ -374,8 +373,8 @@ $c>0,\kappa\ge1$ satisfy
 
 $$
 \left|\frac{h_1}{\log b_1}+\frac{h_2}{\log b_2}\right|
-\ge c\|h\|_\infty^{-\kappa}
-\quad\text{for every }h\in\mathbb Z^2\setminus\{0\}.
+\ge c\Vert h\Vert_\infty^{-\kappa}
+\quad\text{for every }h\in\mathbb Z^2\setminus\lbrace0\rbrace.
 $$
 
 Then their factorial-phase rectangle discrepancy is
@@ -396,7 +395,7 @@ lower bound is established here for bases $2,3$.
 Plain statement: weight starting index $n\le N$ by
 $n^{-s}/\sum_{m\le N}m^{-s}$, with fixed real $s$, base $b>1$ and block length.
 For $s<1$, including negative $s$, the cluster laws are
-$(U+j(\tau+\log_bT_s)\bmod1)_j$, where $T_s$ has density
+$(U+j(\tau+\log_bT_s)\bmod1) _ j$, where $T_s$ has density
 $(1-s)t^{-s}$ on $(0,1)$, independently of uniform $U$.
 For at least two positions these laws oscillate with the horizon and have
 dependent pairs. At $s=1$, the limit is progression Haar as in K4.9.
@@ -411,7 +410,7 @@ total variation is bounded by the omitted index-weight tail.
 ### K4.16 Any approach to logarithmic sampling has the same limit (derived)
 
 Plain statement: for every real sequence $s_N\to1$, the above weights with
-exponent $s_N$ converge to the progression-Haar law $(U+jV\bmod1)_j$,
+exponent $s_N$ converge to the progression-Haar law $(U+jV\bmod1) _ j$,
 regardless of the side or speed of approach. For each fixed integer character
 $h$, writing $A=\sum_jh_j$ and $B=\sum_jjh_j$, the moment error from
 $\mathbf1_{A=B=0}$ is

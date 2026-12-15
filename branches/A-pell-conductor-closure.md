@@ -23,18 +23,18 @@ Then for every a>=1,
 
 For every j>=1,
 
-\[
+$$
 \rho(q^j)=r q^{\max(j-b,0)},\qquad
-\boxed{J(q^j)=\frac{q-\chi}{r}\,q^{\min(j-1,b-1)}.}
-\]
+\boxed{J(q^j)=\frac{q-\chi}{r}\thinspace q^{\min(j-1,b-1)}.}
+$$
 
 This also holds for any squarefree D>1, any initial integer order Z[f√D], its own positive norm-one generator, and odd q not dividing 2Df (substitute f for s). In particular the first *positive-level* plateau J(q^j)=J(q^(j+1)) is exactly j=b. It measures the coefficient of beta^r, not generally that of beta. Here v_q(B)=b when r=1, and is zero otherwise. The first-level ratio equals q-chi iff r=1. When r=1, J(q^j)=(q-chi)q^(min(j,b)-1).
 
 **Proof.** The subgroup of scalar powers modulo q gives the first dichotomy. In the nonzero case put gamma=beta^r=P+Q√F, where q|Q and q does not divide P by the norm-one equation. The coefficient of gamma^u divided by Q is the integral sum
 
-\[
+$$
 \sum_{i=0}^{\lfloor(u-1)/2\rfloor}\binom u{2i+1}P^{u-2i-1}(FQ^2)^i.
-\]
+$$
 
 For q not dividing u this is nonzero modulo q, since it is uP^(u-1) there. For u=q, its first summand has q-valuation exactly one. Every intermediate summand is divisible by q³ (the binomial factor has valuation one and Q² contributes at least two), and the last summand is divisible by q^(q-1), at least q² even for q=3. Thus raising a scalar-return unit to the q-th power increments the valuation exactly one, and raising to an exponent coprime to q leaves it unchanged. Factoring u=q^v*w proves the formula. The least index satisfying depth j is therefore r q^max(j-b,0). The Euler factor ratio at this previously absent unramified prime is (q-chi)q^(j-1), giving the class-number ratio.
 
@@ -44,34 +44,34 @@ For q not dividing u this is nonzero modulo q, since it is uP^(u-1) there. For u
 
 For a prime power p^j||d, put rho_p(j)=rho(p^j). For every n>=4 and d>=1,
 
-\[
+$$
 \boxed{J(d)=
 \frac{\prod_{p^j\parallel d} C_p(j)}
-{\operatorname{lcm}_{p^j\parallel d}\rho_p(j)}},\qquad
+{\operatorname{lcm} _ {p^j\parallel d}\rho_p(j)}},\qquad
 C_p(j)=\begin{cases}
 p^j & p\le n,\\
 (p-(D/p))p^{j-1}&p>n.
 \end{cases}
-\]
+$$
 
 Empty products and LCM equal one. Equivalently,
 
-\[
+$$
 J(d)=\left(\prod_{p^j\parallel d}J(p^j)\right)
 \frac{\prod_{p^j\parallel d}\rho_p(j)}
-{\operatorname{lcm}_{p^j\parallel d}\rho_p(j)}.
-\]
+{\operatorname{lcm} _ {p^j\parallel d}\rho_p(j)}.
+$$
 
 Thus composite-conductor class numbers need not be multiplicative, but the departure from multiplicativity is an explicit integral common-rank factor. The complete prime-power profile determines every mixed-conductor ratio: mixed-conductor data of this type cannot supply a further independent obstruction once all individual prime-power ranks are certified. They may still be cheaper to compute in a particular case.
 
 For p<=n, n>=5, A6.65 gives rho_p(j)=p^max(j-v_p(B),0) and J(p^j)=p^min(j,v_p(B)). For external q>n the formula is A6.75. Hence, for n>=5 and arbitrary positive integer d, the coefficient's truncated prime factorization is recovered exactly:
 
-\[
+$$
 \boxed{\gcd(B,d)=
-\prod_{\substack{p^j\parallel d\\p\le n}}J(p^j)
-\prod_{\substack{q^j\parallel d\\q>n,\ J(q)=q-(D/q)}}
-\frac{q\,J(q^j)}{q-(D/q)}.}
-\]
+\prod_{\substack{p^j\parallel d\cr p\le n}}J(p^j)
+\prod_{\substack{q^j\parallel d\cr q>n,\ J(q)=q-(D/q)}}
+\frac{q\thinspace J(q^j)}{q-(D/q)}.}
+$$
 
 For n=4 the mixed-conductor formula itself is still valid, but the internal gcd-recovery formula has the A6.67 triadic exception and should not be used without that correction. In this case B=1 directly. The external factor is always valid. The whole (infinite) external profile together with the internal one determines B uniquely by unique prime factorization; this statement does not give a finite uniform search bound.
 
@@ -93,16 +93,16 @@ where sf means positive squarefree part. Suppose L is any certified positive div
 
 Then
 
-\[
+$$
 \boxed{M_q\mid L\ \Longrightarrow\ q\mid B},\qquad
-\boxed{M^*_q\mid L\ \Longrightarrow\ q\mid B}.
-\]
+\boxed{M^\ast_q\mid L\ \Longrightarrow\ q\mid B}.
+$$
 
 The first test requires only D and L; the second also uses C_1. It is not necessary to compute any q-adic Pell rank or H(q) to apply the first test. If M_q is even and (C_1/q)=-1, then
 
-\[
+$$
 v_2(h)<v_2(M_q)\ \Longrightarrow\ q\nmid B.
-\]
+$$
 
 More generally the base-unit scalar rank r_q divides M*_q and, when r_q|h, lifting at q gives v_q(B)=v_q(y_(r_q))+v_q(h), since q does not divide s or r_q. In the factorial case q>n implies q does not divide h (A6.66), so this is just the base return depth. For every finite set of tested external primes Q, put
 

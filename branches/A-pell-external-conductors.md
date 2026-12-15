@@ -12,18 +12,18 @@ The prior branch established that, for n>=5, H(sd)/H(s)=gcd(d,B) for every n-smo
 
 **Plain statement:** For every prime q>n, let chi=(D/q), and r_q=t_q. Then
 
-\[
+$$
 r_q=\frac{(q-\chi)H(1)}{H(q)},\qquad
 \frac{H(sq)}{H(s)}=\frac{(q-\chi)\gcd(h,r_q)}{r_q}.
 \tag{1}
-\]
+$$
 
 In particular,
 
-\[
+$$
 q\mid B\iff r_q\mid h\iff H(sq)=(q-\chi)H(s).
 \tag{2}
-\]
+$$
 
 One may use the two smaller class numbers H(1), H(q) and the independently certified h, rather than H(sq). Even a certified positive divisor L of h suffices if (q-chi)H(1) divides L H(q). In the compatible case gcd(B,F)=1, B=1 holds exactly when no external prime attains this maximal ratio.
 
@@ -37,10 +37,10 @@ A worked independently counted example: n=10 gives D=7, s=720, h=6 and H(1)=2. A
 
 **Plain statement:** Define C_f=sf(2(A_f+1)), where epsilon^(t_f)=A_f+Y_f√D, and sf is the positive squarefree part. For odd q not dividing 2Df, put chi=(D/q), J=H(fq)/H(f). If q-chi≡0 mod4, then
 
-\[
+$$
 \boxed{(C_f/q)=+1\quad\Longleftrightarrow\quad4\mid J.}
 \tag{3}
-\]
+$$
 
 If q-chi≡2 mod4, then J≡2 mod4 always, so the bit alone cannot distinguish either character sign. For the base order, f=1, C_1 divides rad(2D). For the factorial target f=s, C_s divides D and is exactly sf((A+1)/2). Moreover C_s=1 if h is even and C_s=C_1 if h is odd. For q>n, the target bit in (3) is obtained from the base ratio H(q)/H(1) and the parity of h: it is positive automatically if h is even, and equals the base bit if h is odd.
 
@@ -60,19 +60,19 @@ For f=s, (1) gives J=(H(q)/H(1))*gcd(h,r_q). The base ratio is already even. If 
 
 **Plain statement:** For every n>=4, all positive squarefree divisors C of rad(2D) are separated by the character rows
 
-\[
-((p/q))_{p\mid 2D},\quad q>n,\quad(-D/q)=1.
+$$
+((p/q)) _ {p\mid 2D},\quad q>n,\quad(-D/q)=1.
 \tag{4}
-\]
+$$
 
 There is a separating set of exactly omega(2D) such primes; if only C|D is allowed, omega(D) suffice. These are minimal numbers of binary tests for the entire indicated candidate spaces, not necessarily for the subset of squareclasses occurring in actual units. For any distinct C,C', exactly one quarter of all primes, equivalently half the informative primes, separate them, in natural prime density.
 
 **Conditional bound:** Assuming B3.15 (Dirichlet GRH), put P=product_{p<=n} p. The separating primes can all be taken in
 
-\[
+$$
 n<q\le (28\log(4P)+25)^2=O(n^2).
 \tag{5}
-\]
+$$
 
 This is a bound for primes detecting the **squareclass**, not for the least external divisor of B. It gives no polynomial-time class-number computation.
 
@@ -86,10 +86,10 @@ The primary source was opened and its Theorem 5.1 (printed page 1729) and equati
 
 **Plain statement:** Suppose n>=4 has a hypothetical Brown solution. Since its coefficient in the target order is one, its unit equals beta (A6.64). Put C=C_s, recovered by A6.71–72. For each p|D, the entire block p^v_p(N) must occur in the upper neighbor V=(m+1)/2 exactly when p|C. Thus define U_o=product_{p|D,p∤C}p^v_p(N) and V_o=product_{p|C}p^v_p(N). Then
 
-\[
+$$
 U_o(U_o+1)\le N,\qquad V_o(V_o-1)\le N.
 \tag{6}
-\]
+$$
 
 Either strict reverse inequality is an exclusion. The parity fingerprint only fixes the odd-exponent blocks, not even-exponent blocks, so passing (6) does not imply a solution. In particular n=10 passes this capacity test with C=1 while q=11 excludes by (2).
 

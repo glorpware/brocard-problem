@@ -19,19 +19,19 @@ a claim of priority in the mathematical literature.
 
 Let
 
-\[
- F=n!,\quad X=m^k,\quad D=|X-F|>0,\quad
+$$
+F=n!,\quad X=m^k,\quad D=|X-F|>0,\quad
  g=\gcd(F,X)=\gcd(F,D),\quad H=\max(F,X),\quad
  R_n=\prod_{p\le n}p.
-\]
+$$
 
 Here all products are over primes. For a positive integer z, define
 
-\[
- r_n(z)=\prod_{p>n,\ p\mid z}p,\qquad
+$$
+r_n(z)=\prod_{p>n,\ p\mid z}p,\qquad
  s_n(z)=\prod_{p>n,\ v_p(z)=1}p,\qquad
  L_n(z)=\prod_{p>n}p^{v_p(z)}.
-\]
+$$
 
 Empty products are one. Thus r is the radical above n, s keeps only the primes
 occurring exactly once, and L keeps all multiplicities above n. The identity
@@ -43,23 +43,23 @@ K to be at least one. Dividing the positive equation between F, X, and D by g
 produces a coprime abc triple of height H/g. Its primes at most n cost at most
 R_n in total. Its remaining primes come from m and D, so
 
-\[
- (H/g)^a\le K^aR_n\,r_n(m)r_n(D).                 \tag{1}
-\]
+$$
+(H/g)^a\le K^aR_n\thinspace r_n(m)r_n(D).                 \tag{1}
+$$
 
 The strict convention in `AbcBound` implies this weak inequality. Since g is
 supported on primes at most n, the following exact bounds hold:
 
-\[
- r_n(m)^k\le L_n(m)^k\le X/g,\qquad
+$$
+r_n(m)^k\le L_n(m)^k\le X/g,\qquad
  r_n(D)\le L_n(D)\le D/g.                         \tag{2}
-\]
+$$
 
 Equations (1)--(2) give the useful finite inequality
 
-\[
- D\ge\frac{H^{a-1/k}g^{1-a+1/k}}{K^aR_n}.        \tag{3}
-\]
+$$
+D\ge\frac{H^{a-1/k}g^{1-a+1/k}}{K^aR_n}.        \tag{3}
+$$
 
 This is the strengthened common-divisor inequality already implicit in J7.1,
 and stronger than the displayed E1.2 bound. The present work uses it as a
@@ -72,9 +72,9 @@ dependency, not as a new discovery. See
 For every eta > 0, there is N_eta such that for every n >= N_eta, every m >= 1,
 and every k >= 2,
 
-\[
- D\ge F^{1-1/k-\eta}g^{1/k}.                     \tag{4}
-\]
+$$
+D\ge F^{1-1/k-\eta}g^{1/k}.                     \tag{4}
+$$
 
 To prove this, choose a > 1/2 with 1-a < eta/2. Since R_n <= 4^n and
 log(n!)/n tends to infinity, eventually K^a R_n <= F^{eta/2}. In (3) use
@@ -84,16 +84,16 @@ once, by the factorial prime-valuation argument already used in J1.2.
 
 Consequently, whenever along a fixed-degree sequence
 
-\[
- \frac{\log g}{\log F}\to\gamma,\qquad
+$$
+\frac{\log g}{\log F}\to\gamma,\qquad
  \frac{\log D}{\log F}\to\delta,
-\]
+$$
 
 one has
 
-\[
- \delta\ge 1-\frac1k+\frac\gamma k.              \tag{5}
-\]
+$$
+\delta\ge 1-\frac1k+\frac\gamma k.              \tag{5}
+$$
 
 There is no near-factorial assumption in this necessary lower bound. The range
 0 <= gamma <= 1 follows from g dividing F.
@@ -102,19 +102,19 @@ There is no near-factorial assumption in this necessary lower bound. The range
 
 Fix an integer k >= 2. For every real gamma in [0,1] define
 
-\[
- h=\prod_{p\le n}p^{\lfloor\gamma v_p(F)/k\rfloor},
+$$
+h=\prod_{p\le n}p^{\lfloor\gamma v_p(F)/k\rfloor},
  \qquad S=h^k,\qquad T=F/S,\qquad t=\lfloor T^{1/k}\rfloor.
                                                                \tag{6}
-\]
+$$
 
 Set
 
-\[
- m_-=ht,\qquad m_+=h(t+1),\qquad
+$$
+m_-=ht,\qquad m_+=h(t+1),\qquad
  D_-=F-m_-^k,\qquad D_+=m_+^k-F,
  \qquad g_\pm=\gcd(F,m_\pm^k).                  \tag{7}
-\]
+$$
 
 All these are positive integers when n >= 2. Indeed S divides F; T cannot be a
 kth power, since that would make F a kth power. More concretely, a prime
@@ -124,25 +124,25 @@ both sides in (7), including gamma = 1.
 
 The floor errors give the uniform estimate
 
-\[
- 0\le\gamma\log F-\log S<k\log R_n\le kn\log4. \tag{8}
-\]
+$$
+0\le\gamma\log F-\log S<k\log R_n\le kn\log4. \tag{8}
+$$
 
 Because t differs from T^{1/k} by less than one and T > n/2, for either sign
 
-\[
- \frac{m_\pm^k}{F}\longrightarrow1              \tag{9}
-\]
+$$
+\frac{m_\pm^k}{F}\longrightarrow1              \tag{9}
+$$
 
 uniformly over gamma in [0,1]. Here k is fixed. This uniformity is not an
 assertion for arbitrarily growing k.
 
 The mean value theorem, or the factorization of a difference of powers, gives
 
-\[
- D_-\le k h F^{1-1/k},\qquad
+$$
+D_-\le k h F^{1-1/k},\qquad
  D_+\le k2^{k-1}hF^{1-1/k}.                     \tag{10}
-\]
+$$
 
 For the upper side, use T^{1/k}+1 <= 2T^{1/k}. These estimates are deliberately
 simple and valid at all n >= 2. In particular S divides g_+ and g_-.
@@ -151,12 +151,12 @@ simple and valid at all n >= 2. In particular S divides g_+ and g_-.
 
 Assume abc. For each fixed k >= 2 and either sign, construction (6)--(7) satisfies
 
-\[
- \frac{\log g_\pm}{\log F}
+$$
+\frac{\log g_\pm}{\log F}
      =\gamma+o(1),\qquad
  \frac{\log D_\pm}{\log F}
      =1-\frac1k+\frac\gamma k+o(1),              \tag{11}
-\]
+$$
 
 where both o(1) errors are uniform over gamma in [0,1]. Consequently (11) also
 holds for every sequence gamma_n in [0,1], without assuming that gamma_n
@@ -167,16 +167,16 @@ rounding. Write L = log F, alpha = log S/L, beta = log g/L, and delta = log D/L,
 and let c_k = k2^{k-1}. Because S divides g, beta >= alpha. Equations (4) and
 (10) give, for every fixed eta > 0 and all sufficiently large n,
 
-\[
- 1-1/k+\beta/k-\eta\le\delta
+$$
+1-1/k+\beta/k-\eta\le\delta
  \le1-1/k+\alpha/k+\log(c_k)/L.
-\]
+$$
 
 Thus
 
-\[
- 0\le\beta-\alpha\le k\eta+k\log(c_k)/L,
-\]
+$$
+0\le\beta-\alpha\le k\eta+k\log(c_k)/L,
+$$
 
 and delta differs from 1-1/k+alpha/k by at most eta+log(c_k)/L. Equation (8)
 makes alpha-gamma tend uniformly to zero. Let eta decrease to zero. This proves
@@ -187,9 +187,9 @@ makes alpha-gamma tend uniformly to zero. Let eta decrease to zero. This proves
 Let A = K^a R_n, use the same a as in (3), and put G = g/S. Combining (3) with
 (10) and H >= F yields
 
-\[
- G\le\left(c_k A T^{1-a}\right)^{1/(1-a+1/k)}.   \tag{12}
-\]
+$$
+G\le\left(c_k A T^{1-a}\right)^{1/(1-a+1/k)}.   \tag{12}
+$$
 
 Also G <= T because g <= F. To check the algebra, substitute g = SG into (3)
 and divide by S^{1/k}F^{1-1/k}; the remaining power of F/S is T^{-(1-a)}.
@@ -200,8 +200,8 @@ certificate unless that constant is supplied separately.
 
 For the same construction, still under abc and uniformly over gamma in [0,1],
 
-\[
- \begin{aligned}
+$$
+\begin{aligned}
  \frac{\log r_n(D_\pm)}{\log F}
  &=\frac{\log s_n(D_\pm)}{\log F}
    =(1-\gamma)(1-1/k)+o(1),\\
@@ -209,7 +209,7 @@ For the same construction, still under abc and uniformly over gamma in [0,1],
  &=\frac{\log s_n(m_\pm)}{\log F}
    =(1-\gamma)/k+o(1).
  \end{aligned}                                                    \tag{13}
-\]
+$$
 
 In (13), the equality signs between the two normalized logarithms mean equality
 of the stated asymptotic expressions; the radical and single-occurrence products
@@ -223,9 +223,9 @@ therefore attains its own upper bound.
 
 For every positive integer z, primewise comparison gives the exact inequality
 
-\[
- r_n(z)^2\le L_n(z)s_n(z).                        \tag{14}
-\]
+$$
+r_n(z)^2\le L_n(z)s_n(z).                        \tag{14}
+$$
 
 At a prime of exponent one both sides have exponent two, and at a prime of
 exponent at least two the right side has at least exponent two. In (14) use
@@ -234,11 +234,11 @@ This transfers the sharp radical exponents to s, proving (13).
 
 One can express the residual mass by two positive integer quotients:
 
-\[
- \frac{\log\big((D_\pm/g_\pm)/s_n(D_\pm)\big)}{\log F}\to0,
+$$
+\frac{\log\big((D_\pm/g_\pm)/s_n(D_\pm)\big)}{\log F}\to0,
  \qquad
  \frac{\log\big((m_\pm^k/g_\pm)/s_n(m_\pm)^k\big)}{\log F}\to0. \tag{15}
-\]
+$$
 
 Both quotients are integers because g has no prime divisor above n. Their
 logarithms are nonnegative, and their limits follow directly from (11)--(13).
@@ -247,12 +247,12 @@ The errors in (15) are uniform in gamma.
 The total radical differs from the radical above n by a factor at most R_n.
 Therefore for fixed gamma,
 
-\[
- \frac{\log\operatorname{rad}(D_\pm)}{\log D_\pm}
+$$
+\frac{\log\operatorname{rad}(D_\pm)}{\log D_\pm}
     \to\frac{(k-1)(1-\gamma)}{k-1+\gamma},\qquad
  \frac{\log\operatorname{rad}(m_\pm)}{\log m_\pm}
     \to1-\gamma.                                \tag{16}
-\]
+$$
 
 This parametrizes every radical-quality exponent rho in [0,1]: set
 gamma = (k-1)(1-rho)/(k-1+rho). The resulting gap exponent is
@@ -265,41 +265,41 @@ Fix k >= 2 and a real number rho with 0 < rho <= 1. On each side separately,
 let M_{k,rho,+}(n) and M_{k,rho,-}(n) be the least positive D = |m^k-F| over
 positive integer m on that side subject to the exact inequality
 
-\[
- \operatorname{rad}(D)\le D^\rho.                \tag{17}
-\]
+$$
+\operatorname{rad}(D)\le D^\rho.                \tag{17}
+$$
 
 Under abc the admissible set on each side is nonempty for all sufficiently
 large n, and
 
-\[
- \frac{\log M_{k,\rho,\pm}(n)}{\log F}
+$$
+\frac{\log M_{k,\rho,\pm}(n)}{\log F}
        \longrightarrow\frac{k-1}{k-1+\rho}.      \tag{18}
-\]
+$$
 
 This is an optimization theorem with an exact finite constraint. It is stronger
 than simply constructing numbers whose radical-quality exponents tend to rho.
 
 **Lower bound.** Let b = a-1/k > 0 and A = K^aR_n. Equations (1)--(2) imply
 
-\[
- H^b\le A g^b r_n(D).
-\]
+$$
+H^b\le A g^b r_n(D).
+$$
 
 The exact relation g r_n(D) <= D, and 0 < b < 1, give
 
-\[
- H^b\le A D^b r_n(D)^{1-b}
+$$
+H^b\le A D^b r_n(D)^{1-b}
        \le A D^b\operatorname{rad}(D)^{1-b}.
-\]
+$$
 
 Therefore every admissible D, on either side and without any upper bound on m,
 satisfies
 
-\[
- \frac{\log D}{\log F}
+$$
+\frac{\log D}{\log F}
  \ge\frac{b-\log(A)/\log F}{b+(1-b)\rho}.        \tag{19}
-\]
+$$
 
 First let n tend to infinity for fixed a, then let a tend to one. Since
 log R_n/log F tends to zero, this proves the lower limit in (18). This direct
@@ -309,9 +309,9 @@ the minimizing sequence.
 **Upper bound and existence.** Choose 0 < rho' < rho and take the rounding
 construction with
 
-\[
- \gamma'=\frac{(k-1)(1-\rho')}{k-1+\rho'}.
-\]
+$$
+\gamma'=\frac{(k-1)(1-\rho')}{k-1+\rho'}.
+$$
 
 By (16), its radical-quality logarithm tends to rho', so its gaps eventually
 satisfy the strict inequality rad(D) < D^rho. Both signs are available by (7).
@@ -324,11 +324,11 @@ The upper bound and eventual existence in fact have an unconditional proof,
 using the exact-gcd boundary construction of J8.4 rather than requiring the
 conditional equality in (16). For every gap, since g divides F,
 
-\[
- \operatorname{rad}(D)
+$$
+\operatorname{rad}(D)
  \le\operatorname{rad}(g)\operatorname{rad}(D/g)
  \le R_n D/g.                                    \tag{20}
-\]
+$$
 
 Apply the unconditional construction in
 [gcd-gap-construction.md](gcd-gap-construction.md) with gamma' as above and
@@ -356,35 +356,35 @@ Consider any sequence with fixed k, n tending to infinity, X/F tending to one,
 log g/log F tending to gamma, and log D/log F tending to delta. Define the
 nonnegative logarithmic deficits
 
-\[
- A_n=\frac{\log((X/g)^{1/k}/r_n(m))}{\log F},\qquad
+$$
+A_n=\frac{\log((X/g)^{1/k}/r_n(m))}{\log F},\qquad
  B_n=\frac{\log((D/g)/r_n(D))}{\log F}.           \tag{21}
-\]
+$$
 
 The powers in (21) are real; no assertion that (X/g)^{1/k} is an integer is
 needed. Combining (1) with (21) gives the exact finite bound
 
-\[
- A_n+B_n\le
+$$
+A_n+B_n\le
  \frac{\log D+(\log X)/k-(1+1/k-a)\log g-a\log H
        +a\log K+\log R_n}{\log F}.              \tag{22}
-\]
+$$
 
 For each fixed a, the upper limit of the right side is
 delta+1/k-(1+1/k-a)gamma-a. Letting a tend to one yields
 
-\[
- \limsup(A_n+B_n)\le
+$$
+\limsup(A_n+B_n)\le
  \sigma:=\delta-(1-1/k+\gamma/k).                \tag{23}
-\]
+$$
 
 In particular sigma >= 0. Replace r by s in (21) to obtain A'_n, B'_n. Equations
 (2) and (14) imply A'_n <= 2A_n and B'_n <= 2B_n pointwise, because for either
 capacity C one has r^2 <= C s. Hence
 
-\[
- \limsup(A'_n+B'_n)\le2\sigma.                   \tag{24}
-\]
+$$
+\limsup(A' _ n+B' _ n)\le2\sigma.                   \tag{24}
+$$
 
 Thus the distance above the gap--gcd boundary bounds the total radical deficit.
 On the boundary, both deficits vanish and the individual profiles in (13)

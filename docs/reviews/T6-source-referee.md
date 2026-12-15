@@ -75,10 +75,10 @@ this reviewer.
 
 Write
 
-\[
+$$
 Y=\prod_{j=1}^k q_j^{r_j}>1,\qquad h=\log Y,
 \qquad p\nmid Y.
-\]
+$$
 
 Yu's number of bases, denoted `n` in the source, is **`k` here**. It is not the
 smoothness bound `n` used in T5.2-T5.3. Take
@@ -133,26 +133,26 @@ and (III.2), respectively. Both `d=1` and `d=2` give `log* d=1`.
 
 Let
 
-\[
+$$
 t=f_{\mathfrak p}\log p,\qquad
 F_k=\frac{(k+1)^{k+1}}{(k-1)!},\qquad
 D_k=1+\frac{4+\log(2(k+1))}{\log2}.
-\]
+$$
 
 Combining source (1.10), printed p. 320, with (1.26)-(1.27), printed p. 323,
 gives exactly the following unshortened upper bound:
 
-\[
+$$
 \begin{aligned}
 v_p(Y^2-1)<{}&(k+1)\frac{c^{(2)}}{p^\kappa}
 (a^{(2)}e p^\kappa)^k F_k
-\frac{d^{k+2}\log^*d}{q^u t^3}\,\Omega\\
-&\quad\times\max\left\{\frac{p^{f_{\mathfrak p}}}{\delta},
-\frac{e^k}{k^k}t^{k+1}\right\}
-\max\{4+\log((k+1)d),e_{\mathfrak p},t\}
-\max\{\log B,t\}.
+\frac{d^{k+2}\log^\ast d}{q^u t^3}\thinspace\Omega\\
+&\quad\times\max\left\lbrace\frac{p^{f_{\mathfrak p}}}{\delta},
+\frac{e^k}{k^k}t^{k+1}\right\rbrace
+\max\lbrace4+\log((k+1)d),e_{\mathfrak p},t\rbrace
+\max\lbrace\log B,t\rbrace.
 \end{aligned}
-\]
+$$
 
 The initial `(k+1)` is from (1.26). The factorial is `(k-1)!`, the field power
 is `d^(k+2)`, the local logarithm initially has power 3 in the denominator,
@@ -165,11 +165,11 @@ are separate and both have been retained.
 
 The function `t^(k+1)e^(-t)` is maximized at `t=k+1`. Thus
 
-\[
+$$
 \frac{e^k}{k^k}t^{k+1}e^{-t}
 \le\frac{k+1}{e}\left(1+\frac1k\right)^k
 \le k+1.
-\]
+$$
 
 Since `delta>=1` and `e^t=p^f`, the maximum is at most `(k+1)p^f` for every
 `k>=1` and every selected prime. This estimate does not assume `p` is fixed.
@@ -178,11 +178,11 @@ Since `delta>=1` and `e^t=p^f`, the maximum is at most `(k+1)p^f` for every
 
 The parameter table gives
 
-\[
+$$
 \frac{c^{(2)}}{p^\kappa}\le743,\qquad
 a^{(2)}e p^\kappa\le52e,\qquad
 \frac{d^{k+2}}{q^u}\le2^{k+1}.
-\]
+$$
 
 For the first inequality the largest relevant value is at `p=5`:
 `557*4/3 = 742+2/3 < 743`. At `p=2,3`, the values are `406/4` and `648/3`.
@@ -192,9 +192,9 @@ maxima occur at different primes.
 
 Put `M=max(log(8h),log p)`. Because `d<=2`, `e_p=1`, and `t>=log2`,
 
-\[
-\max\{4+\log((k+1)d),1,t\}\le tD_k.
-\]
+$$
+\max\lbrace4+\log((k+1)d),1,t\rbrace\le tD_k.
+$$
 
 Also `p^f<=2p`, `max(log B,t)<=2M`, and `t>=log p`. The fact `p^f<=2p`
 depends on using `f=2` only at `p=2`; it would be false for general inert
@@ -203,44 +203,44 @@ material, and it is correct.
 
 The product of the resulting numerical factors is
 
-\[
-743\cdot2\cdot2\cdot2\,(104e)^k
+$$
+743\cdot2\cdot2\cdot2\thinspace(104e)^k
 =5944(104e)^k,
-\]
+$$
 
 where one factor 2 is the `2^(k+1)` contribution after extracting `2^k`, one
 comes from `p^f<=2p`, and one from the final maximum. Hence
 
-\[
+$$
 v_p(Y^2-1)
-<5944(104e)^k(k+1)^2F_kD_k\,
+<5944(104e)^k(k+1)^2F_kD_k\thinspace
 \frac p{(\log p)^2}\Omega M.
-\]
+$$
 
 ### Exponential dependence on rank
 
 For `k>=2`, the elementary factorial bound and `(1+2/(k-1))^(k-1)<=e^2`
 give
 
-\[
+$$
 F_k\le e^{k+1}(k+1)^2.
-\]
+$$
 
 At `k=1`, `F_1=4`, so the same estimate holds. If
 `z=log(2(k+1))`, then `z>=log4>4/3` and `log2>2/3` imply
 
-\[
+$$
 D_k<7+\frac32z\le7z\le7(k+1).
-\]
+$$
 
 The last inequality follows from `log(2x)<=x` for `x>=2`. Therefore the
 coefficient is bounded by
 
-\[
+$$
 41608e(104e^2)^k(k+1)^5
-<124824\,936^k(k+1)^5
+<124824\thinspace936^k(k+1)^5
 <2^{10k+18}(k+1)^5.
-\]
+$$
 
 The final comparison uses `e<3`, `124824<2^18`, and `936<2^10`. It is strict
 for every integer `k>=1`. This establishes T5.1 for `Y^2-1`; the two individual
@@ -253,9 +253,9 @@ Assume `n>=4`, `Y>1`, and both members are positive `n`-smooth integers with
 Since `gcd(X,Y)=1`, every prime of `X` is eligible for T5.1. Summing its
 valuation inequality with weight `log ell`, using `prod log q_j<=L^k`, gives
 
-\[
-h-1<2C_kn^2L^k\max\{\log(8h),L\}.
-\]
+$$
+h-1<2C_kn^2L^k\max\lbrace\log(8h),L\rbrace.
+$$
 
 The details that could have failed are all valid:
 
@@ -275,9 +275,9 @@ If `h<n`, the height assertion follows directly. If `h>=n`, then `h>=4`,
 `h<U log(8h)`. The function `t/log(8t)` is strictly increasing for `t>=4`.
 Moreover,
 
-\[
+$$
 \log(8H)=\log(16U\log(8U))<2\log(8U),
-\]
+$$
 
 because `log(8U)<4U` for `U>=1`. It follows that `H/log(8H)>U`, excluding
 `h>=H`. Thus `h<H` in both cases. Finally,
@@ -286,25 +286,25 @@ in (2), including the small-height range.
 
 For the prescribed prime, `p<=n` follows from `p|X` and smoothness. Therefore
 
-\[
+$$
 v_p(X)<2C_k\frac p{(\log p)^2}L^k
 \log(32C_kn^2L^k).
-\]
+$$
 
 The lower depth estimate is uniform in that entire prime range:
 
-\[
+$$
 E_n(p)\ge\frac n{2p}\qquad(n\ge8).
-\]
+$$
 
 For odd `p`, `floor(n/p)>=n/(2p)` because `n/p>=1`. For `p=2`,
 `floor(n/2)+floor(n/4)-2 >=3n/4-4 >=n/4`. Combining these two estimates
 gives precisely
 
-\[
+$$
 n<4C_k\left(\frac p{\log p}\right)^2L^k
 \log(32C_kn^2L^k).
-\]
+$$
 
 For `k=0`, positivity and consecutiveness force `Y=1`, `X=2`, and `p=2`.
 The inequality `v_2(X)>=E_n(2)` holds for `n>=4` only at `n=4,5`. These
@@ -314,9 +314,9 @@ exceptions do not enter the `n>=8` obstruction and are correctly retained.
 
 For every `k>=1`,
 
-\[
+$$
 \log C_k\le(15k+18)\log2\le33k\log2<23k.
-\]
+$$
 
 Here `k+1<=2^k`, and the cited elementary bound `log2<25/36` gives
 `33log2<825/36<23`.
@@ -329,15 +329,15 @@ In the remaining case `L>=e` and `1<=k<=L/log L`, the hypotheses of (3)
 hold because `n>=e^e>8`. We have `k<=L`, `k log L<=L`, and
 `log32<2L`; consequently
 
-\[
+$$
 \log(32C_kn^2L^k)<\log32+26L<28L.
-\]
+$$
 
 Taking logarithms of (3) therefore yields
 
-\[
+$$
 L<k(\log L+23)+2\log p+\log L+\log112-2\log\log p.
-\]
+$$
 
 The last two terms after `log L` are less than 6: `log p>=log2>2/3`, so
 `112/(log p)^2<252<e^6`. Rearrangement gives (7) exactly. All uses of (3)
@@ -348,9 +348,9 @@ occur inside its valid range, and the smaller `n` cases are covered separately.
 Let `c=1-2alpha>0` and `D=2log A+6`. Substituting `p<=A n^alpha` in (7)
 gives
 
-\[
+$$
 k>\frac{cL-\log L-D}{\log L+23}.
-\]
+$$
 
 No quantities depending on either support or on an exponent appear on the
 right. This proves the claimed uniformity.
@@ -359,19 +359,19 @@ For completeness, one possible explicit, deliberately large effective onset
 can be given. If `eta>=c`, the requested lower bound is nonpositive and the
 conclusion is immediate. If `0<eta<c`, take
 
-\[
-L_0=\max\left\{e,\exp(46c/\eta),\frac{16}{\eta^2},
-\frac{4D}{\eta}\right\},\qquad
+$$
+L_0=\max\left\lbrace e,\exp(46c/\eta),\frac{16}{\eta^2},
+\frac{4D}{\eta}\right\rbrace,\qquad
 N=\left\lceil\exp(L_0)\right\rceil.
-\]
+$$
 
 For `L>=L_0`, `23(c-eta)/log L<=eta/2`. Also `log L<=sqrt L` for `L>=1`
 implies `(log L+D)/L<=eta/2`. It follows that
 
-\[
+$$
 \frac{cL-\log L-D}{\log L+23}
 \ge(c-\eta)\frac L{\log L}.
-\]
+$$
 
 This supplies an entirely explicit interpretation of the effectiveness claim
 in T5.3. The enormous size of this onset is a quantitative limitation, not a
@@ -388,11 +388,11 @@ the argument handles that boundary correctly: it decreases on `[2,e]`,
 increases on `[e,infinity)`, and has equal values at 2 and 4. Hence
 `p/log p<=P/log P` for every prime `2<=p<=P`. Equation (3) would imply
 
-\[
+$$
 1<4C_K L^{K-2\beta}
 \frac{2L+K\log L+\log(32C_K)}{(L/2-\beta\log L)^2}
 =(32C_K+o(1))L^{-2\varepsilon},
-\]
+$$
 
 which is impossible for large `n`. This proves (9). Keeping the denominator
 `(log p)^2` is necessary for this particular logarithmic exponent.
@@ -406,34 +406,34 @@ otherwise the asserted liminf lower bound is automatic.
 Boundedness gives `p=O(sqrt(n))` and `log p<=L/2+O(log L)`. Conversely,
 (7) gives
 
-\[
+$$
 2\log p>L-(K+1)\log L-23K-6.
-\]
+$$
 
 Thus `log p~L/2`, `p` tends to infinity, and `n/p` tends to infinity.
 Legendre's digit formula and the elementary bound on the number of base-`p`
 digits give
 
-\[
+$$
 E_n(p)\ge\frac n{p-1}-\frac L{\log p}-1-2\mathbf1_{p=2}
 \ge(1-o(1))\frac np.
-\]
+$$
 
 The subtracted error is `O(1)` on this subsequence, while `n/p` diverges.
 Using (5) with `K` and
 `log(32C_K n^2L^K)~2L` now gives
 
-\[
+$$
 (1-o(1))\frac np
 <(16C_K+o(1))pL^{K-1}.
-\]
+$$
 
 Therefore `liminf R^2>=1/(16C_K)`, or
 
-\[
+$$
 \liminf\frac{p(\log n)^{(K-1)/2}}{\sqrt n}
 \ge\frac1{4\sqrt{C_K}},
-\]
+$$
 
 as claimed. The improvement from the rough depth `n/(2p)` to the asymptotic
 depth `n/p` is justified on the bounded-ratio subsequence; it was not assumed

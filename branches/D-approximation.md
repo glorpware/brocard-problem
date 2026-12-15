@@ -75,7 +75,7 @@ $t\ge1$, $B=\max J_i\ge1$, and integer $d\ge0$. Let $N=t(d+1)$,
 $S=N(N-1)/2$, and set
 
 $$
-C=2d+B+(4B-2)\max(N-2,0),\qquad U=N!\big((B+1)!\,C\big)^S.
+C=2d+B+(4B-2)\max(N-2,0),\qquad U=N!\big((B+1)!\thinspace C\big)^S.
 $$
 
 For **any ordering** of the functions $z^k f_{J_i}$, $0\le k\le d$,
@@ -128,7 +128,7 @@ At every $J\ge3$ the expression changes sign before its first pole.
 
 Plain statement: For every odd pair $1\le A<B\le9$ and every
 $0\le d\le6$, the Taylor system in D3.8 has a one-dimensional kernel.
-Each of the 70 primitive triples has three exact degree-$d$ components,
+Each of the 70 primitive triples has three exact degree $d$ components,
 order $3d+2$ at zero, reduced degree $2B-3$, and **no exceptional
 integer $n>B$** for its minimal determinant $\Delta_B(1/n)$.
 The nine degree-one certificates for $J=3,\ldots,11$ also reproduce
@@ -148,7 +148,7 @@ grid is finite. This is not a search for Brown pairs.
 
 Plain statement: Let $1\le A<B\le M$, and choose three **nonzero**
 integer polynomials $P_i$ of degree at most $d$. Put
-$R=P_0+P_1 f_A+P_2 f_B$ and $m=\operatorname{ord}_0R\ge2$.
+$R=P_0+P_1 f_A+P_2 f_B$ and $m=\operatorname{ord} _ 0R\ge2$.
 For the determinant $\Delta_M$ of the first three differential rows of
 Bui–Pratt–Zaharescu, with $T=2Q_M$, one has
 
@@ -207,7 +207,7 @@ leading coefficients $c_i$, then
 $\mathcal N=8Q_B^2 W(P_0,P_1f_A,P_2f_B)/(f_A f_B)$ has degree
 $3d+2B-3$ and leading coefficient
 $C=-AB(B-A)(B!)^2c_0c_1c_2$.
-If $a_n=\operatorname{ord}_{1/n}\mathcal N$ then
+If $a_n=\operatorname{ord} _ {1/n}\mathcal N$ then
 $\prod_{n>B} n^{a_n}$ divides $|C|$. In particular any prime above
 $B$ dividing an exceptional denominator must divide a $c_i$.
 

@@ -13,20 +13,22 @@ Use the notation of [I4.4–I4.9](I4-random-coprime-splits.md):
 $N=n!/4$ for integers $n\ge4$, uniform ordered coprime splits $uv=N$,
 $X_n=\log(v/u)/n$, and the limiting positive analytic density $f$.
 Write $L=\log n$, $J_n=L^{3/2}/\sqrt{\log L}$ for sufficiently large $n$,
-$\tau_*=(133.66)^{-1/2}$, $T_n=\exp(\tau J_n)$ for fixed
-$0<\tau<\tau_*$, $M=\lfloor n/2\rfloor$, and
-$\mathcal B=\{p\text{ prime}:M<p\le2M\}$.
+$\tau_\ast=(133.66)^{-1/2}$, $T_n=\exp(\tau J_n)$ for fixed
+$0<\tau<\tau_\ast$, $M=\lfloor n/2\rfloor$, and
+$\mathcal B=\lbrace p\text{ prime}:M<p\le2M\rbrace$.
 Put $m=|\mathcal B|$, $w_p=\log p/n$ for $p\in\mathcal B$, and
 $S=\sum_{\mathcal B}w_p$. Thus $m\sim n/(2L)$, $S\to1/2$;
 the primes in the band are all exponent-one blocks.
 
 Call an integer modulus $q$ **regular at $n$** in this note if
+
 $$
 2\le q\le\sqrt n/L^4,\qquad
-\#\{p\in\mathcal B:p\equiv a\pmod q\}\ge
+\operatorname{card}\lbrace p\in\mathcal B:p\equiv a\pmod q\rbrace\ge
 \frac{n}{4L\varphi(q)}
 \quad\text{for every } a\in(\mathbb Z/q\mathbb Z)^\times. \tag{1}
 $$
+
 This is a sufficient, not necessary, prime-distribution condition.
 All regular moduli divide $N$ and are coprime to every band prime
 for sufficiently large $n$ (proved below).
@@ -34,10 +36,12 @@ for sufficiently large $n$ (proved below).
 **Joint gap local law.** For fixed $\tau$ as above and any sequence
 $h_n>0$ tending to zero with $h_n T_n\to\infty$,
 uniformly in all regular $q$, units $g\bmod q$, and $x\in\mathbb R$,
+
 $$
 \frac{\varphi(q)}{h_n}
 \Pr(x<X_n\le x+h_n,\ v-u\equiv g\pmod q)=f(x)+o(1). \tag{2}
 $$
+
 Equivalently the supremum of the absolute error tends to zero;
 this is not a relative error assertion in the far tails of $f$.
 The measure is the stated uniform assignment experiment, not a
@@ -57,29 +61,37 @@ common mean $\mu$, independently, with $\theta=(1+\mu)/2$,
 $|\mu|\le\rho<1$. Define $Y=\sum_{\mathcal B}\epsilon_p w_p$,
 $x=\mu S$, $\sigma^2=(1-\mu^2)\sum_{\mathcal B}w_p^2$, and
 $R=\prod_{p\in\mathcal B:\epsilon_p=1}p\bmod q$.
-For fixed $0<\kappa<\tau_*$ and $h=\exp(-\kappa J_n)$,
+For fixed $0<\kappa<\tau_\ast$ and $h=\exp(-\kappa J_n)$,
 uniformly in regular $q$, units $r$, and such $\mu$,
+
 $$
 \Pr(x<Y\le x+h,\ R=r)=
 \frac{h}{\varphi(q)\sigma}\left(\frac1{\sqrt{2\pi}}+o(1)\right).
 \tag{3}
 $$
+
 The number of distinct band sign assignments satisfying the event is
-$$\exp\{m H(\theta)+o(m)\},\qquad
-H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta), \tag{4}$$
+
+$$
+\exp\lbrace m H(\theta)+o(m)\rbrace,\qquad
+H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta), \tag{4}
+$$
+
 uniformly under the same restrictions. In particular, for every fixed
 $a<1/2$ every target $x\in[-a,a]$ can be used by taking $\mu=x/S$.
 
 **Arbitrary prefix and congruence completion.** Write
-$c_*=\exp(\gamma-1/2)$ as in the preceding continuation.
-Fix $0<c<c_*$ and $0<\kappa<\tau_*$. For all sufficiently
+$c_\ast=\exp(\gamma-1/2)$ as in the preceding continuation.
+Fix $0<c<c_\ast$ and $0<\kappa<\tau_\ast$. For all sufficiently
 large $n$, for every assignment of all blocks with $p\le c\sqrt n$,
 every regular $q$, and every unit $g\bmod q$, there are at least
 $\exp(C(c)n/\log n)$ distinct completions, for some $C(c)>0$,
 with
+
 $$
 0<v-u\le\sqrt N\exp(-\kappa J_n),\qquad v-u\equiv g\pmod q. \tag{5}
 $$
+
 The sufficiently-large threshold can depend on the fixed parameters.
 In particular one may set $g=1$. The quantifier is for each
 modulus/residue separately; different moduli need not admit the
@@ -96,10 +108,12 @@ extrapolated to full factorial prime-power moduli.
 ## 2. Inputs, including an audit of the preceding continuation
 
 The preceding proof, sections 3–6, gives two inputs:
-1. For any fixed $0<\tau'<\tau_*$, all sufficiently large $n$ and
+1. For any fixed $0<\tau'<\tau_\ast$, all sufficiently large $n$ and
    $n/(100L)\le |s|\le\exp(\tau'J_n)$ have at least $n/(4L)$
    primes $p\in\mathcal B$ with
+
    $$d_\pi(s w_p)\ge c_0/L^2, \tag{6}$$
+
    for some absolute positive $c_0$, where $d_\pi$ is distance
    to $\pi\mathbb Z$. This holds for the entire interval of real
    frequencies, not a sampled grid.
@@ -134,18 +148,22 @@ R. C. Vaughan, [The Bombieri–Vinogradov theorem, pp. 2–3](https://personal.s
 The statements on both pages were visually checked. We use the
 character version of Siegel–Walfisz on p.2, with its factor $x$ in the
 error term:
+
 $$
 \psi(x;\chi)-\delta_\chi x\ll_A x\exp(-c\sqrt{\log x})
 \quad(q\le(\log x)^A).
 $$
+
 Orthogonality supplies the corresponding residue-class version.
 Here $\delta_\chi=1$ for the principal character and zero otherwise,
 and $\psi$ denotes the von Mangoldt sum. For BV use the maximal error
 $E_q(n)=\max_{(a,q)=1}\sup_{y\le n}|\psi(y;q,a)-y/\varphi(q)|$.
 The bound on Vaughan p.3 is, for any fixed $D>0$,
+
 $$
 \sum_{q\le P}E_q(n)\ll_D n L^{-D}+\sqrt n P(\log(nP))^6. \tag{7}
 $$
+
 Only the statements and adjacent definitions were used; this is not
 a new proof of those published number-theory inputs.
 
@@ -159,9 +177,11 @@ Also $q<M$, so all band primes are units modulo $q$.
 
 For every such $q$ with $E_q(n)\le n/(32q)$, at each reduced
 residue $a$ the band von Mangoldt sum is at least
+
 $$
 \psi(2M;q,a)-\psi(M;q,a)\ge M/\varphi(q)-2E_q(n).
 $$
+
 Removing contributions from higher prime powers costs at most
 $O(\sqrt n L^2)$ even over all integers: for every exponent
 $2\le k\le L/\log2$ there are at most $\sqrt n$ possible bases,
@@ -191,15 +211,19 @@ with order $d\ge2$; $d\mid\varphi(q)$, so $d\le q$.
 For $p\in\mathcal B$ write $\chi(p)=e^{i\alpha_p}$ with
 $d\alpha_p\in2\pi\mathbb Z$. Independently choose signs with
 common mean $\mu$ as in (3). Then
+
 $$
 \Psi_\chi(t)=\mathbb E(e^{itY}\chi(R))
 =\prod_{p\in\mathcal B}
 \left(\theta e^{itw_p}\chi(p)+(1-\theta)e^{-itw_p}\right).
 $$
+
 The squared modulus of each factor is exactly
+
 $$
 1-(1-\mu^2)\sin^2(tw_p+\alpha_p/2). \tag{8}
 $$
+
 Thus, writing $d_\pi$ as above, its modulus is bounded by
 $\exp(-c_\rho d_\pi(tw_p+\alpha_p/2)^2)$, since
 $|\sin z|\ge 2d_\pi(z)/\pi$ and $1-u\le e^{-u}$.
@@ -212,24 +236,28 @@ Consequently their perturbed distances exceed $1/d$, giving
 a bound $\exp(-C_\rho n/(d^2 L))$ for the product.
 
 For $n/(100dL)\le |t|\le T_n$, choose once and for all
-$\tau<\tau'<\tau_*$. Since $\log d\le\log q\le L/2=o(J_n)$,
+$\tau<\tau'<\tau_\ast$. Since $\log d\le\log q\le L/2=o(J_n)$,
 the frequency $d t$ lies in the range of (6) for all
 sufficiently large $n$. For its good primes,
+
 $$
 d_\pi(tw_p+\alpha_p/2)
 \ \ge\ d_\pi(dtw_p)/d
 \ \ge\ c_0/(dL^2).
 $$
+
 The first inequality holds because multiplying by $d$ multiplies
 the distance to a given multiple of $\pi$ by $d$, and
 $d\alpha_p/2\in\pi\mathbb Z$. It is valid for characters of
 arbitrary order, not just quadratic characters. With at least
 $n/(4L)$ good primes this proves the mixed estimate
+
 $$
 \sup_{|t|\le T_n}|\Psi_\chi(t)|
 \le \exp\left(-C_\rho\frac{n}{q^2L^5}\right)
 \le \exp(-C_\rho L^3). \tag{9}
 $$
+
 Here $C_\rho>0$ can be chosen independently of $q,\chi,\mu,t$,
 and the last inequality uses $q\le\sqrt n/L^4$.
 This argument uses the older *untwisted* nonresonance estimate
@@ -237,9 +265,11 @@ at the multiplied frequency. It does not assume a prime
 exponential-sum bound twisted by Dirichlet characters.
 
 In particular
+
 $$
 q T_n e^{-C_\rho L^3}\longrightarrow0. \tag{10}
 $$
+
 The number of characters and the length of the frequency interval
 are accounted for in (10). Centering $Y$ changes only the phase,
 and the same estimate holds at standardized frequency $z=\sigma t$.
@@ -254,13 +284,16 @@ of $u$ and $v$ respectively at primes dividing $q$. Put
 $N'=N/(U_0V_0)$ and $W=v/V_0$. Thus $W$ and $N'$ are units
 modulo $q$, and $u=U_0 N'/W$ as an integer. In the residue ring,
 the residue of the actual gap is
+
 $$
 g\equiv V_0W-U_0 N'W^{-1}\pmod q. \tag{11}
 $$
+
 For every prime power $p^a\Vert q$, exactly one of $U_0,V_0$
 is divisible by $p^a$, and the other is a unit modulo $p^a$.
 This proves $g$ is always a unit. Given a unit $g$, (11) is
 equivalent to the local conditions
+
 $$
 W\equiv
 \begin{cases}
@@ -268,6 +301,7 @@ g V_0^{-1}\pmod{p^a},&p\mid U_0,\\
 -U_0 N'g^{-1}\pmod{p^a},&p\mid V_0.
 \end{cases} \tag{12}
 $$
+
 Each right-hand side is a unit. By the Chinese remainder
 theorem these conditions select exactly one unit residue
 $W_g$ modulo $q$. Thus, when the allocation of the $q$-prime
@@ -286,31 +320,41 @@ which causes no issue for the uniform mixed estimate.
 ## 6. Global joint local law
 
 For the uniform sign experiment define a nonnegative finite measure
-$$\nu_{n,q,g}(I)=\varphi(q)\Pr(X_n\in I,\ v-u\equiv g\pmod q).$$
+
+$$
+\nu_{n,q,g}(I)=\varphi(q)\Pr(X_n\in I,\ v-u\equiv g\pmod q).
+$$
+
 Write $X_n=O+Y$ with $O$ the signed sum outside the band
 and $Y$ the unbiased terminal sum. Conditional on the outside
 signs the gap condition is $R=r(O,\text{outside signs})$ by (12).
 Character orthogonality on the finite unit group gives
+
 $$
 \varphi(q)\mathbb E(e^{itY}\mathbf1_{R=r})
-=\sum_{\chi\bmod q}\overline{\chi(r)}\,\Psi_\chi(t).
+=\sum_{\chi\bmod q}\overline{\chi(r)}\thinspace\Psi_\chi(t).
 $$
+
 Multiplying by $e^{itO}$ and averaging over outside signs,
 the principal term is exactly $\phi_n(t)$, by independence.
 The target may depend on more than $O$; only the fact that
 it is fixed under the conditioning is used. The nonprincipal
 terms satisfy
+
 $$
 |\widehat\nu_{n,q,g}(t)-\phi_n(t)|
 \le q e^{-C_0 L^3}\quad(|t|\le T_n).
 $$
+
 The bound and (10), together with the earlier truncated
 $L^1$ convergence of $\phi_n$, prove
+
 $$
 \sup_{q,g}\int_{\mathbb R}
-|\mathbf1_{[-T_n,T_n]}(t)\widehat\nu_{n,q,g}(t)-\phi(t)|\,dt
+|\mathbf1_{[-T_n,T_n]}(t)\widehat\nu_{n,q,g}(t)-\phi(t)|\thinspace dt
 \ \longrightarrow\ 0. \tag{13}
 $$
+
 Here and below suprema are over the regular moduli and unit targets.
 
 To remove smoothing, use the same nonnegative normalized kernel
@@ -324,26 +368,30 @@ $\nu([x-1/T,x+1/T])\ll A/T$ uniformly in $x$.
 Cover longer intervals and average the two endpoint strips of
 width $|U|$ for an independent kernel shift $U$ with density $K_T$.
 Since $\mathbb E|U|\ll1/T$, one gets
+
 $$
-\sup_I|\nu(I)-(\nu*K_T)(I)|\ll A/T. \tag{14}
+\sup_I|\nu(I)-(\nu\ast K_T)(I)|\ll A/T. \tag{14}
 $$
+
 The argument works for finite positive measures, not just probability
 measures; the endpoint estimates use closed strips so any inclusion
 convention is allowed. Equation (13) gives uniformly bounded $A$.
 Fourier inversion and dominated convergence against the integrable
-$\phi$ show $\|\nu_{n,q,g}*K_{T_n}-f\|_\infty\to0$
+$\phi$ show $\Vert\nu_{n,q,g}\ast K_{T_n}-f\Vert_\infty\to0$
 uniformly. With $h_n T_n\to\infty$, divide (14) by $h_n$,
 and compare the average of $f$ over the interval with $f(x)$,
 using the bounded derivative from I4.4. This proves (2).
 
 A useful quantitative consequence at fixed $x=0$ and
-$h_n=e^{-\kappa J_n}$, by choosing $\kappa<\tau<\tau_*$,
+$h_n=e^{-\kappa J_n}$, by choosing $\kappa<\tau<\tau_\ast$,
 is that the number of ordered splits with $0<X_n\le h_n$
 and $v-u\equiv g\pmod q$ is
+
 $$
 \frac{2^{\pi(n)}h_n}{\varphi(q)}(f(0)+o(1))
-=\exp\{(\log2+o(1))\,n/\log n\}
+=\exp\lbrace(\log2+o(1))\thinspace n/\log n\rbrace
 $$
+
 uniformly in regular $q,g$. The first expression is the
 asymptotic count; the second uses $J_n=o(n/L)$, $\log q=O(L)$,
 the PNT and strict positivity of $f(0)$.
@@ -381,7 +429,7 @@ with uniform absolute error $O(1/(\sigma T_n))$.
 The smoothed densities converge uniformly to the standard normal
 density, by the same Fourier argument as (13).
 Take the standardized interval $(0,h/\sigma]$ for
-$h=e^{-\kappa J_n}$, where $\kappa<\tau<\tau_*$.
+$h=e^{-\kappa J_n}$, where $\kappa<\tau<\tau_\ast$.
 Then $h/\sigma\to0$ and $(h/\sigma)(\sigma T_n)=hT_n\to\infty$.
 The error is $o(h/\sigma)$ and the normal density at zero is
 $1/\sqrt{2\pi}$. This proves (3), including positivity.
@@ -391,10 +439,12 @@ the previously prescribed blocks.
 To obtain (4), let $j$ be the number of plus signs in an
 assignment in the interval in (3). Since $\log p=L+O(1)$
 throughout the band, uniformly over assignments
+
 $$
 Y=(2j-m)L/n+O(m/n),\qquad
 \mu S=\mu m L/n+O(m/n).
 $$
+
 Thus $j-\theta m=O(m/L+nh/L)=o(m)$ for every such assignment.
 Its probability in the biased experiment is
 $\theta^j(1-\theta)^{m-j}=\exp(-mH(\theta)+o(m))$ uniformly,
@@ -408,21 +458,25 @@ unique factorization. No Gaussian assumption was made for
 the large deviations of the unbiased band law.
 
 For the prefix corollary, use the previous proof's capacity identity
+
 $$
-2A_n-D_n=2\log(c/c_*)+o(1),
+2A_n-D_n=2\log(c/c_\ast)+o(1),
 $$
+
 where $A_n=\sum_{p\le c\sqrt n}b_{n,p}$ is prefix mass,
 $D_n=\log N/n$, and $b_{n,p}=v_p(N)\log p/n$.
-Set $\delta=\log(c_*/c)>0$. The fixed prefix signed sum $s$
+Set $\delta=\log(c_\ast/c)>0$. The fixed prefix signed sum $s$
 satisfies $|s|\le A_n$. The middle set excludes both prefix
 and band, has total mass $D_n-A_n-S$, and largest weight $o(1)$.
 Starting with all middle signs negative and flipping one at a time
 approximates every point of its mass interval with error at most
 twice its largest weight. Choose a middle sum $r_0$ approximating
 the closest point to $-s$ in that interval. Then
+
 $$
 |s+r_0|\le\max(0,S-2\delta)+o(1).
 $$
+
 Since $S\to1/2$, choose fixed $a$ strictly between
 $\max(0,1/2-2\delta)$ and $1/2$. All such residuals are in
 $[-a,a]$ eventually, uniformly in the prefix assignment.
@@ -430,35 +484,39 @@ The outside-band signs are now fixed; by (12) choose the unit
 target $r$ for the requested gap residue. Apply (3)–(4)
 at $x=-(s+r_0)$, with $\mu=x/S$, bounded by some $\rho<1$
 depending only on $c$. Use exponent $\kappa'$ strictly between
-$\kappa$ and $\tau_*$. Each counted band completion satisfies
+$\kappa$ and $\tau_\ast$. Each counted band completion satisfies
 $0<X_n\le e^{-\kappa'J_n}$ and the prescribed gap congruence.
 The entropy is bounded below by a positive constant on
 $\theta\in[(1-\rho)/2,(1+\rho)/2]$, giving at least
 $\exp(C(c)n/L)$ completions for large $n$.
 Finally $v-u=2\sqrt N\sinh(n X_n/2)>0$ and $L=o(J_n)$;
 the factor $n$ is absorbed by $\kappa'-\kappa$, giving (5).
-The previously proved obstruction for $c>c_*$ still applies,
-irrespective of congruence conditions. Equality $c=c_*$ remains open.
+The previously proved obstruction for $c>c_\ast$ still applies,
+irrespective of congruence conditions. Equality $c=c_\ast$ remains open.
 
 ## 8. A fundamental obstruction at full prime powers
 
 For a fixed prime $p$, Legendre's digit formula gives
 $v_p(N)=n/(p-1)+O_p(\log n)$ (the subtraction at two is bounded).
 Hence
+
 $$
 \log\varphi(p^{v_p(N)})=
 \frac{n\log p}{p-1}+O_p(\log n).
 $$
+
 Every gap is a unit modulo this prime power by coprimality.
 There are only $2^{\pi(n)}$ ordered splits, so their gap
 residues lie in a set $A$ of at most that size. For the uniform
 unit measure $U_q$, $U_q(A)\le2^{\pi(n)}/\varphi(q)$,
 whereas the actual law gives $A$ mass one. Therefore its
 total variation distance from uniform is at least
+
 $$
 1-\frac{2^{\pi(n)}}{\varphi(q)}
 =1-\exp\left(-\frac{n\log p}{p-1}+o(n)\right)\to1.
 $$
+
 This is unconditional, using $\pi(n)=o(n)$. It is independent
 of the fine local law and does not require actual residue
 values to be distinct. It does not exclude the particular residue
@@ -565,9 +623,9 @@ were rerun in this session and all matched.
   conclusion for an individual larger modulus follows from averaging.
 * The mixed product concerns the selected product $R$, not the
   ratio of products squared. This is why nontrivial quadratic
-  characters are correctly retained. The order-$d$ multiplier
+  characters are correctly retained. The order $d$ multiplier
   moves a character shift by an integral multiple of pi.
-* The strict choice $\tau<\tau'<\tau_*$ absorbs the entire
+* The strict choice $\tau<\tau'<\tau_\ast$ absorbs the entire
   multiplier $d\le q$ in the Fourier range; (10) accounts for
   the number of characters, not just an individual bound.
 * The CRT map is used only for $q\mid N$ and unit gap residues.

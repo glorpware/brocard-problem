@@ -13,10 +13,12 @@ are AI-written, with the larger integer checks identified separately.
 $n=13284$, $r=528$, $P=10^{20}$. Take integers $z_t$
 for $0\le t<n$ and rows of integers $f_{i,j}$ for
 $0\le i\le r$, $1\le j\le i$. Use
+
 $$
- R(i,t)=P z_t-\sum_{j=1}^i f_{i,j}z_{|t-j|}.
+R(i,t)=P z_t-\sum_{j=1}^i f_{i,j}z_{|t-j|}.
 $$
-If the following integer tests hold then $\rho_*\le U$.
+
+If the following integer tests hold then $\rho_\ast\le U$.
 
 1. $z_0=(Uq-1)P$ and $q|P+z_t|\le tP$ for $1\le t<n$.
 2. For $0\le i\le r$,
@@ -42,9 +44,11 @@ for $d_k=z_k/P$. For $D=(d_{|i-j|})$ let $A$ have unit
 diagonal, and entries $-f_{l,j}/P$ at $(i,i-j)$ for
 $l=\min(i,r)$, $1\le j\le l$, zero elsewhere off the diagonal.
 Then
+
 $$
- (AD)_{i,i-t}=R(l,t)/P^2,\qquad 0\le t\le i.
+(AD) _ {i,i-t}=R(l,t)/P^2,\qquad 0\le t\le i.
 $$
+
 Tests 2 and 3 give C10.53 with $B=3000$, $a=75$ and
 $e=10^{-12}$. Here $n B e<1$, as required. This proves
 positive definiteness, conditional on the stated finite tests.
@@ -74,16 +78,20 @@ nice -n 19 ionice -c3 python3 -I scripts/analytic/autocorrelation_grid.py
 
 Start with $z_0$ as specified, the empty row and a variable
 $p=z_0$. At step $k>0$ let $f$ be the latest row, and take
+
 $$
- w=\left\lfloor\sum_{j=1}^{\min(k-1,r)} f_j z_{k-j}/P\right\rfloor .
+w=\left\lfloor\sum_{j=1}^{\min(k-1,r)} f_j z_{k-j}/P\right\rfloor .
 $$
+
 For $k>r$ put $z_k=w$ and keep the last row.
 For $1\le k\le r$ put $d=kP/q$. In the ordered list
 $(1.90873,1),(2.1384,-1)$ take the first $(x,s)$
 with $qx-k\ge-1/2$. For this choice put
+
 $$
- z_k=-P+s\min(d,\lfloor 2d(qx-k)\rfloor).
+z_k=-P+s\min(d,\lfloor 2d(qx-k)\rfloor).
 $$
+
 If neither qualifies, clip $w$ to $[-P-d,-P+d]$.
 With $c_k=\lfloor(z_k-w)P/p\rfloor$ put
 $f_{k,j}=f_j-\lfloor c_k f_{k-j}/P\rfloor$ for $1\le j<k$
@@ -93,10 +101,12 @@ matter. No guarantee on prediction errors is assumed.
 
 For each $0\le i\le r$ let $N=i+1$ except that $N=n$ at $r$.
 Take polynomials with ascending coefficients
+
 $$
- (P,-f_{i,1},\ldots,-f_{i,i}),\qquad
+(P,-f_{i,1},\ldots,-f_{i,i}),\qquad
  (z_i,z_{i-1},\ldots,z_1,z_0,z_1,\ldots,z_{N-1}),
 $$
+
 where the initial reversed part has length $i$.
 Coefficient $i+t$ in their product is precisely $R(i,t)$
 for $0\le t<N$. Use a power of 256 strictly larger than
@@ -108,13 +118,15 @@ base to every digit therefore lets us read the signed
 coefficients back without ambiguity.
 
 Both methods gave the same residuals. The extrema were
+
 $$
 \begin{aligned}
  \max_i(P+\textstyle\sum_j|f_{i,j}|)&=295282673459294443988516,\\
  \min_i R(i,0)&=759031969295024656220108347079785729653952,\\
- \max_{i,\,1\le t<N}|R(i,t)|&=127499042923100859054463931.
+ \max_{i,\thinspace1\le t<N}|R(i,t)|&=127499042923100859054463931.
 \end{aligned}
 $$
+
 The [tests](../tests/test_autocorrelation_grid.py) include
 the last lag, sign changes, corruptions and exact cutoffs.
 C10.57 remains a conditional implication.
@@ -125,8 +137,9 @@ C10.57 remains a conditional implication.
 $\rho_f>0.81073054$ in C10.2, even with an upper bound
 on the absolute moment. Thus the number of Brown indices
 $n\le X$ satisfies
+
 $$
- \#\{n\le X:n!+1\text{ is a square}\}
+\operatorname{card}\lbrace n\le X:n!+1\text{ is a square}\rbrace
  \le 0.532687(\log X)^3+O((1+\log X)^2).
 $$
 
@@ -148,14 +161,15 @@ This defines $v_0,\ldots,v_{458}$, with other entries zero.
 Let $h(u)=\max(0,1-|u|)$, $f(u)=\sum_j v_j h(u-j)$
 and $A_k=\sum_{j=0}^{458-k} v_j v_{j+k}$ for $0\le k\le458$.
 As in the [tent calculation of C10.3](../docs/research/2026-12-11-signed-kernel.md#exact-kernel-certificate),
-$B$ has coefficient $A_{|k|}$ at the translate of $h*h$
+$B$ has coefficient $A_{|k|}$ at the translate of $h\ast h$
 by $k$. Its values at the center and first neighbor use
-$(h*h)(0)=2/3$ and $(h*h)(1)=1/6$. The absolute
+$(h\ast h)(0)=2/3$ and $(h\ast h)(1)=1/6$. The absolute
 first moments of the translates are $7/15,61/60,|k|$
 for $|k|=0,1,\ge2$ respectively. The triangle inequality
 therefore gives an admissible cap $J'$ with
+
 $$
- S=\left(\sum_j v_j\right)^2,\quad 3b=2A_0+A_1,\quad
+S=\left(\sum_j v_j\right)^2,\quad 3b=2A_0+A_1,\quad
  30J'=14A_0+61|A_1|+60\sum_{k=2}^{458}k|A_k|.
 $$
 
@@ -176,16 +190,20 @@ $\min(l+49,458)$.
 | 202 | 35606816397598 | 452 | 538010 |
 
 This gives
+
 $$
- (S,3b,30J')=(235383653159524,3614010834768,425470180814341368),
+(S,3b,30J')=(235383653159524,3614010834768,425470180814341368),
  \qquad \frac{90S^2}{4(3b)(30J')}>0.81073054.
 $$
+
 For the logarithms take $z=(a-1)/(a+1)$ for $a=2,3$.
 Integrating the geometric series gives
+
 $$
- 0<\log a-2\sum_{j=0}^9\frac{z^{2j+1}}{2j+1}
+0<\log a-2\sum_{j=0}^9\frac{z^{2j+1}}{2j+1}
  <\frac{2z^{21}}{21(1-z^2)}.
 $$
+
 Adding the bounds with weights $1,1/2$ yields
 $1.24245329<c<1.24245333$. Now
 $3\cdot 1.24245329^2\cdot 0.81073054\cdot 0.532687>2$,
@@ -238,19 +256,23 @@ $7/15,61/60,|k|$ against their absolute values for $J'$,
 and uses $x^2+xy+y^2$ on each consecutive pair of heights
 $x,y$ for $3b$, including the outer ramps to zero.
 Both methods give the three integers above, with cap ratio
+
 $$
- \frac{17314207554600966483684970805}{21356303379635135352663820592}.
+\frac{17314207554600966483684970805}{21356303379635135352663820592}.
 $$
+
 The [tests](../tests/test_signed_spline.py) include zero integral,
 negative correlation, missing entries and corrupted moments.
 
 ### C10.61 How much coefficient improvement remains in C10.2?
 
 **Plain statement:** Under the three finite tests in C10.57,
+
 $$
- 0.81073054<\rho_*\le 0.81075,\qquad
+0.81073054<\rho_\ast\le 0.81075,\qquad
  0.532674<\inf_f \frac{2}{3c^2\rho_f}<0.532687 .
 $$
+
 This concerns only the leading coefficient from C10.2.
 
 **Proof idea:** The explicit spline gives one attainable ratio
@@ -262,9 +284,9 @@ the matrix premise explicit when stating a limitation.
 
 - [`Brocard.Draft.Kernel.coefficient_interval`](../lean/drafts/CoefficientInterval.lean) — Numerical interval at a given ratio including the supremum if it satisfies the two bounds. The grid ceiling is an input.
 
-**Proof.** Use C10.59 for the lower bound on $\rho_*$ and
+**Proof.** Use C10.59 for the lower bound on $\rho_\ast$ and
 C10.57 for the upper bound, so their gap is below $1/50000$.
-The infimum is $2/(3c^2\rho_*)$ by continuity and positivity.
+The infimum is $2/(3c^2\rho_\ast)$ by continuity and positivity.
 Allowing larger caps for $J$ leaves the infimum unchanged.
 The upper bound follows from C10.59. For the other direction
 use $3\cdot1.24245333^2\cdot0.81075\cdot0.532674<2$.

@@ -6,11 +6,13 @@ sequence of these splits balanced if $\log a/W,\log b/W\to1/2$.
 For each of $a,b$ let $P_a,P_b$ be its odd prime factors,
 $R_a,R_b$ the subsets congruent to one modulo four. In binary
 notation put $[q/p]=(1-(q/p))/2$ and write
+
 $$
- j_+=\operatorname{rank}_{\mathbb F_2}([q/p])_{p\in P_a,q\in R_b},
+j_+=\operatorname{rank} _ {\mathbb F_2}([q/p]) _ {p\in P_a,q\in R_b},
  \quad
- j_-=\operatorname{rank}_{\mathbb F_2}([q/p])_{p\in P_b,q\in R_a}.
+ j_-=\operatorname{rank} _ {\mathbb F_2}([q/p]) _ {p\in P_b,q\in R_a}.
 $$
+
 The choice of direction matters. If $a,b$ are consecutive and
 $b=a+1$, these are the two directions associated with the two
 signs of the root $m=2a+1$.
@@ -19,9 +21,11 @@ signs of the root $m=2a+1$.
 
 **Plain statement:** For any fixed $0<\tau<1/3$, along balanced
 splits we have
+
 $$
- \max(j_+,j_-)\gg_\tau n^\tau\log n.
+\max(j_+,j_-)\gg_\tau n^\tau\log n.
 $$
+
 This still holds after deleting primes whose blocks have total
 weight $o(W)$, with a block at $p$ weighted by $v_p(N)\log p$.
 The direction may vary.
@@ -37,9 +41,11 @@ the square-root cutoff on that side.
 - [`Brocard.Draft.CrossResidue.third_power`](../lean/drafts/ThirdPowerRank.lean) — The finite rank bound in the chosen direction, with prime counts, endpoints and quadratic sieve as inputs.
 
 **Proof.** Choose $0<\delta<1/2$ so small that
+
 $$
- \tau/(1-\delta)+\tau/(1/2-\delta)<1.
+\tau/(1-\delta)+\tau/(1/2-\delta)<1.
 $$
+
 In units of $W$, the primes $1\bmod4$ above $n^{1-\delta}$
 have weight $\delta/2+o(1)$ by [B8.23](B-modular.md). One factor
 therefore supplies at least $\delta/4+o(1)$ after deletions.
@@ -57,9 +63,11 @@ columns and $\lfloor n^\tau/y\rfloor$ rows. Both products are
 bounded by $e^H$, and the two logarithmic counts are at least
 $(1-\tau/x-o(1))H$ and $(1-\tau/y-o(1))H$ by E3.78. Thus for any
 fixed $\lambda>0$ the rank $j$ in this direction satisfies
+
 $$
- j\log2\ge(1-\tau/x-\tau/y-2\lambda-o(1))H
+j\log2\ge(1-\tau/x-\tau/y-2\lambda-o(1))H
 $$
+
 by E3.77. Choose $\lambda$ small compared with the fixed margin.
 Only the onset depends on the balance and deletion errors.
 
@@ -72,11 +80,13 @@ $h(t)=2\lfloor\max(0,t-1)/2\rfloor$. In the twist notation of
 [E3.93–94](E-twist-pairing.md), the two-primary Tate–Shafarevich
 groups of $C_1,C_{-1}$ have orthogonal elementary abelian direct
 summands of dimensions at least
+
 $$
- d_+=2\max(0,j_+-1)+h(t_b),\qquad
+d_+=2\max(0,j_+-1)+h(t_b),\qquad
  d_-=2\max(0,j_--1)+h(t_a)
  \tag{1}
 $$
+
 respectively. Each comes from (1) of E3.93. No nonzero element
 of either summand is twice another element of the ambient group.
 
@@ -116,8 +126,7 @@ rectangle this gives exactly the three-block argument of
 [E3.80](E-regular-columns.md), including empty blocks.
 
 The resulting nondegenerate space maps into
-$\operatorname{Sha}(C_D)[\widehat\phi_D]\subseteq
-\operatorname{Sha}(C_D)[2]$ injectively, since we used the
+$\operatorname{Sha}(C_D)[\widehat\phi_D]\subseteq \operatorname{Sha}(C_D)[2]$ injectively, since we used the
 pullback of its pairing. Any element of the ambient two-primary
 group pairs with this finite space by a functional valued in
 $\tfrac12\mathbb Z/\mathbb Z$. Subtract its unique representative
@@ -141,17 +150,21 @@ full positive-sign form of FS1 and FS7, allowing signed representatives
 outside the restricted $V_1$. At a Brown index $n\ge8$
 let $U=t_a+t_b$. We can choose the two summands with dimensions
 $s_+,s_-$ satisfying
+
 $$
- s_++s_-\ \ge\ 2(j_++j_-)+2\left\lfloor\frac{U-1}2\right\rfloor.
+s_++s_-\ \ge\ 2(j_++j_-)+2\left\lfloor\frac{U-1}2\right\rfloor.
  \tag{2}
 $$
+
 Consequently, for each fixed $\epsilon>0$ and every sufficiently
 large Brown index,
+
 $$
- s_++s_-\ge U+n^{1/3-\epsilon},\qquad
+s_++s_-\ge U+n^{1/3-\epsilon},\qquad
  \max(s_+,s_-)\ge\left(\frac{\log2}4-o(1)\right)\frac n{\log n}.
  \tag{3}
 $$
+
 We do not specify which sign attains the second bound.
 
 **Proof idea:** A single exceptional prime can correct the parity
@@ -166,21 +179,23 @@ exceptional count is independent of the split.
 - [`Brocard.Draft.CrossResidue.signed_sum`](../lean/drafts/RepairedMinor.lean) — The loss of at most two from both signs together, before rounding.
 
 **Proof.** In the direction with column side $i$ and $t_i>0$,
-take any nonsingular $j$-by-$j$ regular minor. For each row prime
+take any nonsingular $j$ by $j$ regular minor. For each row prime
 congruent to three modulo four replace its vector by the sum with
 the distinguished exceptional column of E3.96. Now take the same
 $h(t_i)$ pairs as before. All vectors are in $V_D$ and the
 regular minor $J_0$ has not changed. The selected form is
+
 $$
- \begin{pmatrix}Y&J_0&X\\J_0^\top&0&0\\X^\top&0&J+I\end{pmatrix}.
+\begin{pmatrix}Y&J_0&X\cr J_0^\top&0&0\cr X^\top&0&J+I\end{pmatrix}.
 $$
+
 The second block row of a null vector equation kills the first
 input. The third kills the last and the first then kills the
 middle, regardless of $Y,X$. This also proves independence of
 the modified vectors. The splitting proceeds as in E3.96.
 This refinement uses a suggestion from its independent AI referee.
 
-Write $\eta_i=t_i\bmod2$ in $\{0,1\}$. In the negative direction
+Write $\eta_i=t_i\bmod2$ in $\lbrace0,1\rbrace$. In the negative direction
 we now have $s_-\ge 2j_-+t_a-2+\eta_a$, including $t_a=0$
 by (1). The full positive form in [E3.80](E-regular-columns.md)
 gives $s_+\ge 2j_++t_b-\eta_b$. If $b$ is odd then $b\equiv1\bmod32$

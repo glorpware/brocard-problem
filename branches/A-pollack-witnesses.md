@@ -15,10 +15,12 @@ hypothesis, GRH or abc enters A10.88–90 or A10.95.
 Write $w^2=m+c$, $m^2=n!+1$, with signed integer $c$, $|c|\ge2$.
 A shift is special if $c=u^2\pm1$ for a positive integer $u$; all such
 shifts in the stated range are positive. Put $a=c-1$, $b=c+1$, and
-\[
- R=\prod_{\ell\mid ab,\ \ell\text{ odd prime}}\ell,\qquad
- S=\prod_{\substack{\ell\text{ odd prime}\\v_\ell(ab)\text{ odd}}}\ell.
-\]
+
+$$
+R=\prod_{\ell\mid ab,\ \ell\text{ odd prime}}\ell,\qquad
+ S=\prod_{\substack{\ell\text{ odd prime}\cr v_\ell(ab)\text{ odd}}}\ell.
+$$
+
 A raw witness is an odd prime $q$ at which both original radicands have
 Legendre symbol $-1$ (not zero). Prime passage means the quartic
 $(w^2-c)^2-(n!+1)$ has a root modulo every prime at most $n$.
@@ -37,16 +39,18 @@ were inspected; the theorem and final proof comparison were also
 inspected as PDF page images in the closeout.
 
 A finite group $X$ of primitive Dirichlet characters is multiplied by
-taking primitive associates. Write $f=\operatorname{lcm}_{\chi\in X}f_\chi$,
+taking primitive associates. Write $f=\operatorname{lcm} _ {\chi\in X}f_\chi$,
 where $f_\chi$ is the conductor, and assume its exponent divides $k$.
 For an integral group-ring form $\xi$ with principal coefficient $+1$
 or $-1$, let $L$ bound the sum of absolute coefficients, and let $W$
 be the larger weight of the positive and negative parts. The weight of
 a form with nonnegative coefficients $a_\chi$ is $\prod f_\chi^{a_\chi}$.
 For every $\epsilon>0$ a prime $q\nmid f$ with $\xi(q)\ne0$ satisfies
-\[
- q\ll_{k,L,\epsilon}W^{1/4}f^\epsilon.
-\]
+
+$$
+q\ll_{k,L,\epsilon}W^{1/4}f^\epsilon.
+$$
+
 In particular the constant is independent of the cardinality of $X$.
 The proof uses Burgess character sums and the Siegel lower bound; no
 GRH is assumed. The cited theorem gives no explicit numerical cutoff.
@@ -55,9 +59,11 @@ GRH is assumed. The cited theorem gives no explicit numerical cutoff.
 
 Plain statement: for every nonspecial signed integer $c$, $|c|\ge2$,
 and every $\epsilon>0$, a raw odd witness satisfies
-\[
- q\ll_\epsilon S^{1/4}R^\epsilon.
-\]
+
+$$
+q\ll_\epsilon S^{1/4}R^\epsilon.
+$$
+
 In particular, for every $\eta>0$, $q\ll_\eta |c|^{1/2+\eta}$.
 
 Proof idea: apply the weighted theorem to a length-four detector of
@@ -75,9 +81,11 @@ primitive character of conductor 8. The three characters above belong
 to this group because their fundamental discriminants divide $M$.
 
 Take
-\[
- \xi=1+\chi_{ab}-\chi_a-\chi_b.
-\]
+
+$$
+\xi=1+\chi_{ab}-\chi_a-\chi_b.
+$$
+
 The principal coefficient is one and length is four. The positive
 weight is $f_{ab}$ and negative weight is $f_af_b$. The primitive
 product conductor divides the lcm of the two conductors, so
@@ -87,9 +95,11 @@ have disjoint support and product $S$. Their two-parts are each at most
 
 At the resulting $q\nmid M$, primitive multiplication agrees with
 pointwise multiplication, so
-\[
- \xi(q)=(1-\chi_a(q))(1-\chi_b(q)).
-\]
+
+$$
+\xi(q)=(1-\chi_a(q))(1-\chi_b(q)).
+$$
+
 Nonvanishing is equivalent to both signs being negative. Since
 $q\nmid2ab$, this is a genuine raw witness, even if the radicands have
 square factors. Finally $S,R\le c^2-1$, and choosing
@@ -266,17 +276,21 @@ Suppose $p+2=t^2b_0$ with $b_0$ squarefree and odd $t\ge3$.
 Set $d=pb_0$, $x=\lfloor\sqrt d\rfloor$, $N=d-x^2$.
 The integer $d$ is squarefree and not a square, and $1\le x<p$.
 Since $N\le2x$,
-\[
- 0<N<2\sqrt d<2(p+1)/3<p.
-\]
+
+$$
+0<N<2\sqrt d<2(p+1)/3<p.
+$$
+
 As $d\equiv p(p+2)\equiv3\bmod4$, write $N=2^e A$ with $A$ odd.
 For even $x$, $e=0$ and $A\equiv3\bmod4$; for odd $x$, $e=1$.
 
 We claim $(-p/A)=-1$ (Jacobi symbol). Indeed $A\equiv -x^2/2^e\bmod p$,
 so quadratic reciprocity gives
-\[
- (-p/A)=(A/p)(-1/A)^{(p+1)/2}.
-\]
+
+$$
+(-p/A)=(A/p)(-1/A)^{(p+1)/2}.
+$$
+
 For $p\equiv7\bmod8$ the sign factor is 1 and
 $(A/p)=(-1/p)(2/p)^e=-1$. For $p\equiv5\bmod8$ we have
 $(A/p)=(-1)^e$. Here $A\equiv3\bmod4$ for $e=0$, and

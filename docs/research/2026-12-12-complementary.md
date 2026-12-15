@@ -38,7 +38,7 @@ and the adjacent-pair classification remain informal.
 PRO-11 starts with a multiplier $R\ge n+1$ and two positive integer roots
 
 $$
- x^2=1+n!,\qquad y^2=1+R n!,\qquad y^2-Rx^2=1-R.
+x^2=1+n!,\qquad y^2=1+R n!,\qquad y^2-Rx^2=1-R.
 $$
 
 For a pair of Brown indices $n,n+j$, take $R=(n+1)\cdots(n+j)$. The
@@ -49,9 +49,11 @@ of $x$ and $y$ near signs at every small prime.
 ### Why the adjacent case closes
 
 For $R=n+1$ and $n\ge10^9$ the quadratic field is real. Form the two ratios
+
 $$
-          \gamma_\pm=\frac{y+x\sqrt R}{\sqrt R\pm1}.
+\gamma_\pm=\frac{y+x\sqrt R}{\sqrt R\pm1}.
 $$
+
 Each has norm one. The two reduced trace denominators together divide
 $n$. At each of the 17 primes through 59, $x$ and $y$ are very close
 to signs because both squares differ from one by multiples of $n!$.
@@ -100,7 +102,7 @@ For all sufficiently large Brown indices $n$, there cannot be a
 second square $1+Rn!$ with
 
 $$
- n+1\le R=1+2^j c^k\le n^2/(\log n)^{2+\epsilon},\qquad j,k\ge0
+n+1\le R=1+2^j c^k\le n^2/(\log n)^{2+\epsilon},\qquad j,k\ge0
 $$
 
 for integer $j,k$. This includes $1+b^k$ for every fixed base $b\ge2$.
@@ -126,7 +128,7 @@ $r=15+1.2\log(L/\log(10^9))$. The [regulator bound, C5.50](2026-12-12-regulator-
 is
 
 $$
- \log(R-1)\max(H,8)>\frac{n}{215r^2}>48L^2 .
+\log(R-1)\max(H,8)>\frac{n}{215r^2}>48L^2 .
 $$
 
 At the prime 7, divide $y+x\sqrt R$ by the matching signed expression
@@ -169,9 +171,11 @@ checks the finite coloring lemma used in this argument.
 ### Keeping track of both signs
 
 Set
+
 $$
- \gamma_\pm=\frac{y+x\sqrt R}{\sqrt R\pm1}.
+\gamma_\pm=\frac{y+x\sqrt R}{\sqrt R\pm1}.
 $$
+
 Both have norm one. Outside the exceptional primes, $x,y$ reduce to
 signs at every prime through $n$, hence at least one ratio reduces to
 a sign. Even when neither ratio is a unit, only a controlled set of
@@ -180,7 +184,7 @@ makes this exact. Splitting $n!/4$ between the two neighbors at each root
 gives four coprime cells $A,B,C,D$ and $pq=R$ such that
 
 $$
- (x-1)/2=AB,\quad(x+1)/2=CD,\quad
+(x-1)/2=AB,\quad(x+1)/2=CD,\quad
  (y-1)/2=pAC,\quad(y+1)/2=qBD.
 $$
 
@@ -222,7 +226,7 @@ forces a zero $\rho$ of the Dedekind zeta function of one of the
 quartic fields $T(\sqrt v)$ satisfying
 
 $$
- \boxed{1-\frac{10}{\log n}<\Re\rho<1,\qquad
+\boxed{1-\frac{10}{\log n}<\Re\rho<1,\qquad
                    |\Im\rho|<\frac{170}{\log n}.}
 $$
 
@@ -270,12 +274,14 @@ fixed $d,U$. The key distinction is the scale of these two disks.
 Here is a concrete target for distance three. Write $\Delta_H$ for
 the discriminant of a number field $H$ and $t_+=\max(t,0)$. For some
 fixed $\delta>0$ and all $\epsilon>0$, seek
+
 $$
- |(s-1)\zeta_H(s)|
+|(s-1)\zeta_H(s)|
  \ll_{\delta,\theta,\epsilon}
- |\Delta_H|^{\,\theta(1-\Re s)_++\epsilon}
+ |\Delta_H|^{\thinspace\theta(1-\Re s) _ ++\epsilon}
  \qquad (|s-1|\le\delta).
 $$
+
 The value at 1 is the residue. This bound at the exponents below is
 an **unproved hypothesis**. The [comparison of two products, C5.97–98](2026-12-12-zeta-products.md)
 shows either of the following would exclude all sufficiently large
@@ -307,7 +313,7 @@ quintic $J$. If $b_J(p)$ counts primes of norm $p$ in $J$, every fixed
 $0<a<b\le1$ would satisfy
 
 $$
- \sum_{n^a<p\le n^b}(b_J(p)-1)\frac{\log p}p
+\sum_{n^a<p\le n^b}(b_J(p)-1)\frac{\log p}p
  \ \ge\ \big((b-a)/16-o(1)\big)\log n.
 $$
 
@@ -330,14 +336,14 @@ distances the entire list is $(4,5),(5,7),(4,7)$.
 | --- | --- | --- |
 | [C5.58, two radical extensions and their base](2026-12-12-two-radicals.md) | $j>\sqrt n/(12\log^2 n)$ | 6 |
 | [C5.61, Galois fields of degree a power of two at most 32](2026-12-12-bounded-fields.md) | $j>\sqrt n/(108\log n)$ | 14 |
-| [C5.64, quartic fields containing $\sqrt2$](2026-12-12-cubic-exception.md) | $j>\sqrt n/(35\log n)$ | 43 |
+| [C5.64, quartic fields containing](2026-12-12-cubic-exception.md) $\sqrt2$ | $j>\sqrt n/(35\log n)$ | 43 |
 | [C5.69, Galois fields of degrees 2, 4, 6, 20, 42 with cyclic normal subgroup and cyclic quotient](2026-12-12-three-exponents.md) | $j>\sqrt n/(17\log n)$ | 89 |
 
 The last argument chooses an exponent from $3,5,7$ that works for both
 ratios. If 7 is needed, one ratio is already a cube and the other a
 fifth power. This saves enough in the discriminant estimate to offset
 the larger degree. The proof for powers of two uses a strict
-[deficit for the factorial weight of primes $\pm1\bmod16$](2026-12-12-quarter.md).
+[deficit for the factorial weight of primes](2026-12-12-quarter.md) $\pm1\bmod16$.
 The [finite-height version, C5.80](2026-12-12-cubic-exception.md#growing-gaps-and-the-height-of-the-zero)
 shows that for each fixed $0<\epsilon<1/2$ the quartic hypothesis only
 below height $2/\epsilon$ suffices for $j>n^{1/2-\epsilon}/\log n$
@@ -345,7 +351,7 @@ eventually.
 
 **Dirichlet GRH alone.** If $\log R\le\sqrt n/107$, the
 [remaining case, C5.71](2026-12-12-dirichlet-gap.md), requires one
-ratio to be $z^4$ with $z=\sqrt2\,v$ and $v\in\mathbb Q(\sqrt R)$ of
+ratio to be $z^4$ with $z=\sqrt2\thinspace v$ and $v\in\mathbb Q(\sqrt R)$ of
 norm $1/2$. Every prime congruent to 3 or 5 modulo eight must then
 have even valuation in $R$. At distance three $n+2$ is a multiple of
 eight or $\pm1\bmod16$. The exact valuation test leaves a set of
@@ -369,7 +375,7 @@ $\sqrt{P_k(X)}$ at infinity, with positive leading coefficient.
 $h$ odd and positive, and $s_2$ counting ones in binary,
 
 $$
- v_2(Q_k(a))=d=k/2-3h+s_2(h)\qquad(a\in\mathbb Z).
+v_2(Q_k(a))=d=k/2-3h+s_2(h)\qquad(a\in\mathbb Z).
 $$
 
 The [proof](2026-12-12-dyadic.md) gives more. Replace the consecutive
@@ -405,7 +411,7 @@ variable. This reduces the count coefficient from $9/8$ to $11/10$.
 As $k\to\infty$ through even lengths,
 
 $$
- |S_k|\le (11/10+o(1))k,\qquad
+|S_k|\le (11/10+o(1))k,\qquad
  \sum_{a\in S_k}\log a\le
  \left(\frac{5+3\sqrt3}{4}+o(1)\right)k\log k.
 $$
@@ -431,7 +437,7 @@ $o(1)$ from independent Poisson counts with means $2^{-h-r-2}$.
 In particular, for the longest run $L_p$,
 
 $$
- \Pr(L_p<h)=\exp(-J2^{-h-1})+o(1).
+\Pr(L_p<h)=\exp(-J2^{-h-1})+o(1).
 $$
 
 The mean in the exponent oscillates with the binary scale of $J$.
@@ -450,7 +456,7 @@ the distinction between the two statistics. It does not prove the law.
 including configurations with unusually long runs. Put
 $\lambda=J2^{-h-1}$. The count of runs is asymptotically Poisson with
 mean $\lambda$. Each run contributes a geometrically distributed number
-of overlapping length-$h$ words, with probability $2^{-s}$ for $s\ge1$.
+of overlapping length $h$ words, with probability $2^{-s}$ for $s\ge1$.
 Thus the word count has mean $2\lambda+o(1)$ and variance
 $6\lambda+o(1)$. The proof handles the end positions and the moving
 binary phase of the longest run.

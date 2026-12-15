@@ -22,10 +22,10 @@ in section 5. No priority claim or new finite Brown search is made.
 
 **Candidate theorem.** With c = log 2 + (log 3)/2,
 
-\[
+$$
 B(X)\le \frac{\pi^2}{12c^2}(\log X)^3
        +O((1+\log X)^{5/2}).
-\]
+$$
 
 The coefficient is 0.5327927838355025..., compared with 1.727462255817899...
 in C5.48. The exponent is unchanged. The improvement exploits actual index
@@ -40,23 +40,23 @@ entire prime-power block divides x_i and -1 when it divides x_i+1.
 Construct a finite-support real vector with coordinates indexed by
 prime-power levels (p,e), e>=1:
 
-\[
+$$
 z_i(p,e)=
 \begin{cases}
 \sigma_i(p)\sqrt{\log p},& e\le v_p(T_i),\\
 0,& e>v_p(T_i).
 \end{cases}
-\]
+$$
 
 Its squared norm is log T_i. For distinct Brown indices i<j, the inner
 product is the weighted signed agreement computed with base T_i, because
 T_i|T_j. In C5.42 the agreeing blocks divide the nonzero integer x_i-x_j.
 The signed heights give |x_i-x_j| <= 4 sqrt(T_j). Therefore
 
-\[
+$$
 \langle z_i,z_j\rangle
 \le \log(j!/i!)+C,\qquad C=4\log 2.
-\]
+$$
 
 For i,j in [Y,Y+H] this is at most L(j-i)+C, with L=log(Y+H).
 Unlike the frozen-base estimate, its error depends on j-i. In each of the
@@ -76,21 +76,21 @@ For any k consecutive rows, the squared norm of their weighted sum is
 at least W(Y). Expanding it, applying the pair-distance estimate to
 the off-diagonal entries and using 2 sum_{r<s}a_r a_s=1-Q gives
 
-\[
+$$
 W'-MQ
 \le 2L\sum_{r<s}a_r a_s(n_{j+s-1}-n_{j+r-1})
 =2L\sum_{r=1}^{k-1} A_r(1-A_r)(n_{j+r}-n_{j+r-1}).
-\]
+$$
 
 The equality expands each distance into its intervening adjacent gaps.
 Sum over j=1,...,m-k+1 when m>=k. A particular adjacent gap is counted
 at most once for each r, so the sum of all weighted gap sums is at most
 S(n_m-n_1) <= SH. Consequently if W'>MQ,
 
-\[
+$$
 m\le k-1+\frac{2LSH}{W'-MQ}.
 \tag{1}
-\]
+$$
 
 When m<k the same conclusion is trivial; empty classes require no
 definition of n_1 or n_m. This argument is purely finite, and does not
@@ -102,19 +102,19 @@ Take a_r=(cos((r-1)pi/k)-cos(r pi/k))/2. These weights are positive
 and telescope to one. Their prefix is A_r=(1-cos(r pi/k))/2.
 The elementary finite sine-square sums, valid for k>=2, give
 
-\[
+$$
 S=k/8,\qquad
 Q=(k/2)\sin^2(\pi/(2k))\le \pi^2/(8k).
-\]
+$$
 
 Choose k=max(2,ceil(pi^2 M/(4W'))) when W'>0. This ensures MQ<=W'/2.
 Equation (1) becomes m<=k-1+LkH/(2W'). Summing over the two classes,
 
-\[
+$$
 K\le 2(k-1)+LkH/W'
 \le \frac{\pi^2 LHM}{4(W')^2}+O(k+LH/W').
 \tag{2}
-\]
+$$
 
 In the last inequality, rounding contributes at most one for sufficiently
 large Y, when M/W' tends to infinity. The denominator is positive.
@@ -137,9 +137,9 @@ In (2) we may use the full span H=Y_{j+1}-Y_j as an upper bound,
 L=log Y_{j+1}, M=Y_{j+1}L, W'=cY_j+O(u), and k=O(u).
 This gives, uniformly in sufficiently large shells,
 
-\[
+$$
 K_j\le \frac{\pi^2}{4c^2}h u^2+O(u).
-\]
+$$
 
 Indeed (1+h)L^2=u^2+O(hu^2), and h^2u^2=O(u). Also
 (log Y_{j+1})^3-u^3=3hu^2+O(u).
@@ -175,9 +175,9 @@ whether every root is multiple.
 
 Otherwise every g fixes at least one simple root. Put
 
-\[
+$$
 \mathcal A=|G|^{-1}\sum_{g\in G}1/d_g.
-\]
+$$
 
 We have d_g<=d, and if G is nontrivial some d_g<d because its action
 on the radical roots is faithful. Thus A>1/d. At all good primes p
@@ -206,10 +206,10 @@ Write M=log(|s|N!). Discarding finitely many bad primes costs O_P,s(N),
 which is harmless here because the gain is of order N log N (unlike
 C5.46, which only gains order N). For e_p=v_p(N!) at good primes p<=N,
 
-\[
+$$
 \sum e_p\log p=(1+o(1))M,\qquad
 \sum e_p\log p/d_p=(\mathcal A+o(1))M.
-\]
+$$
 
 ### Vandermonde gain at positive density of primes
 
@@ -220,10 +220,10 @@ p-adic root alpha per root residue. If its multiplicity in P is m_alpha,
 then all witnesses in that class have v_p(x-alpha)>=e_p/m_alpha.
 For occupancy k_alpha the same-root differences supply
 
-\[
+$$
 2v_p(V)\ge e_p\sum_\alpha (k_\alpha^2-k_\alpha)/m_\alpha
 \ge e_p(k^2/d_p-k).
-\]
+$$
 
 The last inequality is weighted Cauchy--Schwarz using the sum of local
 multiplicities d_p, and sum k_alpha/m_alpha<=k. Summing directly gives
@@ -233,10 +233,10 @@ fixed eta>0 and H<=eta N, that
 2 log|V| <= k(k-1)((1+eta+o(1))M/d).
 For k>=1 division by kM gives
 
-\[
-k\{\mathcal A-(1+\eta)/d+o(1)\}
+$$
+k\lbrace\mathcal A-(1+\eta)/d+o(1)\rbrace
 \le 1-(1+\eta)/d+o(1).
-\]
+$$
 
 Choose any fixed 0<eta<d A-1; the denominator is bounded positively
 eventually. Thus k=O_{P,s,eta}(1) in a relative-length window.
@@ -347,10 +347,10 @@ in the finite ring modulo ell. The quadratic-order narrow class number
 formula (as in A6.39), applied to the inclusion
 Z[ell sqrt(F)] inside Z[sqrt(F)], gives
 
-\[
+$$
 \frac{h^+(4F\ell^2)}{h^+(4F)}
 =\frac{\ell-\chi_{4F}(\ell)}{r_\ell}.
-\]
+$$
 
 The relative unit index is exactly r_ell; if ell divides the conductor
 or the field discriminant, the imprimitive character is zero and
@@ -364,10 +364,10 @@ If all tests through Y>=n show that r_ell>1, let q_Y be the least
 prime >Y. Then either B=1 or B>=q_Y. Hence the regulator has the
 forbidden interval
 
-\[
+$$
 R=R_0\quad\text{or}\quad R\ge \operatorname{arsinh}(q_Y\sqrt F),
 \qquad R-R_0\ge \log q_Y-1/(4F)\quad(B>1).
-\]
+$$
 
 The last inequality follows from
 0<=arsinh(t)-log(2t)<=1/(4t^2) for t>0.
@@ -391,9 +391,9 @@ the extra cofactor is coprime to T. Also q does not divide F_q.
 The unit (tq^2+1)+q sqrt(F_q) has norm one. For every integer
 1<=y<q,
 
-\[
+$$
 (tqy)^2<F_q y^2+1<(tqy+1)^2
-\]
+$$
 
 since the difference from the lower square is 2ty^2+1, strictly
 less than 2tqy+1. So the fundamental positive norm-one unit has

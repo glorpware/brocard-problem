@@ -219,7 +219,7 @@ independent AI review. [Bui–Pratt–Zaharescu, Theorem 1.1](https://doi.org/10
 
 ### B3.7 First nonsolution missed by prime offsets through 256 (computed)
 
-Every $0\le n\le462914$ outside $\{4,5,7\}$ has a prime quadratic-nonresidue
+Every $0\le n\le462914$ outside $\lbrace4,5,7\rbrace$ has a prime quadratic-nonresidue
 witness in $(n,n+256]$. At **462915** the first prime witness is $463181$,
 an offset of **266**. Thus this is the first nonsolution missed by width 256.
 Its factorial plus one is a nonsquare because

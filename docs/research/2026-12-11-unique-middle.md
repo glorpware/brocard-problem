@@ -6,13 +6,15 @@ In the notation of [the cyclic argument](2026-12-11-triple-restrictions.md), fix
 over **all** ordered triples with a common full target within each
 triple. The target need not be the same across triples. Then the
 all-equal product $D$ and the unordered pair of successive ratios
-$\{b_1/b_2,b_2/b_3\}$ are unique, if a triple exists at all.
+$\lbrace b_1/b_2,b_2/b_3\rbrace$ are unique, if a triple exists at all.
 
 Indeed $C>D^3B$, $G=B+hC<B^3$ and $0<t\le1$. We first show
 $D^2<B$. Otherwise
+
 $$
- h<B^2/D^3\le B/D,\qquad r<B^3/G<B^2/D^3\le B/D .
+h<B^2/D^3\le B/D,\qquad r<B^3/G<B^2/D^3\le B/D .
 $$
+
 But $s=DBt$ and $B^2\mid h s-D r^2$ by the cyclic identity.
 The two positive terms $h s$ and $Dr^2$ would each be less than
 $B^2$, hence equal. Then $D\mid h$ because $\gcd(s,D)=1$.
@@ -22,10 +24,12 @@ all-equal columns. This contradicts $h<B/D\le D$.
 
 For another such triple write $D',s',t'$ for the corresponding
 parameters. The two congruences give
+
 $$
- B^2\mid h(sD'-s'D),\qquad
+B^2\mid h(sD'-s'D),\qquad
  |sD'-s'D|=BDD'|t-t'|<B^2.
 $$
+
 Since $\gcd(h,B)=1$ we have $sD'=s'D$. Coprimality gives
 $D'=D$ and $s'=s$. Consequently $x+y=t-1/N$ and $xy=B/G$
 are fixed, as claimed.
@@ -64,10 +68,12 @@ First reject data not partitioning the given blocks, inconsistent prescribed end
 Compute $A$ as the least residue of $r^2 h^{-1}$ modulo $B^2$.
 It is positive since $rG+h=B^3$ and $\gcd(h,B)=1$.
 For any triple the integer $k=(AD-s)/B^2$ satisfies
+
 $$
- \frac{A}{B^2}-\frac1B\le\frac{k}{D}<\frac{A}{B^2},
+\frac{A}{B^2}-\frac1B\le\frac{k}{D}<\frac{A}{B^2},
  \qquad \gcd(k,D)=1,\qquad D\le L=\lfloor\sqrt{B-1}\rfloor.
 $$
+
 This follows from $s=DBt$ and $0<t\le1$, with $\gcd(s,D)=1$.
 Two distinct fractions of denominators at most $L$ differ by at
 least $1/L^2>1/B$. Also $k\ge0$, as any negative such fraction
@@ -90,9 +96,11 @@ $q=b(cq-dp)+d(bp-aq)\ge b+d$.
 
 Check the lower interval bound on $a/b$. If it passes, take
 $D=b$, $k=a$, recover $s=AD-kB^2$, and test the roots of
+
 $$
- z^2-\left(\frac{s}{DB}-\frac1N\right)z+\frac BG=0 .
+z^2-\left(\frac{s}{DB}-\frac1N\right)z+\frac BG=0 .
 $$
+
 Require rational roots in $(0,1)$, testing the discriminant by integer
 square roots. For each of the two orders of the roots, the numerator
 and denominator blocks of each reduced fraction give the falls and

@@ -46,9 +46,9 @@ integer start, `Z>0` and `B>0`. A square therefore gives
 
 The coefficient bound
 
-\[
+$$
 C=\max_i\left\lceil b_i/(2z_{i+1})\right\rceil
-\]
+$$
 
 is positive. For `1<=J<2z0`, `A=ceil(C/J)` is at least one. If `a>=A`,
 each `2Ja*z_(i+1)-b_i` is nonnegative, while `J*(2z0-J)` is strictly

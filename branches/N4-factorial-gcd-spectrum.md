@@ -3,14 +3,14 @@
 This investigation counts **all positive representations**
 
 $$
-\mathcal S_n=\{(m,t)\in\mathbb Z_{>0}^2:m>t,\ m^2-t^2=n!\},\qquad n\ge4,
+\mathcal S_n=\lbrace(m,t)\in\mathbb Z_{>0}^2:m>t,\ m^2-t^2=n!\rbrace,\qquad n\ge4,
 $$
 
 according to $g=\gcd(m,t)$. Put
 
 $$
 F=n!,\quad H=F/4,\quad
-R_n(g)=\#\{(m,t)\in\mathcal S_n:\gcd(m,t)=g\},\quad
+R_n(g)=\operatorname{card}\lbrace(m,t)\in\mathcal S_n:\gcd(m,t)=g\rbrace,\quad
 S_n(X)=\sum_{1\le g\le X}R_n(g),\quad B_n=2^{\pi(n)-1}.
 $$
 
@@ -45,7 +45,9 @@ $$
 give a bijection between $\mathcal S_n$ and the positive factor pairs
 $uv=H$, $u<v$. Hence
 
-$$|\mathcal S_n|=\tau(H)/2.$$
+$$
+|\mathcal S_n|=\tau(H)/2.
+$$
 
 Every probability below chooses one element of this finite set uniformly.
 It is also possible to choose a positive divisor $u$ of $H$ uniformly and set
@@ -91,13 +93,15 @@ Residual 2-adic valuations one and two are impossible. This proves the formula.
 
 In particular,
 
-$$R_n(1)=B_n,\qquad 0\le R_n(g)\le B_n\quad(g\ge1).$$
+$$
+R_n(1)=B_n,\qquad 0\le R_n(g)\le B_n\quad(g\ge1).
+$$
 
 ### N4.9 Prime-local distributions, moments, and support
 
 Plain statement: factor $H=\prod p^{a_p}$ and choose a divisor $u$ uniformly.
 The exponents $J_p=v_p(u)$ are independent and uniform on
-$\{0,\ldots,a_p\}$. With $v=H/u$ and $G=\gcd(u+v,|u-v|)$,
+$\lbrace0,\ldots,a_p\rbrace$. With $v=H/u$ and $G=\gcd(u+v,|u-v|)$,
 
 $$
 v_p(G)=\min(J_p,a_p-J_p)\quad(p\text{ odd}).
@@ -123,10 +127,12 @@ $$
 At $p=2$ the even-exponent central term is $2^{s(r+1)}$ instead of
 $2^{sr}$. Empty sums are zero. The number of distinct gcd values is
 
-$$\prod_{p^{a_p}\parallel H}\bigl(\lfloor a_p/2\rfloor+1\bigr).$$
+$$
+\prod_{p^{a_p}\parallel H}\bigl(\lfloor a_p/2\rfloor+1\bigr).
+$$
 
 Proof idea: remove $d=\gcd(u,v)$ and use
-$\gcd(u/d+v/d,v/d-u/d)\in\{1,2\}$, with two occurring exactly when
+$\gcd(u/d+v/d,v/d-u/d)\in\lbrace1,2\rbrace$, with two occurring exactly when
 the reduced factors are both odd. Then multiply the independent finite
 local sums and forget the ordering.
 
@@ -165,7 +171,9 @@ As $v_2(g)\le k$, the residual valuation is at least three.
 
 For an odd prime with $a=v_p(g)\ge2$, one has $p^a\le n$ and
 
-$$v_p(F)\ge1+p+\cdots+p^{a-1}\ge2a+1,$$
+$$
+v_p(F)\ge1+p+\cdots+p^{a-1}\ge2a+1,
+$$
 
 except that $p=3,a=2$ needs the separate observation
 $v_3(F)\ge v_3(12!)=5$. To justify the displayed bound, for $a\ge3$
@@ -185,7 +193,7 @@ Plain statement: under uniform sampling from $\mathcal S_n$, for $n\ge12$,
 
 $$
 \Pr(G\le n)=
-\frac{[n-\pi(n)+\pi(\lfloor n/3\rfloor)]\,2^{\pi(n)}}{\tau(n!/4)}.
+\frac{[n-\pi(n)+\pi(\lfloor n/3\rfloor)]\thinspace2^{\pi(n)}}{\tau(n!/4)}.
 $$
 
 Its logarithm is
@@ -206,7 +214,9 @@ $\pi(n)-\pi(\lfloor n/3\rfloor)$. This gives the exact probability.
 Theorem 1 of Erdős–Graham–Ivić–Pomerance [EGIP96] gives
 $\log\tau(n!)=(c_0+o(1))n/\log n$. If $E=v_2(n!)$, then
 
-$$\frac{\tau(n!/4)}{\tau(n!)}=\frac{E-1}{E+1},$$
+$$
+\frac{\tau(n!/4)}{\tau(n!)}=\frac{E-1}{E+1},
+$$
 
 so the same leading term holds for $\tau(H)$. Combine this with
 $\pi(n)\sim n/\log n$ and $\log n=o(n/\log n)$.
@@ -221,7 +231,7 @@ $$
 
 All sums on this page are over primes. For every **integer**
 $1\le K\le\lfloor n/3\rfloor$, the conditional distribution of $G$ given
-$G\le K$ is exactly uniform on $\{1,\ldots,K\}$.
+$G\le K$ is exactly uniform on $\lbrace1,\ldots,K\rbrace$.
 
 ### N4.10 A sharp quadratic range for the two-prime-band formula
 
@@ -249,13 +259,17 @@ $q_p=p^{\lceil e_p/2\rceil}$ for odd $p\le n/3$.
 Writing $k=\lfloor n/p\rfloor\ge3$, we have $e_p\ge k$ and
 $n<(k+1)p$. For every $k\ge3$,
 
-$$3^{\lceil k/2\rceil-2}\ge (k+1)^2/25.$$
+$$
+3^{\lceil k/2\rceil-2}\ge (k+1)^2/25.
+$$
 
 Check $k=3,4$. Advancing $k$ by two multiplies the left side by three,
 whereas the ratio on the right is at most $9/4$. Since $p\ge3$,
 
-$$q_p\ge p^{\lceil k/2\rceil}
-\ge\frac{(k+1)^2p^2}{25}>\frac{n^2}{25}.$$
+$$
+q_p\ge p^{\lceil k/2\rceil}
+\ge\frac{(k+1)^2p^2}{25}>\frac{n^2}{25}.
+$$
 
 **Two-adic threshold.** Put $q_2=2^{\lfloor(v_2(F)-1)/2\rfloor}$.
 For $n=12,13,14,15$ its values are $16,16,32,32$, respectively, all
@@ -280,7 +294,9 @@ Then $p^2>n$, $v_p(n!)=4$, and $p<n/3$. The two-band formula would
 give $B_n$, but removing $g^2=p^4$ removes exactly the prime $p$, so
 $R_n(g)=B_n/2$. Since
 
-$$\frac{p^2}{(5p-1)^2}\longrightarrow\frac1{25}\quad\text{from above},$$
+$$
+\frac{p^2}{(5p-1)^2}\longrightarrow\frac1{25}\quad\text{from above},
+$$
 
 every fixed constant greater than $1/25$ eventually includes these
 counterexamples. This limits this classification, not every possible
@@ -290,7 +306,7 @@ $128$, while an extrapolation gives $256$.
 ### N4.11 A uniform comparison with smooth numbers
 
 Plain statement: write
-$\Psi(X,y)=\#\{1\le g\le X:\text{every prime divisor of }g\text{ is at most }y\}$,
+$\Psi(X,y)=\operatorname{card}\lbrace1\le g\le X:\text{every prime divisor of }g\text{ is at most }y\rbrace$,
 including $g=1$. With $q_2,q_p$ as above, define
 
 $$
@@ -307,7 +323,9 @@ $$
 
 Moreover,
 
-$$\mathcal E_n=\frac{\tfrac12\log(3/2)+o(1)}{\log n}.$$
+$$
+\mathcal E_n=\frac{\tfrac12\log(3/2)+o(1)}{\log n}.
+$$
 
 Proof idea: the exact normalized multiplicity is a product of local weights
 in $[0,1]$. Large primes force weight zero; every departure from weight one
@@ -324,7 +342,9 @@ For a low odd prime, the local loss is at most $1_{q_p\mid g}$;
 at two it is at most $1_{q_2\mid g}$. For a prime in $(n/3,n/2]$,
 the valuation is two and the loss is exactly
 
-$$\tfrac12 1_{p\mid g}+\tfrac12 1_{p^2\mid g}.$$
+$$
+\tfrac12 1_{p\mid g}+\tfrac12 1_{p^2\mid g}.
+$$
 
 The second term is needed: a gcd containing $p^2$ is impossible, rather
 than having half multiplicity. Apply $1-\prod_i w_i\le\sum_i(1-w_i)$
@@ -411,7 +431,10 @@ $c_0=\sum_{k\ge1}\log(1+1/k)/k>\log2$.
 ### N4.13 Auxiliary scalar inequality
 
 Plain statement: for every natural number $r$,
-$$(2r+5)^2\le25\cdot3^r.$$
+
+$$
+(2r+5)^2\le25\cdot3^r.
+$$
 
 Proof idea: induction starting at $r=0$; the next quadratic is bounded
 by three times the preceding one. This supplies the scalar inequality

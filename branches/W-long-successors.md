@@ -1,6 +1,6 @@
 # How often one prime can recur on a long interval
 
-Here $I=\{n,\ldots,n+H\}$ with $n,H\ge0$. The span is $H$ and the
+Here $I=\lbrace n,\ldots,n+H\rbrace$ with $n,H\ge0$. The span is $H$ and the
 length is $H+1$. The argument below is AI-written. It extends the
 incidence question in [W1.8](W-structural-drafts.md) to long intervals.
 For short intervals see [the sharp classification](W-eight-successors.md).
@@ -37,9 +37,11 @@ The bound counts all pairs, including nonadjacent occurrences.
 **Plain statement:** For either condition of W1.12 let $T$ consist
 of the individual qualifying indices in $I$. Put $k=|T|$, with $b=m$ or $b=|C/C|$ respectively.
 Then for every integer $D\ge0$,
+
 $$
- (D+1)k\le H+D+1+b\binom{D+2}{3}.
+(D+1)k\le H+D+1+b\binom{D+2}{3}.
 $$
+
 In particular $k\le1+(3^{2/3}/2)b^{1/3}H^{2/3}$
 uniformly in $p,n,H$ and the specified residues.
 
@@ -72,10 +74,12 @@ At $H=0$ we have $k\le1$ directly.
 ### W1.14 Products of successors divide a power of their least common multiple
 
 **Plain statement:** Let $m\ge1$, $F_i=(i!)^m+1$, $P=\prod_{i\in I}F_i$
-and $L=\operatorname{lcm}_{i\in I}F_i$. For every integer $D\ge0$,
+and $L=\operatorname{lcm} _ {i\in I}F_i$. For every integer $D\ge0$,
+
 $$
- P\mid L^{\left\lfloor(H+D+1+m\binom{D+2}{3})/(D+1)\right\rfloor}.
+P\mid L^{\left\lfloor(H+D+1+m\binom{D+2}{3})/(D+1)\right\rfloor}.
 $$
+
 For $m=1$ the exponent can also be taken to be
 $2\lceil(H+1)/9\rceil$ when $H+1\ge10$.
 
@@ -96,9 +100,11 @@ any prime other than $23$ divides at most two terms per group.
 The prime $23$ occurs at $14,18,22$ only. Indeed indices at least
 $23$ are excluded, and the residues of $i!$ starting at zero modulo
 $23$ are
+
 $$
- 1,1,2,6,1,5,7,3,1,9,21,1,12,18,22,8,13,14,22,4,11,1,22.
+1,1,2,6,1,5,7,3,1,9,21,1,12,18,22,8,13,14,22,4,11,1,22.
 $$
+
 This list is checked by multiplying each entry by the next index.
 There are at least two groups if they are taken in full blocks of
 nine followed by the remaining indices, so the bound covers $23$

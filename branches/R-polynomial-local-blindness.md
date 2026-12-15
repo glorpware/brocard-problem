@@ -4,7 +4,7 @@ This branch classifies a specific obstruction to a local approach to Brocard's
 equation. Suppose that an integer candidate satisfies
 
 $$
- n!\mid m^2-1.
+n!\mid m^2-1.
  \tag{1}
 $$
 
@@ -38,7 +38,7 @@ with $v_p(0)=\infty$. We say that an integer $c$ is a **local square at
 $p$** if it is a square in $\mathbb Z_p$. Equivalently,
 
 $$
- \text{for every }k\ge1\text{ there is an integer }y_k
+\text{for every }k\ge1\text{ there is an integer }y_k
  \text{ with }y_k^2\equiv c\pmod{p^k}.
  \tag{2}
 $$
@@ -60,7 +60,7 @@ value is an integer has a root in $\mathbb Z_p$, by its nonnegative valuation.
 For a polynomial $F$, define $\mathcal B_F(n)$ to be the assertion
 
 $$
- \forall m\in\mathbb Z,\quad
+\forall m\in\mathbb Z,\quad
  m\ge2\ \land\ n!\mid m^2-1
  \quad\Longrightarrow\quad
  \forall\text{ primes }p\le n,\ F(m)\text{ is a local square at }p.
@@ -73,11 +73,11 @@ Call $F$ **eventually locally blind** if $\mathcal B_F(n)$ holds for
 every sufficiently large integer $n$. This is a definition of the property
 being classified, not a probabilistic assertion.
 
-For a nonzero $F$ and $s\in\{1,-1\}$, there are unique integers
+For a nonzero $F$ and $s\in\lbrace1,-1\rbrace$, there are unique integers
 $r_s\ge0$ and polynomials $G_s\in\mathbb Z[X]$ such that
 
 $$
- F(X)=(X-s)^{r_s}G_s(X),\qquad c_s:=G_s(s)\ne0.
+F(X)=(X-s)^{r_s}G_s(X),\qquad c_s:=G_s(s)\ne0.
  \tag{4}
 $$
 
@@ -90,10 +90,10 @@ the expansion of $F(s+T)$ in powers of $T$, without factorial denominators.
 
 **Plain statement:** A polynomial $F\in\mathbb Z[X]$ is eventually locally
 blind exactly when either it is the zero polynomial, or for both
-$s\in\{1,-1\}$, the integers in (4) satisfy
+$s\in\lbrace1,-1\rbrace$, the integers in (4) satisfy
 
 $$
- r_s\text{ is even},\qquad c_s\text{ is a positive integer square}.
+r_s\text{ is even},\qquad c_s\text{ is a positive integer square}.
  \tag{5}
 $$
 
@@ -118,7 +118,7 @@ zero to be a square at each endpoint would give a false classification.
 class are exactly
 
 $$
- F(X)=(X-1)^{2r}(X+1)^{2t}
+F(X)=(X-1)^{2r}(X+1)^{2t}
  \bigl(L(X)^2+(X^2-1)Q(X)\bigr),
  \tag{5a}
 $$
@@ -126,7 +126,7 @@ $$
 where $r,t\ge0$, $Q\in\mathbb Z[X]$, and
 
 $$
- L(X)=\frac{u+v}{2}+\frac{u-v}{2}X
+L(X)=\frac{u+v}{2}+\frac{u-v}{2}X
  \quad\text{for positive integers }u,v\text{ of the same parity}.
  \tag{5b}
 $$
@@ -151,7 +151,7 @@ tests modulo arbitrary powers of its prime divisors. Write
 $E(X)=(X-1)^r(X+1)^t$. Then (5a) implies
 
 $$
- n!\mid m^2-1
+n!\mid m^2-1
  \quad\Longrightarrow\quad
  F(m)\equiv\bigl(E(m)L(m)\bigr)^2\pmod{n!}
  \tag{5c}
@@ -169,14 +169,14 @@ endpoint orders fail the all-powers classification.
 and write $c_s=a_s^2$ with $a_s\ge1$. For each prime set
 
 $$
- t_p=\max\{v_p(a_1),v_p(a_{-1})\}.
+t_p=\max\lbrace v_p(a_1),v_p(a_{-1})\rbrace.
  \tag{6}
 $$
 
 Let $n\ge2$ satisfy the following finite list of conditions:
 
 $$
- \begin{split}
+\begin{split}
  v_2(n!)&\ge 2t_2+4,\\
  v_p(n!)&\ge 2t_p+1
  \quad\text{for every odd prime }p\mid a_1a_{-1}.
@@ -190,16 +190,16 @@ negative integers and the trivial roots $m=\pm1$. Consequently the smallest $n\g
 satisfying (7) is an effective eventual cutoff. It can be computed from
 
 $$
- v_p(n!)=\sum_{j\ge1}\left\lfloor\frac{n}{p^j}\right\rfloor.
+v_p(n!)=\sum_{j\ge1}\left\lfloor\frac{n}{p^j}\right\rfloor.
  \tag{8}
 $$
 
 An explicit, less economical upper bound for a sufficient cutoff is
 
 $$
- \max\left(
+\max\left(
  4t_2+8,\quad
- \max_{\substack{p\mid a_1a_{-1}\\p\text{ odd}}}p(2t_p+1)
+ \max_{\substack{p\mid a_1a_{-1}\cr p\text{ odd}}}p(2t_p+1)
  \right),
  \tag{9}
 $$
@@ -229,12 +229,12 @@ $G_s$ at $m$.
    $v_2(B-A)\ge2t+3$, because the quotient is then congruent to an
    odd square modulo 8. The local criteria stated above apply.
 
-Take any integer $m\notin\{-1,1\}$ satisfying (1), and an odd prime $p\le n$. Put
+Take any integer $m\notin\lbrace-1,1\rbrace$ satisfying (1), and an odd prime $p\le n$. Put
 $e=v_p(n!)\ge1$. Since $p^e\mid(m-1)(m+1)$ and an odd prime
-cannot divide both factors, there is an $s\in\{1,-1\}$ with
+cannot divide both factors, there is an $s\in\lbrace1,-1\rbrace$ with
 
 $$
- v_p(m-s)\ge e.
+v_p(m-s)\ge e.
  \tag{10}
 $$
 
@@ -243,7 +243,7 @@ $e\ge2t_p+1\ge2v_p(a_s)+1$. Otherwise $v_p(a_s)=0$, and
 $e\ge1$ gives the same inequality. By fact 1,
 
 $$
- v_p(G_s(m)-a_s^2)\ge v_p(m-s)\ge2v_p(a_s)+1.
+v_p(G_s(m)-a_s^2)\ge v_p(m-s)\ge2v_p(a_s)+1.
  \tag{11}
 $$
 
@@ -257,7 +257,7 @@ has 2-adic valuation 1. Their valuations add to at least $e$. Therefore
 one sign $s$ satisfies
 
 $$
- v_2(m-s)\ge e-1\ge2t_2+3\ge2v_2(a_s)+3.
+v_2(m-s)\ge e-1\ge2t_2+3\ge2v_2(a_s)+3.
  \tag{12}
 $$
 
@@ -290,7 +290,7 @@ of the leading coefficient.
 $k\ge e:=v_p(n!)$, put
 
 $$
- m_k=s+n!p^{k-e}.
+m_k=s+n!p^{k-e}.
  \tag{13}
 $$
 
@@ -298,7 +298,7 @@ Then $m_k-s$ is divisible by $n!$, so
 $n!\mid m_k^2-s^2=m_k^2-1$. Also
 
 $$
- v_p(m_k-s)=k,
+v_p(m_k-s)=k,
  \qquad
  v_p(G(m_k)-c)\ge k.
  \tag{14}
@@ -309,7 +309,7 @@ to infinity. Let $h=v_p(c)$. Whenever $k>h$, (14) implies
 $v_p(G(m_k))=h$, and hence
 
 $$
- v_p(F(m_k))=rk+h.
+v_p(F(m_k))=rk+h.
  \tag{15}
 $$
 
@@ -330,7 +330,7 @@ means $c=-a^2$ for a positive integer $a$. Take $p=2$ and
 $h=2v_2(a)$. For $k\ge\max(e,h+3,2)$, (14) gives
 
 $$
- \frac{G(m_k)}{2^h}
+\frac{G(m_k)}{2^h}
  \equiv -\left(\frac a{2^{h/2}}\right)^2
  \equiv7\pmod8.
  \tag{16}
@@ -352,26 +352,19 @@ generally large cofactor $(m_k^2-1)/n!$.
 1. A nonconstant affine polynomial $F(X)=AX+B$ is eventually locally
    blind if and only if there are distinct positive integers $u,v$ of
    the same parity such that
-   $$
-   A=\frac{u^2-v^2}{2},\qquad B=\frac{u^2+v^2}{2}.
-   \tag{17}
-   $$
+
+   $$A=\frac{u^2-v^2}{2},\qquad B=\frac{u^2+v^2}{2}. \tag{17}$$
+
    If $\gcd(A,B)=1$, these parameters are necessarily odd and coprime;
    conversely odd coprime parameters give $\gcd(A,B)=1$.
 2. For the primitive case of (17), at every $n\ge2$,
-   $$
-   \mathcal B_F(n)
-   \quad\Longleftrightarrow\quad
-   v_p(n!)>2v_p(uv)
-   \quad\text{for every odd }p\mid uv\text{ with }p\le n.
-   \tag{18}
-   $$
+
+   $$\mathcal B_F(n) \quad\Longleftrightarrow\quad v_p(n!)>2v_p(uv) \quad\text{for every odd }p\mid uv\text{ with }p\le n. \tag{18}$$
+
    In particular the exact least eventual cutoff is
-   $$
-   N_F=\max_{p\mid uv}
-   \min\{n\ge2:v_p(n!)\ge2v_p(uv)+1\}.
-   \tag{19}
-   $$
+
+   $$N_F=\max_{p\mid uv} \min\lbrace n\ge2:v_p(n!)\ge2v_p(uv)+1\rbrace. \tag{19}$$
+
    The primes in (19) are odd. For a constant square, an empty maximum can
    instead be taken to be 2.
 3. For any fixed finite family of eventually locally blind polynomials,
@@ -415,7 +408,7 @@ coprime. Then $A\equiv0\pmod4$. At $n\ge2$, (1) makes $m$
 odd, and
 
 $$
- F(m)=u^2+A(m-1)\equiv1\pmod8.
+F(m)=u^2+A(m-1)\equiv1\pmod8.
  \tag{20}
 $$
 
@@ -433,7 +426,7 @@ For necessity suppose $1\le e\le2t$. Set $U=n!/p^e$, so that
 $p\nmid AU$. Choose an integer $z$ satisfying
 
 $$
- AUz\equiv
+AUz\equiv
  \frac{p^{2t+1}-w^2}{p^e}
  \pmod{p^{2t+2-e}}.
  \tag{21}
@@ -445,7 +438,7 @@ large in that residue class and put $m=s+n!z$. Then $m\ge2$,
 $n!\mid m^2-1$, and by linearity
 
 $$
- F(m)=w^2+An!z\equiv p^{2t+1}\pmod{p^{2t+2}}.
+F(m)=w^2+An!z\equiv p^{2t+1}\pmod{p^{2t+2}}.
  \tag{22}
 $$
 
@@ -468,7 +461,7 @@ exceptional odd prime is 3, and (18) requires $v_3(n!)\ge3$ once
 eventual cutoff is
 
 $$
- N_{4X+5}=9.
+N_{4X+5}=9.
  \tag{23}
 $$
 
@@ -477,7 +470,7 @@ and G20, including all powers of each prime. Sharpness has the small
 explicit certificate
 
 $$
- n=8,\quad m=40321=8!+1,\quad
+n=8,\quad m=40321=8!+1,\quad
  F(m)=161289=9\cdot17921\equiv18\pmod{27}.
  \tag{24}
 $$
@@ -494,7 +487,7 @@ $a+b\equiv b-a\equiv1\pmod8$. Hence $a\equiv0\pmod4$.
 For every odd integer $m$,
 
 $$
- H(m)\equiv am+b=H(1)+a(m-1)\equiv1\pmod8,
+H(m)\equiv am+b=H(1)+a(m-1)\equiv1\pmod8,
  \tag{24a}
 $$
 
@@ -518,7 +511,7 @@ any additional relation between the selected roots of different probes.
 **Proof for rational probes.** At every integer $m$ with $B_0(m)\ne0$,
 
 $$
- \frac{A_0(m)}{B_0(m)}
+\frac{A_0(m)}{B_0(m)}
  =\frac{A_0(m)B_0(m)}{B_0(m)^2}.
  \tag{25}
 $$
@@ -534,7 +527,7 @@ value is an integer is needed.
 
 **Plain statement:** Two exact implementations agree on the following finite
 domains. The polynomial grid consists of every
-$F(X)=\sum_{i=0}^4 c_iX^i$ with each $c_i\in\{-3,-2,\ldots,3\}$;
+$F(X)=\sum_{i=0}^4 c_iX^i$ with each $c_i\in\lbrace-3,-2,\ldots,3\rbrace$;
 leading zero coefficients are allowed. All counts include every grid
 element exactly once.
 

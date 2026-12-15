@@ -40,7 +40,7 @@ Take the all-plus target. Put $1/\sqrt e<\theta\le1$ and fix $0<C<\theta\sqrt e/
 
 ### A5.38 Inert primes above a power cutoff
 
-**Plain statement:** For $C<C'<\theta\sqrt e/(2\log2)$ and the conductors of A5.37, there are fixed $0<\delta<r<\theta$ such that $\sum_{X^\delta<p\le X^r,\,\chi(p)=-1}1/p$ is bounded below by a positive constant.
+**Plain statement:** For $C<C'<\theta\sqrt e/(2\log2)$ and the conductors of A5.37, there are fixed $0<\delta<r<\theta$ such that $\sum_{X^\delta<p\le X^r,\thinspace\chi(p)=-1}1/p$ is bounded below by a positive constant.
 
 **Proof idea:** Sieve small primes out of a logarithmic interval ending at exponent $b$ with $b_1<b<r\sqrt e$, taking $b_1$ near its lower limit. Group by halving the exponent and truncate inclusion-exclusion at increasing orders. A5.37 gives small signed mass. The harmonic mass on any translate has a common upper bound by multiplying by small smooth numbers. The larger primes can account for only $\log(b/r)<1/2$ in reciprocal sum, so some inert mass must lie inside the band.
 
@@ -58,7 +58,7 @@ Take the all-plus target. Put $1/\sqrt e<\theta\le1$ and fix $0<C<\theta\sqrt e/
 
 ## Comparing ramified vectors of unrestricted height
 
-Here are consequences of [the moving-window proof](../docs/research/2026-12-11-rigidity.md). Fix $0<C<\sqrt e/(2\log 2)$ and $\varepsilon>0$. Put $L=\log X$, $M=\log L$, $H=\lfloor\rho L\rfloor$. For suitable fixed $\rho,\kappa>0$ the conclusions below hold simultaneously outside $O(X\exp(-\kappa L\log M/M))$ starts $X\le x<2X$. Write $G=\prod_{j=1}^H(x+j)$, $D_N=\operatorname{sf}(N!)$, $E=\{p>2:p\mid D_x,\ p\nmid G\}$ with $p$ prime. Use $w(p)=(\log p)/p$.
+Here are consequences of [the moving-window proof](../docs/research/2026-12-11-rigidity.md). Fix $0<C<\sqrt e/(2\log 2)$ and $\varepsilon>0$. Put $L=\log X$, $M=\log L$, $H=\lfloor\rho L\rfloor$. For suitable fixed $\rho,\kappa>0$ the conclusions below hold simultaneously outside $O(X\exp(-\kappa L\log M/M))$ starts $X\le x<2X$. Write $G=\prod_{j=1}^H(x+j)$, $D_N=\operatorname{sf}(N!)$, $E=\lbrace p>2:p\mid D_x,\ p\nmid G\rbrace$ with $p$ prime. Use $w(p)=(\log p)/p$.
 
 At any $N\in[x,x+H]$ take any $d\in W_1(N)$ of [B5.12](B-order-ranks.md) including the identity, with the extra column at two when applicable. Call $d$ and $-\operatorname{sf}(D_Nd)$ the two signed labels. The profile is the subset of $E$ dividing $d$.
 

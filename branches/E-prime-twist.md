@@ -13,11 +13,13 @@ choosing the progression of $\ell$.
 **Plain statement:** Take $\ell\equiv m\bmod8$. On the primes
 allowed in E3.93 for $D=\ell$, take positive squarefree products
 $d$ subject only to $(d/\ell)=1$. These classes lie in
-$\operatorname{Sel}_{\widehat\phi_\ell}(C_\ell/\mathbb Q)$.
+$\operatorname{Sel} _ {\widehat\phi_\ell}(C_\ell/\mathbb Q)$.
 Their pairing is the restriction of (2) of E3.94 plus
+
 $$
- \mathbf1_{2\mid a}\,rr^\top,\qquad r_p=[-1/p]
+\mathbf1_{2\mid a}\thinspace rr^\top,\qquad r_p=[-1/p]
 $$
+
 on **all** the chosen coordinates. In particular this extra
 matrix is independent of $\ell$ for a fixed set of primes.
 
@@ -50,8 +52,8 @@ $x+\ell b$ is square since $b\equiv1\bmod32$ and $8\mid x$.
 Thus $[x+\ell a]=[d]$. If $b$ is even, $\ell\equiv m\equiv-1\bmod8$.
 For $v_2(x)\le h-3$, $1+\ell b/x$ is square, making $x+\ell a$
 square. Otherwise $x+\ell a\equiv1\bmod8$ since $a\equiv-1\bmod32$.
-The pushout contribution is therefore $(d,e)_2$ for $a$ even
-and one for $b$ even. The exponent of $(d,e)_2$ is exactly the
+The pushout contribution is therefore $(d,e) _ 2$ for $a$ even
+and one for $b$ even. The exponent of $(d,e) _ 2$ is exactly the
 form $rr^\top$ by (14.9) of the Selmer paper. Multiplicativity
 of $(d/\ell)$ gives the asserted linear condition.
 
@@ -62,9 +64,11 @@ two disjoint finite sets of coordinates $I,J$. Only the diagonal
 entries on $J$ can vary. Write $r$ for the rank of the **whole
 rows** of $I$, $k=|J|$ and $R=r+k$. The largest attainable rank
 is $R$. For a completion $M$, restrict the form to
+
 $$
- H_M=\{x:x^\top Mx=0\}.
+H_M=\lbrace x:x^\top Mx=0\rbrace.
 $$
+
 The largest attainable rank there is
 
 - $R$ if the fixed diagonal on $I$ is zero and the completion
@@ -93,9 +97,11 @@ so the rank cannot exceed $R$. The kernel supported on $I$
 has dimension $|I|-r$, by symmetry. Below rank $R$ the full
 kernel has larger dimension. Pick $v$ in it with $v_j=1$ at
 some $j\in J$. Then
+
 $$
- \ker(M+e_j e_j^\top)=\ker M\cap\{x:x_j=0\}.
+\ker(M+e_j e_j^\top)=\ker M\cap\lbrace x:x_j=0\rbrace.
 $$
+
 Indeed, multiplying the new kernel equation by $v^\top$ gives
 $x_j=0$. The reverse inclusion is immediate. The flip raises
 rank by one and leaves all the $I$-rows unchanged. Iterate up
@@ -181,16 +187,20 @@ does not optimize all of the two-primary group of any twist.
 **Plain statement:** Fix $\epsilon>0$. For every sufficiently large
 Brown index $n$, put $N=n!/4$ and write $k$ for the number of odd
 primes with odd valuation in $N$. Some prime
+
 $$
- n<\ell,\qquad
+n<\ell,\qquad
  \log\ell\le(5.18\log2+o(1))n
 $$
+
 gives an orthogonal elementary direct summand of
 $\operatorname{Sha}(C_\ell/\mathbb Q)[2^\infty]$ of dimension at least
+
 $$
- k+n^{1/3-\epsilon},\qquad
+k+n^{1/3-\epsilon},\qquad
  k\sim(\log 2)n/\log n.
 $$
+
 In particular this is an auxiliary curve depending on the solution.
 
 **Proof idea:** Use the even-valuation primes on one side as

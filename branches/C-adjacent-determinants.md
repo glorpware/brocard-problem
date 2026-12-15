@@ -7,8 +7,9 @@ The results are unconditional AI deductions with independent AI reviews and a se
 ### C5.82 · How many powers does one determinant term cost?
 
 **Plain statement:** Over a field with additive valuation $v$ take an $mM$-square matrix with row indices $(k,e)$, $0\le k<M$, $0\le e<m$. Group the columns into $G$ sets and give each column an evaluation point. Each of $r$ selected rows is polynomial on each group with degree at most $k+d$ for some nonnegative integer $d$ depending on the row. If entries have valuation at least $\delta d$ on the selected rows and $P$ elsewhere, with $0<\delta\le1$, $m,G>0$ and $g\ge G/\delta$, then
+
 $$
- v(\det)\ge(mM-r)P+r^2/(2g)+r^2/(2m)-rM .
+v(\det)\ge(mM-r)P+r^2/(2g)+r^2/(2m)-rM .
 $$
 
 **Proof idea:** In a nonzero determinant the selected rows of degree below $t$ belong to a space of dimension at most $Gt$. This bounds the sum of their allowed degrees from below. Each $k$ occurs at most $m$ times, bounding their sum from above. Subtract, rescale and apply the entrywise valuation bound in each permutation term. A zero determinant has infinite valuation.
@@ -61,7 +62,7 @@ This theorem takes the polynomial and valuation bounds as hypotheses. It leaves 
 
 **Plain statement:** For n≥10⁹ two distinct positive integer multipliers a,b giving squares 1+a n!, 1+b n! have ab>n+1. If gcd(a,b)≤n³ then ab/gcd(a,b)²>n+1. The latter bound also holds for distinct divisors a,b of n! through n+1 yielding squares 1+n!/a and 1+n!/b. In particular at a Brown index n, every positive root z of 1 modulo n! above √(n!+1) satisfies z²≥1+(n+2)n!.
 
-**Proof idea:** The same depth and size inequalities hold for $F=q\,n!/r$ with $q,r\le n^3$ and $r\mid n!$. Absorb a common divisor in the numerator or the least common multiple of two divisors in the denominator. The next root of one after a Brown root comes from a distinct integer multiplier, so the first inequality applies.
+**Proof idea:** The same depth and size inequalities hold for $F=q\thinspace n!/r$ with $q,r\le n^3$ and $r\mid n!$. Absorb a common divisor in the numerator or the least common multiple of two divisors in the denominator. The next root of one after a Brown root comes from a distinct integer multiplier, so the first inequality applies.
 
 [Details](../docs/research/2026-12-12-multiplier-determinants.md).
 

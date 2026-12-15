@@ -45,7 +45,7 @@ $C=L^2-(-1)^{(p+1)/2}4^r$, $W_p=((p-1)!+1)/p$ and
 $H_a=\sum_{j=1}^a j^{-1}\bmod p$. Then
 
 $$
- p^2\mid F_a,\ p^2\mid F_b
+p^2\mid F_a,\ p^2\mid F_b
  \quad\Longleftrightarrow\quad
  H_a\equiv W_p\pmod p,\quad p^2\mid C .
 $$
@@ -54,7 +54,7 @@ $$
 The Wilson tail gives the sum; the central product gives the difference:
 
 $$
- u+v\equiv W_p-H_a,\qquad
+u+v\equiv W_p-H_a,\qquad
  4^r(v-u)\equiv-(-1)^r C/p\pmod p.
 $$
 
@@ -75,7 +75,7 @@ This excludes every fixed positive radius at all sufficiently large primes.
 
 **Plain statement:** Suppose $0\le x<x+d<p$ with $p$ an odd prime and
 $(x!,H_x)=((x+d)!,H_{x+d})$ in $\mathbb F_p^2$. Set
-$f_d(X)=\prod_{j=1}^d(X+j)-1$ and $R_d=\operatorname{Res}(f_d,f'_d)$.
+$f_d(X)=\prod_{j=1}^d(X+j)-1$ and $R_d=\operatorname{Res}(f_d,f' _ d)$.
 Then $p\mid R_d$ and $0<|R_d|\le d^d(d^d+1)^{d-1}$.
 If $d$ is even and $2x+d+1\ne p$, then $p^2\mid R_d$.
 Each fixed gap has a finite exceptional set of primes independent of $x$.
@@ -99,7 +99,7 @@ not on the distance between arbitrary solutions of Brocard's equation.
 square successor requires
 
 $$
- n!\equiv-1\pmod p,\qquad W_p+2q_p(2)\equiv0\pmod p,\qquad
+n!\equiv-1\pmod p,\qquad W_p+2q_p(2)\equiv0\pmod p,\qquad
  q_p(2)=\frac{2^{p-1}-1}{p}.
 $$
 
@@ -167,7 +167,7 @@ $p\equiv1\bmod4$. For $a=(p-1)/2-r$, $b=(p-1)/2+r$,
 simultaneous squares require
 
 $$
- \left(\frac{(2r-1)!!}{p}\right)=1 .
+\left(\frac{(2r-1)!!}{p}\right)=1 .
 $$
 
 If this character is $-1$, exactly one successor is a nonresidue.
@@ -209,7 +209,7 @@ to $k=0$. [Bounds and proof](../docs/research/U-wilson-tails.md)
 **Plain statement:** For integers $X\ge4$, $H\ge1$, there are at most
 
 $$
- \frac{H\log2+\tfrac12 H(H+1)\log H}{\log(X+1)}
+\frac{H\log2+\tfrac12 H(H+1)\log H}{\log(X+1)}
 $$
 
 pairs $(n,k)$ with $X\le n\le 2X$, $1\le k\le H$,
@@ -334,7 +334,7 @@ for $F_n$ it must exceed $n$. [Full local argument](../docs/research/U-wilson-ta
 $p\mid A-1$. In that case
 
 $$
- F_n/p\equiv W_p+(A-1)/p-H_k\pmod p .
+F_n/p\equiv W_p+(A-1)/p-H_k\pmod p .
 $$
 
 **Proof idea:** Expand $T=A\prod_{j=1}^k(1-p/j)$ modulo $p^2$; retain
@@ -357,7 +357,7 @@ natural number $F$ cannot be square.
 **Plain statement:** For $a,r\ge0$, $p=2(a+r)+1$, even without primality,
 
 $$
- 4^r\prod_{j=1}^{2r}(a+j)=\prod_{j=1}^r\bigl(p^2-(2j-1)^2\bigr).
+4^r\prod_{j=1}^{2r}(a+j)=\prod_{j=1}^r\bigl(p^2-(2j-1)^2\bigr).
 $$
 
 **Proof idea:** Peel off the two extreme factors and induct on $r$,

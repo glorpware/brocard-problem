@@ -14,7 +14,7 @@ Use natural logarithms. A Brown index $i$ has $i!+1=m^2$. Its prime-power blocks
 
 ### C10.2 A signed autocorrelation estimate in rank order
 
-**Plain statement:** For a continuous compactly supported piecewise linear real function $f$ with nonzero integral, put $B(u)=\int f(v)f(v+u)\,dv$, $\rho_f=(\int B)^2/(4B(0)J)$ with $J\ge\int|u B(u)|\,du$, and $c=\log2+(\log3)/2$. The Brown count through $X$ is at most $2(\log X)^3/(3c^2\rho_f)+O_f((1+\log X)^2)$ with a fixed choice of $J$.
+**Plain statement:** For a continuous compactly supported piecewise linear real function $f$ with nonzero integral, put $B(u)=\int f(v)f(v+u)\thinspace dv$, $\rho_f=(\int B)^2/(4B(0)J)$ with $J\ge\int|u B(u)|\thinspace du$, and $c=\log2+(\log3)/2$. The Brown count through $X$ is at most $2(\log X)^3/(3c^2\rho_f)+O_f((1+\log X)^2)$ with a fixed choice of $J$.
 
 **Proof idea:** [Order the indices](../docs/research/2026-12-11-signed-kernel.md) in logarithmic shells and separate the signs at 3. Tensor the prime-layer vectors with short interval indicators to divide each inner product by the larger index. The off-diagonal bounds telescope in a squared logarithm. Pair the resulting Gram matrix with an autocorrelation on the ranks. The aligned coordinates at 2 and 3 supply a lower bound. Optimizing the scale and summing shells gives the claim.
 
@@ -26,7 +26,7 @@ Use natural logarithms. A Brown index $i$ has $i!+1=m^2$. Its prime-power blocks
 
 ### C10.4 Fourier positivity survives a small signed perturbation
 
-**Plain statement:** For the cosine on $[-1,1]$ given by $\cos(\pi x/2)$, add a small constant negative value just beyond both ends on intervals of fixed length in $(0,1/10]$ and take zero elsewhere. For its autocorrelation $B$, the Fourier transform of $K(u)=B(u)-|u|\,|B(u)|$ stays strictly positive and $\int K/B(0)>8/\pi^2$ for all sufficiently small positive perturbation sizes.
+**Plain statement:** For the cosine on $[-1,1]$ given by $\cos(\pi x/2)$, add a small constant negative value just beyond both ends on intervals of fixed length in $(0,1/10]$ and take zero elsewhere. For its autocorrelation $B$, the Fourier transform of $K(u)=B(u)-|u|\thinspace|B(u)|$ stays strictly positive and $\int K/B(0)>8/\pi^2$ for all sufficiently small positive perturbation sizes.
 
 **Proof idea:** At zero perturbation a Gram representation gives strict positivity at bounded frequencies. A point mass in the second derivative controls the high frequencies. The negative part of the perturbed autocorrelation has second derivative tending to zero in total variation. The [first-order gain](../docs/research/2026-12-11-signed-kernel.md#separate-check-of-the-fourier-positivity-idea) in the integral exceeds the possible loss from this negative part. C10.3 uses a separate rational certificate.
 

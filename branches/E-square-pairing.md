@@ -18,12 +18,14 @@ $[x/q]=(1-(x/q))/2$ with $(x/q)$ the Legendre symbol.
 products $d$ of primes in $A_-\cup A_+$ with $d\equiv1\bmod8$
 and $(d/q)=1$ for $q\in R$. These conditions are linear on the
 binary prime exponents. The triples $(d,d,1)$ belong to
-$\operatorname{Sel}_2(E)$ and on this subspace
+$\operatorname{Sel} _ 2(E)$ and on this subspace
+
 $$
- \beta_2(d,e)=
- \prod_{p\in A_+}(d,e)_p\,
+\beta_2(d,e)=
+ \prod_{p\in A_+}(d,e) _ p\thinspace
  (-1)^{\sum_{q\in T}[d/q][e/q]}.                         \tag{1}
 $$
+
 The symbol in the first product is a quadratic Hilbert symbol.
 
 **Proof idea:** Two conics have immediate rational points because
@@ -46,16 +48,20 @@ table there also proves membership directly.
 At each place set the projective denominator equal to one, using
 generic points. Write the coordinates of the covering as $X,Y,w$,
 so
+
 $$
- w^2-dY^2=1,\qquad w^2-dX^2=B^2.
+w^2-dY^2=1,\qquad w^2-dX^2=B^2.
 $$
+
 On omitting $X,Y$ use the tangents at $(Y,w)=(0,1)$ and
 $(X,w)=(0,B)$ respectively. Their lines are $L_1=w-1$ and
 $L_2=w-B$. For the triple $(e,e,1)$, (2) of E3.126 therefore
 uses just
+
 $$
- (F,e)_p,\qquad F=(w-1)(w-B)
+(F,e) _ p,\qquad F=(w-1)(w-B)
 $$
+
 at each place, since $f_1 f_2=L_2/L_1$ has the same class as
 $F$. Choose points avoiding zeros of all factors used below.
 The real and dyadic symbols are one by the restrictions on $e$.
@@ -75,7 +81,7 @@ allow common prime divisors of $d$ and $e$.
   unit congruent to one except possibly when $w$ is integral
   and $w\equiv-1\bmod p$. There use
   $F=dX^2(w-1)/(w+B)$, with both terms in the ratio congruent
-  to $-2$. Thus the contribution is $(d,e)_p$ even for $p\mid d$.
+  to $-2$. Thus the contribution is $(d,e) _ p$ even for $p\mid d$.
 - For $p\nmid aB$ both $d,e$ are units. Negative valuation of
   $w$ gives even valuation of $F$. Otherwise the factors within
   each pair $w\pm1$ and $w\pm B$ cannot vanish together modulo

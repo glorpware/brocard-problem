@@ -1,14 +1,14 @@
 # Repeated rational norm equations for the order rows
 
-**Precise link.** The [full proof and algorithm](../docs/research/2026-12-11-conic-tower.md) use the maximal order of $\mathbb Q(\sqrt D)$, with $D>1$ squarefree. Let $G$ be its narrow class group, $2^s$ the exponent of the 2-part of $G$, $E$ the binary space on the $r$ ramified primes, and $d_*$ the unique nonempty principal relation of A6.84. We use the label $d$ for a subset of ramified primes by multiplying them.
+**Precise link.** The [full proof and algorithm](../docs/research/2026-12-11-conic-tower.md) use the maximal order of $\mathbb Q(\sqrt D)$, with $D>1$ squarefree. Let $G$ be its narrow class group, $2^s$ the exponent of the 2-part of $G$, $E$ the binary space on the $r$ ramified primes, and $d_\ast$ the unique nonempty principal relation of A6.84. We use the label $d$ for a subset of ramified primes by multiplying them.
 
 For odd unramified primes $p$ in a finite set $P$, put $M_p=p-(D/p)$, $r_p=v_2(M_p)$ and $R=\max r_p$, with empty maximum zero. Let $U$ be the product of the 2-parts of their norm-one residue groups. The distinguished vector $v\in U$ is obtained by projecting the totally positive generator $\eta$ to these 2-parts. The order of its coordinate at $p$ is $2^{\lambda_p}$. We want the orders even if the generator is too large to write down.
 
 ### B5.31 Chains of norm equations recover the unit orders
 
-**Plain statement:** The depth-$k$ chain output $\mathcal H_k$ of §2 is a subgroup of $E\times U/2^kU$. For $k\ge\max(1,s,R,s+R-1)$ it consists exactly of the identity ramified vector with all even multiples of $v$, and $d_*$ with all odd multiples. A stopping test recovers $d_*$ and the orders of the coordinates without prior knowledge of $s$.
+**Plain statement:** The depth $k$ chain output $\mathcal H_k$ of §2 is a subgroup of $E\times U/2^kU$. For $k\ge\max(1,s,R,s+R-1)$ it consists exactly of the identity ramified vector with all even multiples of $v$, and $d_\ast$ with all odd multiples. A stopping test recovers $d_\ast$ and the orders of the coordinates without prior knowledge of $s$.
 
-**Proof idea:** In ideals modulo rational ideals, take successive steps $(x_i)=I_i+2I_{i+1}$ from a ramified product $I_0$. Add the residue vectors of $x_i/\bar x_i$ with coefficients $(-2)^i$. The classes $[I_i]$ in $G$ are successive halves up to sign, and at sufficient depth the early ideals are principal. Their generators telescope up to even multiples of $v$, with a final ramified term killed by two. Project onto each cyclic coordinate and stop where the possible values at $d_*$ all have the same order. For $D=\operatorname{sf}(n!)$, A6.80 then leaves only the dyadic block to try.
+**Proof idea:** In ideals modulo rational ideals, take successive steps $(x_i)=I_i+2I_{i+1}$ from a ramified product $I_0$. Add the residue vectors of $x_i/\bar x_i$ with coefficients $(-2)^i$. The classes $[I_i]$ in $G$ are successive halves up to sign, and at sufficient depth the early ideals are principal. Their generators telescope up to even multiples of $v$, with a final ramified term killed by two. Project onto each cyclic coordinate and stop where the possible values at $d_\ast$ all have the same order. For $D=\operatorname{sf}(n!)$, A6.80 then leaves only the dyadic block to try.
 
 ### B5.32 Linear generation using a bounded number of conics
 
@@ -18,13 +18,13 @@ For odd unramified primes $p$ in a finite set $P$, put $M_p=p-(D/p)$, $r_p=v_2(M
 
 ### B5.33 Simultaneous order constraints on the same initial vector
 
-**Plain statement:** At $f=f_{u+2}$ from B5.16, let $E_{u,k}$ retain the initial vectors whose depth-$k$ output is represented by an element of $U[2^{u+1}]$. These are exactly the ramified products whose narrow order class belongs to $2^kG_f+\pi(U[2^{u+1}])$, with $\pi$ the order-change map. At a solution with $v_2(h)=u$ they must retain $d_*$.
+**Plain statement:** At $f=f_{u+2}$ from B5.16, let $E_{u,k}$ retain the initial vectors whose depth $k$ output is represented by an element of $U[2^{u+1}]$. These are exactly the ramified products whose narrow order class belongs to $2^kG_f+\pi(U[2^{u+1}])$, with $\pi$ the order-change map. At a solution with $v_2(h)=u$ they must retain $d_\ast$.
 
 **Proof idea:** Project each step to the order class group and telescope modulo $2^k$. For the reverse inclusion lift a chain of classes in the maximal order, taking any ideals representing them away from the test primes. The discrepancy in residues is a multiple of $2v$ modulo $2^kU$. Change the generator by a totally positive unit to remove that discrepancy. The test at depth one is precisely $W_f$.
 
 ### B5.34 Higher ranks as dimensions
 
-**Plain statement:** For $f$ supported on primes with $r_p\ge k+1$, require the depth-$k$ output to vanish modulo $2^kU$. The dimension of the surviving ramified space is $1-\omega(f)+r_{2^{k+1}}(G_f)$ with the rank convention of B5.13.
+**Plain statement:** For $f$ supported on primes with $r_p\ge k+1$, require the depth $k$ output to vanish modulo $2^kU$. The dimension of the surviving ramified space is $1-\omega(f)+r_{2^{k+1}}(G_f)$ with the rank convention of B5.13.
 
 **Proof idea:** The vanishing test says the ramified class is a $2^k$-th power. In the order-change kernel the 2-torsion is represented by multiples of $v$ and by $U[2]$. The latter maps to zero modulo $2^k$, while $v$ is represented by the ramified relation. Thus the image of the ramified columns is that of all the 2-torsion. Compute its dimension by subtracting ranks as in B5.13.
 

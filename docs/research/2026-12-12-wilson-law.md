@@ -6,15 +6,15 @@ Choose a prime $p$ uniformly in $[X,2X)$. Write $\log$ for the natural
 logarithm, $\log_2$ for the base-two logarithm and take integers
 
 $$
- J=J(X)\longrightarrow\infty,\qquad
- J=o\!\left(\frac{\log X}{\log\log X}\right),\qquad
+J=J(X)\longrightarrow\infty,\qquad
+ J=o\negthinspace\left(\frac{\log X}{\log\log X}\right),\qquad
  h=\lfloor\log_2 J\rfloor+b
 $$
 
 for any fixed integer $b$. At positions $i=1,\ldots,J$ record the signs
 
 $$
- \xi_i(p)=\left(\frac{(p-1-i)!+1}{p}\right).
+\xi_i(p)=\left(\frac{(p-1-i)!+1}{p}\right).
 $$
 
 A minus sign certifies a nonsolution of Brocard's equation at $n=p-1-i$.
@@ -27,7 +27,7 @@ length exactly $h+r$ with $r\ge0$. The total variation distance from this
 entire configuration to independent Poisson counts at the sites
 
 $$
- (i,r)\in\{1,\ldots,J\}\times\mathbb Z_{\ge0},
+(i,r)\in\lbrace1,\ldots,J\rbrace\times\mathbb Z_{\ge0},
  \qquad \text{mean at each site } 2^{-h-r-2},
  \tag{1}
 $$
@@ -41,10 +41,10 @@ In particular, the number of beginnings of runs of length at least $h$
 is within $o(1)$ in total variation of a Poisson variable of mean
 $\lambda_X=J2^{-h-1}$. Its actual mean is $\lambda_X+o(1)$.
 Each such beginning counts once regardless of the number of overlapping
-length-$h$ words in that run. Consequently
+length $h$ words in that run. Consequently
 
 $$
- \Pr(L_p<\lfloor\log_2 J\rfloor+b)
+\Pr(L_p<\lfloor\log_2 J\rfloor+b)
    =\exp(-2^{-b-1}u_X)+o(1),\qquad
  u_X=J/2^{\lfloor\log_2 J\rfloor}.
  \tag{2}
@@ -86,7 +86,7 @@ assert convergence of every untrimmed high moment.
 ## 2. Prime averages for smooth quadratic characters
 
 Put $f_i=i!-(-1)^i$ and $W_i=i!f_i$. Wilson's theorem gives
-$(p-1-i)!\,i!\equiv(-1)^{i+1}\pmod p$, by multiplying the last $i$
+$(p-1-i)!\thinspace i!\equiv(-1)^{i+1}\pmod p$, by multiplying the last $i$
 factors of $(p-1)!$. Thus $(i!)^2((p-1-i)!+1)\equiv W_i\bmod p$
 as in [B3](../../branches/B-modular.md). Each $W_i$ here is positive and
 $\log W_i=O(J\log J)=o(\log X)$. For large $X$ all symbols are signs.
@@ -105,7 +105,7 @@ primitivity and distinctness by the Chinese remainder theorem.
 Write
 
 $$
- L=\log X,\quad U=\log L,\quad D=\log J,\quad M=LD/U .
+L=\log X,\quad U=\log L,\quad D=\log J,\quad M=LD/U .
 $$
 
 We consider lists of at most $J^K$ distinct classes, each represented by
@@ -113,7 +113,7 @@ a product of at most $K D$ rows, for any fixed $K$. Their characters
 and pairwise products have moduli $q$ satisfying
 
 $$
- \log q\ll_K JD^2,\qquad \log P^+(q)\ll_K JD,
+\log q\ll_K JD^2,\qquad \log P^+(q)\ll_K JD,
  \tag{3}
 $$
 
@@ -128,7 +128,7 @@ For any fixed $a>0$, any nonprincipal character with modulus as in (3)
 and any interval of length $N\ge e^{aM}$ we have, for some $c_a>0$,
 
 $$
- \left|\sum_{n\in I}\chi(n)\right|\ll_{a,K}
+\left|\sum_{n\in I}\chi(n)\right|\ll_{a,K}
  N\exp(-c_a\sqrt M).
  \tag{4}
 $$
@@ -164,7 +164,7 @@ this smaller range therefore uses no short character sum theorem.
 For a list as above and complex coefficients $b_d$ we have
 
 $$
- \mathbb E_p\left|\sum_d b_d\chi_d(p)\right|^2
+\mathbb E_p\left|\sum_d b_d\chi_d(p)\right|^2
        \ll \sum_d |b_d|^2.
  \tag{5}
 $$
@@ -174,7 +174,7 @@ to smooth moduli that can be larger. Put $z=X^{1/10}$, restrict $d,r$ in
 the following weights to squarefree integers at most $z$, and set
 
 $$
- G=\sum_r\frac1{\varphi(r)},\qquad
+G=\sum_r\frac1{\varphi(r)},\qquad
  \lambda_d=\frac dG \sum_{d\mid r}\frac{\mu(r/d)\mu(r)}{\varphi(r)},
  \qquad w(n)=\left(\sum_{d\mid n}\lambda_d\right)^2 .
 $$
@@ -185,7 +185,7 @@ gives $G\ge\sum_{n\le z}1/n$. Also $\lambda_1=1$ and
 $|\lambda_d|\le d/\varphi(d)\le G$, with
 $G\le\prod_{q\le z,\ q\ {\rm prime}}(1-1/q)^{-1}\ll(\log z)^{O(1)}$
 by partial summation of the [prime number theorem](https://dlmf.nist.gov/27.2.E3).
-Inversion gives $\sum_{d:\,r\mid d}\lambda_d/d=\mu(r)/(G\varphi(r))$,
+Inversion gives $\sum_{d:\thinspace r\mid d}\lambda_d/d=\mu(r)/(G\varphi(r))$,
 so expanding $(d,e)=\sum_{r\mid(d,e)}\varphi(r)$ gives
 $\sum_{d,e}\lambda_d\lambda_e/[d,e]=1/G$, with $[d,e]$ the least
 common multiple. Hence $\sum_{X\le n<2X} w(n)=X/G+O(z^2 G^2)$.
@@ -196,7 +196,7 @@ Apply (4) on multiples of $[d,e]$, factoring out the character value
 there. The length is at least $X^{4/5}$, and
 
 $$
- \sum_{d,e\le z}\frac1{[d,e]}
+\sum_{d,e\le z}\frac1{[d,e]}
  \le\sum_{r\le z}\frac1r\left(\sum_{m\le z/r}\frac1m\right)^2
  \ll(1+\log z)^3
  \tag{6}
@@ -205,7 +205,7 @@ $$
 by grouping according to the greatest common divisor. Thus each
 off-diagonal term costs $\ll_B X L^{-B}$ for arbitrary fixed $B$.
 The number of characters is at most $L^K$ eventually. Cauchy–Schwarz
-and $\#\{X\le p<2X\}\sim X/L$ prove (5).
+and $\operatorname{card}\lbrace X\le p<2X\rbrace\sim X/L$ prove (5).
 
 For any prescribed word on $O(D)$ positions of rank $\rho$ modulo squares,
 expand its indicator as the product of $(1\pm\xi_i)/2$. Each resulting
@@ -214,7 +214,7 @@ coefficients have absolute values at most $2^{-\rho}$ and total absolute
 sum at most one. Since the indicator is its own square, (5) gives
 
 $$
- \Pr_p(\text{word})\ll 2^{-\rho}.
+\Pr_p(\text{word})\ll 2^{-\rho}.
  \tag{7}
 $$
 
@@ -224,7 +224,7 @@ For any fixed $B,\epsilon>0$, all but $O_{K,B,\epsilon}(J^\epsilon)$
 nonprincipal characters in a list as above satisfy
 
 $$
- \left|\mathbb E_p\chi_d(p)\right| \ll_{K,B,\epsilon} L^{-B}.
+\left|\mathbb E_p\chi_d(p)\right| \ll_{K,B,\epsilon} L^{-B}.
  \tag{8}
 $$
 
@@ -236,13 +236,13 @@ errors small enough to sum over all tuples of starts.
 in $[-2,2]$, equal to one on $[0,1]$. For $Z\ge2$ write
 
 $$
- \theta_Z(n)=\sum_{d\mid n}\mu(d)g(\log d/\log Z).
+\theta_Z(n)=\sum_{d\mid n}\mu(d)g(\log d/\log Z).
 $$
 
 It is one at $n=1$ and zero at $2\le n\le Z$. For fixed $C>0$,
 
 $$
- \sum_{n\le Z^C}\frac{\theta_Z(n)^2}{n}\ll_{C,g}1 .
+\sum_{n\le Z^C}\frac{\theta_Z(n)^2}{n}\ll_{C,g}1 .
  \tag{9}
 $$
 
@@ -255,7 +255,7 @@ absolutely, as is also seen by replacing the coefficients at each prime
 by their absolute values. The sum inside the double integral is
 
 $$
- \zeta(s)\prod_{p}
+\zeta(s)\prod_{p}
  \left(1-p^{-s-itu}-p^{-s-ivu}+p^{-s-i(t+v)u}\right).
 $$
 
@@ -266,7 +266,7 @@ uniformly. The two zeta factors in the numerator cost $O(u^{-2})$.
 For the inverses use
 
 $$
- |1/\zeta(s+itu)|\ll u(1+|t|)^2 .
+|1/\zeta(s+itu)|\ll u(1+|t|)^2 .
 $$
 
 Indeed near one use the simple pole, which follows by comparing the
@@ -280,7 +280,7 @@ Call a nonprincipal character exceptional if its Dirichlet $L$-function
 has a zero
 
 $$
- \rho_\chi=\beta_\chi+i\gamma_\chi,\qquad
+\rho_\chi=\beta_\chi+i\gamma_\chi,\qquad
  1-2\alpha\le\beta_\chi\le1,\quad |\gamma_\chi|\le 2T .
 $$
 
@@ -289,7 +289,7 @@ with fixed $0<\tau<1/10$ to be chosen, and $Z=Y^{1/8}$. For this paragraph
 write $\rho=\rho_\chi$. Uniformly for $Y\le N\le Y^4$,
 
 $$
- \sum_{m>N}\chi(m)m^{-\rho}\ll_{F} L^{-F}
+\sum_{m>N}\chi(m)m^{-\rho}\ll_{F} L^{-F}
  \tag{10}
 $$
 
@@ -297,7 +297,7 @@ for any fixed $F$ with constants also depending on $K,A,\tau$. Indeed
 up to $H=X^2q^2$ use (4) and partial summation, costing at most
 
 $$
- O((1+T)(1+\log H)H^{2\alpha}e^{-c_\tau\sqrt M}).
+O((1+T)(1+\log H)H^{2\alpha}e^{-c_\tau\sqrt M}).
 $$
 
 Here $\log H\ll_K LU$ by (3), so $H^{2\alpha}\le\exp(O_{K,A}(U^2))$.
@@ -312,7 +312,7 @@ $O_F(L^{-F})$. By (6) the sum of the absolute outer weights is at most
 $O_g((1+\log Y)^3 Y^{(9/2)\alpha})$, a fixed power of $L$. Therefore
 
 $$
- \sum_{n\le Y^4}\frac{\theta_Y(n)\theta_Z(n)\chi(n)}{n^{\rho}}
+\sum_{n\le Y^4}\frac{\theta_Y(n)\theta_Z(n)\chi(n)}{n^{\rho}}
     =o(1),\qquad
  \left|\sum_{Y<n\le Y^4}
  \frac{\theta_Y(n)\theta_Z(n)\chi(n)}{n^\rho}\right|\ge\tfrac12
@@ -333,7 +333,7 @@ partial sums from one to endpoints in $[Y/[d,e],Y^4/[d,e]]$ satisfy
 real part at most $-1+4\alpha$ costs at most
 
 $$
- \ll (1+T)(1+\log Y)Y^{16\alpha} e^{-c_{\tau/2}\sqrt M}/[d,e]
+\ll (1+T)(1+\log Y)Y^{16\alpha} e^{-c_{\tau/2}\sqrt M}/[d,e]
 $$
 
 per pair, including the factor from $[d,e]$. Sum by (6).
@@ -345,7 +345,7 @@ inner products with $a$ and use Cauchy–Schwarz on the sum of the
 vectors. By (11),
 
 $$
- E^2/4\ll E Y^{16\alpha}+E^2 O_F(L^{-F}).
+E^2/4\ll E Y^{16\alpha}+E^2 O_F(L^{-F}).
 $$
 
 It follows that $E\ll Y^{16\alpha}=J^{16A\tau}$. Choose
@@ -367,7 +367,7 @@ on radius $9\alpha/4$. Cauchy's derivative estimate on radius $2\alpha$
 now gives
 
 $$
- \left|\frac{L'}{L}(s,\chi)\right|\ll L^3
+\left|\frac{L'}{L}(s,\chi)\right|\ll L^3
  \quad (1-\alpha\le\Re s\le 1+1/L,\ |\Im s|\le T).
 $$
 
@@ -413,7 +413,7 @@ $O(J^{1-\eta/6})$ integers by summing $J/u^2$. For $a=1/(2V)$ the
 sum of $S^a$ over $m\le J$ is at most
 
 $$
- J\prod_{q\le y,\ q\ {\rm prime}} (1-q^{a-1})^{-1}
+J\prod_{q\le y,\ q\ {\rm prime}} (1-q^{a-1})^{-1}
  \le J\exp(O(V\sqrt D))
 $$
 
@@ -432,7 +432,7 @@ applies. Consequently on any prime coordinate of $Q_{j,t}$, the
 transition vectors
 
 $$
- T_{j,u}=[W_{j+u-1}W_{j+u}],\qquad 1\le u\le H,
+T_{j,u}=[W_{j+u-1}W_{j+u}],\qquad 1\le u\le H,
  \tag{12}
 $$
 
@@ -446,7 +446,7 @@ For fixed $b,R,\delta$ the expected number of runs of length at least
 $h$ starting outside the retained positions $j+1$ is at most
 
 $$
- O_b(\delta)+o(1).
+O_b(\delta)+o(1).
  \tag{13}
 $$
 
@@ -471,7 +471,7 @@ exception count.
 For **every** start in the segment the rank is at least
 
 $$
- c\frac{\log Y\,\log\log\log Y}{\log\log Y}
+c\frac{\log Y\thinspace\log\log\log Y}{\log\log Y}
  \tag{14}
 $$
 
@@ -490,7 +490,7 @@ by the Catalan identity. The second follows by counting compositions
 allowing zeros. Hence $i^aP(1/i)\in4^{-a}\mathbb Z$ and
 
 $$
- \left|\sqrt{\prod_\nu(i+t_\nu)}-i^aP(1/i)\right|
+\left|\sqrt{\prod_\nu(i+t_\nu)}-i^aP(1/i)\right|
  \le 2\cdot4^a(2l)^{a+1}/i <4^{-a}.
 $$
 
@@ -515,9 +515,9 @@ $Y\le\sqrt J+h$, while $Y\gg h$. The cost over these segments is
 bounded by a constant times
 
 $$
- \sum_{Y\ {\rm dyadic},\ Y\gg h}
+\sum_{Y\ {\rm dyadic},\ Y\gg h}
  \left(Y^{-1/2}+
-  \exp\left(-c'\frac{\log Y\,\log\log\log Y}{\log\log Y}\right)\right)
+  \exp\left(-c'\frac{\log Y\thinspace\log\log\log Y}{\log\log Y}\right)\right)
  =o(1)
 $$
 
@@ -535,7 +535,7 @@ All constants below can depend on $k,b,R,\delta$. We show that for
 some $\kappa>0$,
 
 $$
- \sum_{\rho<\sum l_j} 2^{-\rho}\ll J^{-\kappa},
+\sum_{\rho<\sum l_j} 2^{-\rho}\ll J^{-\kappa},
  \qquad
  \sup_{d>1}\ \sum_{[d]\in S}2^{-\rho}\ll J^{-\kappa},
  \tag{15}
@@ -629,7 +629,7 @@ is in the span of the retained previous projected transitions.
 If the original rank increase were less than $h/10$, then
 
 $$
- d-\dim K_0\le h/10+o(h).
+d-\dim K_0\le h/10+o(h).
 $$
 
 Indeed projection and omitting current vectors cannot increase the
@@ -659,7 +659,7 @@ Assign each of these positions one such $v$, with previous start $j'$
 and shift $u$. The fraction
 
 $$
- (j'+u)/(j+t)
+(j'+u)/(j+t)
 $$
 
 has reduced denominator at most $J^{\eta+\epsilon_0}$ by cancellation
@@ -674,8 +674,8 @@ To reach $0.7h$, at least two previous blocks must each cover
 $\ge h/(10k)$ positions. Otherwise one supplies at most $1+H/2$
 and all others together less than $h/10$. For these two blocks both
 numerators and denominators are at most $20k$ for large $J$.
-The relations $b'_i j'_i=a_i j+O_k(h)$ for $i=1,2$ give
-$|a_2 b'_1 j'_1-a_1 b'_2 j'_2|=O_k(h)$, violating the first
+The relations $b' _ i j' _ i=a_i j+O_k(h)$ for $i=1,2$ give
+$|a_2 b' _ 1 j' _ 1-a_1 b' _ 2 j' _ 2|=O_k(h)$, violating the first
 exclusion of §4.2. This contradiction proves the rank increase.
 Hence all tuples with a constrained block contribute
 $O(J^{-\epsilon_0+o(1)}+J^{-1/10+o(1)})$ in total.
@@ -721,7 +721,7 @@ For the disjoint tuples of §4, prescribe any sign word on each interval.
 Writing $E_{\mathbf j}$ for simultaneous occurrence, we have
 
 $$
- \sum_{\mathbf j}
+\sum_{\mathbf j}
   \left|\Pr_p(E_{\mathbf j})-2^{-\sum l_j}\right|=o(1).
  \tag{16}
 $$
@@ -738,12 +738,12 @@ class bound the prime average by one and the summed absolute coefficient
 by the second bound of (15). Their combined cost is
 $O(J^{\epsilon-\kappa})$. This proves (16).
 
-Let $\mathcal A=\{(j+1,r): j\in\mathcal G,\ 0\le r<R\}$.
+Let $\mathcal A=\lbrace(j+1,r): j\in\mathcal G,\ 0\le r<R\rbrace$.
 Write $U_p\subseteq\mathcal A$ for the actual set of occupied sites,
 and $w_{i,r}=2^{-h-r-2}$. For every fixed $k$,
 
 $$
- \sum_{\substack{S\subseteq\mathcal A\\ |S|=k}}
+\sum_{\substack{S\subseteq\mathcal A\cr |S|=k}}
  \left|\Pr_p(S\subseteq U_p)-\prod_{a\in S}w_a\right|
        =o(1).
  \tag{17}
@@ -773,7 +773,7 @@ identity. Sum over all $S$ of size $j$. For fixed $j,m$ this costs at
 most
 
 $$
- \binom{j+m+1}{j}
+\binom{j+m+1}{j}
  \left(\frac{(2^{-b})^{j+m+1}}{(j+m+1)!}+o(1)\right)
 $$
 

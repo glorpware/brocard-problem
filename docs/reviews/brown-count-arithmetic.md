@@ -27,34 +27,34 @@ inequality is sufficient to recover injectivity.
 
 Let `N >= 4` and `H >= 0` be integers, and put
 
-\[
+$$
 M=N+H,\qquad Q=\frac{N!}{4},\qquad
 e_p=v_p(Q),\qquad q_p=p^{e_p}.
-\]
+$$
 
 Every prime `p <= N` occurs in `Q`. In particular
 `e_2=v_2(N!)-2 >= 1`. A Brown index here means an integer
 `i in [N,M]` for which
 
-\[
+$$
 i!+1=m_i^2,\qquad m_i>0.
-\]
+$$
 
 The square root `m_i` is odd. Set
 
-\[
+$$
 a_i=\frac{m_i-1}{2},\qquad b_i=\frac{m_i+1}{2}.
-\]
+$$
 
 Then `b_i=a_i+1`, `gcd(a_i,b_i)=1`, and
 `a_i b_i=i!/4`. The two integer roots of `x(x+1)=i!/4` are
 
-\[
+$$
 r_{i,\varepsilon}=\frac{\varepsilon m_i-1}{2}
-\quad(\varepsilon\in\{+1,-1\}),
+\quad(\varepsilon\in\lbrace+1,-1\rbrace),
 \qquad r_{i,+}=a_i,\quad r_{i,-}=-b_i.
 \tag{1}
-\]
+$$
 
 These are the two orientations of the consecutive coprime split. A general
 coprime factorization without the consecutive condition does not supply such
@@ -62,23 +62,23 @@ integer roots.
 
 Since `N!` divides `i!`, each row `r=r_{i,epsilon}` satisfies
 
-\[
+$$
 Q\mid r(r+1),\qquad
 r\equiv0\text{ or }-1\pmod{q_p}
 \quad\text{for every }p\le N.
 \tag{2}
-\]
+$$
 
 Define its sign coordinate by
 
-\[
+$$
 \sigma_r(p)=
 \begin{cases}
 +1,&q_p\mid r,\\
 -1,&q_p\mid r+1.
 \end{cases}
 \tag{3}
-\]
+$$
 
 Exactly one case holds, including at `p=2`. The transformation
 `r -> -r-1` reverses every coordinate. Thus each Brown index contributes an
@@ -94,22 +94,22 @@ needed.
 
 Let `r` and `s` be any integers satisfying (2), and define
 
-\[
+$$
 D=D(r,s)=\prod_{\sigma_r(p)=\sigma_s(p)}q_p,
 \qquad
 E=E(r,s)=\prod_{\sigma_r(p)\ne\sigma_s(p)}q_p.
 \tag{4}
-\]
+$$
 
 Empty products equal 1. Then
 
-\[
+$$
 \boxed{
 D=\gcd(Q,r-s),\qquad
 E=\gcd(Q,r+s+1),\qquad DE=Q,\qquad\gcd(D,E)=1.
 }
 \tag{5}
-\]
+$$
 
 Gcds use absolute values, with `gcd(Q,0)=Q`.
 
@@ -123,17 +123,17 @@ including 2. Multiplication proves the remaining assertions. ∎
 
 If `r != s`, (5) immediately gives
 
-\[
+$$
 D\le |r-s|.
 \tag{6}
-\]
+$$
 
 If also `r+s+1 != 0`, it gives
 
-\[
+$$
 E\le |r+s+1|.
 \tag{7}
-\]
+$$
 
 The second nonvanishing hypothesis cannot be dropped. The two rows of one
 Brown index satisfy `s=-r-1`, hence `D=1`, `E=Q`, and `r+s+1=0`.
@@ -142,29 +142,29 @@ Brown index satisfy `s=-r-1`, hence `D=1`, `E=Q`, and `r+s+1=0`.
 
 Suppose now `N <= i < j <= M`, with arbitrary signs in (1). Write
 
-\[
+$$
 B_i=\frac{i!}{N!},\qquad B_j=\frac{j!}{N!},\qquad
 \Delta=B_j-B_i>0.
-\]
+$$
 
 The elementary factorization
 
-\[
+$$
 (r-s)(r+s+1)=r(r+1)-s(s+1)=Q(B_i-B_j)
 \tag{8}
-\]
+$$
 
 has two nonzero factors. For any prime `p <= N`, precisely one factor is
 divisible by `p`, by the proof of (5). Therefore
 
-\[
+$$
 \begin{array}{c|cc}
-&v_p(r-s)&v_p(r+s+1)\\ \hline
+&v_p(r-s)&v_p(r+s+1)\cr \hline
 \sigma_r(p)=\sigma_s(p)&e_p+v_p(\Delta)&0\\
 \sigma_r(p)\ne\sigma_s(p)&0&e_p+v_p(\Delta)
 \end{array}
 \tag{9}
-\]
+$$
 
 This is an equality of valuations, not merely a divisibility statement.
 It captures both the extra factorial powers between `N` and `i` and any
@@ -172,26 +172,26 @@ additional valuation of `j!/i!-1`.
 
 For an equivalent integer formulation, define
 
-\[
+$$
 T=\prod_{p\le N}p^{v_p(\Delta)},\qquad R=\frac{\Delta}{T},
-\]
+$$
 
 and the strengthened assignment blocks
 
-\[
-D^*=\prod_{\sigma_r(p)=\sigma_s(p)}p^{e_p+v_p(\Delta)},
+$$
+D^\ast=\prod_{\sigma_r(p)=\sigma_s(p)}p^{e_p+v_p(\Delta)},
 \qquad
-E^*=\prod_{\sigma_r(p)\ne\sigma_s(p)}p^{e_p+v_p(\Delta)}.
+E^\ast=\prod_{\sigma_r(p)\ne\sigma_s(p)}p^{e_p+v_p(\Delta)}.
 \tag{10}
-\]
+$$
 
 Then
 
-\[
-|r-s|=D^*u,\qquad |r+s+1|=E^*v,
+$$
+|r-s|=D^\ast u,\qquad |r+s+1|=E^\ast v,
 \qquad uv=R,\qquad\gcd(uv,Q)=1.
 \tag{11}
-\]
+$$
 
 Here `u,v` are positive integers, and every prime divisor of either exceeds
 `N`. The integer `R` has no prime divisor at most `N`; it need not be
@@ -199,12 +199,12 @@ squarefree. The strengthened products satisfy `D* E*=QT`.
 
 Using only the original blocks gives the still exact statement
 
-\[
+$$
 |r-s|=Da,\qquad |r+s+1|=Eb,\qquad
 ab=\Delta,\qquad
 \gcd(a,E)=\gcd(b,D)=1.
 \tag{12}
-\]
+$$
 
 Thus `a` is a divisor of `Delta`, and the allocation of every prime of
 `Delta` at most `N` is forced by the row assignments. If `Delta` is
@@ -220,25 +220,25 @@ information to obtain one threshold valid across an entire interval.
 
 For `i<j`, put
 
-\[
+$$
 X=\frac{m_j-m_i}{2}>0,\qquad
 Y=\frac{m_j+m_i}{2}>X.
 \tag{13}
-\]
+$$
 
 Both are integers, and
 
-\[
+$$
 XY=\frac{j!-i!}{4}=Q\Delta.
 \tag{14}
-\]
+$$
 
 All four sign combinations follow from
 
-\[
+$$
 r-s=\frac{\varepsilon m_i-\eta m_j}{2},\qquad
 r+s+1=\frac{\varepsilon m_i+\eta m_j}{2}.
-\]
+$$
 
 | Signs of the two roots | `|r-s|` | `|r+s+1|` | Consequent upper bounds |
 | --- | ---: | ---: | --- |
@@ -247,51 +247,51 @@ r+s+1=\frac{\varepsilon m_i+\eta m_j}{2}.
 
 Let
 
-\[
+$$
 w_p=e_p\log p,\qquad W=\sum_{p\le N}w_p=\log Q,
-\]
+$$
 
 and define the weighted correlation
 
-\[
+$$
 C(r,s)=\sum_{p\le N}w_p\sigma_r(p)\sigma_s(p)
 =\log D-\log E=2\log D-W.
 \tag{15}
-\]
+$$
 
 For equal signs, the pair-specific restriction is
 
-\[
+$$
 W-2\log Y\ \le C(r,s)\ \le 2\log X-W.
 \tag{16}
-\]
+$$
 
 Using (14), this is equivalently
 
-\[
+$$
 \boxed{
 \left|C(r,s)-\log\frac{X}{Y}\right|\le\log\Delta
 \quad\text{for equal signs.}
 }
 \tag{17}
-\]
+$$
 
 In fact (12) gives the discrete possibilities
 
-\[
+$$
 C(r,s)=\log\frac{X}{Y}+\log\Delta-2\log a,
 \qquad a\mid\Delta,
 \tag{18}
-\]
+$$
 
 with the additional coprimality restrictions in (12). Opposite signs negate
 the correlation and therefore negate the interval (16). Independently of
 the signs, two different indices satisfy
 
-\[
+$$
 |C(r,s)|\le 2\log Y-W.
 \tag{19}
-\]
+$$
 
 For the two opposite roots of the **same** index one instead has
 `C(r,-r-1)=-W`. The absolute bound (19), and any later absolute bound
@@ -301,57 +301,57 @@ deduced from it, is a statement about different indices.
 
 Assume `H >= 1` and define
 
-\[
+$$
 U=\frac{\sqrt{M!+1}+\sqrt{(M-1)!+1}}2,
 \qquad B=2\log U-W.
 \tag{20}
-\]
+$$
 
 For distinct indices in `[N,M]`, the largest possible value of `(m_i+m_j)/2`
 under the interval endpoints is at most `U`. For two rows of one index,
 their agreement product is 1. Since `U>1`, every pair of distinct signed
 rows consequently satisfies
 
-\[
+$$
 \boxed{D(r,s)\le U,\qquad C(r,s)\le B.}
 \tag{21}
-\]
+$$
 
 For rows from **different** indices,
 
-\[
+$$
 \boxed{|C(r,s)|\le B.}
 \tag{22}
-\]
+$$
 
 The use of `(M-1)!` in (20) exploits distinct indices. A simpler valid
 bound is `U <= sqrt(M!+1)`, but it loses a constant in its logarithm.
 
 An explicit elementary estimate with no asymptotic convention is
 
-\[
+$$
 \boxed{
 B\le H\log M+2\log(1+M^{-1/2})+\frac1{(M-1)!}.
 }
 \tag{23}
-\]
+$$
 
 **Proof of (23).** Factoring `M!` out of (20) gives
 
-\[
+$$
 B=\log\frac{M!}{N!}
 +2\log\left(
 \sqrt{1+\frac1{M!}}
 +\frac1{\sqrt M}\sqrt{1+\frac1{(M-1)!}}
 \right).
-\]
+$$
 
 Now `M!/N! <= M^H`. The inequality `sqrt(1+t) <= exp(t/2)` for `t>=0`
 bounds the parenthesized expression by
 
-\[
-(1+M^{-1/2})\exp\!\left(\frac1{2(M-1)!}\right).
-\]
+$$
+(1+M^{-1/2})\exp\negthinspace\left(\frac1{2(M-1)!}\right).
+$$
 
 Taking logarithms proves the claim. ∎
 
@@ -381,10 +381,7 @@ This is an arithmetic observation, not an additional Brown index.
    It does not follow merely from the distinctness of the integers.
    The explicit sufficient condition
 
-   \[
-   U<Q\qquad\text{equivalently}\qquad B<W
-   \tag{24}
-   \]
+   $$U<Q\qquad\text{equivalently}\qquad B<W \tag{24}$$
 
    makes all signed row vectors distinct by (21). It is sufficient, not
    necessary. The same condition also handles the optional anchors.

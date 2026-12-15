@@ -4,7 +4,7 @@
 
 ## Independent choices of the modulus and character rows
 
-Use the selected indices of C10.7 in shells $N\le i\le1.01N$, $N=100\cdot4^h$, $L=\log N$ and $M=\log L$. Let $P_*(i)$ be the prime-profile threshold of [A5.29](A-prime-profile.md). At each row prescribe an arbitrary positive modulus $P\le i^\delta$ and a set $S$ of odd primes through $i$ with $\sum_{p\in S}\log p\le(P_*(i)-C)\log i$. Here $\delta>0$ is an absolute small constant and $C$ an absolute large one. See [the full construction](../docs/research/2026-12-11-arithmetic-model.md).
+Use the selected indices of C10.7 in shells $N\le i\le1.01N$, $N=100\cdot4^h$, $L=\log N$ and $M=\log L$. Let $P_\ast(i)$ be the prime-profile threshold of [A5.29](A-prime-profile.md). At each row prescribe an arbitrary positive modulus $P\le i^\delta$ and a set $S$ of odd primes through $i$ with $\sum_{p\in S}\log p\le(P_\ast(i)-C)\log i$. Here $\delta>0$ is an absolute small constant and $C$ an absolute large one. See [the full construction](../docs/research/2026-12-11-arithmetic-model.md).
 
 ### C10.37 Residue coverage by a small set of prime powers
 
@@ -54,7 +54,7 @@ See [the character argument](../docs/research/2026-12-11-odd-orders.md). For C10
 
 ## Every small modulus on the same split
 
-Write $L=\log n$, $M=\log L$, $x=(P_*(n)-C)L$ with a sufficiently large absolute $C$, and $B=\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)$. See [the full proof](../docs/research/2026-12-11-long-modulus.md).
+Write $L=\log n$, $M=\log L$, $x=(P_\ast(n)-C)L$ with a sufficiently large absolute $C$, and $B=\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)$. See [the full proof](../docs/research/2026-12-11-long-modulus.md).
 
 ### C10.44 A trigonometric sieve for characters of large order
 

@@ -13,8 +13,10 @@ assumed only in U2.12, independently of the announcement hypotheses. See
 For an odd prime p put h=(p-1)/2, B=h!, and let 0<=r<=h, a=h-r, b=h+r.
 Write
 
-$$P_r(X)=\prod_{j=1}^r(X+2j-1),\quad L_r=P_r(0)=(2r-1)!!,\quad
-S_{r,s}=\sum_{j=1}^r(2j-1)^{-s}\pmod p.$$
+$$
+P_r(X)=\prod_{j=1}^r(X+2j-1),\quad L_r=P_r(0)=(2r-1)!!,\quad
+S_{r,s}=\sum_{j=1}^r(2j-1)^{-s}\pmod p.
+$$
 
 Empty products equal one. All factors P_r(±p), L_r and powers of two are units
 at p, since 2r-1<p. The exact identities are
@@ -46,7 +48,9 @@ Put e=(-1)^(h+1) and M=(1-e B^2)/p; Wilson gives M integral.
 Use rational congruences with denominators prime to p. Define the two
 central constants
 
-$$C_{e,r}=L_r^2-e4^r,\qquad z=L_r/2^r.$$
+$$
+C_{e,r}=L_r^2-e4^r,\qquad z=L_r/2^r.
+$$
 
 For any r, a!^2 and b!^2 modulo p are e/z^2 and e z^2.
 Thus a!^2=1 mod p iff b!^2=1 mod p iff p divides C_(e,r).
@@ -153,7 +157,9 @@ for d=2 the critical value is -1/4; for d=3 the centered polynomial
 is Z^3-Z and its critical values have absolute value 2/(3sqrt(3)).
 For d=4 one has the exact identity
 
-$$Q_4(X)+1=(X^2+5X+5)^2.$$
+$$
+Q_4(X)+1=(X^2+5X+5)^2.
+$$
 
 In centered coordinate Z=X+5/2 the remaining critical value is 9/16,
 so +1 is not critical and -1 has precisely the two double roots.
@@ -318,7 +324,9 @@ L=L_r, A=L-2^r, D=L+2^r. The lower endpoint factorial has the
 two possible residues ±2^r/L, the upper ±L/2^r. Therefore the
 sign-independent individual lower exclusion is precisely
 
-$$ (LA/p)=(LD/p)=-1. \tag{2} $$
+$$
+(LA/p)=(LD/p)=-1. \tag{2}
+$$
 
 Both candidates are nonresidues; an actual zero residue does not
 qualify. Upper exclusion analogously requires

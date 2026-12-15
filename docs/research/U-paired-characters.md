@@ -4,7 +4,7 @@ Let $r\ge1$ be odd and let $p>2r+1$ be a prime congruent to one modulo
 four. Set
 
 $$
- h=(p-1)/2,\qquad a=h-r,\qquad b=h+r,\qquad
+h=(p-1)/2,\qquad a=h-r,\qquad b=h+r,\qquad
  L=(2r-1)!!=\prod_{j=1}^r(2j-1).
 $$
 
@@ -26,26 +26,26 @@ because $a$ is odd. In particular, both are units. The central product
 from [U1.11](U-central-reflection.md) gives
 
 $$
- 4^r\,y/x=\prod_{j=1}^r\bigl(p^2-(2j-1)^2\bigr)
+4^r\thinspace y/x=\prod_{j=1}^r\bigl(p^2-(2j-1)^2\bigr)
  \equiv-L^2\pmod p.
 $$
 
 It follows that $x^2=-(2^r/L)^2$ in the residue field. Choose either
 square root $i$ of $-1$ there. The two possible values of $x$ are
-$\pm i\,2^r/L$. Both signs have the same character since $\chi(-1)=1$.
+$\pm i\thinspace2^r/L$. Both signs have the same character since $\chi(-1)=1$.
 Euler's criterion gives $\chi(i)=(-1)^{(p-1)/4}$. This equals $\chi(2)$
 by the supplementary law for two, since $p$ is one or five modulo eight.
 As $r$ is odd,
 
 $$
- \chi(x)=\chi(i)\chi(2)^r\chi(L)=\chi(L).
+\chi(x)=\chi(i)\chi(2)^r\chi(L)=\chi(L).
 $$
 
 Now $1+x=x(1+y)$. If either successor is zero modulo $p$, then both
 are zero, $x=-1$ and $\chi(L)=\chi(-1)=1$. Otherwise
 
 $$
- \chi(1+x)\chi(1+y)=\chi(x)=\chi(L).
+\chi(1+x)\chi(1+y)=\chi(x)=\chi(L).
 $$
 
 When $\chi(L)=-1$ the two nonzero characters are opposite, proving the
@@ -60,7 +60,7 @@ odd integer greater than one. For $p\equiv1\pmod4$ and $p>2r+1$,
 quadratic reciprocity gives
 
 $$
- \chi(L)=\prod_{q\mid D}\left(\frac{p}{q}\right),
+\chi(L)=\prod_{q\mid D}\left(\frac{p}{q}\right),
 $$
 
 where the product is over prime divisors. In the reduced residue classes
@@ -74,10 +74,10 @@ The finitely many primes below the size threshold do not affect the ratio.
 Thus, with $r$ fixed,
 
 $$
- \lim_{X\to\infty}
- \frac{\#\{2r+1<p\le X:\ p\text{ prime},\ p\equiv1\pmod4,\quad
-                      (L/p)=-1\}}
-      {\#\{p\le X:\ p\text{ prime},\ p\equiv1\pmod4\}}
+\lim_{X\to\infty}
+ \frac{\operatorname{card}\lbrace2r+1<p\le X:\ p\text{ prime},\ p\equiv1\pmod4,\quad
+                      (L/p)=-1\rbrace}
+      {\operatorname{card}\lbrace p\le X:\ p\text{ prime},\ p\equiv1\pmod4\rbrace}
  =\frac12.
 $$
 

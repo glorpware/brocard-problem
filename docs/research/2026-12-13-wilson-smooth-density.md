@@ -9,7 +9,7 @@ priority is made.
 The open target is the uniform width of a block whose signed factorial rows
 
 $$
-W_j=j!(j!+\sigma_j),\qquad \sigma_j\in\{-1,1\},
+W_j=j!(j!+\sigma_j),\qquad \sigma_j\in\lbrace-1,1\rbrace,
 $$
 
 are independent in $\mathbb Q^\times/(\mathbb Q^\times)^2$. The earlier
@@ -85,7 +85,7 @@ Cyclic endpoint changes cost $o(1)$, since $U$ is uniformly bounded.
 Repeated small prime factors have negligible average contribution:
 
 $$
-E_0(n)=\sum_{p\le\sqrt H}(v_p(n)-1)_+\frac{\log p}{\log H},
+E_0(n)=\sum_{p\le\sqrt H}(v_p(n)-1) _ +\frac{\log p}{\log H},
 \qquad \mathbb E E_0=o(1).
 \tag{4}
 $$
@@ -143,7 +143,7 @@ $$
 
 At a selected $n$, its neighboring indicators vanish. With
 $u=1/2+\alpha A_0$, we have
-$R(n)+\lambda R(n-1)=U(n)-u+o(1)$. The pairs $\{n-1,n\}$ attached
+$R(n)+\lambda R(n-1)=U(n)-u+o(1)$. The pairs $\lbrace n-1,n\rbrace$ attached
 to selected positions are disjoint. Cauchy–Schwarz on those pairs yields
 
 $$
@@ -206,7 +206,7 @@ They hold for both choices in §4 and imply $y>1/2$. For
 $1/2\le t\le1$, put
 
 $$
-f(t)=A-(B-t)^2+b\max\{\log(b/t),0\}.
+f(t)=A-(B-t)^2+b\max\lbrace\log(b/t),0\rbrace.
 \tag{14}
 $$
 
@@ -286,7 +286,7 @@ summation of the prime number theorem. Therefore
 
 $$
 \boxed{\mathbb E[a(U-y)^2]\ge\rho A-I(b)+o(1),\qquad
-I(b)=\int_{1/2}^1f(t)\,\frac{dt}{t}.}
+I(b)=\int_{1/2}^1f(t)\thinspace\frac{dt}{t}.}
 \tag{19}
 $$
 
@@ -328,7 +328,7 @@ $$
 for nonconsecutive smooth sets, and
 
 $$
-\#\{n\in I:n\text{ is }H\text{-smooth}\}
+\operatorname{card}\lbrace n\in I:n\text{ is }H\text{-smooth}\rbrace
 \le(2211/5000+o(1))M
 \tag{23}
 $$
@@ -373,8 +373,8 @@ relation to contain an even number $2m$ of rows. The prime exists for
 large $N$ by the prime number theorem.
 
 Order the selected indices $j_1<\cdots<j_{2m}$, and apply B3.43 with
-$F=j_1!$, ratios $j_i!/j_1!$, and largest ratio $L_*$. Successive
-ratios exceed 32 for large $N$, and $L_*\le(N+H)^H$. Therefore
+$F=j_1!$, ratios $j_i!/j_1!$, and largest ratio $L_\ast$. Successive
+ratios exceed 32 for large $N$, and $L_\ast\le(N+H)^H$. Therefore
 
 $$
 \log N!<m\big(\log4+H\log(N+H)\big),\qquad
@@ -386,7 +386,7 @@ Pair the selected indices in order. Their increment set is the union of
 separated runs
 
 $$
-\mathcal T=\bigcup_{i=1}^m\{j_{2i-1}+1,\ldots,j_{2i}\}.
+\mathcal T=\bigcup_{i=1}^m\lbrace j_{2i-1}+1,\ldots,j_{2i}\rbrace.
 $$
 
 Its product has even valuation at every prime at most $N$. When
@@ -453,7 +453,7 @@ $$
 \tag{28}
 $$
 
-Write $f_i=i!+\sigma_i$, and let $U_j^*$ be the product of primes
+Write $f_i=i!+\sigma_i$, and let $U_j^\ast$ be the product of primes
 having valuation exactly one in $f_j$. Ordinary abc applied to the
 consecutive integers $j!$ and $f_j$ gives
 $\log\operatorname{rad}(f_j)\sim j\log j$. Explicitly, for every fixed
@@ -467,8 +467,8 @@ $$
 
 The last sum is $O(j)$. Let $\gamma$ tend to zero after the large-
 $N$ limit. Since
-$f_j/U_j^*\le(f_j/\operatorname{rad}(f_j))^2$, this proves
-$\log U_j^*\sim j\log j$, uniformly within the block.
+$f_j/U_j^\ast\le(f_j/\operatorname{rad}(f_j))^2$, this proves
+$\log U_j^\ast\sim j\log j$, uniformly within the block.
 
 Every prime of $f_j$ exceeds $j$. Removing primes that could divide
 one of the factorials costs at most $H\log(N+H)$ in logarithmic mass.
@@ -482,7 +482,7 @@ $$
 By (28), removing all primes shared with another shifted factorial costs
 at most $(\rho/2+O(\epsilon)+o(1))H^2\log(N+H)$. If
 $c^2<2/\rho$, choose $\epsilon$ small enough. Positive logarithmic
-mass remains from $U_j^*$. A surviving prime has valuation one in
+mass remains from $U_j^\ast$. A surviving prime has valuation one in
 exactly one row of the relation, contradicting squareness.
 
 The hypothesis `habc : Brocard.AbcBound` must remain explicit in any formal
@@ -499,7 +499,7 @@ $$
 
 For all sufficiently large $N$, every subset of $[N,N+H]$ with
 minimum spacing at least $s$ gives independent signed Wilson rows.
-This is a fixed-$s$ statement. The existing growing-spacing theorem
+This is a fixed $s$ statement. The existing growing-spacing theorem
 B3.54, with constant $\sqrt3$, is a different result and is unchanged.
 
 Repeat §5. Each paired run has length at least $s$, so

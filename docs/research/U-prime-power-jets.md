@@ -24,7 +24,7 @@ missing represented by zero. Comparing $p-n$ is not comparing $p^j-n$.
 Method A uses a prime sieve and sets $h=(p-1)/2$. For every odd prime,
 
 $$
- (p-1)!\equiv(-1)^h(h!)^2(2^p-1)\pmod {p^2}.
+(p-1)!\equiv(-1)^h(h!)^2(2^p-1)\pmod {p^2}.
 $$
 
 Indeed pairing each $j$ with $p-j$ supplies the factor $1-pH_h$ after
@@ -112,10 +112,10 @@ open the possible existence of nonzero opposite digits elsewhere.
 The first program uses a sieve, tabulates $n!$ forward modulo $p^2$ and
 compares the two actual digits. The second uses trial division and a backward
 Wilson factorial, then tracks $T_k=\prod_{j=1}^k(p-j)$ modulo $p^2$ and its
-polynomial derivative $T'_k$ modulo $p$. It updates the derivative before
+polynomial derivative $T' _ k$ modulo $p$. It updates the derivative before
 updating the product. At a singular row, $T_k=1\pmod p$, so
-$T'_k=-H_k=-H_n\pmod p$. The second computation therefore tests harmonic
-resonance by $W_p+T'_k=0\pmod p$, independently of the first computation's
+$T' _ k=-H_k=-H_n\pmod p$. The second computation therefore tests harmonic
+resonance by $W_p+T' _ k=0\pmod p$, independently of the first computation's
 digit sum. The two computations compare all lifted and odd resonant rows,
 including their two residues, plus the four counts above. All intermediate
 products fit into unsigned 64-bit integers for the allowed range.
@@ -142,7 +142,7 @@ The second method tests primality by trial division and multiplies $n!$
 directly modulo $p^2$. Both the sign and the congruence
 
 $$
- (n!)^2\equiv1-p\bigl(W_p+2q_p(2)\bigr)\pmod {p^2}
+(n!)^2\equiv1-p\bigl(W_p+2q_p(2)\bigr)\pmod {p^2}
 $$
 
 are checked at every prime. The direct method uses a reciprocal to estimate

@@ -17,13 +17,15 @@ written arguments still await an independent hostile referee.
 Plain statement. Put $H=n!/4$, $n\ge4$, $a_p=v_p(H)$, $e=a_2$,
 and $B_p=p^{a_p}$. Let $D$ be an odd unitary divisor of $H$ and
 $E=H/D$ its even complement. A Brown pair requires
-$D>1$, $D-E=s$ for some $s\in\{1,-1\}$. For each sign, the
+$D>1$, $D-E=s$ for some $s\in\lbrace1,-1\rbrace$. For each sign, the
 odd-prime quadratic-character constraints split into at most $2^{q_n}$
 affine families
+
 $$
- D=D_0\prod_{p\in J}B_p,\qquad J\subseteq F_n.
+D=D_0\prod_{p\in J}B_p,\qquad J\subseteq F_n.
  \tag{1}
 $$
+
 Here $F_n$ is a common set of independently free even-exponent odd
 prime blocks, and $q_n$ is the nullity of a projected binary matrix
 on the odd-exponent odd primes. Neither depends on $s$. The
@@ -38,11 +40,13 @@ For odd primes $p_i\le n$, write $\lambda_i(x)=0$ if the nonzero
 residue $x$ is a square modulo $p_i$ and $1$ otherwise, as an
 additive character in $\mathbb F_2$. Set $y_i=1$ if $B_{p_i}$ is in
 $D$ and $0$ otherwise. Define
+
 $$
- S_i(y)=\sum_{j\ne i,\ p_j\ {\rm odd}}a_{p_j}\lambda_i(p_j)y_j,\quad
+S_i(y)=\sum_{j\ne i,\ p_j\ {\rm odd}}a_{p_j}\lambda_i(p_j)y_j,\quad
  T_i=\sum_{p\ne p_i}a_p\lambda_i(p),\quad
  c_i=\lambda_i(-1),\quad h_s=(1-s)/2.
 $$
+
 The $T_i$ sum includes the block at 2. All coefficients are reduced
 modulo 2. If $y_i=0$ then $D\equiv s\pmod{p_i}$, and thus
 $S_i(y)=h_sc_i$. If $y_i=1$ then $E\equiv-s\pmod{p_i}$,
@@ -50,9 +54,11 @@ and thus $T_i-S_i(y)=(1-h_s)c_i$.
 These two equations are exactly equivalent to the corresponding
 two sign-specific *character* conditions, expressed as the single
 linear row
+
 $$
- S_i(y)+(T_i+c_i)y_i=h_s c_i. \tag{2}
+S_i(y)+(T_i+c_i)y_i=h_s c_i. \tag{2}
 $$
+
 They are necessary, not sufficient, for the original congruences.
 No character row at 2 is needed; the actual dyadic congruence will
 be imposed separately. In particular do not simply allow either
@@ -67,7 +73,7 @@ If the diagonal is one, its row determines $y_j$ uniquely from the
 odd-exponent coordinates and the sign. Discard only these latter
 rows from the projected system and later reconstruct their coordinates.
 The remaining rows act on
-$O_n=\{p\le n:p\text{ odd},\,a_p\text{ odd}\}$.
+$O_n=\lbrace p\le n:p\text{ odd},\thinspace a_p\text{ odd}\rbrace$.
 Denote the resulting matrix by $A_n$, its nullity by $q_n$.
 The projected homogeneous system is consistent, and the affine
 one is either inconsistent or a translate of the same kernel.
@@ -78,10 +84,12 @@ assignments, including the empty product before the $D>1$ test.
 There is an additional sign relation. Let $\ell$ denote the column
 $(\lambda_i(2))$ restricted to the retained rows, and $c$ the
 correspondingly restricted column $(c_i)$. Row summation gives
+
 $$
- A_n\mathbf1_{O_n}=c+(e\bmod2)\ell.
+A_n\mathbf1_{O_n}=c+(e\bmod2)\ell.
  \tag{3}
 $$
+
 In an odd-exponent row the off-diagonal sum omits the 2-block
 and the diagonal is $T_i+c_i$; in a free even row the diagonal
 is zero and $T_i=c_i$. These are exactly the two retained row
@@ -103,13 +111,15 @@ Pell-index classification.
 ### N4.26 Local digit test for the free columns
 
 **Plain statement:** For an odd prime $p\le n$, let $d_j$ be the
-base-$p$ digits of $n$. Then
+base $p$ digits of $n$. Then
+
 $$
- p\in F_n\quad\Longleftrightarrow\quad
+p\in F_n\quad\Longleftrightarrow\quad
  a_p\ {\rm even}\quad\hbox{and}\quad
  \left(\frac{-\prod_j d_j!}{p}\right)=1.
  \tag{4}
 $$
+
 In particular, for $p>\sqrt n$, put $n=kp+r$,
 $0\le r<p$. If $k$ is even then the free-column condition is
 $\left(\frac{-k!r!}{p}\right)=1$. This is an exact local
@@ -120,13 +130,15 @@ $-H/p^{a_p}$. The factor $4^{-1}$ in the odd-prime residue
 of this quotient is a square and can be dropped. For a prime $p$
 write $U(m)=m!/p^{v_p(m!)}\pmod p$. Separate multiples of $p$:
 their stripped product is $U(\lfloor m/p\rfloor)$.
-Each full length-$p$ block of the remaining terms contributes
+Each full length $p$ block of the remaining terms contributes
 $(p-1)!\equiv-1$ by Wilson's theorem; the final block contributes
 $(m\bmod p)!$. Therefore
+
 $$
- U(m)=(-1)^{\lfloor m/p\rfloor}(m\bmod p)!\,
+U(m)=(-1)^{\lfloor m/p\rfloor}(m\bmod p)!\thinspace
  U(\lfloor m/p\rfloor)\pmod p.
 $$
+
 Iteration and Legendre's valuation sum give
 $U(n)=(-1)^{v_p(n!)}\prod_j d_j!\pmod p$.
 All factors are units. For odd $p$ the exponent in $H$ is the
@@ -138,10 +150,12 @@ This proves (4). The two-digit case follows when $p^2>n$.
 ### N4.27 Exact reduced dyadic depth algorithms
 
 For each sign define
+
 $$
- d^\chi_{n,s}=\max\{v_2(D-s):D>1,\ D
-              \text{ satisfies (2) for sign }s\},
+d^\chi_{n,s}=\max\lbrace v_2(D-s):D>1,\ D
+              \text{ satisfies (2) for sign }s\rbrace,
 $$
+
 with sentinel 0 for an empty set. The definition uses actual odd
 full-block products, not residues regarded as positive integers.
 Since $E$ contains $2^e$, $D-E=s$ requires
@@ -154,10 +168,12 @@ inconclusive, even when $c=e$; it is not proof of a solution.
 
 For a core $D_0$ and free set of size $f_n=|F_n|$, the condition
 at precision $k$ is
+
 $$
- \prod_{p\in J}B_p\equiv sD_0^{-1}\pmod{2^k}.
+\prod_{p\in J}B_p\equiv sD_0^{-1}\pmod{2^k}.
  \tag{5}
 $$
+
 All inverses exist. Every free block is an odd square and hence
 $1\bmod8$: if $x=2u+1$, then $x^2-1=4u(u+1)$ is divisible by 8.
 At precisions at most 3 the core itself decides the congruence.
@@ -198,11 +214,13 @@ $\mathbb Z/2^{c-2}\mathbb Z$ (discrete, not real, logs).
 Lift the exponent bits one by one using the order identity;
 check every computed exponent by modular exponentiation.
 At $2\le k\le c$, (5) is equivalent to
+
 $$
- z+\sum_{p\in J}w_p\equiv0\pmod{2^{k-2}}.
+z+\sum_{p\in J}w_p\equiv0\pmod{2^{k-2}}.
 $$
+
 Split the free blocks differently (interleaved halves). List
-left sums and negatives of $z+$right sums at precision $c-2$.
+left sums and negatives of $z+$ right sums at precision $c-2$.
 The longest matching low-bit prefix determines the maximum
 valuation, capped at $c-2$. Reverse the 64-bit words and sort
 the union with a list-label bit. A common prefix defines a
@@ -226,24 +244,28 @@ each sign has at most $2^{q_n}$ core assignments and each
 half list has at most $2^{\lceil f_n/2\rceil}$ entries. Up to
 factors polynomial in the integer input sizes and $n$, the
 time for B is
+
 $$
- O^*(2^{q_n+\lceil f_n/2\rceil}),
+O^\ast(2^{q_n+\lceil f_n/2\rceil}),
 $$
-and the space is $O^*(2^{q_n}+2^{\lceil f_n/2\rceil})$.
+
+and the space is $O^\ast(2^{q_n}+2^{\lceil f_n/2\rceil})$.
 A has the same expected time with hash membership (not a
 worst-case guarantee for the hash table). The sets cached at
 different precisions cost only a polynomial factor. In this
-notation $O^*$ suppresses polynomial factors. No claim of
+notation $O^\ast$ suppresses polynomial factors. No claim of
 a polynomial-time algorithm or universally better exponent
 than the unrestricted algorithm is made; one can use the
 unrestricted search if the projected rank is poor.
 
 The number of even factorial exponents, excluding 2, satisfies
+
 $$
- \#\{p\le n:p\text{ odd},\ a_p\text{ even}\}
+\operatorname{card}\lbrace p\le n:p\text{ odd},\ a_p\text{ even}\rbrace
  \sim (1-\log 2)\pi(n).
  \tag{6}
 $$
+
 For fixed positive integer $k$, the primes in
 $(n/(k+1),n/k]$ eventually satisfy $p^2>n$ and have
 exponent $k$. By the prime number theorem their number

@@ -14,7 +14,7 @@ over indices. They give no independence over primes at a chosen index.
 
 ### A9.38 Exact complete-block capacity condition
 
-**Plain statement:** At a solution $n\ge4$ with $(m+1)/2=t^2$, $t\mid K$ and $4K^2(K^2-1)\ge F$. For any odd $p$ with positive even exponent, eligibility is equivalent to $-\prod_i d_i!$ being square modulo $p$ for the base-$p$ digits $d_i$ of $n$.
+**Plain statement:** At a solution $n\ge4$ with $(m+1)/2=t^2$, $t\mid K$ and $4K^2(K^2-1)\ge F$. For any odd $p$ with positive even exponent, eligibility is equivalent to $-\prod_i d_i!$ being square modulo $p$ for the base $p$ digits $d_i$ of $n$.
 
 **Proof idea:** From $F=4t^2(t^2-1)$ each odd prime of $t$ takes exactly half its exponent in $F$. After stripping that exponent the negative cofactor is a square modulo $p$. At an even $t$ the remaining odd unit has squareclass $t^2-1$ modulo eight. This gives the two dyadic cases and hence the capacity by monotonicity. Stripping the odd-prime multiples recursively by Wilson gives $U_p\equiv(-1)^{e_p}\prod d_i!\bmod p$, recovering N4.26 at level one.
 

@@ -864,7 +864,7 @@ classification or the verified search interval.
   gives a precise bound that would imply finiteness, and Lehmer’s table recovers
   the exclusion for $23\le n\le42$. Writing $n!=du^3$ gives a prescribed point on
   a Mordell curve and a rational cube-sum condition. The group-order analogue
-  $|\mathrm{GL}_2(\mathbb F_q)|+1$ is square exactly at $q=3$.
+  $|\mathrm{GL} _ 2(\mathbb F_q)|+1$ is square exactly at $q=3$.
   [Proofs, worked examples and open questions](../branches/T-cross-field-connections.md)
   · [Takeda’s classification for polynomial factorials](../branches/F-models.md#f41-takedas-polynomial-analogue)
 

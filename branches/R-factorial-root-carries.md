@@ -47,7 +47,7 @@ A sequence of compatible residues need not come from one ordinary integer.
 
 ### R3.73 Least roots and exact intervals for a false candidate
 
-**Plain statement:** For $j\ge3$ let $\rho(j)$ be the least root above one below $j!$. It is nondecreasing. At $h(n)\le j\le n$ a bounded run reaches $j$ exactly if $\rho(j)\le H_n$ and a fixed $r>1$ of factorial order $J=\max\{j:j!\mid r^2-1\}\ge3$ gives a false run starting at $h(n)$ exactly for $r^2-1<n!\le(J!)^2-2$.
+**Plain statement:** For $j\ge3$ let $\rho(j)$ be the least root above one below $j!$. It is nondecreasing. At $h(n)\le j\le n$ a bounded run reaches $j$ exactly if $\rho(j)\le H_n$ and a fixed $r>1$ of factorial order $J=\max\lbrace j:j!\mid r^2-1\rbrace\ge3$ gives a false run starting at $h(n)$ exactly for $r^2-1<n!\le(J!)^2-2$.
 
 **Proof idea:** Any smaller root at the next level also works at the current one. Staying within height is sufficient because the representative is already below the starting modulus. Remove equality $r^2-1=n!$ for a false candidate. Then $h(n)\le J$ gives precisely the upper endpoint.
 

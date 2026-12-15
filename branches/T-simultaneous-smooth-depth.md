@@ -7,17 +7,17 @@ literature or a resolution of Brocard's equation.
 
 For `n>=4` and consecutive positive integers `a,b=a+1`, prescribe
 
-\[
- 2^{A_n}3^{B_n}\mid ab,\qquad A_n=v_2(n!)-2,\quad B_n=v_3(n!),
-\]
+$$
+2^{A_n}3^{B_n}\mid ab,\qquad A_n=v_2(n!)-2,\quad B_n=v_3(n!),
+$$
 
 and require every prime divisor of `ab` to be at most `n`. The exponents may
 exceed their factorial targets, and no height restriction is imposed. The
 selected arrangement is
 
-\[
- X=2^i3^j t^k,\qquad Y=p^r q^s=X\pm1,
-\]
+$$
+X=2^i3^j t^k,\qquad Y=p^r q^s=X\pm1,
+$$
 
 with five distinct supporting primes. Both local depth conditions constrain
 the **same** exponent pair `(r,s)`. Keeping them together gives a computable
@@ -58,32 +58,32 @@ does not extend the numerical exclusion range for Brocard's equation.
 **Plain statement:** Let `A>=3`, `B>=1`, `Q=2^A3^B` and
 `M=2^(A-2)3^(B-1)`. For a positive integer `z` coprime to 6, define
 
-\[
- 25^{\lambda_2(z)}\equiv z^2\pmod{2^{A+1}},\qquad
+$$
+25^{\lambda_2(z)}\equiv z^2\pmod{2^{A+1}},\qquad
  4^{\lambda_3(z)}\equiv z^2\pmod{3^B},
-\]
+$$
 
 with residues modulo `2^(A-2)` and `3^(B-1)`, and let `lambda(z)` combine
 them modulo `M`. Set `c(z)=0` at residues 1,11 modulo 12 and `c(z)=1`
 at residues 5,7. For bases `p,q` coprime to 6 and nonnegative `r,s`,
 
-\[
- Q\mid p^r q^s-1\ \text{or}\ Q\mid p^r q^s+1
-\]
+$$
+Q\mid p^r q^s-1\ \text{or}\ Q\mid p^r q^s+1
+$$
 
 is equivalent to
 
-\[
- r\lambda(p)+s\lambda(q)\equiv0\pmod M,\qquad
+$$
+r\lambda(p)+s\lambda(q)\equiv0\pmod M,\qquad
  rc(p)+sc(q)\equiv0\pmod2.
-\]
+$$
 
 Writing `a=lambda(p), b=lambda(q), c=c(p), d=c(q)`, the index of this
 kernel in `Z^2` is
 
-\[
- \frac{2M}{\gcd(ad-bc,2a,2b,Mc,Md,2M)}.
-\]
+$$
+\frac{2M}{\gcd(ad-bc,2a,2b,Mc,Md,2M)}.
+$$
 
 **Proof idea:** The two generators have exactly the displayed orders. At 2
 the square test must use the additional level `A+1`, so it forces a root
@@ -108,10 +108,10 @@ bounds are `2^66` and `2^68`.
 Bugeaud–Mignotte–Siksek, Theorem 9.4, to `a/(a+1)-1=-1/(a+1)`.
 For five primes this gives
 
-\[
- H<C_N(1+\log(H/\log2)),\quad
- C_N=1.4\,30^8\,5^{9/2}(\log2)(\log3)(\log N)^3.
-\]
+$$
+H<C_N(1+\log(H/\log2)),\quad
+ C_N=1.4\thinspace30^8\thinspace5^{9/2}(\log2)(\log3)(\log N)^3.
+$$
 
 The coefficient is an upper bound for fewer supporting primes as well.
 The ratio `H/(1+log(H/log2))` increases for `H>log2`. At
@@ -204,9 +204,9 @@ exponent condition in that source is checked explicitly in the proof.
 The first inequality gives `n<1300000`; substituting back into the real
 height bound gives
 
-\[
- n<4890(\log n)^2+\frac{3\log n}{\log2}+240.
-\]
+$$
+n<4890(\log n)^2+\frac{3\log n}{\log2}+240.
+$$
 
 At `1000000`, the right side is below `933713`, and its ratio to `n`
 decreases thereafter. This excludes the entire tail. It is not a bound
@@ -298,9 +298,11 @@ composite-logarithm cutoff.
 **Plain statement:** Let $n\ge10^8$, $X=2^i3^j$ with nonnegative
 integer exponents and $h=\log X\ge1.24n$. Then for each prime
 $5\le p\le n$, both signs satisfy
+
 $$
- v_p(X\pm1)\log p<(h-1)/3.
+v_p(X\pm1)\log p<(h-1)/3.
 $$
+
 The local bound has no upper height or smoothness hypothesis.
 For the prescribed depths, Legendre's formula supplies the height
 condition. A smooth neighbour coprime to 6 needs at least four prime
@@ -354,8 +356,9 @@ five primes are required on that member from $10^8$ onward.
 
 The asymptotic result is stronger. Along any unbounded sequence with
 the prescribed factorial depths,
+
 $$
-  \liminf\frac{\omega(Y)}{\log n}
+\liminf\frac{\omega(Y)}{\log n}
   \ge\frac1{\log 3}+\frac1{2\log 2}>1.631 .
 $$
 
@@ -385,9 +388,11 @@ divisor. This result leaves other six-prime allocations open.
 
 **Plain statement:** For positive $i,j$, if $X=2^i3^j$ and $Y=X\pm1$ is
 $n$-smooth, then along any sequence with $n\to\infty$
+
 $$
-          \limsup\frac{(\log X)(\log n)^2}{n^2}\le40\log 2.
+\limsup\frac{(\log X)(\log n)^2}{n^2}\le40\log 2.
 $$
+
 No factorial depths are required.
 
 **Proof idea:** Six families of binomial rows, refined to three for large primes, allow

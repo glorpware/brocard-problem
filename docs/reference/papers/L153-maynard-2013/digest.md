@@ -514,11 +514,11 @@ since x>q.
 
 - Laplace inversion:
 
-(5.17) $f(\log n/\log x)=\frac{\log x}{2\pi i}\int_{2-i\infty}^{2+i\infty}n^{-s}F(-s\log x)\,ds$.
+(5.17) $f(\log n/\log x)=\frac{\log x}{2\pi i}\int_{2-i\infty}^{2+i\infty}n^{-s}F(-s\log x)\thinspace ds$.
 
 - For χ!=χ_0, shift the contour:
 
-(5.18) $\sum_{n=1}^{\infty}\Lambda(n)\chi^*(n)f(\log n/\log x)=\frac{\log x}{2\pi i}\int_{2-i\infty}^{2+i\infty}-\frac{L'}{L}(s,\chi^*)F(-s\log x)\,ds=-\log x\sum_\rho F(-\rho\log x)+\frac{\log x}{2\pi i}\int_{-1/2-i\infty}^{-1/2+i\infty}-\frac{L'}{L}(s,\chi^*)F(-s\log x)\,ds$.
+(5.18) $\sum_{n=1}^{\infty}\Lambda(n)\chi^\ast(n)f(\log n/\log x)=\frac{\log x}{2\pi i}\int_{2-i\infty}^{2+i\infty}-\frac{L'}{L}(s,\chi^\ast)F(-s\log x)\thinspace ds=-\log x\sum_\rho F(-\rho\log x)+\frac{\log x}{2\pi i}\int_{-1/2-i\infty}^{-1/2+i\infty}-\frac{L'}{L}(s,\chi^\ast)F(-s\log x)\thinspace ds$.
 
 - Sum_ρ denotes nontrivial zeros of L(s,χ).
 
@@ -901,11 +901,15 @@ where [a,b]=lcm(a,b).
 
 - Inverse Laplace transform; move integration line, with fixed k>10:
 
-(6.31) $\begin{aligned}
-&\sum_{n=1}^{\infty}\left(\sum_{d\mid n}\theta_d\right)^2\chi_{(1)}(n)\overline{\chi}_{(2)}(n)n^{1-\rho_{(1)}-\overline{\rho}_{(2)}}(e^{-n/X}-e^{-n\mathcal L^2/U})\\
-&=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}L(s+\rho_{(1)}+\overline{\rho}_{(2)}-1,\chi_{(1)}\overline{\chi}_{(2)})(X^s-(U\mathcal L^{-2})^s)\Gamma(s)J_2(s+\rho_{(1)}+\overline{\rho}_{(2)}-1,\chi_{(1)}\overline{\chi}_{(2)})\,ds\\
-&=\frac1{2\pi i}\int_{2-\beta_{(1)}-\beta_{(2)}-1/k-i\infty}^{2-\beta_{(1)}-\beta_{(2)}-1/k+i\infty}L(s+\rho_{(1)}+\overline{\rho}_{(2)}-1,\chi_{(1)}\overline{\chi}_{(2)})(X^s-(U\mathcal L^{-2})^s)\Gamma(s)J_2(s+\rho_{(1)}+\overline{\rho}_{(2)}-1,\chi_{(1)}\overline{\chi}_{(2)})\,ds.
-\end{aligned}$
+(6.31)
+
+$$
+\begin{aligned}
+&\sum_{n=1}^{\infty}\left(\sum_{d\mid n}\theta_d\right)^2\chi_{(1)}(n)\overline{\chi} _ {(2)}(n)n^{1-\rho_{(1)}-\overline{\rho} _ {(2)}}(e^{-n/X}-e^{-n\mathcal L^2/U})\\
+&=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}L(s+\rho_{(1)}+\overline{\rho} _ {(2)}-1,\chi_{(1)}\overline{\chi} _ {(2)})(X^s-(U\mathcal L^{-2})^s)\Gamma(s)J_2(s+\rho_{(1)}+\overline{\rho} _ {(2)}-1,\chi_{(1)}\overline{\chi} _ {(2)})\thinspace ds\\
+&=\frac1{2\pi i}\int_{2-\beta_{(1)}-\beta_{(2)}-1/k-i\infty}^{2-\beta_{(1)}-\beta_{(2)}-1/k+i\infty}L(s+\rho_{(1)}+\overline{\rho} _ {(2)}-1,\chi_{(1)}\overline{\chi} _ {(2)})(X^s-(U\mathcal L^{-2})^s)\Gamma(s)J_2(s+\rho_{(1)}+\overline{\rho} _ {(2)}-1,\chi_{(1)}\overline{\chi} _ {(2)})\thinspace ds.
+\end{aligned}
+$$
 
 - On Re(s)=2-β_(1)-β_(2)-1/k and χ!=χ_0:
 
@@ -951,12 +955,14 @@ where [a,b]=lcm(a,b).
 
 **Lemma 15.** For x>v,
 
-$ \begin{aligned}
-&\left|\sum_{n=1}^{\infty}\left(\sum_{d\mid n}\theta_d\right)^2\chi_0(n)n^{1-\rho_{(1)}-\overline{\rho}_{(2)}}j(n)\right|\\
-&\le \left|\frac{1+O(\mathcal L^{-1}\log\mathcal L)}{w\mathcal L^2(2-\rho_{(1)}-\overline{\rho}_{(2)})^2}\right|\\
-&\qquad\times\left|\frac{X_1^{2-\rho_{(1)}-\overline{\rho}_{(2)}}-X_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{x_1-x_0}
--\frac{U_1^{2-\rho_{(1)}-\overline{\rho}_{(2)}}-U_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{u_1-u_0}\right|+O(\mathcal L^{-1}).
-\end{aligned}$
+$$
+\begin{aligned}
+&\left|\sum_{n=1}^{\infty}\left(\sum_{d\mid n}\theta_d\right)^2\chi_0(n)n^{1-\rho_{(1)}-\overline{\rho} _ {(2)}}j(n)\right|\\
+&\le \left|\frac{1+O(\mathcal L^{-1}\log\mathcal L)}{w\mathcal L^2(2-\rho_{(1)}-\overline{\rho} _ {(2)})^2}\right|\\
+&\qquad\times\left|\frac{X_1^{2-\rho_{(1)}-\overline{\rho} _ {(2)}}-X_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{x_1-x_0}
+-\frac{U_1^{2-\rho_{(1)}-\overline{\rho} _ {(2)}}-U_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{u_1-u_0}\right|+O(\mathcal L^{-1}).
+\end{aligned}
+$$
 
 Proof:
 
@@ -970,10 +976,14 @@ Proof:
 
 - Inverse Laplace transform:
 
-(6.40) $\begin{aligned}
-&\sum_{k=1}^{\infty}\chi_0(k)k^{1-\rho_{(1)}-\overline{\rho}_{(2)}}(e^{-k[d_1,d_2]/X}-e^{-k[d_1,d_2]\mathcal L^2/U})\\
-&=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}L(s+\rho_{(1)}+\overline{\rho}_{(2)}-1,\chi_0)\Gamma(s)\left[\left(\frac{X}{[d_1,d_2]}\right)^s-\left(\frac{U}{\mathcal L^2[d_1,d_2]}\right)^s\right]\,ds.
-\end{aligned}$
+(6.40)
+
+$$
+\begin{aligned}
+&\sum_{k=1}^{\infty}\chi_0(k)k^{1-\rho_{(1)}-\overline{\rho} _ {(2)}}(e^{-k[d_1,d_2]/X}-e^{-k[d_1,d_2]\mathcal L^2/U})\\
+&=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}L(s+\rho_{(1)}+\overline{\rho} _ {(2)}-1,\chi_0)\Gamma(s)\left[\left(\frac{X}{[d_1,d_2]}\right)^s-\left(\frac{U}{\mathcal L^2[d_1,d_2]}\right)^s\right]\thinspace ds.
+\end{aligned}
+$$
 
 - Shift to Re(s)=2-β_(1)-β_(2)-1/k.
 - Shifted integral negligible for u_0>2w, by the previous argument.
@@ -993,12 +1003,16 @@ Proof:
 
 - Integrate with respect to x,u:
 
-(6.43) $\begin{aligned}
-&\frac{\int_{x_0}^{x_1}\int_{u_0}^{u_1}(X^{2-\rho_{(1)}-\overline{\rho}_{(2)}}-(U\mathcal L^{-2})^{2-\rho_{(1)}-\overline{\rho}_{(2)}})\,du\,dx}{(x_1-x_0)(u_1-u_0)}\\
-&=\frac1{\mathcal L(2-\rho_{(1)}-\overline{\rho}_{(2)})}
-\left(\frac{X_1^{2-\rho_{(1)}-\overline{\rho}_{(2)}}-X_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{x_1-x_0}
--\frac{U_1^{2-\rho_{(1)}-\overline{\rho}_{(2)}}-U_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{u_1-u_0}\right).
-\end{aligned}$
+(6.43)
+
+$$
+\begin{aligned}
+&\frac{\int_{x_0}^{x_1}\int_{u_0}^{u_1}(X^{2-\rho_{(1)}-\overline{\rho} _ {(2)}}-(U\mathcal L^{-2})^{2-\rho_{(1)}-\overline{\rho} _ {(2)}})\thinspace du\thinspace dx}{(x_1-x_0)(u_1-u_0)}\\
+&=\frac1{\mathcal L(2-\rho_{(1)}-\overline{\rho} _ {(2)})}
+\left(\frac{X_1^{2-\rho_{(1)}-\overline{\rho} _ {(2)}}-X_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{x_1-x_0}
+-\frac{U_1^{2-\rho_{(1)}-\overline{\rho} _ {(2)}}-U_0^{2-\rho_{(1)}-\overline{\rho_{(2)}}}}{u_1-u_0}\right).
+\end{aligned}
+$$
 
 [note: the RHS of (6.43) omits the factor arising from ℒ^(-2) in its U-dependent term.]
 

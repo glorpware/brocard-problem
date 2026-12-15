@@ -98,12 +98,12 @@ additional minimal integral models in Section 1.2 also give the stated
 units, including at two. Thus the four initial absolute minimal
 discriminants are indeed
 
-\[
+$$
 \frac{(EO)^2}{2^8},\qquad
 \frac{EO}{2^4},\qquad
 \frac{EO^4}{2^4},\qquad
 \frac{E^4O}{2^{16}}.
-\]
+$$
 
 Conductor invariance and preservation of multiplicative reduction are
 supported by Dokchitser--Dokchitser, Section 1.1 and Theorem 5.4(4), with
@@ -126,9 +126,9 @@ quotients are `-4t(t-1)^2` and `4t(t+1)^2`. Only the second can continue,
 and it does so precisely when `t` is square. At `t=s^2`, the analogous
 coefficients are `-BD` and `CD`. The remaining condition is exactly
 
-\[
+$$
 w^2=2s(s^2+1).
-\]
+$$
 
 The substitution `(X,Y)=(2s,2w)` gives `Y^2=X^3+4X`. Conrad's proved
 Corollary 3.18 excludes such a point for `s>1`. The alternative map to

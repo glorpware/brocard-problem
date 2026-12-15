@@ -1,9 +1,11 @@
 # Consecutive smooth integers with prescribed factorial powers
 
 For each $n\ge4$, take consecutive positive integers $a,b=a+1$. Require every prime of $ab$ to be at most $n$, and require
+
 $$
- 2^{v_2(n!)-2}\,3^{v_3(n!)}\mid ab.
+2^{v_2(n!)-2}\thinspace3^{v_3(n!)}\mid ab.
 $$
+
 Only the two displayed valuations are prescribed. Both may be exceeded, and there is no upper limit on $a$. A solution $n!+1=m^2$ supplies such a pair with $a=(m-1)/2$. The converse fails even at $n=8$, where $224\cdot225=5(8!/4)$.
 
 ## What is now classified?
@@ -25,7 +27,7 @@ additional hypotheses.
 | One member $X=2^i3^j$ with $i,j>0$ | $\log X=O(n^2/(\log n)^2)$ with no restriction on the opposite support count (T4.13). |
 | Either member is a prime power | No pair for $n\ge9$. The last is $63,64$ at $n=8$. |
 | Both prescribed powers on one side, other side squarefree | Exactly $5,6$ at $n=5$ and $35,36$ at $n=7$. |
-| The squarefree part $D$ of $ab$ satisfies $D\le\max\{10^6,20n,(n\log2/(4\log n))^2\}$ | Exactly $n=4,5,6,7,8$ occur. Beyond 8, $D$ must contain at least two distinct primes above 3. |
+| The squarefree part $D$ of $ab$ satisfies $D\le\max\lbrace10^6,20n,(n\log2/(4\log n))^2\rbrace$ | Exactly $n=4,5,6,7,8$ occur. Beyond 8, $D$ must contain at least two distinct primes above 3. |
 | All $n$-smooth pairs, arbitrary number of primes and height | The full depths exclude $9\le n\le100$ by the published complete catalogue. Ordinary abc gives eventual exclusion. Locating the last exception in this full family remains open. |
 
 All finite classifications and the growing squarefree-kernel bound are unconditional. They combine written proofs with reproducible integer computations. In particular a candidate above 8 must have at least **six distinct primes** for either allocation. The exact factorial product already has all the primes through $n$. These restrictions advance the broader smooth-neighbour approach. They do not themselves lower the global upper bound for the Brocard equation. [Sparse-support proofs](../branches/T-depth-sparse.md) · [Simultaneous-depth extension](../branches/T-simultaneous-smooth-depth.md) · [Elementary classifications](../branches/T-depth-elementary.md) · [Pell proofs](../branches/T-depth-pell.md) · [Earlier Brocard bound](reducing-the-upper-bound.md)

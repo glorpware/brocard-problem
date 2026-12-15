@@ -1,9 +1,11 @@
 # Two large ramified products at every factorial field
 
 Let $F=n!=Ds^2$ with $D>1$ squarefree and $n\ge4$. For the maximal order of $\mathbb Q(\sqrt D)$, let $\eta>1$ generate the group of totally positive units and write
+
 $$
- T=\operatorname{Tr}\eta,\quad C_+=\operatorname{sf}(T+2),\quad C_-=\operatorname{sf}(T-2).
+T=\operatorname{Tr}\eta,\quad C_+=\operatorname{sf}(T+2),\quad C_-=\operatorname{sf}(T-2).
 $$
+
 The ramified relation in [the ray proof](2026-12-11-ray-profiles.md) Claim C says the product of the rational primes in the unique nonempty narrow-principal relation among distinct ramified prime ideals is $C_+$. The following lower bounds hold on the entire sequence of factorial fields, without assuming that $F+1$ is a square.
 
 For every fixed $0<c<1/(4\log2)$ and all sufficiently large $n$, each of $C_+,C_-$, **even after removing a possible factor 2**, is larger than $n^{c\log\log n}$ and has more than $c\log\log n$ prime divisors. Their odd prime supports partition the odd ramified primes.
@@ -19,9 +21,11 @@ For clarity the first case occurs infinitely often. At every even integer $n=4j+
 Suppose $C_+\mid D$ and put $a_0=D/C_+$. The corresponding squarefree split extends to all odd quadratic rows through $n$ exactly when for each odd $p\le n$ with $p\nmid D$ and $(-D/p)=1$ we have $(C_+/p)=1$. Indeed the choice of the whole even-exponent block can place it in the lower part if $(C_+/p)=1$, or in the upper part if $(-a_0/p)=1$. The product of these symbols is $(-D/p)$. The choices for different even-exponent blocks do not affect other quadratic symbols.
 
 At these test primes let $M_p=p-(D/p)$, a multiple of 4. Then $(C_+/p)=-1$ is equivalent to
+
 $$
- v_2(\operatorname{ord}(\eta\bmod p\mathcal O))=v_2(M_p).
+v_2(\operatorname{ord}(\eta\bmod p\mathcal O))=v_2(M_p).
 $$
+
 Indeed the norm-one group in the residue algebra is cyclic of order $M_p$, by the split or nonsplit two-dimensional algebra over the finite field. An element fails to be a square exactly when its order has maximal 2-part. When $\eta\not\equiv-1$ its trace plus two is nonzero modulo $p$ (norm one, reduced algebra, characteristic polynomial). It is a square exactly when $\eta$ is a square in the group. One direction uses $(v+v^{-1})^2$ for a norm-one square root $v$, and the other uses $(\eta+1)/\sqrt{T+2}$. When $\eta\equiv-1$, it is a square because $4\mid M_p$, and $T-2\equiv-4$ gives $(-a_0/p)=1$ since $a_0=C_-$. Thus $(C_+/p)=1$ there also.
 
 This provides a precise obstruction in terms of **a single local order** to extending the distinguished ramified assignment. It says nothing about eliminating upper squares, whose upper class is trivial. It does not assert that a prime with the indicated order always exists.

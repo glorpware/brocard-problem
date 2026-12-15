@@ -49,7 +49,7 @@ require good reduction.
 Independent rational addition confirms $b_1=2$, $b_2=140$,
 $b_3=2639802$, and $v_3(b_3)=1$. These suffice for the bad-prime
 ranks. At good primes the rational two-torsion is intact and the
-doubling image has cardinality $\#E(\mathbb F_p)/4$. The lcm formula
+doubling image has cardinality $\operatorname{card}E(\mathbb F_p)/4$. The lcm formula
 follows with the correct treatment of zero required valuation.
 No step assumes every initial valuation is one.
 

@@ -36,10 +36,10 @@ Under its ERH hypothesis, for a Galois number field K different from Q and
 a specified conjugacy class in Gal(K/Q), there is an unramified rational prime
 q with that Frobenius class and
 
-\[
+$$
 q\le\bigl(4\log\Delta_K+\tfrac52[K:\mathbb Q]+5\bigr)^2.
 \tag{BS}
-\]
+$$
 
 Here `Delta_K` is the absolute field discriminant and all logarithms are
 natural. The preceding text in Section 2, printed page 1720, specifies that the
@@ -60,28 +60,28 @@ of an abelian extension is itself a conjugacy class.
 
 Let `s >= 2` be an integer. Put
 
-\[
+$$
 a=1-s=-(s-1),\qquad b=-1-s=-(s+1),\qquad T=s^2-1=ab,
-\]
+$$
 
-\[
+$$
 E_s=\mathbb Q(\sqrt a,\sqrt b).
-\]
+$$
 
 Both a and b are negative and hence are not rational squares. Moreover,
 
-\[
+$$
 (s-1)^2<s^2-1<s^2,
-\]
+$$
 
 so `T` is not an integer square. An integer that is a rational square is an
 integer square. Thus a and b represent independent rational squareclasses,
 and
 
-\[
+$$
 [E_s:\mathbb Q]=4.
 \tag{1}
-\]
+$$
 
 In particular there is an automorphism `sigma` of `E_s` negating both square
 roots. It is the simultaneous negative character class we will prescribe.
@@ -90,26 +90,26 @@ roots. It is the simultaneous negative character class we will prescribe.
 
 The integral elements
 
-\[
+$$
 1,\quad\alpha=\sqrt a,\quad\beta=\sqrt b,\quad\alpha\beta
-\]
+$$
 
 are a rational basis of `E_s` and span an order. Products remain in their
 integer span since `alpha^2 = a` and `beta^2 = b` are integers. The trace-pairing
 matrix in this basis is diagonal, with entries
 
-\[
+$$
 4,\quad4a,\quad4b,\quad4ab.
-\]
+$$
 
 Its determinant is `256 a^2 b^2 = 256 T^2`. If an order has index I in the
 ring of integers, the change-of-basis formula for the trace determinant
 multiplies the field discriminant by `I^2`. Therefore
 
-\[
+$$
 \Delta_{E_s}\le256T^2<256s^4.
 \tag{2}
-\]
+$$
 
 This calculation does not assume that the displayed basis is an integral
 basis of the full ring of integers.
@@ -151,23 +151,23 @@ two negative characters of a composite integer.
 **Statement, conditional on B3.15.** For natural numbers n, m and w and an
 integer `s >= 2`, if
 
-\[
+$$
 n!+1=m^2,\qquad m=w^2+s,
-\]
+$$
 
 then
 
-\[
+$$
 \boxed{\ n<(64\log s+93)^2\ }.
 \tag{3}
-\]
+$$
 
 Equivalently,
 
-\[
+$$
 s>\exp\left(\frac{\sqrt n-93}{64}\right).
 \tag{4}
-\]
+$$
 
 The statement has no large-n qualification, no restriction on the height
 of w, and no unspecified constant. The offsets zero and one are excluded
@@ -177,18 +177,18 @@ by its hypotheses.
 
 Let `R = rad(T)` be the product of the distinct primes dividing `T`, and set
 
-\[
+$$
 L_s=E_s(\sqrt R).
-\]
+$$
 
 Here `T >= 3`, so R is squarefree and greater than one. The field `L_s` is
 Galois and multiquadratic, of degree either four or eight. Restriction gives
 a surjection
 
-\[
+$$
 \operatorname{Gal}(L_s/\mathbb Q)\longrightarrow
 \operatorname{Gal}(E_s/\mathbb Q).
-\]
+$$
 
 Choose any lift of `sigma`, the automorphism negating both original square
 roots. No prescribed sign on `sqrt R` is required; this is important if
@@ -198,49 +198,49 @@ Every odd prime dividing T divides the squarefree number R and ramifies
 in the quadratic field Q(sqrt R), hence in `L_s`. The prime 2 ramifies
 in `E_s` by Section 2.2. Therefore every prime unramified in `L_s` satisfies
 
-\[
+$$
 q\nmid2T.
 \tag{5}
-\]
+$$
 
 At a prime with the chosen Frobenius lift, restriction to the two original
 quadratic subfields now gives the genuine raw-symbol identities
 
-\[
+$$
 \left(\frac{1-s}{q}\right)=
 \left(\frac{-1-s}{q}\right)=-1.
 \tag{6}
-\]
+$$
 
 ### 3.2 Bound the discriminant in both degree cases
 
 If `[L_s:Q] = 4`, then `L_s = E_s`, so (2) applies and in particular
 
-\[
+$$
 \Delta_{L_s}<2^{24}s^{16}.
-\]
+$$
 
 If `[L_s:Q] = 8`, the eight monomials
 
-\[
-\alpha^i\beta^j\gamma^k\quad(i,j,k\in\{0,1\}),
+$$
+\alpha^i\beta^j\gamma^k\quad(i,j,k\in\lbrace0,1\rbrace),
 \qquad \gamma=\sqrt R,
-\]
+$$
 
 are linearly independent and span an order. For distinct monomials, their
 product has zero trace because at least one of the independent sign changes
 negates it. The trace-pairing matrix is diagonal. Its determinant is
 
-\[
+$$
 8^8(a b R)^4=2^{24}(TR)^4.
-\]
+$$
 
 Since `R <= T`, the field discriminant satisfies
 
-\[
+$$
 \Delta_{L_s}\le2^{24}T^8<2^{24}s^{16}.
 \tag{7}
-\]
+$$
 
 The eight-element basis argument is used only in the degree-eight case;
 using it when the third square root is dependent would give a singular
@@ -251,7 +251,7 @@ trace matrix and would not prove (7).
 Apply (BS) to the chosen automorphism of `L_s`. From (7), the degree bound,
 and `log 2 < 7/10`,
 
-\[
+$$
 \begin{aligned}
 q
 &\le\left(4\log\Delta_{L_s}+\tfrac52[L_s:\mathbb Q]+5\right)^2\\
@@ -259,7 +259,7 @@ q
 &<(64\log s+93)^2.
 \end{aligned}
 \tag{8}
-\]
+$$
 
 All quantities inside the squares are positive. The final comparison uses
 `96(7/10)+25 = 461/5 < 93`.
@@ -267,9 +267,9 @@ All quantities inside the squares are positive. The final comparison uses
 If `q <= n`, then q divides `n!`, so the Brown equation gives
 `m^2 = 1 mod q` and hence `m = 1 or -1 mod q`. But then
 
-\[
+$$
 w^2=m-s\equiv1-s\quad\hbox{or}\quad-1-s\pmod q,
-\]
+$$
 
 contradicting (6). Thus `n < q`, and (8) proves (3). Taking the positive
 square root and rearranging proves (4), including when its exponential
@@ -280,10 +280,10 @@ right-hand side is less than one.
 **Statement, conditional on B3.15.** There are no natural numbers n, m, w
 and s satisfying
 
-\[
+$$
 n\ge100000,\qquad n!+1=m^2,\qquad m=w^2+s,\qquad2\le s<n.
 \tag{9}
-\]
+$$
 
 This second proof uses the degree-four field `E_s` directly. Its selected
 prime need not be a raw-symbol witness, but is always a local obstruction
@@ -295,12 +295,12 @@ degree-eight bound (3) nor the exceptional-prime reduction A10.15.
 Applying (BS) with (1)–(2) and the automorphism `sigma` gives an unramified
 prime q satisfying
 
-\[
+$$
 q\le(4\log\Delta_{E_s}+15)^2
 <(16\log s+32\log2+15)^2
 <(16\log s+38)^2.
 \tag{10}
-\]
+$$
 
 Here `32(7/10)+15 = 187/5 < 38`. The prime is odd by Section 2.2.
 
@@ -311,18 +311,18 @@ argument of Section 3.3 applies. Suppose instead that q divides T. Since
 q is odd and `gcd(s-1,s+1)` divides 2, it divides exactly one of the two
 positive integers `s-1` and `s+1`. Call that integer t, and write
 
-\[
+$$
 t=q^r c,\qquad q\nmid c.
-\]
+$$
 
 Because q is unramified in the corresponding quadratic subfield, r is
 even. Since q divides t, we have `r >= 2`. The negative Frobenius sign at
 this subfield says
 
-\[
+$$
 \left(\frac{-c}{q}\right)=-1.
 \tag{11}
-\]
+$$
 
 Removing any further square factors of c does not change this symbol.
 
@@ -330,10 +330,10 @@ The condition `s < n` gives `t <= s+1 <= n`, hence `q^r <= n`. Put
 `E = v_q(n!)`. Counting the multiples of `q,q^2,...,q^r` among the first
 `q^r` positive integers gives
 
-\[
+$$
 E\ge1+q+\cdots+q^{r-1}>r.
 \tag{12}
-\]
+$$
 
 The strict inequality follows from `q >= 3` and `r >= 2`: the first two
 terms sum to at least four, and each remaining term is at least one.
@@ -344,15 +344,15 @@ Brown equation gives `m = 1 or -1 mod q`. The branch `m = -1` would make
 `w^2 = -2 mod q`, so `m = 1 mod q`. As q is odd, `m+1` is a q-unit.
 From
 
-\[
+$$
 (m-1)(m+1)=n!
-\]
+$$
 
 we get `v_q(m-1) = E > r`. But
 
-\[
+$$
 w^2=(m-1)-t
-\]
+$$
 
 then has valuation r and, after division by `q^r`, leading residue `-c`
 modulo q. A square with even valuation r has a nonzero square leading
@@ -362,9 +362,9 @@ If `t = s+1`, the other negative character makes `1-s = 2 mod q` a
 nonsquare. This rules out the branch `m = 1 mod q`, so `m = -1 mod q`.
 Now `m-1` is a q-unit, `v_q(m+1) = E > r`, and
 
-\[
+$$
 w^2=(m+1)-t
-\]
+$$
 
 gives the identical contradiction. This proves that every prime furnished
 by (10) is greater than n in an actual configuration (9).
@@ -373,24 +373,24 @@ by (10) is greater than n in an actual configuration (9).
 
 For real `x >= 100000`,
 
-\[
+$$
 (16\log x+38)^2<x.
 \tag{13}
-\]
+$$
 
 For an elementary verification, `log 100000 < 12`: indeed
 `e > 8/3`, by the first five terms of its positive Taylor series, and
 `8^12 > 100000 * 3^12`. Therefore
 
-\[
+$$
 16\log100000+38<230<\sqrt{100000}.
-\]
+$$
 
 The derivative of `sqrt x - 16 log x - 38` equals
 
-\[
+$$
 \frac{\sqrt x-32}{2x},
-\]
+$$
 
 which is positive for `x > 1024`. This proves (13). Since `s < n`,
 (10) and (13) give `q < n`, contradicting Section 4.2 and proving (9).
@@ -399,16 +399,16 @@ which is positive for `x > 1024`. This proves (13). Since `s < n`,
 
 **Statement, conditional on B3.15.** Among natural numbers n, m, w and s,
 
-\[
+$$
 n!+1=m^2,\qquad m=w^2+s,\qquad2\le s<n
-\]
+$$
 
 holds exactly for
 
-\[
+$$
 \boxed{(n,m,w,s)=(5,11,3,2).}
 \tag{14}
-\]
+$$
 
 For `n >= 100000`, Section 4 excludes the configuration. For `n < 100000`,
 [P4](../../branches/P-problem.md#p4-proof), whose bounded statement is

@@ -5,7 +5,7 @@ tests whether a nonzero signed exponent pair $(r,s)$ with
 $\max(|r|,|s|)\le 2^{78}$ can satisfy
 
 $$
-    p^r q^s \equiv \pm1 \pmod{2^{628}}.
+p^r q^s \equiv \pm1 \pmod{2^{628}}.
 $$
 
 Here negative powers denote inverses. The binary depth 628 suffices for
@@ -24,7 +24,7 @@ Set $H=314$. Repeated squaring from $z^2\equiv1\pmod8$ gives
 $z^{2^{H-2}}\equiv1\pmod{2^H}$ for odd $z$. Define
 
 $$
-    c(z)=\frac{z^{2^{H-2}}-1}{2^H}\pmod{2^H}
+c(z)=\frac{z^{2^{H-2}}-1}{2^H}\pmod{2^H}
 $$
 
 using modular powering modulo $2^{2H}$. Multiplying two units of the
@@ -35,7 +35,7 @@ prime in its table. It stores the odd parts $u_p=c(p)/2^{a_p}$
 modulo $2^{294}$. The target congruence forces
 
 $$
-   u_p x+u_q y\equiv0\pmod{2^{294}},\qquad
+u_p x+u_q y\equiv0\pmod{2^{294}},\qquad
    (x,y)=(2^{a_p} r,2^{a_q} s).
 $$
 
@@ -49,7 +49,7 @@ Let $C$ be a column of two coefficients with at least one odd entry.
 For every such column modulo $R=128$ the lookup table stores a
 two-by-two integral matrix $T$. The constructor verifies that
 $TC\equiv0\pmod R$, $|\det T|=R$ and
-$\|T\|_\infty\le R$, where the norm is the maximum absolute row sum.
+$\Vert T\Vert_\infty\le R$, where the norm is the maximum absolute row sum.
 The kernel of $C^t$ modulo $R$ has index $R$ because an odd
 coefficient is a unit. Consequently its full set of integer points is
 $T^t\mathbb Z^2$.
@@ -67,8 +67,8 @@ $\operatorname{adj}(B^t)$ equals that of $B$. Hence
 $z=B^t z''$ implies
 
 $$
-  \|z''\|_\infty\le 2^{-g(B)}\|z\|_\infty,\qquad
-  g(B)=14-\lceil\log_2\|B\|_\infty\rceil.
+\Vert z''\Vert_\infty\le 2^{-g(B)}\Vert z\Vert_\infty,\qquad
+  g(B)=14-\lceil\log_2\Vert B\Vert_\infty\rceil.
 $$
 
 After 21 blocks, a positive integer score $\sum_i g(B_i)-b$
@@ -76,7 +76,7 @@ forces the final integral vector to be zero. All earlier vectors then
 vanish. For nonpositive scores the audit recomputes the whole matrix
 $P=B_{21}\cdots B_1$ with GMP integers, checks its determinant in
 absolute value is $2^{294}$, both original congruences on its rows,
-and the sharper strict inequality $\|P\|_\infty<2^{294-b}$.
+and the sharper strict inequality $\Vert P\Vert_\infty<2^{294-b}$.
 The same inverse bound for $P^t$ concludes the test. A failed
 inequality would leave a pair unresolved and the program would exit
 unsuccessfully.
@@ -87,11 +87,11 @@ The scalar reference divides by 128 at each transition. The AVX-512
 implementation processes 16 pairs independently. The low 14 bits suffice
 for the two lookups. Products of table matrices have row norm at most
 $M=2^{14}$, so their entries fit signed 16-bit words. Multiplying a row
-by two base-$M$ digits and adding a carry of absolute value at most $M$
+by two base $M$ digits and adding a carry of absolute value at most $M$
 gives absolute value at most $M^2$. The next carry under floor division
 by $M$ again has absolute value at most $M$. All these operations
 fit signed 32-bit words. Dropping the high carry preserves exactly the
-remaining residue precision. Leading-zero counts on $\|B\|_\infty-1$
+remaining residue precision. Leading-zero counts on $\Vert B\Vert_\infty-1$
 evaluate the ceiling in the score without floating point.
 
 The audit generates primes by trial division. The repeated-prime negative

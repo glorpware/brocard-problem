@@ -26,15 +26,19 @@ operations, with no enumeration of assignment masks. No abc hypothesis is used.
 **Proof idea:** Let the interval be the inclusive integer interval $[s,t]$,
 $4\le s\le t$. For a cutoff $3\le y\le s$, take every prime through $y$,
 and define pairwise coprime blocks
+
 $$
- q_0=2^{v_2(s!)-2},\qquad q_i=p_i^{v_{p_i}(s!)}\quad(p_i>2),
+q_0=2^{v_2(s!)-2},\qquad q_i=p_i^{v_{p_i}(s!)}\quad(p_i>2),
  \qquad M=\prod_{i=0}^{d}q_i.
 $$
+
 All blocks exceed one. The common modulus divides every $n!/4$ for
 $s\le n\le t$. Set
+
 $$
- H=H_t=\max\{a\ge0:4a(a+1)\le t!\},\qquad Q=H+1.
+H=H_t=\max\lbrace a\ge0:4a(a+1)\le t!\rbrace,\qquad Q=H+1.
 $$
+
 A solution at any index in the interval would provide $1\le a\le H$
 with $M\mid a(a+1)$. Choose $T=2^h$, $h\ge1$, with $TQ\le M$.
 The implemented tests retain this condition, including for the signed refinement.
@@ -42,17 +46,21 @@ The implemented tests retain this condition, including for the signed refinement
 #### Which coordinates are binary?
 
 Since consecutive integers are coprime, each entire prime-power block goes to
-one of $a,a+1$. Choose $x\in\{-a,a+1\}$ to be zero modulo the reserved
+one of $a,a+1$. Choose $x\in\lbrace-a,a+1\rbrace$ to be zero modulo the reserved
 block $q_0$. The anchor bit is thus fixed to zero, not enumerated. The
-other residues are $b_i\in\{0,1\}$, $1\le i\le d$. With
+other residues are $b_i\in\lbrace0,1\rbrace$, $1\le i\le d$. With
+
 $$
- r_i\equiv\left(\frac{M}{q_i}\right)^{-1}\pmod {q_i},\quad 1\le r_i<q_i,
+r_i\equiv\left(\frac{M}{q_i}\right)^{-1}\pmod {q_i},\quad 1\le r_i<q_i,
  \qquad e_i=\frac{M}{q_i}r_i,\quad 0<e_i<M,
 $$
+
 CRT gives
+
 $$
- x=\sum_{i=1}^{d}b_i e_i-kM,\qquad k\in\mathbb Z.
+x=\sum_{i=1}^{d}b_i e_i-kM,\qquad k\in\mathbb Z.
 $$
+
 Here $-H\le x\le Q$, $x\ne0$, and $|x|<M$. Consequently the
 binary vector is nonzero: if all its bits vanished, $x$ would be a
 multiple of $M$ of absolute value below $M$. Although the height also
@@ -60,25 +68,33 @@ imposes finite bounds on $k$, the lattice treats it as an unrestricted integer.
 
 Round $Te_i/M$ to the nearest integer $w_i$, resolving a tie upward.
 In the standard row basis
+
 $$
- A=\begin{pmatrix}I_d&w\\0&T\end{pmatrix},
+A=\begin{pmatrix}I_d&w\cr0&T\end{pmatrix},
 $$
+
 the row coefficients are $(b_1,\ldots,b_d,-k)$. Only the first $d$
 coefficients are binary. The last coefficient supplies the modular multiple.
 The resulting **ambient** vector is
+
 $$
- v=(b_1,\ldots,b_d,z),\qquad z=\sum_i b_iw_i-kT.
+v=(b_1,\ldots,b_d,z),\qquad z=\sum_i b_iw_i-kT.
 $$
+
 The coordinate $z$ is the rounded residual; it is neither the bit of the
 anchor nor the modular multiple $k$, and it need not be zero or one.
 Writing $\epsilon_i=w_i-Te_i/M$, $|\epsilon_i|\le1/2$, gives
+
 $$
- z=Tx/M+\sum_i b_i\epsilon_i,\qquad |z|\le L:=1+\lfloor d/2\rfloor.
+z=Tx/M+\sum_i b_i\epsilon_i,\qquad |z|\le L:=1+\lfloor d/2\rfloor.
 $$
+
 Thus $v\ne0$ lies in
+
 $$
- \mathcal L=\{(u,z)\in\mathbb Z^{d+1}:z\equiv\sum_i u_iw_i\pmod T\},
+\mathcal L=\lbrace(u,z)\in\mathbb Z^{d+1}:z\equiv\sum_i u_iw_i\pmod T\rbrace,
 $$
+
 and its old squared-norm budget is $B_0=d+L^2$.
 
 #### Exact inverse and the binary box
@@ -92,16 +108,20 @@ matrix $C=TB^{-1}$ and explicitly verify $BC=TI$.
 In the reduced basis the coefficients $\alpha=vB^{-1}$ are unrestricted
 integers, not bits. For column $c^{(j)}$ of $C$,
 $v\cdot c^{(j)}=T\alpha_j$. Define
+
 $$
- \ell_j=\sum_{i=1}^{d}\min(0,c_i^{(j)})-L|c_z^{(j)}|,
+\ell_j=\sum_{i=1}^{d}\min(0,c_i^{(j)})-L|c_z^{(j)}|,
  \qquad
  u_j=\sum_{i=1}^{d}\max(0,c_i^{(j)})+L|c_z^{(j)}|.
 $$
+
 The exact support bounds over the binary box imply
 $\ell_j\le v\cdot c^{(j)}\le u_j$. If every column satisfies
+
 $$
- -T<\ell_j\quad\hbox{and}\quad u_j<T, \tag{box}
+-T<\ell_j\quad\hbox{and}\quad u_j<T, \tag{box}
 $$
+
 every multiple $T\alpha_j$ is zero. Therefore $\alpha=0$ and
 $v=0$, contradicting the nonzero assignment. The strict inequalities
 matter: a boundary value $T$ can represent a valid assignment.
@@ -110,24 +130,31 @@ matter: a boundary value $T$ can represent a valid assignment.
 
 The error term can be kept exactly instead of treating $z$ as independent
 of the bits. Put
+
 $$
- \rho_i=Mw_i-Te_i,\qquad
+\rho_i=Mw_i-Te_i,\qquad
  A_i^{(j)}=Mc_i^{(j)}+c_z^{(j)}\rho_i.
 $$
+
 The candidate identity implies
+
 $$
- MT\alpha_j=M(v\cdot c^{(j)})
+MT\alpha_j=M(v\cdot c^{(j)})
        =\sum_i b_i A_i^{(j)}+T c_z^{(j)}x.
 $$
+
 Define the integer endpoints
+
 $$
- \ell_j^*=\sum_i\min(0,A_i^{(j)})
+\ell_j^\ast=\sum_i\min(0,A_i^{(j)})
        +T\min(-Hc_z^{(j)},Qc_z^{(j)}),
 $$
+
 $$
- u_j^*=\sum_i\max(0,A_i^{(j)})
+u_j^\ast=\sum_i\max(0,A_i^{(j)})
        +T\max(-Hc_z^{(j)},Qc_z^{(j)}).
 $$
+
 If all these intervals lie strictly inside $(-MT,MT)$, the same
 integer-multiple argument forces $\alpha=0$. This is the `signed` test.
 It uses the asymmetric range $[-H,H+1]$, the exact signed errors and
@@ -153,13 +180,17 @@ recurrence in R3.42 independently certify every index 50–167. These are finite
 unconditional computations, not a proof for all indices.
 
 **Proof idea:** The seven blocks at $s=50,y=17$ are
+
 $$
- 2^{45},\ 3^{22},\ 5^{12},\ 7^8,\ 11^4,\ 13^3,\ 17^2,
+2^{45},\ 3^{22},\ 5^{12},\ 7^8,\ 11^4,\ 13^3,\ 17^2,
 $$
+
 and
+
 $$
- M=14445760861383445812510880256369885184000000000000.
+M=14445760861383445812510880256369885184000000000000.
 $$
+
 Both examples use the **largest admissible power-of-two scale** for their
 endpoint. This prevents a comparison based on deliberately lowering the scale.
 
@@ -170,9 +201,11 @@ endpoint. This prevents a comparison based on deliberately lowering the scale.
 | 50–67 | $2^7$ | 22 | not used | not used | inconclusive | inconclusive, as required |
 
 For 50–64 the supplied lattice contains
+
 $$
- (0,0,-1,0,-1,3,0),\qquad \|v\|^2=11\le22.
+(0,0,-1,0,-1,3,0),\qquad \Vert v\Vert^2=11\le22.
 $$
+
 Neither its first six coordinates nor their negatives are binary. Its existence
 rules out *any* sound assertion that this same lattice has no nonzero vector
 under the old budget; this is not just poor basis reduction. In contrast,
@@ -198,17 +231,23 @@ norm 6. [50–64 basis](../docs/data/r3-binary-basis-50-64.json) ·
 
 As a third method, a small independent oracle enumerates the 128 unitary splits
 $uv=M$, solving $a=u(-u^{-1}\bmod v)$. It gives
+
 $$
- r(50,17)=26998508723024620549155412250921724081787109375,
+r(50,17)=26998508723024620549155412250921724081787109375,
 $$
+
 where
+
 $$
- H_{66}=11665600489017304161938028916324408108761691267<r(50,17)
+H_{66}=11665600489017304161938028916324408108761691267<r(50,17)
 $$
+
 and
+
 $$
- H_{67}=95487055298334398485004336214694277290057122102>r(50,17).
+H_{67}=95487055298334398485004336214694277290057122102>r(50,17).
 $$
+
 Thus 66 is the exact largest endpoint this fixed prefix can exclude. At 67
 the valid candidate has $x=r+1$, bits $(0,1,1,1,1,1)$, $k=2$,
 and $z=1$ at scale $T=128$. This is a prefix-congruence root, not a
@@ -232,10 +271,12 @@ the same specified parameters.
 ### R3.42 An explicit recurring family and its unresolved uniform bound
 
 **Plain statement:** For seed $s_0\ge50$, define
+
 $$
- x_0=s_0,\qquad x_{j+1}=\lceil11x_j/10\rceil,\qquad
+x_0=s_0,\qquad x_{j+1}=\lceil11x_j/10\rceil,\qquad
  I_j=[x_j,x_{j+1}-1].
 $$
+
 Let $p_j$ be the first prime $p$ with $p^5\ge x_j^3$, use cutoff
 $y_j=\min(x_j,p_j)$, and use the largest power of two satisfying
 $T_j(H_{x_{j+1}-1}+1)\le M(x_j,y_j)$, when it is at least two.
@@ -288,7 +329,7 @@ split over all bit assignments is hidden in the proposed certificate.
 
 ### R3.43 Binary-support divisibility
 
-**Plain statement:** If $b_i\in\{0,1\}$, $|z|\le L$, $T>0$,
+**Plain statement:** If $b_i\in\lbrace0,1\rbrace$, $|z|\le L$, $T>0$,
 and $T$ divides $P=\sum b_ic_i+zt$, then support bounds placing
 $P$ strictly in $(-T,T)$ force $P=0$.
 

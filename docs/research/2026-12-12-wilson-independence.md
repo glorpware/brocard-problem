@@ -31,10 +31,10 @@ prescribed index. It complements
 
 Let $F\ge6$ be an integer. Let $1=A_1<\cdots<A_{2m}=L$ be positive
 divisors of $L$, with each successive ratio at least $32$. Let
-$\sigma_i\in\{-1,1\}$. We claim
+$\sigma_i\in\lbrace-1,1\rbrace$. We claim
 
 $$
- \prod_{i=1}^{2m}(FA_i)(FA_i+\sigma_i)\text{ square}
+\prod_{i=1}^{2m}(FA_i)(FA_i+\sigma_i)\text{ square}
  \quad\Longrightarrow\quad F<(4L)^m .
  \tag{1}
 $$
@@ -47,7 +47,7 @@ Suppose the product is square. Then for a squarefree $S$ and positive
 integers $B,C$,
 
 $$
- \prod_i A_i=S B^2,\qquad
+\prod_i A_i=S B^2,\qquad
  \prod_i(FA_i+\sigma_i)=S C^2 .
 $$
 
@@ -56,7 +56,7 @@ same valuation parities. Also $B\mid L^m$ since
 $B^2\mid\prod A_i\mid L^{2m}$. Write
 
 $$
- G(z)=\prod_i(1+\sigma_i z/A_i)^{1/2}
+G(z)=\prod_i(1+\sigma_i z/A_i)^{1/2}
      =\sum_{d\ge0}g_d z^d,\qquad C=B F^m G(1/F).
 $$
 
@@ -68,7 +68,7 @@ $b_{d-e}\le4^e b_d$, by the ratios of successive terms. Separating
 the first factor gives
 
 $$
- \left|g_d-\binom{1/2}{d}\sigma_1^d\right|
+\left|g_d-\binom{1/2}{d}\sigma_1^d\right|
  \le b_d\left(\prod_{i\ge2}(1-4/A_i)^{-1}-1\right)
  \le b_d\left((1-4/31)^{-1}-1\right)<b_d/2.
 $$
@@ -92,7 +92,7 @@ factorial and $FA_i$ the selected factorials in order. All successive
 ratios exceed $N$, and the divisibility hypotheses hold. We get
 
 $$
- \log N!\le\log F<m(\log4+H\log(N+H)).
+\log N!\le\log F<m(\log4+H\log(N+H)).
  \tag{2}
 $$
 
@@ -129,7 +129,7 @@ $M\asymp H$, let $\mathcal R$ be a set of $H$-smooth integers
 containing no consecutive pair. We claim
 
 $$
- |\mathcal R|/M\le3/7+o(1).
+|\mathcal R|/M\le3/7+o(1).
  \tag{3}
 $$
 
@@ -138,7 +138,7 @@ fixed positive constant. Use the uniform average $\mathbb E$ on
 the interval. Define the two weights
 
 $$
- T(n)=\sum_{q\le H}\frac{v_q(n)\log q}{\log H},\qquad
+T(n)=\sum_{q\le H}\frac{v_q(n)\log q}{\log H},\qquad
  U(n)=\sum_{q\le\sqrt H,\ q\mid n}\frac{\log q}{\log H}
 $$
 
@@ -154,7 +154,7 @@ of the prime number theorem.
 Put $Z=U-\mathbb E U$. Then, using cyclic shifts of the interval,
 
 $$
- \mathbb E U=\tfrac12+o(1),\qquad
+\mathbb E U=\tfrac12+o(1),\qquad
  \mathbb E Z^2=\tfrac18+o(1),\qquad
  \mathbb E Z(n) Z(n+d)=o(1)
  \quad\text{for each fixed }d\ne0 .
@@ -179,7 +179,7 @@ first truncating the absolutely convergent series and then letting
 its cutoff grow. We obtain
 
 $$
- \begin{aligned}
+\begin{aligned}
  \mathbb E(aZ)
  &=\mathbb E\big((a(n)+a(n+1)/2-3r/2)V(n)\big)\\
  &\le \sqrt{r(5-9r)/24}+o(1).
@@ -244,7 +244,7 @@ These representatives are nonconsecutive. Thus for every fixed
 $\epsilon>0$ and all sufficiently large $N$,
 
 $$
- |\mathcal A\cap I|\le 2r|I|+\epsilon H
+|\mathcal A\cap I|\le 2r|I|+\epsilon H
  \tag{5}
 $$
 
@@ -258,7 +258,7 @@ Its total distance to the chosen
 indices is minimal, so comparison with the center $N+H/2$ gives
 
 $$
- \sum_{i\in\mathcal A}|i-j|
+\sum_{i\in\mathcal A}|i-j|
  \le (r/2+O(\epsilon)+o(1))H^2 .
 $$
 
@@ -272,7 +272,7 @@ either sign, abc applied to the two consecutive integers $j!,f_j$
 and one gives, for every fixed $\gamma>0$,
 
 $$
- \log\operatorname{rad}(f_j)
+\log\operatorname{rad}(f_j)
  \ge\frac{\log j!-\log K_\gamma}{1+\gamma}
        -\sum_{q\le j}\log q
 $$
@@ -287,7 +287,7 @@ factorial in the block costs at most $H\log(N+H)$ in log mass.
 For $i\ne j$,
 
 $$
- \log\gcd(f_i,f_j)\le |i-j|\log(N+H)+\log2
+\log\gcd(f_i,f_j)\le |i-j|\log(N+H)+\log2
 $$
 
 because a common divisor divides the ratio of the larger factorial

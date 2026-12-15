@@ -10,7 +10,7 @@ is independent of this search.
 For a positive integer $d$, let
 
 $$
- F(d)=\prod_{p\mid d}p^{\min(2,v_p(d))}.
+F(d)=\prod_{p\mid d}p^{\min(2,v_p(d))}.
 $$
 
 Thus $F$ retains up to two copies of each prime. Write $d_-=k-2$,
@@ -20,7 +20,7 @@ exponent passing H satisfies $e_p\le\max(v_p(d_-),v_p(d_+))$ by the
 For $p\ne3$ this gives
 
 $$
- 30g(p,e_p)\le7\big((v_p(d_-)-2)_++(v_p(d_+)-2)_+\big)
+30g(p,e_p)\le7\big((v_p(d_-)-2) _ ++(v_p(d_+)-2) _ +\big)
 $$
 
 with $x_+=\max(0,x)$. At exponent zero the gain is zero. At exponent
@@ -31,14 +31,14 @@ Counting the two excesses separately is still an upper bound at 2.
 Summing with weights $\log p$ gives
 
 $$
- 30\sum_p g(p,e_p)\log p
+30\sum_p g(p,e_p)\log p
  \le 7\log\frac{\Delta}{F(d_-)F(d_+)}-21\log3.
 $$
 
 Since $\Delta<k^2$, a failure of H at a trace $k\le 2^B$ would imply
 
 $$
- 2^{129}\,3^{21}\big(F(d_-)F(d_+)\big)^7<k^4\le 2^{4B}.
+2^{129}\thinspace3^{21}\big(F(d_-)F(d_+)\big)^7<k^4\le 2^{4B}.
  \tag{16}
 $$
 
@@ -47,7 +47,7 @@ negative gains and relaxed the constant, so the converse is not asserted.
 It suffices to exclude pairs of integers four apart with
 
 $$
- F(d_-)F(d_+)\le C_B,\qquad
+F(d_-)F(d_+)\le C_B,\qquad
  C_B=\left\lfloor\sqrt[7]{2^{4B-129}/3^{21}}\right\rfloor.
 $$
 
@@ -135,7 +135,7 @@ that the replay fails in either case.
 
 This is finite computational evidence, independent of the spectral
 method and of J₁. It supplements the
-[analytic bound through $2^{53}$](height-traces.md#an-unconditional-bound-near-the-cutoff).
+[analytic bound through](height-traces.md#an-unconditional-bound-near-the-cutoff) $2^{53}$.
 This search alone gives no bound outside its range. The separate
 [Lean proof of H](height-verification.md) covers every admissible trace.
 The written reduction and
@@ -153,7 +153,7 @@ $c<K\operatorname{rad}(abc)^{3/2}$ for positive pairwise coprime
 $a+b=c$. For **every** failure of H, we have
 
 $$
- \boxed{ 2^{338}\,3^{63} k^2<K^{14}. }\tag{17}
+\boxed{ 2^{338}\thinspace3^{63} k^2<K^{14}. }\tag{17}
 $$
 
 To see this, put $g=\gcd(k-2,4)$ and

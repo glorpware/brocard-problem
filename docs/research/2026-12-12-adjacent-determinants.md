@@ -25,7 +25,7 @@ $(x\sqrt R)^2-y^2=n$ and $x>n$, $R$ is nonsquare. Put
 $D=\operatorname{sf}(R)$, $K=\mathbb Q(\sqrt D)$ and
 
 $$
- \gamma_\pm=\frac{y+x\sqrt R}{\sqrt R\pm1},\qquad
+\gamma_\pm=\frac{y+x\sqrt R}{\sqrt R\pm1},\qquad
  t_\pm=\log\gamma_\pm .
 $$
 
@@ -35,9 +35,11 @@ $.46nL<t_\pm<.501nL$.
 
 Let $B_\pm$ be the log norm of the denominator ideal of $\gamma_\pm$
 in the maximal order. Then
+
 $$
-                        B_++B_-\le L .                         \tag{1}
+B_++B_-\le L .                         \tag{1}
 $$
+
 In fact the traces are $2(Rx\mp y)/n$. At every odd prime power
 $p^e\parallel n$, at least one numerator is divisible by $p^e$, since
 $R\equiv1$ and $x,y$ are signs modulo $p^e$. At $2^e\parallel n$
@@ -57,7 +59,7 @@ Normalize all local valuations $v$ by $v(p)=1$. At **every** place
 over this prime the chosen ratio satisfies
 
 $$
- v(\gamma-b)\ \ge\ v_p(n!)-1-\frac{L}{\log p}
+v(\gamma-b)\ \ge\ v_p(n!)-1-\frac{L}{\log p}
  \ \ge\ \frac{.99999 n}{p-1}.                                \tag{2}
 $$
 
@@ -71,8 +73,7 @@ $(2+2L/\log2)58/n<.00001$. This is where the factorial enters.
 Let $\Delta$ be the fundamental discriminant, $\chi$ its quadratic
 character and $H$ the logarithm of the least norm-one unit above one
 in $K$. Write $+$, $-$ and $0$ for split, inert and ramified primes.
-If $D\le7$ then $H<5$ by the explicit units $3+2\sqrt2,2+\sqrt3,
-9+4\sqrt5,5+2\sqrt6,8+3\sqrt7$ for $D=2,3,5,6,7$.
+If $D\le7$ then $H<5$ by the explicit units $3+2\sqrt2,2+\sqrt3, 9+4\sqrt5,5+2\sqrt6,8+3\sqrt7$ for $D=2,3,5,6,7$.
 
 Choose a row in the table. The first column describes
 $\chi(2),\chi(3),\chi(5),\chi(7)$ in that order, with omitted entries
@@ -96,9 +97,11 @@ fact can be ignored.
 | $0-$ or $00$ | .180 | 56 | 1.7 | 4,4,6,8 |
 
 We prove in §6 that
+
 $$
-                      H\le T=c\sqrt n\,L.                     \tag{3}
+H\le T=c\sqrt n\thinspace L.                     \tag{3}
 $$
+
 The regulator bound uses only the quadratic class number formula,
 elementary splitting and the stated character estimates. Let $\eta$
 be a power of the least norm-one unit with $s=\log\eta=wT$,
@@ -115,11 +118,13 @@ Multiply the exponent by 4 at 2 or by 3 at 3. The binomial expansion
 raises the valuation past the threshold. Above it the same expansion
 gives $v(z^b-1)=v(z-1)+v_p(b)$ for positive integer $b$.
 As $0<|N_{K/\mathbb Q}(\xi^E-1)|<\exp(EH)$, (2) requires
+
 $$
- \frac{.99999 n\log p}{p-1}
+\frac{.99999 n\log p}{p-1}
  \le v(\xi^{2aE}-1)\log p
  \le 60H+\log(2a)<.07n ,
 $$
+
 impossible since $.99999\log59/58>.07$. The upper bound follows from
 (3) at $10^9$ and monotonicity of $L/\sqrt n$.
 If a ratio has no assigned prime it needs no determinant. For every
@@ -129,14 +134,18 @@ independent since $\eta$ is a unit and $\gamma$ is not.
 ## 3. A nonzero minor with controlled real size
 
 Use the same integers for both ratios,
+
 $$
- m=\lfloor m_0 L/L_0\rfloor,\quad M=\lceil un/m\rceil,\quad
+m=\lfloor m_0 L/L_0\rfloor,\quad M=\lceil un/m\rceil,\quad
  N=mM,\quad X=\sqrt{NT/(2L)},\quad Y=\sqrt{NL/(8T)} .
 $$
+
 Thus $4XY=N$, $LX=2TY$, $un\le N\le1.000001un$ and
+
 $$
- Y\ge105,\quad Y\le1.4 n^{1/4},\quad X>10^6,\quad (m+1)/X<.0001 .
+Y\ge105,\quad Y\le1.4 n^{1/4},\quad X>10^6,\quad (m+1)/X<.0001 .
 $$
+
 These follow by substitution using $.13\le c\le.501$ and
 $1.4\le u\le1.8$. The upper estimates involving logarithms divided
 by a power of $n$ are largest at the initial endpoint.
@@ -144,17 +153,21 @@ by a power of $n$ are largest at the initial endpoint.
 For a ratio with an assignment, drop its sign subscript. Consider
 the matrix with rows $0\le k<M,\ 0\le e<m$ and integer columns $(l,j)$
 having entries
+
 $$
-                        \binom jk(\gamma^l\eta^{-j})^e .       \tag{4}
+\binom jk(\gamma^l\eta^{-j})^e .       \tag{4}
 $$
+
 Write $[z]$ for a nearest integer. Use columns in $E_1+E_2$ with
+
 $$
- \begin{aligned}
- E_1&=\{(l,[lt/s]):0\le l<m\},\\
- E_2&=\{(l,[lt/s]+i): |l|\le\lceil X-1/2\rceil,\
-                           |i|\le\lceil Y-1/2\rceil\}.
+\begin{aligned}
+ E_1&=\lbrace(l,[lt/s]):0\le l<m\rbrace,\\
+ E_2&=\lbrace(l,[lt/s]+i): |l|\le\lceil X-1/2\rceil,\space
+                           |i|\le\lceil Y-1/2\rceil\rbrace.
  \end{aligned}
 $$
+
 The second set has at least $N$ points, all with distinct second
 coordinates, since $t/s>.9\sqrt n>2Y+2$. The first set has $m$
 distinct values of $\gamma^l\eta^{-j}$ by independence.
@@ -162,28 +175,30 @@ distinct values of $\gamma^l\eta^{-j}$ by independence.
 Here is the zero estimate, a direct version of Bugeaud and Laurent's
 [Lemma 6](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=8).
 A row dependence would give a nonzero polynomial
-$P(J,Z)=\sum_{e\in I} Q_e(J)Z^e$ with $I\subseteq\{0,\ldots,m-1\}$
+$P(J,Z)=\sum_{e\in I} Q_e(J)Z^e$ with $I\subseteq\lbrace0,\ldots,m-1\rbrace$
 and each $Q_e$ nonzero of degree below $M$, vanishing at all the indicated
 points $(j,\gamma^l\eta^{-j})$. The matrix
-$((\gamma^l\eta^{-j})^e)_{(l,j)\in E_1,e\in I}$ has full column
+$((\gamma^l\eta^{-j})^e) _ {(l,j)\in E_1,e\in I}$ has full column
 rank by Vandermonde. Choose $|I|$ independent rows. Multiply each
 entry of this square submatrix by $Q_e(J+j)$ and take its determinant.
 Its leading coefficient is the previous nonzero determinant times
 the product of the leading coefficients. Its degree is at most
 $m(M-1)<N$. But at every $(l',j')\in E_2$ the vector
-$((\gamma^{l'}\eta^{-j'})^e)_{e\in I}$ is in its kernel at $J=j'$,
+$((\gamma^{l'}\eta^{-j'})^e) _ {e\in I}$ is in its kernel at $J=j'$,
 a contradiction. Choose $N$ distinct columns giving a nonzero minor
 $\mathcal D$ of (4). This choice is made once, before estimating it
 at any place.
 
 **Second moments.** In these columns $|l|\le X+m$ and
 $|j-lt/s|\le Y+1.5$. With the sum over the chosen columns,
+
 $$
- \left(\frac1N\sum l^2\right)^{1/2}\le\frac{1.035X}{\sqrt3},
+\left(\frac1N\sum l^2\right)^{1/2}\le\frac{1.035X}{\sqrt3},
  \qquad
  \left(\frac1N\sum (j-lt/s)^2\right)^{1/2}\le\frac{1.035Y}{\sqrt3}.
                                                                \tag{5}
 $$
+
 For each $l$ sum the squares of all allowed offsets in that unit-spaced
 translated lattice. Integrating the square on each surrounding unit
 interval majorizes the center square. Thus the sum is at most
@@ -192,17 +207,19 @@ the first sum is at most $(2Y+4)2(X+m+1)^3/3$. Divide by $4XY$ and
 use $1.0001(1+2/105)^3<1.035^2$ and
 $(1+2/105)1.0001^3<1.035^2$.
 
-Put $J_*=(X+m)t/s+Y+1.5+M$. We have
+Put $J_\ast=(X+m)t/s+Y+1.5+M$. We have
+
 $$
- \frac{J_*}{M}
+\frac{J_\ast}{M}
  \le \frac{.52m n^{1/4}}{w\sqrt{2cu}} .                        \tag{6}
 $$
+
 Indeed $Xt/(sM)\le.501m n^{1/4}/(w\sqrt{2cu})$ and
 $(Y+1.5)/M<.001$. The factor multiplying $.52$ exceeds 4,000.
 Consequently in each determinant term the binomials, including
-negative $j$, have product at most $\prod_{k=0}^{M-1}(J_*^k/k!)^m$.
-Its log is at most $NM(\log(J_*/M)+1.5)/2$, by integrating the
-increasing function $z\log(eJ_*/z)$ from 0 to $M$, using
+negative $j$, have product at most $\prod_{k=0}^{M-1}(J_\ast^k/k!)^m$.
+Its log is at most $NM(\log(J_\ast/M)+1.5)/2$, by integrating the
+increasing function $z\log(eJ_\ast/z)$ from 0 to $M$, using
 $k!\ge(k/e)^k$ with Euler's number in this inequality.
 
 ## 4. Local divisibility at every assigned prime
@@ -219,15 +236,17 @@ Write $j=j_0+ha$, $0\le j_0<h$. Group columns by $j_0$ and the
 sign $b^l\tau^a$ from (2). There are at most $G=2h$ groups. Up to
 an error of valuation at least $P=.99999 n/(p-1)$, the entries on
 a group are
+
 $$
- \binom{j_0+ha}k C^e (U^e)^a
+\binom{j_0+ha}k C^e (U^e)^a
  =\sum_{d\ge0} C^e (U^e-1)^d
              \binom{j_0+ha}k\binom ad ,
 $$
+
 where $C$ is the constant unit $b^l\tau^a\eta^{-j_0}$ on that group.
 Indeed integral powers, including negative powers, preserve a congruence
 between local units. The series converges for each integer $a$. The vector
-on this group in the $d$th term is a scalar times evaluation of a
+on this group in the $d$-th term is a scalar times evaluation of a
 polynomial of degree at most $k+d$ in $a$, with integral values.
 Its entries have valuation at least $\delta d$.
 
@@ -244,25 +263,30 @@ each. At multiples of $m$ this is exact, and between multiples the
 concave quadratic dominates linear interpolation.
 
 Each term therefore has valuation at least
+
 $$
- (N-r)P+\delta\left(\frac{r^2}{2G}+\frac{r^2}{2m}-rM\right)
+(N-r)P+\delta\left(\frac{r^2}{2G}+\frac{r^2}{2m}-rM\right)
  \ \ge\ (N-r)P+\frac{r^2}{2g_p}+\frac{r^2}{2m}-rM ,            \tag{7}
 $$
+
 where $g_p\ge G/\delta$ and $r^2/(2m)-rM\le0$. Use the table at
 $2,3,5,7$ and $g_p=p+1$ otherwise. This includes every possible
 ramified case, since then $G/\delta=4$.
 
 Dividing by $N^2$, put $a_p=.9999/(u(p-1))\le P/N$ and
+
 $$
- \begin{aligned}
+\begin{aligned}
  F_p(m)&=\max\left(0,\min_{0\le z\le1}
  \left[(1-z)a_p+\frac{z^2}{2g_p}+\frac{z^2-2z}{2m}\right]\right)\\
  &=\begin{cases}
  \max(0,(1/g_p-1/m)/2)& a_p\ge1/g_p,\\
  \max(0,a_p-(a_p+1/m)^2/(2/g_p+2/m))& a_p<1/g_p.
- \end{cases}                                                 \tag{8}
+ \end{cases}
  \end{aligned}
+\tag{8}
 $$
+
 We can take the maximum with zero since all entries are integral
 at this place. The minimum form proves $F_p(m)\ge F_p(m_0)$,
 as $z^2-2z\le0$. Every place over this $p$ satisfies
@@ -279,10 +303,12 @@ are opposite for each fixed term. Bounding the determinant by $N!$
 times a largest term at each place, the contributions of $\bar e$
 still cancel in their mean, since the columns are fixed. The remaining
 part in that mean is at most
+
 $$
-       (m/\sqrt{12})\sqrt{N\sum_i(l_i t-j_i s)^2}
+(m/\sqrt{12})\sqrt{N\sum_i(l_i t-j_i s)^2}
        \le 1.035 Nm sY/6
 $$
+
 by Cauchy–Schwarz and (5).
 
 At a finite prime outside the assignment the binomials are integral.
@@ -299,8 +325,9 @@ Use the product formula for the nonzero minors and add over the at
 most two ratios with assignments. Each prime on the left occurs once,
 at the assigned ratio, with total local weight one. By (1), (5)–(8),
 after division by $N^2$ we obtain
+
 $$
- \begin{aligned}
+\begin{aligned}
  \sum_{p\le59} F_p(m_0)\log p
  &\le \frac{2\log N}{N}
  +\frac{\log(.52m n^{1/4}/(w\sqrt{2cu}))+1.5}{m}
@@ -309,9 +336,11 @@ $$
  \frac{\log(.52m_0/(w\sqrt{2cu}))+1.5}{m_0}
  +\frac{L_0(1+1/m_0)}{4m_0}\\
  &\qquad+\frac{1.035 m_0}{6}\sqrt{\frac{2c}u}
-               \frac{L_0}{(10^9)^{1/4}}\frac{1+w}2 .          \tag{9}
+               \frac{L_0}{(10^9)^{1/4}}\frac{1+w}2 .
  \end{aligned}
+\tag{9}
 $$
+
 In the second line we used $L/m\le L_0(1+1/m_0)/m_0$ and the decrease of
 $(\log(.52m/(w\sqrt{2cu}))+1.5)/m$. The last term uses $LX=2TY$,
 $N\ge un$ and the decrease of $L^2\exp(-L/4)$. The final upper
@@ -337,9 +366,11 @@ contradict (9).
 
 Let $h^+$ be the narrow class number. The ordinary real quadratic
 class number formula gives
+
 $$
-                  h^+ H=\sqrt\Delta\,L(1,\chi).
+h^+ H=\sqrt\Delta\thinspace L(1,\chi).
 $$
+
 Indeed, if the least unit above one has norm $-1$, the narrow and
 ordinary class numbers agree and $H$ is twice the ordinary regulator.
 Otherwise the narrow class number is twice the ordinary one, by the
@@ -377,17 +408,20 @@ of at most two primes, at most one ramified. Write $a$ for the number of its pri
 $a'$ for the number not dividing $q$, $f=\prod_{p\mid Q}(1-1/p)$ and
 $P=\prod_{p\mid Q}(1-\chi(p)/p)$. Let $\kappa=1$ for odd $q$, 4 for
 even $q$. Then
+
 $$
- P L(1,\chi)\le f\left(
+P L(1,\chi)\le f\left(
  \tfrac12\log(\kappa R)+\log\frac{2^{a'}}{2f}
  +\sum_{p\mid Q}\frac{\log p}{p-1}+1.0001\right).               \tag{10}
 $$
 
 To prove this, the exponential cutoff at $Z>0$ has error
+
 $$
- \left|L(1,\chi)-\sum_{j\ge1}\chi(j)e^{-j/Z}/j\right|
+\left|L(1,\chi)-\sum_{j\ge1}\chi(j)e^{-j/Z}/j\right|
  \le\frac{\sqrt q}{2Z}.                                         \tag{11}
 $$
+
 Indeed the discrete Fourier coefficients of the primitive character,
 with the factor $1/q$, have modulus at most $1/\sqrt q$. For
 completeness, the unnormalized coefficients on the units have equal
@@ -398,9 +432,11 @@ Such a unit exists by primitivity. Parseval gives the value. The
 coefficients are real by evenness and sum to zero since $\chi(0)=0$.
 Put $z=1/(2Z)$. At frequency $1\le k<q$ the cosine sum for the
 difference in (11) is
+
 $$
-         -z+\tfrac12\log(1+\sinh^2 z/\sin^2(\pi k/q)).
+-z+\tfrac12\log(1+\sinh^2 z/\sin^2(\pi k/q)).
 $$
+
 This follows by the logarithm series with radial limits. The constant
 term cancels. The remaining nonnegative terms sum to
 $\log(\sinh(qz)/(q\sinh z))\le qz$, by factoring $X^q-1$ over the
@@ -412,11 +448,13 @@ $Z=2^{a'}\sqrt{\kappa R}/(2f)$. By inclusion-exclusion and (11)
 at $Z/d$ for $d\mid Q$, the error is at most
 $2^{a'}\sqrt q/(2Z)\le f$. Majorize the remaining character values
 by 1. The smoothed positive sum is
+
 $$
- \sum_{d\mid Q}\frac{\mu(d)}d\left(-\log(1-e^{-d/Z})\right)
+\sum_{d\mid Q}\frac{\mu(d)}d\left(-\log(1-e^{-d/Z})\right)
  \le f\left(\log Z+\sum_{p\mid Q}\frac{\log p}{p-1}\right)
                 +\frac{2^a}{2Z}.
 $$
+
 Here $0\le-\log(1-e^{-t})+\log t\le t/2$ for $t>0$, using
 $2\sinh(t/2)\ge t$. The last error divided by $f$ is
 $2^{a-a'}/\sqrt{\kappa R}<.0001$ in the cases used below.
@@ -454,10 +492,10 @@ The [extension to small multipliers](2026-12-12-multiplier-determinants.md)
 identifies a more general obstruction.
 
 * B. C. Berndt and W. F. Galway (2000), [On the Brocard–Ramanujan
-  Diophantine equation $n!+1=m^2$](https://doi.org/10.1023/A:1009873805276),
+  Diophantine equation](https://doi.org/10.1023/A:1009873805276) $n!+1=m^2$,
   *Ramanujan Journal* **4**, 41–42, p. 41 at (2), for the finite prefix.
-* Y. Bugeaud and M. Laurent (1996), [Minoration effective de la distance
-  $p$-adique entre puissances de nombres algébriques](https://doi.org/10.1006/jnth.1996.0152),
+* Y. Bugeaud and M. Laurent (1996), Minoration effective de la distance
+  $p$-adique entre puissances de nombres algébriques ([paper](https://doi.org/10.1006/jnth.1996.0152)),
   *J. Number Theory* **61**, 311–342, Lemme 6, pp. 8–9 in the
   [author PDF](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=8).
   Section 3 gives its own short proof of the case needed. Compare the
@@ -469,7 +507,7 @@ identifies a more general obstruction.
   [*Monatsh. Math.* (2026)](https://doi.org/10.1007/s00605-026-02202-5),
   for the ordinary class number formula. The conversion to narrow
   classes and the lower bound for $h^+$ are given in §6.
-* O. Ramaré (2001), [Approximate formulae for $L(1,\chi)$](https://doi.org/10.4064/aa100-3-2),
+* O. Ramaré (2001), [Approximate formulae for](https://doi.org/10.4064/aa100-3-2) $L(1,\chi)$,
   *Acta Arith.* **100**, 245–266, [p. 248, Corollaries 1 and 3](https://www.impan.pl/shop/publication/transaction/download/product/83550#page=4).
   The estimates (10) and (11) are derived here for the other rows.
 

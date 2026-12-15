@@ -5,8 +5,8 @@ $a=h-r$, $b=h+r$. The case $r=0$ is different: the two indices then
 coincide. For either sign $s=\pm1$ write $F_s(t)=t!+s$. Put
 
 $$
- e=(-1)^{a+1},\qquad L_r=(2r-1)!!,\qquad
- \eta=(-1)^{h+1},\qquad C_{p,r}=L_r^2-\eta\,4^r.
+e=(-1)^{a+1},\qquad L_r=(2r-1)!!,\qquad
+ \eta=(-1)^{h+1},\qquad C_{p,r}=L_r^2-\eta\thinspace4^r.
 $$
 
 Only the class of $p$ modulo four enters $C_{p,r}$. The companion of
@@ -29,7 +29,7 @@ the last $a$ factors of $(p-1)!$. Inversion of either signed unit proves
 the first assertion. Now set $Q=b!/a!$. The exact identities are
 
 $$
- 4^r Q=\prod_{j=1}^r \left(p^2-(2j-1)^2\right),\qquad
+4^r Q=\prod_{j=1}^r \left(p^2-(2j-1)^2\right),\qquad
  F_{es}(b)=QF_s(a)+s(e-Q).
 $$
 
@@ -44,7 +44,7 @@ There is a useful digit version. At a singular pair put
 $u=F_s(a)/p$ and $v=F_{es}(b)/p$. Then
 
 $$
- 4^r(v-eu)\equiv -s(-1)^r C_{p,r}/p\pmod p .
+4^r(v-eu)\equiv -s(-1)^r C_{p,r}/p\pmod p .
 $$
 
 Indeed $Q\equiv e\bmod p$ and the constant in the second identity
@@ -57,7 +57,7 @@ being zero, as a linear equation, permits opposite nonzero digits.
 Consequently for an odd reflected pair of distinct indices with $p\mid a!+1$,
 
 $$
- p^2\mid a!+1\ \text{and}\ p^2\mid b!+1
+p^2\mid a!+1\ \text{and}\ p^2\mid b!+1
  \quad\Longleftrightarrow\quad
  H_a\equiv W_p\pmod p\ \text{and}\ p^2\mid C_{p,r}.
 $$
@@ -73,7 +73,7 @@ $2^{r+1}$. Both factors are nonzero by parity. Thus if both endpoints
 vanish modulo $p^j$, for $j=1,2$,
 
 $$
- \begin{array}{ll}
+\begin{array}{ll}
  p^j\le L_r+2^r, &p\equiv3\pmod4,\\
  p^j\le L_r^2+4^r, &p\equiv1\pmod4.
  \end{array}
@@ -82,10 +82,10 @@ $$
 In particular at a fixed positive distance from the midpoint there are
 only finitely many possible singular primes, even for a single endpoint.
 Since $L_r\le(2r)^r$ and $2^r\le(2r)^r$, along any such sequence with
-$p\to\infty$ and fixed $j\in\{1,2\}$ we get
+$p\to\infty$ and fixed $j\in\lbrace1,2\rbrace$ we get
 
 $$
- r\ \ge\ (1-o(1))\frac{j\log p}{c\log\log p},
+r\ \ge\ (1-o(1))\frac{j\log p}{c\log\log p},
  \qquad c=1\ (p\equiv3\bmod4),\quad c=2\ (p\equiv1\bmod4).
 $$
 

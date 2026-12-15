@@ -14,9 +14,9 @@ Let r>=2, F,L>=1 be integers, A_1,...,A_t distinct positive divisors
 of L, and 0<=e_i<r integer exponents. Put k=sum e_i>0 and assume r|k.
 If
 
-\[
-                 F>4(4r^2L)^k,                                      \tag{1}
-\]
+$$
+F>4(4r^2L)^k,                                      \tag{1}
+$$
 
 then the positive integers U=prod (F A_i)^e_i and
 V=prod (1+F A_i)^e_i cannot both be perfect rth powers. The result
@@ -27,10 +27,10 @@ prod A_i^e_i=a^r for an integer a>=1, since F^k=(F^s)^r and
 all prime valuations of the remaining integer are divisible by r.
 In particular a<=L^s. Set
 
-\[
- P(X)=\prod_i(1+A_iX)^{e_i},\quad
+$$
+P(X)=\prod_i(1+A_iX)^{e_i},\quad
  B(z)=\prod_i(1+z/A_i)^{e_i/r}=\sum_{j\ge0} b_j z^j.
-\]
+$$
 
 For real X>1 the positive root is S(X)=P(X)^{1/r}=a X^s B(1/X).
 We may regard B as a product of k binomial series with exponent 1/r
@@ -44,19 +44,19 @@ for each b>=1, by the unique residue class for u. This proves
 integrality, including composite r. Since each A_i divides L,
 convolution and the count of weak compositions give
 
-\[
-   (r^2 L)^j b_j\in\mathbb Z,\qquad
+$$
+(r^2 L)^j b_j\in\mathbb Z,\qquad
    |b_j|\le {k+j-1\choose k-1}\le 2^{k+j}.
-\]
+$$
 
 Put D=(r^2 L)^s and Q(X)=a sum_{j=0}^s b_j X^(s-j).
 Then DQ has integer coefficients. For F>=4 the geometric bound
 for the omitted series gives
 
-\[
- |S(F)-Q(F)|\le a F^s 2^k\sum_{j>s}(2/F)^j
-                 \le a\,2^{k+s+2}/F <1/D.
-\]
+$$
+|S(F)-Q(F)|\le a F^s 2^k\sum_{j>s}(2/F)^j
+                 \le a\thinspace2^{k+s+2}/F <1/D.
+$$
 
 The last strict inequality follows from (1), because
 D a 2^(k+s+2) <= r^(2s)L^(2s)2^(k+s+2)
@@ -72,10 +72,10 @@ would give P-Q^r=O(X^(-1)). The polynomial would vanish identically,
 contrary to its root multiplicities. Let ell be the first such j.
 Then |b_ell| >= (r^2 L)^(-ell), while at F>=4
 
-\[
- \left|\sum_{j>\ell}b_j F^{-j}\right|
+$$
+\left|\sum_{j>\ell}b_j F^{-j}\right|
  \le 2^{k+\ell+2}F^{-\ell-1}< |b_\ell|F^{-\ell}.
-\]
+$$
 
 Here (1) is stronger than F>2^(k+ell+2)(r^2 L)^ell.
 Therefore S(F)-Q(F) is nonzero. If V=P(F) were an rth power,
@@ -98,15 +98,15 @@ rational numbers modulo rational rth powers, written additively.
 For positive integers N,H with H>=1, let L=(N+H)!/N!.
 For any t distinct indices n_i in [N,N+H], suppose
 
-\[
-        N!>4(4r^2 L)^{(r-1)t}.                                      \tag{2}
-\]
+$$
+N!>4(4r^2 L)^{(r-1)t}.                                      \tag{2}
+$$
 
 Then the t vectors
 
-\[
-        (1,[n_i!],[n_i!+1])\in \mathbb F_r\oplus G_r\oplus G_r
-\]
+$$
+(1,[n_i!],[n_i!+1])\in \mathbb F_r\oplus G_r\oplus G_r
+$$
 
 are linearly independent. Indeed any nonzero relation has
 representatives 0<=e_i<r, total exponent k>0 divisible by r,
@@ -127,10 +127,10 @@ with spans much larger than the logarithmic Padé cluster scale.
 For all H+1 indices simultaneously, suppose (2) holds with
 t=H+1. Define
 
-\[
- \rho_r(N,H)=\dim\langle[N+1],\ldots,[N+H]\rangle,\qquad
+$$
+\rho_r(N,H)=\dim\langle[N+1],\ldots,[N+H]\rangle,\qquad
  \sigma_r(N,H)=\dim\langle[N!+1],\ldots,[(N+H)!+1]\rangle
-\]
+$$
 
 in G_r. Projection of the augmented vectors to the first two
 coordinates has rank 1+rho_r: subtract the first vector from each
@@ -142,9 +142,9 @@ The dimension of the joint span is H+1 and is at most the sum of
 the ranks of its two projections (first two coordinates, last
 coordinate). Consequently
 
-\[
-          \boxed{\sigma_r(N,H)\ge H-\rho_r(N,H).}                   \tag{3}
-\]
+$$
+\boxed{\sigma_r(N,H)\ge H-\rho_r(N,H).}                   \tag{3}
+$$
 
 This can be certified by factoring ONLY the H ordinary integers
 N+1,...,N+H. Let S(N,H) count these increments with no prime
@@ -152,9 +152,9 @@ factor greater than H. Their classes span a subspace of dimension
 at most pi(H); each other increment adds at most one dimension.
 Hence
 
-\[
-          \sigma_r(N,H)\ge\max(0,S(N,H)-\pi(H)).                    \tag{4}
-\]
+$$
+\sigma_r(N,H)\ge\max(0,S(N,H)-\pi(H)).                    \tag{4}
+$$
 
 These are lower bounds on rank, not statements that any designated
 factorial successor is nonsquare.
@@ -184,11 +184,11 @@ factorial indices; their increment blocks are disjoint.
 The number of H-smooth integers in (X,2X] is
 (1-log 2+o(1))X. For completeness, count incidences of primes p>H:
 
-\[
- \sum_{H<p\le2X}\big(\lfloor2X/p\rfloor-\lfloor X/p\rfloor\big)
+$$
+\sum_{H<p\le2X}\big(\lfloor2X/p\rfloor-\lfloor X/p\rfloor\big)
  = X\sum_{H<p\le2X}1/p+O(\pi(2X))
  =(\log 2+o(1))X
-\]
+$$
 
 by the classical Mertens prime-reciprocal formula and
 pi(Y)=O(Y/log Y). An integer counted at least twice has two
@@ -203,10 +203,10 @@ extra incidences. This proves the claimed smooth count.
 The omitted final increment block has length <H. Also
 M pi(H)=O(X/log X). Summing (4) gives
 
-\[
- \sum_{j=0}^{M-1}\sigma_r(X+jH,H)
+$$
+\sum_{j=0}^{M-1}\sigma_r(X+jH,H)
                  \ge (1-\log 2+o(1))X.
-\]
+$$
 
 Equivalently the mean of sigma_r/H over the blocks is at least
 1-log 2-o(1). For each fixed a<1-log 2 with 0<=a, at least
@@ -225,9 +225,9 @@ The same result is not claimed for every individual block.
 For every integer D>=1 and a>=32, set u=D a^2, v=D(a+1)^2.
 Then
 
-\[
-  \prod_{j\in\{u-1,u,v-1,v\}}(j!+1)
-\]
+$$
+\prod_{j\in\lbrace u-1,u,v-1,v\rbrace}(j!+1)
+$$
 
 is NOT a square, and in particular the four indices cannot
 all be Brocard indices. D may grow arbitrarily with a.
@@ -242,10 +242,10 @@ Also v<=2u and u>=1024, so 8v^2<=u^3.
 There are floor(u/2) factors of (u-1)! from ceil(u/2)
 through u-1, each >=u/2. Therefore
 
-\[
- F\ge (u/2)^{\lfloor u/2\rfloor},\qquad
+$$
+F\ge (u/2)^{\lfloor u/2\rfloor},\qquad
  L^4\le v^{4H}\le (u/2)^{6H}.
-\]
+$$
 
 Here floor(u/2)-6H>=u/10-1>18. Since u/2>=2, it follows
 F>2^18 L^4=4(16L)^4. Apply Section 1 with r=2,k=4.

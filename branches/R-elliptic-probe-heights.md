@@ -1,14 +1,16 @@
 # The elliptic curve carried by the shifted factorial probes
 
 Fix integers $n\ge12$, $Q\ge1$ and $m\ge2$ with $m^2-1=Qn!$. Write $F=n!$.
-Let $q$ be the first prime above $n/3$, $L=q-2$, $I=\{2,\ldots,L\}$ and
+Let $q$ be the first prime above $n/3$, $L=q-2$, $I=\lbrace2,\ldots,L\rbrace$ and
 $v=L-1$. All logarithms are natural. The exact Brocard problem has $Q=1$.
 
 The curve and the points are
+
 $$
- E_m:\ y^2=x(x^2+2mx+1),\qquad H_a=a^2+2ma+1,\qquad
+E_m:\ y^2=x(x^2+2mx+1),\qquad H_a=a^2+2ma+1,\qquad
  P_a=(a,\sqrt{aH_a}),\quad a\in I .
 $$
+
 Let $B_a=\operatorname{sf}(aH_a)$ and $K=\mathbb Q(\sqrt{B_a}:a\in I)$,
 where $\operatorname{sf}$ is the positive squarefree part. Either choice of
 the square root gives the same heights and determinant. The curve has
@@ -27,8 +29,9 @@ indicated multiquadratic field. In the absolute normalization
 $\widehat h(P)=\frac12\lim_{j\to\infty}4^{-j}h(x(2^jP))$,
 each has height $\frac18\log m+O(\log(2a))$ with an absolute constant.
 At every allowed index one has
+
 $$
- 2\widehat h(P_a)\ \ge\ \tfrac14\log m-\tfrac32\log a>0. \tag{1}
+2\widehat h(P_a)\ \ge\ \tfrac14\log m-\tfrac32\log a>0. \tag{1}
 $$
 
 **Proof idea:** Doubling induces a degree-four rational map on the
@@ -53,18 +56,22 @@ the $x$-line are rational.
 #### Duplication and local common factors
 
 The tangent formula gives the homogeneous lift
+
 $$
- A=(U^2-V^2)^2,\qquad B=4UV(U^2+2mUV+V^2). \tag{2}
+A=(U^2-V^2)^2,\qquad B=4UV(U^2+2mUV+V^2). \tag{2}
 $$
+
 Indeed subtracting $2m+2x$ from the square of the tangent slope
 $(3x^2+4mx+1)/(2y)$ gives $(x^2-1)^2/(4y^2)$.
 Start at $(U,V)=(a,1)$. At each step divide $(A,B)$ by its positive
 gcd to get the next primitive pair. The formulas include zero and
 infinity and preserve nonnegative coordinates. For $t=\pm1$ the useful
 identity is
+
 $$
- A-tB=(U-tV)^4-8(1+tm)U^2V^2. \tag{3}
+A-tB=(U-tV)^4-8(1+tm)U^2V^2. \tag{3}
 $$
+
 Write $g_{pj}=v_p(\gcd(A,B))$ at step $j$, the first step being $j=0$,
 and put $\mu_p=\sum_{j\ge0}4^{-j-1}g_{pj}$. Set $v_p(0)=+\infty$ when
 using a capped valuation. An odd common prime must divide $m^2-1$:
@@ -78,9 +85,11 @@ The step costs $g=2s$. If $s>0$ this follows by writing the last
 quadratic factor in (2) as $(U-tV)^2+2(m+t)UV$ and taking the minimum
 with $v_p(A)=2v_p(U-tV)$. If $s=0$, a numerator zero modulo $p$ at
 the other sign cannot cancel. For the next primitive pair one has
+
 $$
- s'=\min(2s,e-2s). \tag{4}
+s'=\min(2s,e-2s). \tag{4}
 $$
+
 For $0<2s<e$, the two valuations on the right of (3) are $4s$ and
 $e$. Subtract $2s$ for the gcd. At the tie $4s=e$ the cap $e/2$
 gives precisely (4), however much further cancellation occurs in (3).
@@ -88,9 +97,11 @@ At $2s=e$, the valuation in (3) equals $e$ and the new depth is zero.
 At $s=0$, (3) is a unit. Now $b_e(s)=s-s^2/e$ satisfies
 $4b_e(s)-b_e(s')=2s$, since $b_e(e-x)=b_e(x)$. Telescoping and
 boundedness give the exact local formula
+
 $$
- \mu_p=b_e\!\left(\min(v_p(a-t),e/2)\right). \tag{5}
+\mu_p=b_e\negthinspace\left(\min(v_p(a-t),e/2)\right). \tag{5}
 $$
+
 This is the quadratic correction for multiplicative reduction, obtained here directly from integer gcds. The general local Kummer series and the component correction are given in [J. S. Müller and M. Stoll, *Computing canonical heights on elliptic curves in quasi-linear time*, LMS J. Comput. Math. 19 (2016), §§3–4, (4.1) and Table 1](https://doi.org/10.1112/S1461157016000139).
 
 For $p=2$, $m$ is odd. Choose $t$ with $e=v_2(m+t)\ge2$.
@@ -104,26 +115,32 @@ the numerator at least six. At all steps $s'\le2s$: if $4d<e+3$,
 (3) has valuation $4d$, and division removes $2+2d$. If $4d\ge e+3$
 the cap gives $s'\le(e+1)/2\le2s$. Hence $\mu_2\le 2/3+s_0$ by
 summing $g_{2j}\le2+2^{j+1}s_0$. Combining this with (5) gives
+
 $$
- 0\le \sum_p\mu_p\log p\le\log(a^2-1)+\tfrac23\log2 . \tag{6}
+0\le \sum_p\mu_p\log p\le\log(a^2-1)+\tfrac23\log2 . \tag{6}
 $$
+
 Each contributing initial depth at $p$ is bounded by $v_p(a^2-1)$.
 
 #### The real height
 
 Let $M=\max(U,V)$, $u=\min(U,V)/M$ and $W=\max(1,mu)$.
 The real increment in the logarithmic height before dividing by the gcd is
+
 $$
- \epsilon=\log\frac{\max(A,B)}{M^4}
- =\log\max\{(1-u^2)^2,\ 4u(1+2mu+u^2)\}. \tag{7}
+\epsilon=\log\frac{\max(A,B)}{M^4}
+ =\log\max\lbrace(1-u^2)^2,\ 4u(1+2mu+u^2)\rbrace. \tag{7}
 $$
+
 It is at least $-\log2$: for $u\le1/2$ the first entry is at least $9/16$,
 and for $u>1/2$ the second exceeds two. At the first step
 $\max(A_0,B_0)\ge8ma^2$. The full telescoping identity is
+
 $$
- 2\widehat h(P_a)=\tfrac14\log\max(A_0,B_0)
+2\widehat h(P_a)=\tfrac14\log\max(A_0,B_0)
        +\sum_{j\ge1}4^{-j-1}\epsilon_j-\sum_p\mu_p\log p . \tag{8}
 $$
+
 Using (6), the tail lower bound $-(\log2)/12$, and $a^2-1<a^2$
 proves (1). For $12\le n\le17$ one has $a\le5$ and $12!>5^{12}$.
 For $n\ge18$, $n!>n^{12}$ follows by induction from $18!>18^{12}$
@@ -138,15 +155,18 @@ Write $C=\log(32a^2)$. At step $j\ge1$ we have $\log W_j\le2^{j-1}C$.
 The second term in the maximum in (7) is at most $16 W_j^2/m$ and the
 first at most one. For $T=\log(m/16)>0$, summing only from the first
 $j$ with $2^j C>T$ gives
+
 $$
- \sum_{j\ge1}4^{-j-1}\max(0,\epsilon_j)
- \le\sum_{j\ge1}4^{-j-1}(2^j C-T)_+\le \frac{C^2}{2T}. \tag{9}
+\sum_{j\ge1}4^{-j-1}\max(0,\epsilon_j)
+ \le\sum_{j\ge1}4^{-j-1}(2^j C-T) _ +\le \frac{C^2}{2T}. \tag{9}
 $$
+
 Here and below the implied constants are absolute. Since $m>\sqrt{n!}$
 and $a<n$, the last bound is $O(1)$ uniformly, tending to zero with $n$.
 Also $8ma^2\le\max(A_0,B_0)\le16ma^2$ since $m>a^6$. In particular
+
 $$
- 2\widehat h(P_a)=\tfrac14\log m+\tfrac12\log a-\sum_p\mu_p\log p+O(1).
+2\widehat h(P_a)=\tfrac14\log m+\tfrac12\log a-\sum_p\mu_p\log p+O(1).
  \tag{10}
 $$
 
@@ -176,13 +196,15 @@ also if one character is trivial. Positivity (1) now proves independence.
 
 ### R1.37 The determinant detects the logarithmic scale of the cofactor
 
-**Plain statement:** Let $G=(\langle P_a,P_b\rangle)_{a,b\in I}$ and
+**Plain statement:** Let $G=(\langle P_a,P_b\rangle) _ {a,b\in I}$ and
 $H=(\log m)/8$. Uniformly for the integer configurations above, as
 $n\to\infty$,
+
 $$
- \log\frac{\det G}{H^v}=-\frac{2v\log L}{\log m}
-                  +O\!\left(\frac{1}{\log n}\right). \tag{11}
+\log\frac{\det G}{H^v}=-\frac{2v\log L}{\log m}
+                  +O\negthinspace\left(\frac{1}{\log n}\right). \tag{11}
 $$
+
 If $\log m/\log(n!)\to\beta\in[1/2,\infty]$, the normalized
 determinant tends to $\exp(-2/(3\beta))$, with value $1$ at infinity.
 In particular the cofactor-one scale gives $e^{-4/3}$. The congruence
@@ -203,9 +225,11 @@ when they divide $m^2-1$. Formula (5) costs $k_a-k_a^2/e$.
 For $X=L+1$, the count of $a\in I$ in the single class
 $t_p\bmod p^j$ differs from $\lfloor v/p^j\rfloor$ by at most one,
 and $k_a\le\lfloor\log X/\log p\rfloor=J$. Hence
+
 $$
- \sum_{p\ \mathrm{odd},\,p\le X}\log p\sum_a k_a=\log(v!)+O(v).
+\sum_{p\ \mathrm{odd},\thinspace p\le X}\log p\sum_a k_a=\log(v!)+O(v).
 $$
+
 The sum of the floor errors is bounded by
 $\psi(X)=\sum_{p^j\le X}\log p=O(X)$ and the omitted powers of two
 contribute $O(v)$. The elementary Chebyshev bound suffices here.
@@ -223,9 +247,11 @@ Thus the total finite loss is $\log(v!)+O(v)$.
 
 Summing (10), using $\sum_a\log a=\log(L!)$ and
 $\log(v!)=v\log L+O(v)$, now gives
+
 $$
- \sum_a(\widehat h(P_a)-H)=-\tfrac14v\log L+O(v).
+\sum_a(\widehat h(P_a)-H)=-\tfrac14v\log L+O(v).
 $$
+
 By (6) and (10) the individual deviations are $O(\log n)$.
 Taylor's bound for $\log(1+x)$, applied to each diagonal entry,
 has total remainder $O(v(\log n)^2/H^2)$. Together with $O(v/H)$

@@ -33,7 +33,7 @@ $$
 Under abc, for every $\eta>0$,
 
 $$
-H^{\delta-\eta}\prod_i S_i^{1/k_i}\le C_{\eta,\mathbf F}\,4^n.\tag{1}
+H^{\delta-\eta}\prod_i S_i^{1/k_i}\le C_{\eta,\mathbf F}\thinspace4^n.\tag{1}
 $$
 
 The constant is independent of the coordinates, index and exponent labels.
@@ -96,7 +96,7 @@ $$
 E:\quad y^2=x(x-6)(x+6).
 $$
 
-The point $P=(12,36)$ has infinite order. The tangent formula gives $x(2P)=25/4$, while Lutz–Nagell makes the coordinates of a finite affine torsion point integral on this model. For a nontorsion point $Q$ and any root $e\in\{0,6,-6\}$, denote the other roots by $e',e''$. Doubling gives
+The point $P=(12,36)$ has infinite order. The tangent formula gives $x(2P)=25/4$, while Lutz–Nagell makes the coordinates of a finite affine torsion point integral on this model. For a nontorsion point $Q$ and any root $e\in\lbrace0,6,-6\rbrace$, denote the other roots by $e',e''$. Doubling gives
 
 $$
 x(2Q)-e=\left(\frac{(x(Q)-e)^2-(e-e')(e-e'')}{2y(Q)}\right)^2.\tag{2}

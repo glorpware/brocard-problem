@@ -6,10 +6,12 @@ competing branch. The branch list still separates the prime-prefix work
 (R3.19–24) from this factorial-index lifetime problem. No novelty is claimed.
 
 For $n\ge4$ put $M_n=n!/4$ and define
+
 $$
-r_s=\min\{x\ge1:M_s\mid x(x+1)\},\qquad
-h=h(N)=\min\{j\ge4:M_j^2\ge M_N\}.
+r_s=\min\lbrace x\ge1:M_s\mid x(x+1)\rbrace,\qquad
+h=h(N)=\min\lbrace j\ge4:M_j^2\ge M_N\rbrace.
 $$
+
 The minimum exists because $M_s-1$ is a positive root. As in R3.17, a candidate
 has $x>0$, $x<M_h$, $M_h\mid x(x+1)$ and $x(x+1)\le M_N$. A nonsolution
 candidate has the strict bound $x(x+1)<M_N$. Let $D(N)$ be its maximum death
@@ -49,11 +51,13 @@ The explicit six-step witness is
 ~~~
 
 Exact integer arithmetic verifies
+
 $$
 M_{121}^2<M_{213}\le M_{122}^2,\quad 0<x<M_{122},\quad
 M_{212}<x(x+1)<M_{213},\quad
 M_{127}\mid x(x+1),\quad M_{128}\nmid x(x+1).
 $$
+
 The quotient at 127 has remainder 34 modulo 128. More precisely
 $v_2(x(x+1))=119$, whereas $v_2(M_{127})=118$ and $v_2(M_{128})=125$.
 This is a concrete failure of the universal five-step cap, not a new Brown
@@ -73,10 +77,12 @@ Method B uses direct trial division of the integer factorial and a different
 partition (alternating prime-power blocks). Let $M_s=UV$ with coprime $U,V$.
 Recursively enumerate the roots $a$ modulo $U$ and $b$ modulo $V$ by mixed-radix
 CRT lifting. Every root modulo $UV$ is uniquely
+
 $$
 x=a+Uk,\qquad
 k\equiv(b-a)U^{-1}\pmod V,\quad 0\le k<V.
 $$
+
 Sort the list of $bU^{-1}\pmod V$. For each $a$, find the cyclic successor
 of $aU^{-1}\pmod V$; equality is permitted for $a>0$ and excluded for $a=0$.
 This gives the least permissible $k$ for that $a$, hence its least positive
@@ -118,10 +124,12 @@ witnesses, not merely the digest.
 ## R3.34: strict-survivor frontier (written proof, awaiting independent review)
 
 Plain statement: for every $N\ge4$,
+
 $$
-D(N)=\min\{s:h(N)\le s\le N,\ r_s(r_s+1)\ge M_N\}-h(N).
+D(N)=\min\lbrace s:h(N)\le s\le N,\ r_s(r_s+1)\ge M_N\rbrace-h(N).
 \tag{1}
 $$
+
 At the first such index, equality is equivalent to the existence of a Brown
 solution at $N$; strict inequality excludes it. In particular no genuine
 solution is counted as a nonsolution death.
@@ -143,15 +151,17 @@ exactly $M_N$. At the first empty strict index its product forces the least
 root to attain equality. Conversely equality at any modulus is already an
 exact product solution. This proves the equality test separately.
 
-For each anchor $h$, let $U(h)=\max\{N\ge4:M_N\le M_h^2\}$. Whenever
+For each anchor $h$, let $U(h)=\max\lbrace N\ge4:M_N\le M_h^2\rbrace$. Whenever
 the anchor occurs, its targets constitute a consecutive interval ending at
 $U(h)$. The strict sets grow as the target increases with $h$ fixed, so
 $D(N)$ is nondecreasing within that anchor interval. For any nonnegative
 integer $d$ with $h+d\le U(h)$, a uniform cap $D(N)\le d$ throughout that
 interval is equivalent to
+
 $$
 r_{h+d}(r_{h+d}+1)\ge M_{U(h)}.
 $$
+
 If $h+d>U(h)$ the cap is automatic. This gives an endpoint-only certificate
 for a proposed cap, rather than separate target searches.
 
@@ -165,15 +175,19 @@ It is unbuilt and not an imported or registered built declaration.
 Plain statement: the sequence $D(N)$ is bounded if and only if there
 exist constants $c>0,C\ge0$ with $r_s\ge cM_s/s^C$ for all sufficiently
 large $s$. More precisely define
+
 $$
 a_s=\frac{\log(M_s/r_s)}{\log s},\qquad
 A=\limsup_{s\to\infty}a_s,\qquad
 L=\limsup_{N\to\infty}D(N).
 $$
+
 Then $A$ and $L$ are finite simultaneously; if finite,
+
 $$
 L-1\le A\le L+\tfrac12. \tag{2}
 $$
+
 This is an unconditional equivalence, not a proof that either quantity
 is finite. It shows what arithmetic estimate a fixed lifetime cap would
 actually require.
@@ -182,10 +196,12 @@ Proof idea, one direction: $M_{2h}>M_h^2$ by the central binomial
 coefficient, so $N<2h$ for its anchor. If $D(N)>0$, set
 $s=h+D(N)-1$, the last nonempty strict index. Then $s\ge h$, $s<N$,
 and $r_s<M_h$. Thus
+
 $$
 (D(N)-1)\log(h+1)\le\log(M_s/M_h)
  <\log(M_s/r_s)=a_s\log s.
 $$
+
 Since $h\le s<2h$ and $h\to\infty$, the ratio
 $\log s/\log(h+1)$ tends to one. If $A<\infty$, this yields
 $L\le A+1$. If $L=\infty$, necessarily $A=\infty$.
@@ -195,23 +211,29 @@ factorial target $N_s$ with $M_{N_s}>r_s(r_s+1)$. We have
 $s+1\le N_s\le2s$, since the product is at least $M_s$ and
 $r_s\le M_s-1$. Let $h=h(N_s)$. For large $s$, $h>4$.
 Minimality of the target and the anchor gives
+
 $$
 M_{h-1}^2<M_{N_s}\le N_s r_s(r_s+1)\le2s(r_s+1)^2.
 $$
+
 If $h\le s$, then $r_s$ is a nonsolution candidate at this target
 and survives through $s$. Hence $D(N_s)\ge s-h+1$.
 If $h>s$, trivially $h-1\ge s-D(N_s)$. In both cases this last
 inequality holds. If $L$ is finite, it is a nonnegative integer and
 $D(N_s)\le L$ for all sufficiently large $s$ (because $N_s\ge s+1$).
 It follows that
+
 $$
 M_{s-L}\le M_{h-1}<\sqrt{2s}(r_s+1).
 $$
+
 Consequently
+
 $$
 \log(M_s/r_s)<
  L\log s+\tfrac12\log(2s)+\log(1+1/r_s).
 $$
+
 Taking a limsup proves $A\le L+1/2$. This also covers the case
 $A=\infty$ by contradiction if $L$ were finite. Finiteness of $A$
 is equivalent to a polynomial lower bound by taking any fixed
@@ -228,19 +250,23 @@ an implementation optimization.
 ## R3.36: ordinary abc implies a sublinear lifetime (unreviewed)
 
 Plain statement: under the repository's ordinary integer abc hypothesis,
+
 $$
 D(N)=o(h(N))=o(N).
 $$
+
 This does not give a numerical threshold or a constant bound.
 
 Proof idea: the formalized R3.27 inequality (explicitly conditional on
 Brocard.AbcBound) gives, for every fixed positive integer $k$, a fixed
 positive constant $K$ working for all $s$ and $r_s$. Taking logarithms,
+
 $$
 \log(M_s/r_s)\le
 \log\operatorname{rad}(M_s)+\frac{k}{k+1}\log K+
 \frac{1}{k+1}\log(r_s+1).
 $$
+
 The radical logarithm is $\vartheta(s)=O(s)$ (Chebyshev's elementary
 bound); $\log(r_s+1)\le\log M_s=O(s\log s)$. Dividing by $s\log s$
 and then making the *fixed* $k$ arbitrarily large proves
@@ -255,14 +281,18 @@ This is a lifetime formulation of the known abc root-height mechanism
 
 Plain statement: if for some constant $c>0$ the least positive roots satisfy
 the additional asymptotic hypothesis
+
 $$
-\log(M_s/r_s)\sim c\,s/\log s, \tag{3}
+\log(M_s/r_s)\sim c\thinspace s/\log s, \tag{3}
 $$
+
 then
+
 $$
-D(N)\sim c\,h(N)/(\log h(N))^2.
+D(N)\sim c\thinspace h(N)/(\log h(N))^2.
 \tag{4}
 $$
+
 In particular this hypothesis implies unbounded actual factorial lifetimes.
 It is not supplied by ordinary abc and is not established here.
 
@@ -270,16 +300,20 @@ Proof idea: (3) gives $a_s\sim c s/(\log s)^2=o(s)$. The last-nonempty
 bound again gives $D(N)=o(h)$. At the first empty strict index
 $t=h+D(N)$, (1) gives $r_t(r_t+1)\ge M_N>M_{h-1}^2$, so
 $r_t\ge M_{h-1}$ by integrality, for $h>4$. Hence
+
 $$
 a_t\le\frac{\log(M_t/M_{h-1})}{\log t}\le D(N)+1.
 $$
+
 Since $t/h\to1$ and $a_t\sim c h/(\log h)^2\to\infty$, this gives the
 lower asymptotic and eventually $D(N)>0$. At $s=t-1$ the upper bound
 from R3.35 gives
+
 $$
 D(N)-1\le a_s\frac{\log s}{\log(h+1)}
  \sim c h/(\log h)^2.
 $$
+
 The two inequalities prove (4). No random independence assumption occurs
 in this implication.
 

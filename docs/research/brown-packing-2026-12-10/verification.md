@@ -9,10 +9,10 @@ Investigation label: 2026-12-10. Repository:
 All logarithms are natural. The strongest Brown estimate established in
 this investigation is the unconditional written deduction
 
-\[
+$$
 B(X)\le \frac{8}{3(\log 2+\tfrac12\log 3)^2}(\log X)^3
        +O((\log X)^2),\qquad X\longrightarrow\infty.
-\]
+$$
 
 The coefficient is approximately 1.727462255817899. In particular,
 `B(X)=O((1+log X)^3)`. The initial explicit theorem needs no unproved

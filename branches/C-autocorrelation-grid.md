@@ -4,27 +4,31 @@ Take the kernel method in [C10.2](C-signs-and-approximation.md)
 with a real, continuous, compactly supported piecewise linear
 function $f$ of nonzero integral. Use the exact moment in the
 denominator, so
+
 $$
- B(u)=\int f(v)f(v+u)\,dv,\quad b=B(0),\quad
- S=\int B(u)\,du,\quad J=\int |u B(u)|\,du,\quad
+B(u)=\int f(v)f(v+u)\thinspace dv,\quad b=B(0),\quad
+ S=\int B(u)\thinspace du,\quad J=\int |u B(u)|\thinspace du,\quad
  \rho_f=\frac{S^2}{4bJ}.
 $$
+
 All integrals without limits are over the real line. Using
 a larger upper bound for $J$ can only reduce the ratio.
 The leading coefficient of $(\log X)^3$ in the upper bound
 of C10.2 is $2/(3c^2\rho_f)$ with $c=\log 2+(\log3)/2$.
-Thus a large ratio helps. Write $\rho_*=\sup_f\rho_f$.
+Thus a large ratio helps. Write $\rho_\ast=\sup_f\rho_f$.
 The following AI-written arguments test this method only.
 
 ### C10.52 A finite positive semidefinite certificate for an upper bound
 
 **Plain statement:** Take $h>0$, $U>h$, an integer $m\ge0$
 with $(m+1)h^2\ge U$, and real numbers $d_0,\ldots,d_m$ with
+
 $$
- d_0=U/h-1,\qquad |1+d_k|\le k h \quad(1\le k\le m).
+d_0=U/h-1,\qquad |1+d_k|\le k h \quad(1\le k\le m).
 $$
-If the real symmetric matrix $(d_{|i-j|})_{0\le i,j\le m}$
-is positive semidefinite then $\rho_*\le U$.
+
+If the real symmetric matrix $(d_{|i-j|}) _ {0\le i,j\le m}$
+is positive semidefinite then $\rho_\ast\le U$.
 
 **Proof idea:** Represent the matrix by inner products of
 vectors. One orthogonal transformation shifts this list and
@@ -55,30 +59,37 @@ $|d_k|\le d_0$. For $k>m$ this gives
 $|1+d_k|\le U/h\le kh$. This includes the case $m=0$.
 
 For $0\le t<h$ put
+
 $$
- a_j(t)=\frac1h\int_{t+jh}^{t+(j+1)h} f(v)\,dv,\qquad
- C_k=\int_0^h\sum_{j\in\mathbb Z}a_j(t)a_{j+k}(t)\,dt .
+a_j(t)=\frac1h\int_{t+jh}^{t+(j+1)h} f(v)\thinspace dv,\qquad
+ C_k=\int_0^h\sum_{j\in\mathbb Z}a_j(t)a_{j+k}(t)\thinspace dt .
 $$
+
 Only finitely many terms are needed uniformly in $t$.
 Cauchy–Schwarz gives $C_0\le b$.
 Expansion with $v=t+jh$ as the left endpoint gives
+
 $$
- C_k=\frac1h\int B(u)\,\Lambda(u/h-k)\,du,\qquad
+C_k=\frac1h\int B(u)\thinspace\Lambda(u/h-k)\thinspace du,\qquad
  \Lambda(x)=\max(0,1-|x|).
 $$
+
 Indeed the difference of the two offsets in $[0,h]$ has
 triangular density. These translates of $\Lambda$ sum to
 one, and the corresponding interpolation of $|k|$ is
 exactly $|u/h|$. Hence
+
 $$
- h\sum_k C_k=S,\qquad h^2\sum_k |k C_k|\le J.
+h\sum_k C_k=S,\qquad h^2\sum_k |k C_k|\le J.
 $$
-Also $\sum_k d_{|k|}C_k=\int_0^h\|\sum_j a_j(t)v_j\|^2dt
-\ge0$. Therefore
+
+Also $\sum_k d_{|k|}C_k=\int_0^h\Vert\sum_j a_j(t)v_j\Vert^2dt \ge0$. Therefore
+
 $$
- S-J \le h\sum_k(C_k-h|k C_k|)
+S-J \le h\sum_k(C_k-h|k C_k|)
  \le U C_0-h\sum_k d_{|k|}C_k\le U b.
 $$
+
 The term at zero uses $U-hd_0=h$. For other terms use
 $(1+d_{|k|})C_k\le h|k C_k|$.
 
@@ -93,7 +104,7 @@ gives the claim.
 **Plain statement:** Let $D$ be a symmetric real $n$ by $n$
 matrix, $n\ge1$. Let $A$ be lower triangular with unit
 diagonal, each row of absolute sum at most $B$. Suppose
-$(AD)_{ii}\ge a$, $|(AD)_{ij}|\le e$ for $i>j$,
+$(AD) _ {ii}\ge a$, $|(AD) _ {ij}|\le e$ for $i>j$,
 $e\ge0$ and $a>n B e$. Then $D$ is positive definite.
 
 **Proof idea:** Multiplying by the transpose turns the tested
@@ -107,13 +118,15 @@ matrix is invertible, so this holds for the original matrix.
 - [`Brocard.Draft.Kernel.triangular_margin`](../lean/drafts/TriangularMargin.lean) — Full triangular implication for real matrices with nonnegative row bound.
 
 **Proof.** Put $G=ADA^\top$. For $i>j$ one has
-$|G_{ij}|\le eB$, since the $j$th row of $A$ is supported
+$|G_{ij}|\le eB$, since the $j$-th row of $A$ is supported
 through $j$. On the diagonal the same estimate, omitting
 the last term, gives $G_{ii}\ge a-eB$. By symmetry
+
 $$
- x^\top G x\ge a\sum_i x_i^2-eB\left(\sum_i|x_i|\right)^2
+x^\top G x\ge a\sum_i x_i^2-eB\left(\sum_i|x_i|\right)^2
  \ge(a-n B e)\sum_i x_i^2 .
 $$
+
 The second step is Cauchy–Schwarz. Use the inverse of
 $A^\top$ to conclude.
 
@@ -152,9 +165,11 @@ real nonnegative and the order of vanishing in $t$ equals
 the root multiplicity. Thus we have $r$ roots, stable under
 complex conjugation. Let $F$ be the monic polynomial with
 those roots. Then
+
 $$
- P(z)=c_0 F(z)F(z^{-1})
+P(z)=c_0 F(z)F(z^{-1})
 $$
+
 as both sides after multiplication by $z^r$ have the same
 roots with multiplicities, up to the constant $c_0$.
 Evaluate away from the roots on the unit circle to see that
@@ -166,9 +181,10 @@ give $u$. This includes the constant case.
 **Plain statement:** Take $h>0$ and a real list
 $u_0,\ldots,u_m$ with $\sum_j u_j^2=1$. Extend by zero and
 write $a_k=\sum_j u_j u_{j+k}$. Then
+
 $$
- h\left(1+2\sum_{k=1}^m (a_k-kh|a_k|)\right)
-      -h^2/3\le \rho_* .                                     \tag{1}
+h\left(1+2\sum_{k=1}^m (a_k-kh|a_k|)\right)
+      -h^2/3\le \rho_\ast .                                     \tag{1}
 $$
 
 **Proof idea:** Make the vector into a step function on
@@ -187,9 +203,11 @@ $u_j/\sqrt h$ on $[jh,(j+1)h)$. Its autocorrelation is
 $B(x)=\sum_k a_k\Lambda(x/h-k)$ by the lengths of overlaps,
 where $\Lambda(x)=\max(0,1-|x|)$. In particular $b=1$,
 $S=h\sum_k a_k$ and
+
 $$
- J\le h^2\left(\tfrac13+\sum_{k\ne0}|k a_k|\right)
+J\le h^2\left(\tfrac13+\sum_{k\ne0}|k a_k|\right)
 $$
+
 since the absolute first moment of a translated unit tent
 is $|k|$ for nonzero integral $k$ and $1/3$ at zero.
 Thus the left side of (1) is at most $S-J$.
@@ -208,9 +226,11 @@ limit on the left.
 **Plain statement:** For each integer $q\ge2$ put $h=1/q$,
 $m=q^2-1$. Let $U_q$ be the smallest $U$ admitted in C10.52
 at that $h,m$. Then
+
 $$
- \rho_*\le U_q\le\rho_*+\frac1{3q^2}.
+\rho_\ast\le U_q\le\rho_\ast+\frac1{3q^2}.
 $$
+
 In fact $U_q$ equals the maximum of the first term in (1)
 before subtracting $h^2/3$, over all real unit vectors of
 length $q^2$.
@@ -240,10 +260,12 @@ symmetric Toeplitz matrices from the entry constraints,
 without requiring positivity. For a positive semidefinite
 symmetric $Y$ of trace one and its diagonal sums $a_k$ as
 in C10.54, one has
+
 $$
- \max_{D\in\mathcal D}\operatorname{tr}(Y D)
+\max_{D\in\mathcal D}\operatorname{tr}(Y D)
  =\frac U h-1+2\sum_{k=1}^m(-a_k+kh|a_k|).
 $$
+
 This maximizes each off-diagonal parameter separately.
 When $U=U_q$ the maximum is nonnegative because the trace
 product of two positive semidefinite matrices is nonnegative.
@@ -256,14 +278,16 @@ matrices, using the trace inner product on symmetric matrices.
 They exist by compactness of the box and restriction to a
 sufficiently large closed ball for the cone. Write $Y=P-D$.
 Differentiating the squared distance along segments gives
+
 $$
- \langle Y,D'-D\rangle\le0,\qquad
+\langle Y,D'-D\rangle\le0,\qquad
  \langle Y,P'-P\rangle\ge0
 $$
+
 for every $D'$ in the box and $P'$ in the cone. Taking
 $P'=0,2P$ gives $\langle Y,P\rangle=0$. Taking $P'=xx^\top$
 shows $Y$ is positive semidefinite. It is nonzero and
-$\max_{D'}\langle Y,D'\rangle=-\|Y\|^2<0$. Divide $Y$ by
+$\max_{D'}\langle Y,D'\rangle=-\Vert Y\Vert^2<0$. Divide $Y$ by
 its positive trace. By the displayed maximum and C10.54
 some unit vector makes the first term of (1) strictly larger
 than $U$. Take $U\uparrow U_q$ and use compactness of the unit

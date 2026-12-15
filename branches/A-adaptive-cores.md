@@ -3,8 +3,9 @@
 **Precise link.** Retain the [odd-valuation rows](A-two-stage-cores.md) on coprime splits $ab=n!/4$. At each odd prime $p$ of odd factorial valuation the required Legendre symbol is $(b/p)=1$ if $p\mid a$ and $(-a/p)=1$ if $p\mid b$. Write $L=\log n$, $M=\log L$, $N=\log M$ and $\log_2 x=(\log x)/\log 2$. The [proof](../docs/research/2026-12-11-adaptive-cores.md) treats the following larger conductor range.
 
 Let $\chi$ be a nonprincipal primitive quadratic Dirichlet character of conductor $q\le n^{cM}$, all of whose prime factors are at most $n$. Fix $0<c<1/(2\log 2)$ and $0<\eta<\min(1/100,1-2c\log 2)$. In decreasing order write the odd prime factors of $q$ as $p_1,p_2,\dots$, padding with ones. Put $\beta_0=C_0 L^{-1/4}M/N$ for a sufficiently large absolute $C_0$. For $\beta_0\le\beta\le1/M$ the condition used below is that some integer $k\ge0$ satisfies
+
 $$
- 2^k\beta\le\eta/100,\qquad p_{k+2}\le n^{1-10\beta 2^k}.
+2^k\beta\le\eta/100,\qquad p_{k+2}\le n^{1-10\beta 2^k}.
 $$
 
 ### A5.20 Differencing according to the large prime factors
@@ -21,7 +22,7 @@ $$
 
 ### A5.22 A profile of the largest primes on each side
 
-**Plain statement:** For any fixed $0<c'<1/(2\log 2)$, put $d=\operatorname{sf}(a)$ or $d=\operatorname{sf}(b)>1$ in a split passing the rows. If $d\le n^{c'M}$, take $c>c'$ as above. Then for every $0\le k\le\lfloor\log_2(\eta/(100\beta_0))\rfloor$, its $(k+2)$nd largest odd prime factor exceeds $n^{1-10\beta_0 2^k}$, for all sufficiently large $n$.
+**Plain statement:** For any fixed $0<c'<1/(2\log 2)$, put $d=\operatorname{sf}(a)$ or $d=\operatorname{sf}(b)>1$ in a split passing the rows. If $d\le n^{c'M}$, take $c>c'$ as above. Then for every $0\le k\le\lfloor\log_2(\eta/(100\beta_0))\rfloor$, its $(k+2)$-nd largest odd prime factor exceeds $n^{1-10\beta_0 2^k}$, for all sufficiently large $n$.
 
 **Proof idea:** Take the primitive character associated with $-\operatorname{sf}(a)$ or with $\operatorname{sf}(b)$. Its conductor is at most $4d$, its odd factors are exactly those of $d$ and its failed-row weight is zero. Apply A5.21 with $\beta=\beta_0$ to exclude every permitted index of a small factor. Only a square on the upper side gives the principal character.
 

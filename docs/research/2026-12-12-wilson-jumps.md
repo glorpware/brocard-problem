@@ -1,28 +1,31 @@
 # Isolating factorial rows by jumps at two primes
 
 **PRO-13.** Let $W_j=j!(j!+\sigma_j)$ for arbitrary fixed choices
-$\sigma_j\in\{1,-1\}$. For the families of §2 and the first assertion
+$\sigma_j\in\lbrace1,-1\rbrace$. For the families of §2 and the first assertion
 of §3, the matrix of prime valuations has an integer left inverse.
-Hence those rows are independent modulo **every** $h$th power, $h\ge2$.
+Hence those rows are independent modulo **every** $h$-th power, $h\ge2$.
 The last result of §3 concerns squareclasses.
 The prime counts at the end use the square case only.
 
 ## 1. A prime pair that reads a single endpoint
 
 Write
+
 $$
- \alpha_0=19/99,\qquad \beta_0=80/99,\qquad \gamma_0=61/99 .
+\alpha_0=19/99,\qquad \beta_0=80/99,\qquad \gamma_0=61/99 .
 $$
+
 Fix $0<\epsilon<1/10$ and a sufficiently large integer $X$.
 Consider a set of positive indices with largest member $X$, all indices
 at least $X^{\beta_0+\epsilon}$, at most $X^{\alpha_0-\epsilon}$
 members, and all other members below $X-X^{\gamma_0+\epsilon}$.
 There are primes $p_-<p_+$ below every index such that
+
 $$
-      v_{p_-}(W_j)-v_{p_+}(W_j)=\mathbf1_{j=X}
+v_{p_-}(W_j)-v_{p_+}(W_j)=\mathbf1_{j=X}
 $$
-on the entire set. In fact there are $\gg_\epsilon
-X^{\alpha_0-\epsilon/2}/\log X$ choices of disjoint prime pairs.
+
+on the entire set. In fact there are $\gg_\epsilon X^{\alpha_0-\epsilon/2}/\log X$ choices of disjoint prime pairs.
 
 This varies the small fixed multiplier in the rank argument of
 [the moment proof, §2.3](2026-12-12-wilson-moments.md).
@@ -41,11 +44,13 @@ straddle $X/k$.
 
 A smaller $j$ can have differing floors only if $a p_-\le j<a p_+$
 for some $1\le a\le k$. This implies
+
 $$
- \left|\frac jX-\frac ak\right|\ll
+\left|\frac jX-\frac ak\right|\ll
  X^{-\frac{19}{40}(1-\alpha)}
       =o(Y^{-2}) .
 $$
+
 Indeed $(19/40)(1-\alpha_0)=2\alpha_0$. The case $a=k$ is excluded
 by the gap below $X$, because $1-2\alpha_0=\gamma_0$.
 All the remaining fractions are reduced and those with different
@@ -54,22 +59,20 @@ one smaller row can invalidate at most one multiplier. The prime
 number theorem gives $\gg Y/\log Y$ multipliers and the number of
 rows is $o(Y/\log Y)$, proving the claim. The prime intervals
 themselves are disjoint, since distinct centers are at least
-$X/(4Y^2)$ apart while $t^{21/40}\ll X^{(21/40)(1-\alpha)}=
-o(X/Y^2)$.
+$X/(4Y^2)$ apart while $t^{21/40}\ll X^{(21/40)(1-\alpha)}= o(X/Y^2)$.
 
 ## 2. Sparse families longer than a linear interval
 
 Let $U$ tend to infinity. Take any subset of the integers in
 $[U^{\beta_0+\epsilon},U]$ with minimum spacing at least
 $U^{\beta_0+\epsilon}$. For each initial segment with maximum $X$,
-the cardinality is at most $1+X/U^{\beta_0+\epsilon}
-\le1+X^{\alpha_0-\epsilon}$. Apply §1 with $\epsilon/2$.
+the cardinality is at most $1+X/U^{\beta_0+\epsilon} \le1+X^{\alpha_0-\epsilon}$. Apply §1 with $\epsilon/2$.
 The smallest member and the last gap, if present, satisfy its hypotheses.
 In increasing order of the indices, the differences of valuations give
 a triangular integer matrix with diagonal one. Its inverse is integral.
 Thus the matrix of valuations itself has an integer left inverse.
 Any product $\prod_j W_j^{m_j}$ with integer exponents that is an
-$h$th power of a rational number has every $m_j$ divisible by $h$.
+$h$-th power of a rational number has every $m_j$ divisible by $h$.
 
 Here the matrix has one column per index and one row per prime.
 Only finitely many rows are needed for the left inverse.

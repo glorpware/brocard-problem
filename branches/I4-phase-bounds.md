@@ -3,30 +3,37 @@
 Here the inputs are unconditional. Write $L=\log n$, $M=\log L$,
 $H_0=L^2/M$, $H_1=L^{5/2}/M^{3/2}$ and $e_p=v_p(n!/4)$.
 Use the parameters of [I4.25](I4-product-sums.md):
+
 $$
- 0<c<1/(2\log2),\quad 0\le b<1/4,\quad
- 0<a<\sqrt{2/133.66}\,(1/4-b)^{3/2}.
+0<c<1/(2\log2),\quad 0\le b<1/4,\quad
+ 0<a<\sqrt{2/133.66}\thinspace(1/4-b)^{3/2}.
 $$
+
 Suppose $\log B\le bH_0$ and all primes of $B$ are at most
 $cLM$. Let $\chi$ be a Dirichlet character modulo $B$ of
 order $d$. For primes $p\nmid B$ put
+
 $$
- D_p(\tau)=|1-\chi(p)^{e_p}p^{2i\tau e_p}|^2 .
+D_p(\tau)=|1-\chi(p)^{e_p}p^{2i\tau e_p}|^2 .
 $$
 
 ### I4.31 Uniform phase separation at the primes
 
 **Plain statement:** There are fixed $0<\delta<1/4$,
 $0<\alpha<1/8$ and an integer $k>1$ such that
+
 $$
- \sum_{.6n<p\le.9n} D_p(\tau)\ge n^\delta
+\sum_{.6n<p\le.9n} D_p(\tau)\ge n^\delta
 $$
+
 for all large $n$ and $n^{-\delta}\le|\tau|\le e^{aH_1}$.
 This holds down to $\tau=0$ if $d\ge k$. For $2\le d<k$
 and $|\tau|\le n^{-\delta}$ we have instead
+
 $$
- \sum_{n^{2\alpha}<p\le n} D_p(\tau)\ge n^\alpha.
+\sum_{n^{2\alpha}<p\le n} D_p(\tau)\ge n^\alpha.
 $$
+
 In particular, the bounds concern sums of squared separations
 and survive a fixed positive lower bound on each sign variance.
 

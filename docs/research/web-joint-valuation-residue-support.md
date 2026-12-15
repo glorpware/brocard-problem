@@ -76,56 +76,71 @@ for the gap without invoking prime distribution in that modulus.
 ## 1. Definitions and principal results
 
 For n>=4 put
-\[
- N=N_n=n!/4,\quad L=\log N,\quad e_p=v_p(N),\quad w_p=e_p\log p.
+
+$$
+N=N_n=n!/4,\quad L=\log N,\quad e_p=v_p(N),\quad w_p=e_p\log p.
  \tag{1.1}
-\]
+$$
+
 All logarithms are natural. A **unitary split** means
-\[
- AB=N,\qquad A,B\in\mathbb Z_{>0},\qquad \gcd(A,B)=1.
+
+$$
+AB=N,\qquad A,B\in\mathbb Z_{>0},\qquad \gcd(A,B)=1.
  \tag{1.2}
-\]
+$$
+
 Every complete prime-power block p^{e_p} belongs wholly to one factor.
 
 At a Brown index n!+1=m^2, put
-\[
- A=(m-1)/2,\qquad B=(m+1)/2.
-\]
+
+$$
+A=(m-1)/2,\qquad B=(m+1)/2.
+$$
+
 Then m is odd and
-\[
- AB=N,\quad \gcd(A,B)=1,\quad B-A=1,\qquad
+
+$$
+AB=N,\quad \gcd(A,B)=1,\quad B-A=1,\qquad
  \log A=\tfrac12L+o(1),\quad \log B=\tfrac12L+o(1).
  \tag{1.3}
-\]
+$$
+
 Stirling therefore gives
-\[
- \frac{\log A}{n}=\frac{\log B}{n}
+
+$$
+\frac{\log A}{n}=\frac{\log B}{n}
  =\tfrac12(\log n-1)+o(1).
  \tag{1.4}
-\]
+$$
+
 These implications quantify over any hypothetical unbounded sequence
 of Brown indices; their existence is not asserted.
 
 Fix positive integers h,d and put K=h phi(d). The K joint cells are
-\[
- {\cal C}_{s,r}(n)=
- \{p\le n:p\nmid d,\ p\equiv s\pmod d,\ e_p\equiv r\pmod h\},
+
+$$
+{\cal C} _ {s,r}(n)=
+ \lbrace p\le n:p\nmid d,\ p\equiv s\pmod d,\ e_p\equiv r\pmod h\rbrace,
  \tag{1.5}
-\]
+$$
+
 where s is a reduced residue modulo d and r is any residue modulo h.
 For d=1 use its single residue class. Index the cells by j and write
-\[
- k_j(D)=\#\{p\in{\cal C}_j(n):p\mid D\}.
-\]
+
+$$
+k_j(D)=\operatorname{card}\lbrace p\in{\cal C} _ j(n):p\mid D\rbrace.
+$$
+
 The finitely many primes dividing d have total weight O_d(n)=o(L).
 The exact valuation is always used inside the congruence.
 
 A selector S is any fixed subset of these cells. It need not be a
 Cartesian product. Write
-\[
- \rho=|S|/K,\qquad k_S(D)=\sum_{j\in S}k_j(D).
+
+$$
+\rho=|S|/K,\qquad k_S(D)=\sum_{j\in S}k_j(D).
  \tag{1.6}
-\]
+$$
 
 The main results are:
 
@@ -151,11 +166,13 @@ sharp leading constant.
 ### Background: existing B8.23
 
 For every fixed 0<=a<b<=1,
-\[
- \sum_{\substack{p\in{\cal C}_j(n)\\n^a<p\le n^b}}w_p
+
+$$
+\sum_{\substack{p\in{\cal C} _ j(n)\cr n^a<p\le n^b}}w_p
  =\left(\frac{b-a}{K}+o(1)\right)L.
  \tag{2.1}
-\]
+$$
+
 This is the repository's B8.23 [R1], not a newly claimed result.
 An independent AI audit in this conversation found no substantive
 gap in its fixed-parameter proof. It checked the derivative estimate,
@@ -167,31 +184,39 @@ argument requires the September 2026 preprint mentioned in R1.
 ### JVR.1: capacity from the number of blocks
 
 Uniformly over all unitary divisors D of N,
-\[
- \boxed{\frac{\log D}{L}
+
+$$
+\boxed{\frac{\log D}{L}
  \le\frac1K\sum_j
      \frac{\log(1+k_j(D))}{\log n}+o(1).}
  \tag{2.2}
-\]
+$$
+
 The error tends to zero independently of D. No rate is asserted.
 
 **Proof.** Legendre's formula gives
-\[
- w_p\le n\frac{\log p}{p-1}\le\frac{2n\log n}{p}.
+
+$$
+w_p\le n\frac{\log p}{p-1}\le\frac{2n\log n}{p}.
  \tag{2.3}
-\]
+$$
+
 Let a_j=log(1+k_j(D))/log n. For large n, a_j lies in [0,1].
 Fix a mesh eta=1/q and set
-\[
- t_j=\min(1,\eta\lceil a_j/\eta\rceil+\eta).
-\]
+
+$$
+t_j=\min(1,\eta\lceil a_j/\eta\rceil+\eta).
+$$
+
 Then t_j<=a_j+2eta, and if t_j<1 then t_j>=a_j+eta.
 Selected blocks below n^{t_j} have weight at most
 (t_j/K+o(1))L by (2.1). The error is uniform over the finite
 list of cells and mesh points. Those above n^{t_j} have weight at most
-\[
- 2k_j(D)n^{1-t_j}\log n\le2n^{1-\eta}\log n=o(L).
-\]
+
+$$
+2k_j(D)n^{1-t_j}\log n\le2n^{1-\eta}\log n=o(L).
+$$
+
 If t_j=1 this range is empty. Add the exceptional fixed-prime
 weight, sum, take the upper limit in n, then let eta tend to zero.
 This proves the uniform assertion. QED.
@@ -205,11 +230,13 @@ then let eta tend to zero.
 ### JVR.2: simultaneous inequalities for Brown neighbors
 
 For either D=A or D=B and every subset S of the cells,
-\[
- \boxed{\prod_{j\in S}(1+k_j(D))
-       \ge n^{\,|S|-K/2-o(1)}.}
+
+$$
+\boxed{\prod_{j\in S}(1+k_j(D))
+       \ge n^{\thinspace|S|-K/2-o(1)}.}
  \tag{2.4}
-\]
+$$
+
 The quantified meaning is that for each epsilon>0 the exponent may
 be replaced by |S|-K/2-epsilon at every sufficiently large Brown
 index. All the finitely many subsets can be treated simultaneously.
@@ -218,11 +245,13 @@ Indeed (1.3) and (2.2) give sum_j a_j>=K/2-o(1).
 The cells outside S contribute at most K-|S|; exponentiate.
 
 If rho>1/2, then for every epsilon>0,
-\[
- \boxed{k_S(D)\ge n^{\beta-\epsilon},\qquad
+
+$$
+\boxed{k_S(D)\ge n^{\beta-\epsilon},\qquad
         \beta=1-\frac1{2\rho}>0}
  \tag{2.5}
-\]
+$$
+
 eventually. Use
 product_{j in S}(1+k_j)<= (1+k_S)^{|S|}, first with a
 slightly smaller error to absorb the addition of one.
@@ -243,68 +272,81 @@ eventually for each epsilon>0.
 ### JVR.3: the raw count in a cell
 
 Define
-\[
- b_{h,r}=\sum_{\substack{k\ge1\\k\equiv r\pmod h}}
+
+$$
+b_{h,r}=\sum_{\substack{k\ge1\cr k\equiv r\pmod h}}
                  \frac1{k(k+1)}.
  \tag{3.1}
-\]
+$$
+
 These constants are positive and sum to one over r. Then
-\[
- \boxed{\#{\cal C}_{s,r}(n)
+
+$$
+\boxed{\operatorname{card}{\cal C} _ {s,r}(n)
        \sim\frac{b_{h,r}}{\varphi(d)}\frac n{\log n}.}
  \tag{3.2}
-\]
+$$
 
 **Proof.** Fix T. For n>(T+1)^2, each interval
 (n/(k+1),n/k], k<=T, lies above sqrt n. There e_p=floor(n/p),
 apart from the irrelevant fixed-prime normalization. The prime number
 theorem in a fixed progression [R3] gives its count as
-\[
- \left(\frac1{\varphi(d)k(k+1)}+o(1)\right)\frac n{\log n}.
-\]
+
+$$
+\left(\frac1{\varphi(d)k(k+1)}+o(1)\right)\frac n{\log n}.
+$$
+
 All omitted primes lie below n/(T+1); their normalized total
 count has upper limit at most 1/(T+1). Take n to infinity first,
 then T to infinity. Changing the valuation at 2 changes at most
 one counted prime. QED.
 
 For h=2,
-\[
- b_{2,1}=\sum_{\ell\ge0}
+
+$$
+b_{2,1}=\sum_{\ell\ge0}
  \left(\frac1{2\ell+1}-\frac1{2\ell+2}\right)=\log2,\qquad
  b_{2,0}=1-\log2.
  \tag{3.3}
-\]
+$$
+
 Odd valuations thus contain a proportion log 2 of the primes but
 only one half of the factorial logarithmic mass. The two notions
 of density cannot be interchanged.
 
 Put mu_S=phi(d)^{-1} sum_{(s,r) in S} b_{h,r}. Every unitary split has
-\[
- k_S(A)+k_S(B)=(\mu_S+o(1)) n/\log n.                            \tag{3.4}
-\]
+
+$$
+k_S(A)+k_S(B)=(\mu_S+o(1)) n/\log n.                            \tag{3.4}
+$$
+
 For Brown indices with rho>1/2, one factor contains at least half
 this count and the other obeys (2.5), giving
-\[
- k_S(A)k_S(B)\ge n^{1+\beta-o(1)}.                          \tag{3.5}
-\]
+
+$$
+k_S(A)k_S(B)\ge n^{1+\beta-o(1)}.                          \tag{3.5}
+$$
 
 ## 4. The complete exponent region for logarithmic balance
 
 ### JVR.4: necessary and sufficient conditions
 
 Fix theta in (0,1). Vectors alpha,beta in [0,1]^K occur as limits
-\[
- \frac{\log A_n}{L}\to\theta,\qquad
+
+$$
+\frac{\log A_n}{L}\to\theta,\qquad
  \frac{\log(1+k_j(A_n))}{\log n}\to\alpha_j,\qquad
  \frac{\log(1+k_j(B_n))}{\log n}\to\beta_j                    \tag{4.1}
-\]
+$$
+
 for exact unitary splits A_n B_n=N_n, defined for all sufficiently
 large n, if and only if
-\[
- \boxed{\max(\alpha_j,\beta_j)=1\ \ (\text{every }j),\qquad
+
+$$
+\boxed{\max(\alpha_j,\beta_j)=1\ \ (\text{every }j),\qquad
         \frac1K\sum_j\alpha_j\ge\theta,\qquad
         \frac1K\sum_j\beta_j\ge1-\theta.}                   \tag{4.2}
-\]
+$$
 
 **Necessity.** JVR.1 gives the sums. By (3.2) each cell has
 n^{1+o(1)} primes and is partitioned between A and B, forcing
@@ -354,15 +396,18 @@ factorizations, not Brown solutions.
 ### JVR.5: every subpolynomial modulus can be imposed
 
 Let M_n be any positive integer sequence with
-\[
- \log M_n=o(\log n).
+
+$$
+\log M_n=o(\log n).
  \tag{5.1}
-\]
+$$
+
 Every feasible profile in JVR.4 can be realized with
-\[
- \boxed{M_n\mid A_n,\qquad B_n\equiv1\pmod{M_n},
+
+$$
+\boxed{M_n\mid A_n,\qquad B_n\equiv1\pmod{M_n},
         \qquad B_n-A_n\equiv1\pmod{M_n}.}                   \tag{5.2}
-\]
+$$
 
 **Proof.** The case M_n=1 needs no change. Eventually 4M_n<=n,
 so M_n divides n!/4, since 4M_n is itself a factor in n!.
@@ -387,10 +432,12 @@ constant [R4]; the needed bound is proved above, with no appeal
 to the deeper results on that constant.
 
 For any positive y_n=o(log n), take
-\[
- M_n=\operatorname{lcm}(1,\ldots,\lfloor y_n\rfloor).
+
+$$
+M_n=\operatorname{lcm}(1,\ldots,\lfloor y_n\rfloor).
  \tag{5.3}
-\]
+$$
+
 The empty lcm is one. The prime number theorem gives
 log M_n=O(y_n)=o(log n). Indeed the sum of log p over prime powers
 p^a<=y_n is asymptotic to y_n as y_n tends to infinity and is O(y_n)
@@ -403,9 +450,11 @@ h,d remain fixed; M_n is treated by altering a small number of blocks.
 
 **Positive order and nonadjacency.** For theta=1/2 the same
 limiting profiles can be required to satisfy
-\[
- A_n<B_n,\qquad B_n/A_n\to\infty,\qquad B_n-A_n>1.            \tag{5.4}
-\]
+
+$$
+A_n<B_n,\qquad B_n/A_n\to\infty,\qquad B_n-A_n>1.            \tag{5.4}
+$$
+
 To prove this even for boundary profiles, fix 0<epsilon<1.
 Keep alpha, replace beta_j by beta_j+epsilon(1-beta_j),
 and target theta_epsilon=1/2-epsilon/4.
@@ -431,34 +480,41 @@ This is a mathematical construction, with no enumeration or search.
 For each reduced residue s modulo d let E_s be its selected valuation
 residues modulo h, and put delta_s=|E_s|/h. Then
 rho=phi(d)^{-1} sum_s delta_s. For E subset of Z/hZ define
-\[
- c_E=\lim_{J\to\infty}
- \left(\sum_{\substack{1\le k\le J\\k\bmod h\in E}}\frac1{k+1}
+
+$$
+c_E=\lim_{J\to\infty}
+ \left(\sum_{\substack{1\le k\le J\cr k\bmod h\in E}}\frac1{k+1}
        -\frac{|E|}{h}\log J\right),
  \qquad \kappa=\frac1{\varphi(d)}\sum_s c_{E_s}.
  \tag{6.1}
-\]
+$$
+
 The limit exists because the partial sums of the centered periodic
 indicator are bounded. More explicitly, with delta=|E|/h,
-\[
- c_E=\delta(\gamma-1)
+
+$$
+c_E=\delta(\gamma-1)
        +\sum_{k\ge1}\frac{\mathbf1_E(k)-\delta}{k+1}.
  \tag{6.2}
-\]
+$$
+
 The series converges by summation by parts. An empty E gives zero.
 
 ### JVR.6: the joint tail theorem
 
 For every fixed 0<eta<1 there is a fixed D>0 such that, uniformly for
-\[
- n^\eta\le y\le x_n=\frac{n}{\lfloor(\log n)^D\rfloor+1},
-\]
-\[
- \boxed{\frac1n
- \sum_{\substack{y<p\le n\\p\text{ selected at }n}}e_p\log p
+
+$$
+n^\eta\le y\le x_n=\frac{n}{\lfloor(\log n)^D\rfloor+1},
+$$
+
+$$
+\boxed{\frac1n
+ \sum_{\substack{y<p\le n\cr p\text{ selected at }n}}e_p\log p
        =\rho\log(n/y)+\kappa+o(1).}
  \tag{6.3}
-\]
+$$
+
 All h,d,E_s,eta are fixed before n grows. The onset and the error
 may depend on them. This does not assert uniformity in growing
 analytic moduli.
@@ -474,23 +530,27 @@ Heath-Brown [R2, Theorem 1] gives, for a fixed integer k>=3,
 a k-times continuously differentiable real phase on an interval
 of length H with
 0<lambda<=f^{(k)}<=C lambda,
-\[
- \sum e(f(m))\ll_{C,k,\epsilon}
+
+$$
+\sum e(f(m))\ll_{C,k,\epsilon}
  H^{1+\epsilon}
  \left(\lambda^{1/(k(k-1))}
  +H^{-1/(k(k-1))}
  +H^{-2/(k(k-1))}\lambda^{-2/(k^2(k-1))}\right).
  \tag{6.4}
-\]
+$$
+
 A negative derivative is handled by conjugation. The same paper's
 equation (1), at k=2, gives the ordinary second-derivative estimate.
 
 The fixed-modulus prime number theorem [R3, Section 2] gives
-\[
- \vartheta(t;d,s)=\frac{t}{\varphi(d)}
+
+$$
+\vartheta(t;d,s)=\frac{t}{\varphi(d)}
                 +O_{d,B}(t/(\log t)^B)
  \tag{6.5}
-\]
+$$
+
 for every fixed B>0. The source states the stronger exponential
 error for psi; removing higher prime powers gives (6.5).
 Only fixed d is used.
@@ -500,30 +560,36 @@ Only fixed d is used.
 Suppose M>=n^{eta/4}, a phase has derivatives of the orders being
 used comparable in absolute value to R M^{-j}, with fixed
 comparison constants, and
-\[
- \ell^Q\le R\le n\ell^{K_0}.
-\]
+
+$$
+\ell^Q\le R\le n\ell^{K_0}.
+$$
+
 Each derivative is nonzero and has constant sign.
 
 If R<=M, the second-derivative estimate bounds a sum on any
 subinterval of length at most M by
-\[
- O(\sqrt R+M/\sqrt R).
+
+$$
+O(\sqrt R+M/\sqrt R).
  \tag{6.6}
-\]
+$$
+
 This is O(M ell^{-C}) for any prescribed fixed C if Q is
 sufficiently large. The term sqrt R is at most sqrt M.
 
 If R>M, take one fixed integer k>8/eta. Eventually
 R<=M^{5/eta}. Applying (6.4), and replacing the shorter interval
 length by O(M), gives
-\[
- O\left(M^{1+\epsilon}
+
+$$
+O\left(M^{1+\epsilon}
  \left((RM^{-k})^{1/(k(k-1))}
        +M^{-1/(k(k-1))}
        +R^{-2/(k^2(k-1))}\right)\right).
  \tag{6.7}
-\]
+$$
+
 All three terms in parentheses save a fixed power of M, so one
 sufficiently small fixed epsilon preserves that saving. Replacing
 the shorter length is valid because its three exponents before
@@ -537,11 +603,13 @@ of log n.
 ### 6.3 Prime exponential sums for reciprocal phases
 
 Consider P>=n^eta/2 and a phase
-\[
- F(t)=n\sum_{j=1}^{J}a_j t^{-j}+\theta t,\qquad
+
+$$
+F(t)=n\sum_{j=1}^{J}a_j t^{-j}+\theta t,\qquad
  J\le2/\eta,\quad |a_1|\ge c>0,\quad |a_j|\le2\ell^{K_0},
  \tag{6.8}
-\]
+$$
+
 where J,c,K_0,theta are fixed except for the allowed coefficient
 sizes. On the dyadic range t comparable to P, the first reciprocal
 term dominates each derivative of fixed order at least two.
@@ -550,9 +618,11 @@ The linear twist disappears after two derivatives.
 
 We claim that, for every fixed C>0, a sufficiently large fixed D
 gives
-\[
- \sum_{p\in I}(\log p)e(F(p))\ll P\ell^{-C}                  \tag{6.9}
-\]
+
+$$
+\sum_{p\in I}(\log p)e(F(p))\ll P\ell^{-C}                  \tag{6.9}
+$$
+
 for every subinterval I of (P,2P] in [n^eta,n/ell^D].
 The constants are uniform over the indicated coefficients.
 
@@ -560,11 +630,13 @@ Here are the convolution and size details. Let u=v=floor(P^{1/3});
 subscripts 1 truncate mu and Lambda at u and v, respectively,
 and subscripts 2 denote the complementary functions.
 Dirichlet convolution gives the exact Vaughan identity
-\[
- \Lambda=\mu_1*\log+\Lambda_1-\mu_1*1*\Lambda_1
-                       +\mu_2*1*\Lambda_2.
+
+$$
+\Lambda=\mu_1\ast\log+\Lambda_1-\mu_1\ast1\ast\Lambda_1
+                       +\mu_2\ast1\ast\Lambda_2.
  \tag{6.10}
-\]
+$$
+
 It follows from Lambda=mu*log, log=1*Lambda and mu*1 being the
 convolution identity. Lambda_1 vanishes on the interval.
 
@@ -581,9 +653,11 @@ give (6.9) for these terms after paying fixed logarithmic factors.
 For Type II use variable scales M,W with MW comparable to P
 and both at least a constant times P^{1/3}.
 The coefficient A_m=sum_{b|m,b>u}mu(b) satisfies
-\[
- \sum_{m\asymp M}|A_m|^2\ll M\ell^3,
-\]
+
+$$
+\sum_{m\asymp M}|A_m|^2\ll M\ell^3,
+$$
+
 because |A_m|<=tau(m) and
 sum_{m<=2M}tau(m)^2
 <=2M sum_{b,c<=2M}gcd(b,c)/(bc)=O(M ell^3).
@@ -591,9 +665,11 @@ After Cauchy--Schwarz, separate the pairs of the other variable
 with |v-w|<W ell^{-A_0}. There are
 O(W^2 ell^{-A_0}+W) such pairs.
 For all remaining pairs F(vt)-F(wt) has amplitude
-\[
- R\asymp T|v-w|/W\gg\ell^{D-A_0}.
-\]
+
+$$
+R\asymp T|v-w|/W\gg\ell^{D-A_0}.
+$$
+
 Later reciprocal terms remain smaller by O(ell^{K_0}/P),
 including for close pairs: the common factor |v-w| cancels in
 the comparison. Their common allowed inner range is an interval.
@@ -601,10 +677,12 @@ the comparison. Their common allowed inner range is an interval.
 The derivative lemma gives an inner bound M ell^{-U}
 with U as large as needed. Before summing dyadic rectangles,
 Cauchy--Schwarz bounds the square of the Type II sum by
-\[
- O\left(P^2\ell^5
+
+$$
+O\left(P^2\ell^5
        (\ell^{-A_0}+W^{-1}+\ell^{-U})\right).
-\]
+$$
+
 Choose A_0,U large relative to C, and then D large enough.
 There are at most O(ell^2) rectangles. Higher prime powers cost
 O(sqrt P ell^2). All these losses are absorbed, proving (6.9).
@@ -613,10 +691,12 @@ O(sqrt P ell^2). All these losses are absorbed, proving (6.9).
 
 Fix a nonintegral rational alpha and replace it by a representative
 with 0<|alpha|<=1/2. We prove, for every B>0 and a suitable D,
-\[
- \sum_{p\in I}\frac{v_p(n!)\log p}{n}
+
+$$
+\sum_{p\in I}\frac{v_p(n!)\log p}{n}
        e(\alpha v_p(n!)+\theta p)=O(\ell^{-B})              \tag{6.11}
-\]
+$$
+
 uniformly on intervals I in [n^eta,n/ell^D].
 Only finitely many alpha and theta will be used.
 
@@ -627,10 +707,12 @@ This truncation matters: retaining an inactive digit close to zero
 would invalidate the discontinuity estimate below.
 
 Write
-\[
- e(\alpha\lfloor t\rfloor)=e(\alpha t)g(t),
- \qquad g(t)=e(-\alpha\{t\}).
-\]
+
+$$
+e(\alpha\lfloor t\rfloor)=e(\alpha t)g(t),
+ \qquad g(t)=e(-\alpha\lbrace t\rbrace).
+$$
+
 Take H=ceil(ell^{K_0}) and delta=H^{-1/2}.
 Average g on [-delta,delta] and truncate its Fourier series at H.
 The coefficient sum is O(1+log H); convolution improves its tail
@@ -643,18 +725,22 @@ not just primes. For an active digit let T_j=n/P^j.
 If T_j<P^{9/10}, inverse images of the intervals near positive
 integers have total length O(delta P log n), and there are
 O(P^{9/10}) such intervals. The integer count is therefore
-\[
- O(\delta P\log n+P^{9/10}).                               \tag{6.12}
-\]
+
+$$
+O(\delta P\log n+P^{9/10}).                               \tag{6.12}
+$$
+
 Only centers at positive integers occur, since the retained digit
 is at least one.
 
 If T_j>=P^{9/10}, use the widened majorant
-\[
- J_\delta(x)=\frac1{2\delta}\int_{-\delta}^{\delta}
-           \mathbf1_{\{\|x-t\|\le2\delta\}}\,dt
-       \ge\mathbf1_{\{\|x\|\le\delta\}}.
-\]
+
+$$
+J_\delta(x)=\frac1{2\delta}\int_{-\delta}^{\delta}
+           \mathbf1_{\lbrace\Vert x-t\Vert\le2\delta\rbrace}\thinspace dt
+       \ge\mathbf1_{\lbrace\Vert x\Vert\le\delta\rbrace}.
+$$
+
 Its mean is 4delta, and its Fourier coefficient sum through H is
 O(1+log H). Truncate and add C/(H delta) to preserve
 pointwise majorization. Every nonconstant term has phase
@@ -678,11 +764,13 @@ The O(ell) pieces and coefficient factors are absorbed by
 choosing C sufficiently large.
 
 Finally
-\[
- \sum_{n^\eta<p\le n/\ell^D}
+
+$$
+\sum_{n^\eta<p\le n/\ell^D}
  \left|\frac{v_p(n!)\log p}{n}-\frac{\log p}{p}\right|
  \ll \ell^{-D}+\ell n^{-\eta}.                             \tag{6.13}
-\]
+$$
+
 Indeed |v_p(n!)-n/p|<=1+n/(p(p-1)); use
 vartheta(x)=O(x) and a convergent reciprocal-square tail.
 Taking D>B gives the claimed (6.11), and also its version with
@@ -692,27 +780,33 @@ weight (log p)/p.
 
 Expand the valuation-residue indicator by the h characters and
 the prime progression by the exact finite identity
-\[
- \mathbf1_{p\equiv s\bmod d}
+
+$$
+\mathbf1_{p\equiv s\bmod d}
    =d^{-1}\sum_{\ell'=0}^{d-1}e(\ell'(p-s)/d).
-\]
+$$
+
 All nonzero valuation frequencies are covered by (6.11).
 For the zero valuation frequency use (6.5) and partial summation.
 Thus in any middle interval (y,x_n], the selected normalized
 weight is
-\[
- \rho\log(x_n/y)+o(1),                                    \tag{6.14}
-\]
+
+$$
+\rho\log(x_n/y)+o(1),                                    \tag{6.14}
+$$
+
 uniformly for the stated lower endpoints.
 
 Put J=floor((log n)^D). Above x_n=n/(J+1) all primes exceed
 sqrt n eventually, and v_p(n!)=floor(n/p).
 For 1<=k<=J the kth band has normalized weight in progression s
-\[
- \frac{k}{n}
+
+$$
+\frac{k}{n}
  \left(\vartheta(n/k;d,s)-\vartheta(n/(k+1);d,s)\right)
  =\frac1{\varphi(d)(k+1)}+O(\ell^{-B_1}).                  \tag{6.15}
-\]
+$$
+
 Choose the PNT error exponent B_1>D+2. Summing the errors gives
 o(1). The selected terminal bands contribute
 rho log J+kappa+o(1) by (6.1).
@@ -731,12 +825,14 @@ endpoint form of (2.1).
 
 Let a in {1,...,h} represent a residue, using a=h for residue zero.
 The digamma recurrence and asymptotic [R5] give
-\[
- c_E=-\frac{|E|}{h}\log h
-       -\frac1h\sum_{\substack{1\le a\le h\\a\bmod h\in E}}
+
+$$
+c_E=-\frac{|E|}{h}\log h
+       -\frac1h\sum_{\substack{1\le a\le h\cr a\bmod h\in E}}
                          \psi((a+1)/h).
  \tag{6.16}
-\]
+$$
+
 This is optional closed notation for the convergent expression (6.1).
 For all residues c_E=gamma-1; for the odd residue modulo two,
 c_E=(gamma-log 2)/2. The latter agrees with B8.58 [R6].
@@ -748,25 +844,30 @@ different secondary constants.
 ### JVR.7: support above a specified prime scale
 
 Assume rho>1/2 and put
-\[
- \beta=1-\frac1{2\rho},\qquad
+
+$$
+\beta=1-\frac1{2\rho},\qquad
  c=\exp((\kappa+1/2)/\rho).
  \tag{7.1}
-\]
+$$
+
 For either Brown neighbor D and every fixed 0<=lambda<c,
-\[
- \boxed{\#\{p\mid D:p\text{ selected},\ p>\lambda n^\beta\}
+
+$$
+\boxed{\operatorname{card}\lbrace p\mid D:p\text{ selected},\ p>\lambda n^\beta\rbrace
  \ge\left(\frac{\rho(c-\lambda)}{\beta}-o(1)\right)
              \frac{n^\beta}{\log n}.}                     \tag{7.2}
-\]
+$$
 
 More generally, suppose a fixed finite set T of primes is known
 to divide the opposite neighbor. Set
-\[
- W(T)=\sum_{p\in T}\frac{\log p}{p-1},\qquad
+
+$$
+W(T)=\sum_{p\in T}\frac{\log p}{p-1},\qquad
  c_T=c\exp(W(T)/\rho).
  \tag{7.3}
-\]
+$$
+
 Then replace c by c_T in (7.2), for 0<=lambda<c_T.
 No selection condition on the fixed primes in T is required.
 
@@ -774,24 +875,30 @@ No selection condition on the fixed primes in T is required.
 assigned to D. The opposite factor has normalized logarithm
 (1/2)(log n-1)+o(1) by (1.4). Its fixed T blocks, all below y
 eventually, consume W(T)+o(1) of this budget. Hence (6.3) gives
-\[
- Z_D(y)\ge
+
+$$
+Z_D(y)\ge
  \rho\log(n/y)+\kappa-\tfrac12(\log n-1)+W(T)+o(1)
  =\rho\log(c_T n^\beta/y)+o(1),                            \tag{7.4}
-\]
+$$
+
 uniformly on a fixed power range containing the relevant y.
 
 Take 0<eta<beta, z=max(n^eta,lambda n^beta), X=c_T n^beta.
 Uniform integration gives
-\[
- (z-1)Z_D(z)+\int_z^X Z_D(y)\,dy
+
+$$
+(z-1)Z_D(z)+\int_z^X Z_D(y)\thinspace dy
  \ge\rho\bigl(X-z-\log(X/z)\bigr)+o(X).
  \tag{7.5}
-\]
+$$
+
 A selected prime p>z contributes exactly
-\[
- (\min(p,X)-1)e_p\log p/n
-\]
+
+$$
+(\min(p,X)-1)e_p\log p/n
+$$
+
 on the left. This is at most log X: for p<=X use
 e_p<=n/(p-1); for p>X also use the decrease of
 log t/(t-1) for t>1.
@@ -817,10 +924,12 @@ and nonproduct residue rules.
 
 For 0<tau<1 fixed and x comparable to n^tau, the proof of (6.11)
 also gives
-\[
- \#\{p\le x:p\text{ selected at }n\}
+
+$$
+\operatorname{card}\lbrace p\le x:p\text{ selected at }n\rbrace
       =(\rho+o(1))\frac{x}{\log x},                        \tag{8.1}
-\]
+$$
+
 uniformly when x/n^tau stays in a fixed compact subinterval of
 (0,infinity).
 
@@ -838,29 +947,35 @@ are those of JVR.3, not generally rho.
 Choose epsilon_n->0 slowly enough to dominate the uniform o(1)
 error in (6.3) for x comparable to c n^beta, and require
 epsilon_n>=(log n)^{-1/2}. Put
-\[
- X_n=c(1+\epsilon_n)n^\beta,\quad
- V_n=\prod_{\substack{p>X_n\\p\text{ selected}}}p^{e_p},
+
+$$
+X_n=c(1+\epsilon_n)n^\beta,\quad
+ V_n=\prod_{\substack{p>X_n\cr p\text{ selected}}}p^{e_p},
  \quad U_n=N/V_n.
  \tag{8.2}
-\]
+$$
+
 These are exact coprime factors. By (6.3), (7.1), and Stirling,
-\[
- \log U_n=L/2+o(n),\quad \log V_n=L/2+o(n),\quad
+
+$$
+\log U_n=L/2+o(n),\quad \log V_n=L/2+o(n),\quad
  \log(U_n/V_n)\sim2\rho\epsilon_n n\longrightarrow\infty.
  \tag{8.3}
-\]
+$$
+
 The errors are dominated by the choice of epsilon_n; the
 O(log n)/n Stirling remainder is dominated as well.
 Thus U_n-V_n>1 eventually.
 
 The selected primes in U_n are precisely those at most X_n, so
 (8.1) gives
-\[
- \boxed{k_S(U_n)=
+
+$$
+\boxed{k_S(U_n)=
  \left(\frac{\rho c}{\beta}+o(1)\right)
                    \frac{n^\beta}{\log n}.}               \tag{8.4}
-\]
+$$
+
 For a fixed set T required on the opposite side, insert its
 blocks into V_n and use c_T instead of c. Its fixed-prime
 weight nW(T)+O(log n) exactly compensates that change, and
@@ -877,58 +992,73 @@ constant and o(n) balance of this section.
 ### JVR.9: prime classes modulo eight and valuation modulo four
 
 Take h=4,d=8 and select
-\[
- p\equiv3,5,7\pmod8,\qquad 4\nmid e_p.
+
+$$
+p\equiv3,5,7\pmod8,\qquad 4\nmid e_p.
  \tag{9.1}
-\]
+$$
+
 There are nine selected cells out of sixteen:
-\[
- \rho=9/16,\qquad \beta=1/9.
-\]
+
+$$
+\rho=9/16,\qquad \beta=1/9.
+$$
+
 JVR.2--3 already give, for either Brown neighbor D,
-\[
- k_S(D)\ge n^{1/9-\epsilon}\quad(\epsilon>0),\qquad
+
+$$
+k_S(D)\ge n^{1/9-\epsilon}\quad(\epsilon>0),\qquad
  \prod_{j\in S}(1+k_j(D))\ge n^{1-o(1)},\qquad
  k_S(A)k_S(B)\ge n^{10/9-o(1)}.                            \tag{9.2}
-\]
+$$
 
 For E={1,2,3} modulo four, (6.16) gives
-\[
- c_E=\frac34\gamma-\frac{\pi}{8}-\frac14\log2,\quad
+
+$$
+c_E=\frac34\gamma-\frac{\pi}{8}-\frac14\log2,\quad
  \kappa=\frac9{16}\gamma-\frac{3\pi}{32}-\frac3{16}\log2.
-\]
+$$
+
 For completeness, the complementary residue zero has
 c_{ {0} }=-(log4+psi(5/4))/4.
 Using psi(5/4)=psi(1/4)+4 and
 psi(1/4)=-gamma-pi/2-3log2 [R5] proves the displayed values.
 
 Set
-\[
- C_*=\exp\left(\gamma-\frac\pi6-\frac{\log2}{3}+\frac89\right).
+
+$$
+C_\ast=\exp\left(\gamma-\frac\pi6-\frac{\log2}{3}+\frac89\right).
  \tag{9.3}
-\]
+$$
+
 For either normalized neighbor and every fixed 0<=lambda<C_*,
-\[
- \boxed{\#\{p\mid D:p\equiv3,5,7\pmod8,\ 4\nmid e_p,\
-                    p>\lambda n^{1/9}\}
- \ge\left(\frac{81}{16}(C_*-\lambda)-o(1)\right)
+
+$$
+\boxed{\operatorname{card}\lbrace p\mid D:p\equiv3,5,7\pmod8,\ 4\nmid e_p,\space
+                    p>\lambda n^{1/9}\rbrace
+ \ge\left(\frac{81}{16}(C_\ast-\lambda)-o(1)\right)
                   \frac{n^{1/9}}{\log n}.}                \tag{9.4}
-\]
+$$
+
 In particular the leading coefficient at lambda=0 is
 (81/16) C_*. This is an exact symbolic constant, not a
 numerically fitted value. There is no numerical onset.
 
 The combined raw count on the two factors has a different constant:
-\[
- k_S(A)+k_S(B)\sim
+
+$$
+k_S(A)+k_S(B)\sim
  \left(\frac{3\pi}{32}+\frac{9\log2}{16}\right)\frac n{\log n}.
  \tag{9.5}
-\]
+$$
+
 Indeed
-\[
- b_{4,0}=\int_0^1\frac{x^3}{(1+x)(1+x^2)}\,dx
+
+$$
+b_{4,0}=\int_0^1\frac{x^3}{(1+x)(1+x^2)}\thinspace dx
         =1-\frac\pi8-\frac34\log2.
-\]
+$$
+
 This follows by summing the geometric series in (3.1) under
 the integral and taking partial fractions. Multiply its
 complement by 3/4 to obtain (9.5).
@@ -941,10 +1071,12 @@ with the growing gap congruences of Section 5.
 ## 10. The first gap and the next lemma
 
 At a genuine consecutive split,
-\[
- \log(B/A)=2\operatorname{arsinh}(1/(2\sqrt N))
+
+$$
+\log(B/A)=2\operatorname{arsinh}(1/(2\sqrt N))
          =N^{-1/2}+O(N^{-3/2}).                            \tag{10.1}
-\]
+$$
+
 All mass comparisons above use adjacency only to obtain the two
 heights. JVR.8 shows that even the sharp secondary constant
 permits a ratio tending to infinity. JVR.5 independently shows
@@ -963,11 +1095,9 @@ hypothesis of any theorem above.
 > **JVR-NL.** With the fixed selector (9.1), prove that there exist
 > constants delta>0 and n_0 such that every Brown index n>=n_0
 > and both normalized neighbors D satisfy
-> \[
-> k_S(D)\ge
-> \left(\frac{81}{16}C_*+\delta\right)
->                    \frac{n^{1/9}}{\log n}.
-> \]
+>
+> $$k_S(D)\ge \left(\frac{81}{16}C_\ast+\delta\right) \frac{n^{1/9}}{\log n}.$$
+>
 > The positive excess must use B-A=1 or an exact consequence of it.
 
 JVR.8 proves that this target cannot follow from only the exact
@@ -977,10 +1107,12 @@ all Brown indices by itself. The ultimate pointwise task is
 still to exclude the exact unitary divisor pair with gap one.
 
 One possible route to JVR-NL is to retain the actual congruences
-\[
- B\equiv1\pmod{p^{e_p}}\ (p\mid A),\qquad
+
+$$
+B\equiv1\pmod{p^{e_p}}\ (p\mid A),\qquad
  A\equiv-1\pmod{p^{e_p}}\ (p\mid B)
-\]
+$$
+
 inside a near-extremal support analysis. The construction in
 Section 5 only shows that a subpolynomial common modulus is
 insufficient at the exponent scale. It does not prove anything
@@ -1135,59 +1267,59 @@ No changes to the shared registry are made.
 
 Fix a selector S of density rho>1/2 as in Section 6. Write
 
-\[
- b=1-\frac1{2\rho},\qquad c=\exp((\kappa+1/2)/\rho),
- \qquad X=c n^b,\qquad K_0=\#\{p\le X:p\text{ selected}\}.
-\]
+$$
+b=1-\frac1{2\rho},\qquad c=\exp((\kappa+1/2)/\rho),
+ \qquad X=c n^b,\qquad K_0=\operatorname{card}\lbrace p\le X:p\text{ selected}\rbrace.
+$$
 
 Here b denotes a real exponent, not a factor. By (8.1),
 
-\[
- K_0\sim \rho X/\log X.
-\]
+$$
+K_0\sim \rho X/\log X.
+$$
 
 All limits use fixed selector data. The deterministic reference split is
 
-\[
- V=\prod_{\substack{p>X\\p\text{ selected}}}p^{e_p},\qquad
+$$
+V=\prod_{\substack{p>X\cr p\text{ selected}}}p^{e_p},\qquad
  U=N/V.
-\]
+$$
 
 JVR.6 and Stirling give log U=log V=L/2+o(n).
 For an arbitrary unitary split D E=N satisfying the stronger balance
 log D=log E=L/2+o(n), define exact exchanged blocks
 
-\[
- a=\gcd(U,E),\qquad z=\gcd(V,D),\qquad
+$$
+a=\gcd(U,E),\qquad z=\gcd(V,D),\qquad
  D=Uz/a,\qquad E=Va/z.
  \tag{14.1}
-\]
+$$
 
 Thus a divides U, z divides V, both are unitary divisors there, and
 gcd(a,z)=1. The reference and actual prime allocations differ on precisely
 the primes dividing az. Write
 
-\[
- \Delta_n=k_S(D)/(\rho X/\log X)-1.
-\]
+$$
+\Delta_n=k_S(D)/(\rho X/\log X)-1.
+$$
 
 **Theorem.** Along any sequence of such splits with
 limsup Delta_n <= epsilon for a fixed epsilon>=0,
 
-\[
- \boxed{\limsup_{n\to\infty}\frac{\log(az)}{n}
+$$
+\boxed{\limsup_{n\to\infty}\frac{\log(az)}{n}
        \le 2\rho\operatorname{arcosh}(1+\epsilon/2).}
  \tag{14.2}
-\]
+$$
 
 Individually,
 
-\[
- \limsup\frac{\log a}{n},\quad
+$$
+\limsup\frac{\log a}{n},\quad
  \limsup\frac{\log z}{n}
  \ \le\ \rho\operatorname{arcosh}(1+\epsilon/2).
  \tag{14.3}
-\]
+$$
 
 In particular at the asymptotic minimum (epsilon=0), all disagreements
 carry o(n) total logarithmic weight, not merely o(L). This compares the
@@ -1199,21 +1331,21 @@ Let R consist of selected p<=X moved from U to E, and Q of selected
 p>X moved from V to D. Let F consist of unselected primes moved from U to E.
 Write
 
-\[
- r_n=\sum_{p\in R}w(p),\quad
+$$
+r_n=\sum_{p\in R}w(p),\quad
  u_n=\sum_{p\in F}w(p),\quad
  x_n=\sum_{p\in Q}w(p).
-\]
+$$
 
 These are nonnegative. Equation (14.1) and balance give
 r_n+u_n=x_n+o(1). The exact count difference is
 k_S(D)-K_0=|Q|-|R|. Also
 
-\[
- w(p)\le\frac{\log p}{p-1},\qquad
+$$
+w(p)\le\frac{\log p}{p-1},\qquad
  w(p)\ge\frac{\log p}{p}-\frac{\log p+2\log2}{n}.
  \tag{14.4}
-\]
+$$
 
 The upper bound decreases for p>1. The lower bound follows from
 the first Legendre floor, with the normalization at 2 explicitly
@@ -1223,20 +1355,20 @@ The other two normalized weights are bounded as well.
 Pass to any subsequence with x_n->x, r_n->r, u_n->u; then x=r+u.
 The following two extremal count comparisons are the key:
 
-\[
- \liminf |Q|\frac{\log X}{X}\ge \rho(e^{x/\rho}-1),\qquad
+$$
+\liminf |Q|\frac{\log X}{X}\ge \rho(e^{x/\rho}-1),\qquad
  \limsup |R|\frac{\log X}{X}\le \rho(1-e^{-r/\rho}).
  \tag{14.5}
-\]
+$$
 
 To prove the first, put Z=X exp(x/rho), I=selected primes in (X,Z],
 and t_Z=log Z/(Z-1). For any fixed multiplier Z/X the estimates
 (6.3), (8.1) give
 
-\[
- \sum_{p\in I}w(p)=\rho\log(Z/X)+o(1),\quad
+$$
+\sum_{p\in I}w(p)=\rho\log(Z/X)+o(1),\quad
  |I|\frac{\log X}{X}=\rho(Z/X-1)+o(1).
-\]
+$$
 
 The formula also holds for Z=X with I empty.
 For p>Z, w(p)-t_Z<=0. For p<=Z, (14.4) gives
@@ -1246,10 +1378,10 @@ also above the moving lower bound. On (X,Z] the count is
 O(X/log X), so the sum of its negative errors is o(1).
 Consequently
 
-\[
- \sum_{p\in Q}(w(p)-t_Z)
+$$
+\sum_{p\in Q}(w(p)-t_Z)
  \le\sum_{p\in I}(w(p)-t_Z)+o(1).
-\]
+$$
 
 Both weights tend to x, and t_Z X/log X -> X/Z.
 Rearranging proves the first inequality of (14.5).
@@ -1260,10 +1392,10 @@ rho(1-Z/X)X/log X+o(X/log X). Here w(p)-t_Z<=0 on J;
 the possible negative error below Z is o(1) in total, since the
 number of such primes is O(X/log X). Therefore
 
-\[
- \sum_{p\in R}(w(p)-t_Z)
+$$
+\sum_{p\in R}(w(p)-t_Z)
  \ge\sum_{p\in J}(w(p)-t_Z)-o(1).
-\]
+$$
 
 Rearrangement gives the second comparison, also for r=0.
 These arguments do not assume monotonicity of exact Legendre valuations;
@@ -1271,12 +1403,12 @@ they compare the one-sided bounds (14.4) with a common threshold.
 
 Subtract the inequalities for the counts. Since r<=x,
 
-\[
- \liminf\Delta_n\ge
+$$
+\liminf\Delta_n\ge
  e^{x/\rho}+e^{-r/\rho}-2
  \ge 2\cosh(x/\rho)-2.
  \tag{14.6}
-\]
+$$
 
 It follows that x<=rho arcosh(1+epsilon/2).
 Every subsequential limit obeys this bound. As
@@ -1297,12 +1429,12 @@ These are disjoint bands. Let D be the resulting U-side and E the V-side.
 By JVR.6 the two exchanged weights both tend to x when divided by n,
 and (8.1) gives their exact leading counts. Thus
 
-\[
- \frac{\log(az)}{n}\to 2x,\qquad
+$$
+\frac{\log(az)}{n}\to 2x,\qquad
  \Delta_n\to 2\cosh(x/\rho)-2,\qquad
  \log D=\log E=L/2+o(n).
  \tag{14.7}
-\]
+$$
 
 For x=0 no blocks are exchanged. For positive x this saturates the
 bound (14.2). It proves optimality for the stated balance relaxation,
@@ -1315,12 +1447,12 @@ modulus range.
 At a Brown index let D be either normalized neighbor and E the other.
 Their difference E-D is sigma in {+1,-1}. Suppose along such indices
 
-\[
- \limsup \Delta_n\le\epsilon,\qquad
+$$
+\limsup \Delta_n\le\epsilon,\qquad
  \rho\operatorname{arcosh}(1+\epsilon/2)<\frac{\log2}{2},
  \qquad 1+\epsilon<2^{1/\rho}.
  \tag{15.1}
-\]
+$$
 
 The inequalities are strict and epsilon>=0 is fixed.
 
@@ -1337,30 +1469,30 @@ E is odd, a and z are odd too.
 
 Put
 
-\[
- e=v_2(N)=n-s_2(n)-2,\quad M=2^e,\quad H=2^{\lfloor(e-2)/2\rfloor}.
+$$
+e=v_2(N)=n-s_2(n)-2,\quad M=2^e,\quad H=2^{\lfloor(e-2)/2\rfloor}.
  \tag{15.2}
-\]
+$$
 
 Here s_2(n) is the binary digit sum and e/n->1 by Legendre's formula.
 For e>=2, 2H^2<M. By (14.3) and the first inequality in (15.1),
 a,z<=H eventually. The exact adjacency condition gives
 
-\[
- Va\equiv \sigma z\pmod M
+$$
+Va\equiv \sigma z\pmod M
  \quad\Longleftrightarrow\quad
  V(\sigma a/z)\equiv1\pmod M.
  \tag{15.3}
-\]
+$$
 
 All rational congruences here have odd denominators, hence are defined.
 There is at most one signed reduced fraction of the form sigma a/z with
 1<=a,z<=H, both odd. If two existed, the congruence would imply
 
-\[
- M\mid\sigma a z'-\sigma' a'z,\qquad
+$$
+M\mid\sigma a z'-\sigma' a'z,\qquad
  |\sigma a z'-\sigma' a'z|\le 2H^2<M.
-\]
+$$
 
 The determinant is therefore zero, and positivity and reducedness
 give the same fraction and sign. This argument is independent of
@@ -1372,9 +1504,9 @@ and the height bounds exists, the near-minimal-support alternative is
 impossible. If it exists, test the necessary unitary conditions a|U,
 z|V, gcd(a,U/a)=gcd(z,V/z)=1. Finally the exact equation is
 
-\[
- Va^2-Uz^2=\sigma az.                                     \tag{15.4}
-\]
+$$
+Va^2-Uz^2=\sigma az.                                     \tag{15.4}
+$$
 
 Under the divisor conditions this equation is equivalent to E-D=sigma,
 because E-D=(Va^2-Uz^2)/(az). Together with DE=N it is sufficient
@@ -1388,11 +1520,11 @@ rho arcosh(1+1/8)<=rho/2=9/32<log 2/2, and 5/4<2^(16/9).
 Consequently the above unique-residue gate applies eventually
 throughout the class
 
-\[
- k_S(D)\le \frac54\frac{81}{16}C_*
+$$
+k_S(D)\le \frac54\frac{81}{16}C_\ast
                         \frac{n^{1/9}}{\log n}.
  \tag{15.5}
-\]
+$$
 
 This does not assert an effective onset. The exact congruence and
 uniqueness hold for any index satisfying the displayed arithmetic
@@ -1400,10 +1532,10 @@ hypotheses; the support-to-height transfer is asymptotic.
 
 More generally, any fixed finite set T of primes on E must obey
 
-\[
- W(T)=\sum_{p\in T}\frac{\log p}{p-1}\le \rho\log(1+\epsilon)
+$$
+W(T)=\sum_{p\in T}\frac{\log p}{p-1}\le \rho\log(1+\epsilon)
  \tag{15.6}
-\]
+$$
 
 in the limit, by applying JVR.7 with its stated fixed T correction.
 In the equality case no strict exclusion follows. In particular every
@@ -1416,18 +1548,18 @@ to that subsequence.
 
 For odd V and M=2^e define
 
-\[
- {\cal H}_n(V)=\frac1n\min\{\log(az):
- a,z\text{ positive odd coprime integers},\ Va\equiv\pm z\pmod M\}.
-\]
+$$
+{\cal H} _ n(V)=\frac1n\min\lbrace\log(az):
+ a,z\text{ positive odd coprime integers},\ Va\equiv\pm z\pmod M\rbrace.
+$$
 
 The set is nonempty (take a=1 and the positive residue of V modulo M).
 Equation (14.2) proves that a near-minimal Brown side needs
 
-\[
- \limsup{\cal H}_n(V)\le
+$$
+\limsup{\cal H} _ n(V)\le
  2\rho\operatorname{arcosh}(1+\epsilon/2).
-\]
+$$
 
 Thus a uniform positive lower bound on this actual modular rational
 height would prove a positive support excess, with the coefficient
@@ -1446,12 +1578,12 @@ valuation. The squarefree part here is not the radical.
 
 Use the selector (9.1) and reference U,V. JVR.3 with h=2, d=8 gives
 
-\[
- \frac{\log\operatorname{sf}(U)}n\longrightarrow\frac{\log2}{4},
+$$
+\frac{\log\operatorname{sf}(U)}n\longrightarrow\frac{\log2}{4},
  \qquad
  \frac{\log\operatorname{sf}(V)}n\longrightarrow\frac{3\log2}{4}.
  \tag{16.1}
-\]
+$$
 
 To verify this, the odd exponent primes of U outside p<=X are
 exactly those congruent to 1 modulo 8. The selected odd primes below
@@ -1465,21 +1597,21 @@ multiply to sf(N).
 
 Since a,z are unitary divisors on opposite sides,
 
-\[
- \operatorname{sf}(D)=\operatorname{sf}(U)
+$$
+\operatorname{sf}(D)=\operatorname{sf}(U)
             \operatorname{sf}(z)/\operatorname{sf}(a).
-\]
+$$
 
 Both exchanged squarefree logarithms lie between zero and the
 corresponding exchanged logarithm. Therefore the absolute change
 is at most max(log a,log z), not their sum.
 The analogous relation holds for E. Under the stability hypothesis,
 
-\[
- \limsup\left|\frac{\log\operatorname{sf}(D)}n-\frac{\log2}{4}\right|
+$$
+\limsup\left|\frac{\log\operatorname{sf}(D)}n-\frac{\log2}{4}\right|
  \le \rho\operatorname{arcosh}(1+\epsilon/2),
  \tag{16.2}
-\]
+$$
 
 and replace log2/4 by 3log2/4 for E. In particular at the support
 minimum the squarefree logarithms have the two distinct fixed limits
@@ -1491,10 +1623,10 @@ If one squarefree logarithm is o(n), a strict support excess follows
 already from (16.2). Specifically if log sf(D)=o(n), then
 liminf k_S(D)/(\rho X/log X) is at least
 
-\[
- 1+2\left(\cosh\left(\frac{\log2}{4\rho}\right)-1\right)>1.
+$$
+1+2\left(\cosh\left(\frac{\log2}{4\rho}\right)-1\right)>1.
  \tag{16.3}
-\]
+$$
 
 If log sf(E)=o(n), replace log2 by 3log2 in the numerator.
 For proof, take a subsequence approaching the liminf if finite and
@@ -1507,20 +1639,20 @@ balance and the small-squareclass premise, not adjacency itself.
 Again fix (9.1). Suppose for some fixed 0<=alpha<=1, along a sequence
 of logarithmically balanced unitary splits,
 
-\[
- \log\operatorname{sf}(D)\le n^{\alpha+o(1)}.
-\]
+$$
+\log\operatorname{sf}(D)\le n^{\alpha+o(1)}.
+$$
 
 Let beta be any limit of log(1+k_S(D))/log n. Then
 
-\[
- \boxed{\beta\ge B(\alpha):=
+$$
+\boxed{\beta\ge B(\alpha):=
  \begin{cases}
  1-8\alpha/3,&0\le\alpha\le3/11,\\
  (3-2\alpha)/9,&3/11\le\alpha\le1.
  \end{cases}}
  \tag{16.4}
-\]
+$$
 
 This applies to every Brown sequence with the indicated squareclass
 condition, with the usual equivalent epsilon-loss interpretation.
@@ -1536,9 +1668,9 @@ An odd cell of D has count at most n^(alpha+o(1)) since each such prime
 contributes at least log2 to log sf(D). A selected cell has count
 at most k_S(D). Applying (2.2) on a subsequence realizing beta,
 
-\[
- 8\le 5+2\alpha+3\beta+6\min(\alpha,\beta).
-\]
+$$
+8\le 5+2\alpha+3\beta+6\min(\alpha,\beta).
+$$
 
 The right hand side is increasing in beta. At beta=alpha it equals
 5+11alpha, so solving on the two sides of that breakpoint gives
@@ -1548,9 +1680,9 @@ If alpha<1, the opposite neighbor E contains all but o(n/log n) of
 the selected odd-valuation primes, since those on D number at most
 n^(alpha+o(1)). JVR.3 therefore gives
 
-\[
- k_S(E)\ge (3\log2/4-o(1))\,n/\log n.                       \tag{16.5}
-\]
+$$
+k_S(E)\ge (3\log2/4-o(1))\thinspace n/\log n.                       \tag{16.5}
+$$
 
 The bound for D is sharp at the logarithmic-balance level: in JVR.4
 choose exponents 1 on the five unselected even cells, alpha on the two
@@ -1573,10 +1705,10 @@ restriction has not been established.
 This section strengthens both Section 5 and the sharpness results.
 Write
 
-\[
- M(y)=\operatorname{lcm}(1,\dots,\lfloor y\rfloor),\qquad
+$$
+M(y)=\operatorname{lcm}(1,\dots,\lfloor y\rfloor),\qquad
  \lambda(M)=\exp((\mathbb Z/M\mathbb Z)^\times).
-\]
+$$
 
 Here exp of a group is its exponent (not the real exponential).
 Davenport's constant d(G) in this section means the least positive
@@ -1588,10 +1720,10 @@ subsequence; it is not the zero-sum-free maximum.
 For finite abelian G, the van Emde Boas--Kruyswijk bound, in Alford,
 Granville and Pomerance [R7, Theorem 2, p.706], gives
 
-\[
- d(G)\le \left\lceil \exp(G)(1+\log(|G|/\exp(G)))\right\rceil.
+$$
+d(G)\le \left\lceil \exp(G)(1+\log(|G|/\exp(G)))\right\rceil.
  \tag{17.1}
-\]
+$$
 
 The maximum order of an element equals the exponent for finite
 abelian groups. The ceiling suffices for our application.
@@ -1600,11 +1732,11 @@ The standard upper-bound sieve, as stated in Luca--Pomerance
 [R8, Lemma 3.1, second assertion, p.6 of the author PDF], gives,
 uniformly for positive integers k and t>1,
 
-\[
- \#\{q\le t:q,\ kq+1\text{ prime}\}
+$$
+\operatorname{card}\lbrace q\le t:q,\ kq+1\text{ prime}\rbrace
  \ll \frac{k}{\varphi(k)}\frac{t}{(\log t)^2}.
  \tag{17.2}
-\]
+$$
 
 Both relevant pages were opened and their rendered originals inspected
 during this continuation. No conjecture on prime pairs is assumed.
@@ -1613,10 +1745,10 @@ during this continuation. No conjecture on prime pairs is assumed.
 
 **Lemma.** As y tends to infinity,
 
-\[
- \boxed{\log\lambda(M(y))\ll
+$$
+\boxed{\log\lambda(M(y))\ll
                   y\log\log y/\log y.}                    \tag{17.3}
-\]
+$$
 
 **Proof.** The Chinese remainder theorem and Euler's theorem imply
 lambda(M(y)) divides the lcm of p^(a-1)(p-1) over primes p<=y,
@@ -1631,21 +1763,21 @@ It cannot arise from p^(a-1) because that would require p^2<=y.
 Thus q divides p-1 for some prime p<=y, so p=kq+1 with
 1<=k<=log y. By (17.2), the number of such q for a given k is at most
 
-\[
- O\left(\frac{k}{\varphi(k)}\frac{y/k}{\log^2(y/k)}\right)
+$$
+O\left(\frac{k}{\varphi(k)}\frac{y/k}{\log^2(y/k)}\right)
  =O\left(\frac{y}{\varphi(k)\log^2 y}\right)
-\]
+$$
 
 uniformly in this range. Multiplying by log y and summing gives
 O((y/log y) sum_{k<=log y}1/phi(k)).
 For completeness,
 
-\[
- \sum_{k\le T}\frac1{\varphi(k)}
+$$
+\sum_{k\le T}\frac1{\varphi(k)}
  =\sum_{d\le T}\frac{\mu^2(d)}{d\varphi(d)}
                          \sum_{j\le T/d}\frac1j
  \ll 1+\log T,
-\]
+$$
 
 using k/phi(k)=sum_{d|k}mu^2(d)/phi(d); the infinite sum of
 mu^2(d)/(d phi(d)) converges by its Euler product.
@@ -1661,17 +1793,17 @@ prime number theorem.
 Fix b>0 as in Section 14. There exists an absolute-for-fixed-b
 constant c_b>0 such that for every integer sequence y_n->infinity with
 
-\[
- y_n\le c_b\frac{\log n\,\log\log n}{\log\log\log n}          \tag{17.4}
-\]
+$$
+y_n\le c_b\frac{\log n\thinspace\log\log n}{\log\log\log n}          \tag{17.4}
+$$
 
 for all sufficiently large n, the Davenport constant of
 G_n=(Z/M(y_n)Z)^times satisfies
 
-\[
- d(G_n)=O(n^{b/2}).
+$$
+d(G_n)=O(n^{b/2}).
  \tag{17.5}
-\]
+$$
 
 No numerical value for c_b is claimed. Indeed log M(y)=O(y)
 and (17.1)--(17.3) give log d(G_n) <=
@@ -1696,22 +1828,22 @@ are <=y_n=o(n^b).
 Fix a selector rho>1/2 and any fixed x>=0. For all sufficiently
 large n there exist exact unitary splits D E=N with
 
-\[
- \log D=\log E=L/2+o(n),\quad E>D,\quad E/D\to\infty,
-\]
+$$
+\log D=\log E=L/2+o(n),\quad E>D,\quad E/D\to\infty,
+$$
 
-\[
- \Delta_n\to2\cosh(x/\rho)-2,\qquad
+$$
+\Delta_n\to2\cosh(x/\rho)-2,\qquad
  \frac{\log(az)}{n}\to2x
-\]
+$$
 
 (where a,z refer to the unshifted reference X), and simultaneously
 
-\[
- \boxed{M(y_n)\mid D,\qquad E\equiv1\pmod{M(y_n)},\qquad
+$$
+\boxed{M(y_n)\mid D,\qquad E\equiv1\pmod{M(y_n)},\qquad
                    E-D\equiv1\pmod q\quad(1\le q\le y_n).}
  \tag{17.6}
-\]
+$$
 
 Here y_n may obey (17.4), including the explicit superlogarithmic example.
 
@@ -1919,40 +2051,40 @@ results do not exclude a single isolated fourth index.
 Here the selector is arbitrary with fixed rho>1/2 and b as in Section 14.
 Write N=n!/4, L=log N, X=c n^b, and
 
-\[
- K_n=\rho X/\log X,\qquad
- V=\prod_{\substack{p>X\\p\text{ selected}}}p^{e_p},\qquad U=N/V .
-\]
+$$
+K_n=\rho X/\log X,\qquad
+ V=\prod_{\substack{p>X\cr p\text{ selected}}}p^{e_p},\qquad U=N/V .
+$$
 
 Suppose D,E are the two positive consecutive factors of N at a Brown
 index, and E-D=sigma in {+1,-1}. As in (14.1), put
 
-\[
- a=\gcd(U,E),\quad z=\gcd(V,D),\quad
+$$
+a=\gcd(U,E),\quad z=\gcd(V,D),\quad
  D=Uz/a,\quad E=Va/z .
-\]
+$$
 
 All exchanged prime powers are complete; a and z are positive and
 coprime, and a|U, z|V are unitary divisors. The exact equality is
 
-\[
- Va^2-Uz^2=\sigma az.                                      \tag{20.1}
-\]
+$$
+Va^2-Uz^2=\sigma az.                                      \tag{20.1}
+$$
 
 Let P be a fixed positive prime cutoff, and define
 
-\[
- M=\prod_{p\le P}p^{e_p},\qquad W(P)=\sum_{p\le P}\frac{\log p}{p-1}.
-\]
+$$
+M=\prod_{p\le P}p^{e_p},\qquad W(P)=\sum_{p\le P}\frac{\log p}{p-1}.
+$$
 
 Eventually P<X and M divides U with complete prime-power blocks; in
 particular gcd(M,V)=1. Put g=gcd(M,a). At primes of M not in a, D
 is divisible by the full block. There E is congruent to sigma.
 Primes of M in a contribute exactly their full block to g. Hence
 
-\[
- M/g\mid Va-\sigma z,\qquad M\mid g(Va-\sigma z).           \tag{20.2}
-\]
+$$
+M/g\mid Va-\sigma z,\qquad M\mid g(Va-\sigma z).           \tag{20.2}
+$$
 
 This remains valid if D is odd, if a contains the full dyadic block,
 and if some other small primes are omitted from D. Equation (20.2)
@@ -1964,19 +2096,19 @@ retained as the final exact test.
 
 Let M>1, gcd(V,M)=1, and let H,G>=1 be integer bounds. Suppose
 
-\[
- 1\le a,z\le H,\quad \gcd(a,z)=1,\quad
+$$
+1\le a,z\le H,\quad \gcd(a,z)=1,\quad
  1\le g=\gcd(M,a)\le G,\quad M\mid g(Va-\sigma z).
-\]
+$$
 
 If M>2(GH)^2, at most one signed reduced ratio sigma z/a can occur.
 
 Proof: take R to be the least positive residue of V modulo M. Each
 candidate gives a nonzero vector (g a,sigma g z) in the lattice
 
-\[
- \Lambda=\{(q,t)\in{\mathbb Z}^2:\ t\equiv Rq\pmod M\}.
-\]
+$$
+\Lambda=\lbrace(q,t)\in{\mathbb Z}^2:\ t\equiv Rq\pmod M\rbrace.
+$$
 
 Its two coordinates have magnitude at most GH. The determinant of
 any two such vectors is a multiple of M and has magnitude at most
@@ -1988,10 +2120,10 @@ There is an exact continued-fraction description, not just uniqueness.
 For a candidate let k=(Rga-sigma gz)/M. Reducing the fraction k/(ga)
 gives p/q with q<=GH and
 
-\[
- 0<|Rq-Mp|\le GH,\qquad
+$$
+0<|Rq-Mp|\le GH,\qquad
  |R/M-p/q|\le GH/(Mq)<1/(2q^2).
-\]
+$$
 
 The strict nonzero residual follows from gcd(R,M)=1 and q<M.
 Legendre's criterion for rational approximation [R9] makes p/q a
@@ -2011,9 +2143,9 @@ consecutive convergents. The complete quotient tail_{j+1} is between
 the next partial quotient A_{j+1} and A_{j+1}+1. Thus
 the above residual bound implies
 
-\[
- A_{j+1}+2> M/(GHq_j)\ge M/(GH)^2 .                       \tag{20.3}
-\]
+$$
+A_{j+1}+2> M/(GHq_j)\ge M/(GH)^2 .                       \tag{20.3}
+$$
 
 The terminal convergent R/M has residual zero and cannot be the
 candidate. Either finite continued-fraction convention is harmless:
@@ -2025,30 +2157,30 @@ The cases q=1 and initial convergent are included.
 
 Fix C>=1, and consider every sufficiently large Brown index with
 
-\[
- k_S(D)\le C K_n .
-\]
+$$
+k_S(D)\le C K_n .
+$$
 
 By JVR.10 put
 
-\[
- H_C=\rho\operatorname{arcosh}((C+1)/2).
-\]
+$$
+H_C=\rho\operatorname{arcosh}((C+1)/2).
+$$
 
 The exchanged heights satisfy max(log a,log z)<= (H_C+o(1)) n,
 uniformly on this class. By JVR.7 with fixed forbidden primes,
 as in (15.6), any fixed finite set T of primes on E must have
 
-\[
- W(T)\le\rho\log C
-\]
+$$
+W(T)\le\rho\log C
+$$
 
 if it occurs at arbitrarily large indices of this class. For the
 finitely many subsets of primes <=P this yields, uniformly,
 
-\[
- \log g/n\le\rho\log C+o(1).
-\]
+$$
+\log g/n\le\rho\log C+o(1).
+$$
 
 Choose any fixed t>H_C and v>rho log C. The prime number theorem
 and partial summation give W(P)->infinity, so choose a fixed P
@@ -2065,10 +2197,10 @@ gate can still use a smaller modulus in that particular subclass.
 Furthermore (20.3) implies that along this class the maximum partial
 quotient of the continued fraction of (V mod M)/M satisfies
 
-\[
- \liminf\frac{\log(2+\max A_j)}n
+$$
+\liminf\frac{\log(2+\max A_j)}n
  \ge W(P)-2(H_C+\rho\log C)                               \tag{20.4}
-\]
+$$
 
 for every fixed P with positive right side. Use t,v arbitrarily
 close to the strict lower limits. The error statements are
@@ -2087,19 +2219,19 @@ JVR.16: the latter modulus has much smaller prime-power exponents.
 Fix an arbitrary selector rho>1/2 and suppose, along a sequence of
 logarithmically balanced unitary splits DE=N,
 
-\[
- \log D=\log E=L/2+o(L),\qquad k_S(D)\le n^{s+o(1)}
+$$
+\log D=\log E=L/2+o(L),\qquad k_S(D)\le n^{s+o(1)}
  \quad(b\le s\le1).
-\]
+$$
 
 In this section the weaker balance precision is sufficient for
 the normalized exponents. The reference U,V satisfies log U=log V=
 L/2+o(n), by JVR.6. With a,z as before,
 
-\[
- \boxed{\limsup\frac{\log a}{L},\
+$$
+\boxed{\limsup\frac{\log a}{L},\space
         \limsup\frac{\log z}{L}\le\rho(s-b).}              \tag{21.1}
-\]
+$$
 
 Proof: all primes in z are selected, exceed X, and divide D.
 Fix delta>0 with s+delta<1, and put Y=n^(s+delta).
@@ -2125,10 +2257,10 @@ With a,z<=H=N^t (round to an integer), it suffices that U>2H^4.
 Thus the gate applies at every sufficiently large qualifying
 index whenever
 
-\[
- \rho(s-b)<1/8,\quad\text{equivalently}\quad
+$$
+\rho(s-b)<1/8,\quad\text{equivalently}\quad
                   s<1-\frac{3}{8\rho}.                    \tag{21.2}
-\]
+$$
 
 Choose t strictly between rho(s-b) and 1/8. This is a modular
 reconstruction at the larger modulus U, distinct from the
@@ -2137,16 +2269,16 @@ fixed-prefix gate which has log M of order n.
 **Real reference approximation.** Put T=sqrt(V/U)>0. Dividing
 (20.1) by Ua^2 gives the exact equality
 
-\[
- T^2-(z/a)^2=\frac{\sigma z}{Ua}.
-\]
+$$
+T^2-(z/a)^2=\frac{\sigma z}{Ua}.
+$$
 
 Consequently
 
-\[
- 0<|T-z/a|
+$$
+0<|T-z/a|
  =\frac{z/a}{U(T+z/a)}<1/U.                                \tag{21.3}
-\]
+$$
 
 If a,z<=H and U>2H^2, there is at most one such reduced
 positive fraction z/a: two distinct fractions differ by at
@@ -2160,9 +2292,9 @@ no exception to the strict approximation argument.
 Choose t between rho(s-b) and 1/4. The sufficient condition
 for the large-index real gate becomes
 
-\[
- \boxed{s<1-\frac1{4\rho}.}                                 \tag{21.4}
-\]
+$$
+\boxed{s<1-\frac1{4\rho}.}                                 \tag{21.4}
+$$
 
 For the concrete selector rho=9/16, b=1/9, these two ranges
 are respectively s<1/3 and s<5/9. They are strict; nothing is
@@ -2191,9 +2323,9 @@ the number J of active floors is the same for n and m for all
 large n, by m/n=O(1). The prime 2 is absent. Use the torus
 coordinates
 
-\[
- t_j=\{n/(hp^j)\},\quad t'_j=\{m/(hp^j)\},\quad 1\le j\le J.
-\]
+$$
+t_j=\lbrace n/(hp^j)\rbrace,\quad t' _ j=\lbrace m/(hp^j)\rbrace,\quad 1\le j\le J.
+$$
 
 Normalize the positive measure in the progression by assigning
 each such prime mass log p/(p log n).
@@ -2206,9 +2338,9 @@ uniform residues modulo h.
 If r=A/B is rational in lowest terms, put delta_n=Bm-An.
 Pass, if necessary, to a subsequence on which
 
-\[
- \chi=\lim\frac{\log(1+|\delta_n|)}{\log n}\in[0,1]
-\]
+$$
+\chi=\lim\frac{\log(1+|\delta_n|)}{\log n}\in[0,1]
+$$
 
 exists. When chi=0 the case delta_n=0 is allowed, even
 infinitely often. Avoid also the finitely many positive
@@ -2237,9 +2369,9 @@ rational denominators.
 Fix integer Fourier coefficients alpha_j,beta_j, not all zero.
 Their phase, before imposing a prime progression, is
 
-\[
- F(p)=\frac1h\sum_{j=1}^J(\alpha_j n+\beta_j m)p^{-j}.
-\]
+$$
+F(p)=\frac1h\sum_{j=1}^J(\alpha_j n+\beta_j m)p^{-j}.
+$$
 
 In the irrational case every nonzero coefficient pair gives a
 coefficient comparable in magnitude to n. The first nonzero
@@ -2270,10 +2402,10 @@ dominance holds for any prescribed fixed derivative order,
 because the active degrees and derivative orders are fixed.
 The relevant exponential sum over primes is
 
-\[
- \sum_{P<p\le Y}\log p\ e(F(p)+\theta p)
+$$
+\sum_{P<p\le Y}\log p\ e(F(p)+\theta p)
              =O(P n^{-\eta_1})                            \tag{22.1}
-\]
+$$
 
 uniformly on each dyadic subinterval in the closed band,
 for fixed theta and some eta_1>0.
@@ -2309,9 +2441,9 @@ bound their inner sums trivially. On the other pairs the
 amplitude of the dominant term of F(vt)-F(wt) is comparable
 to T |v-w|/W>=c n^(eta_0/2). For every fixed inverse power j,
 
-\[
- |v^{-j}-w^{-j}|\asymp_j |v-w| W^{-j-1}.
-\]
+$$
+|v^{-j}-w^{-j}|\asymp_j |v-w| W^{-j-1}.
+$$
 
 Hence the same dominant term remains separated by a fixed
 power from the other terms, even for close pairs retained
@@ -2321,10 +2453,10 @@ satisfies the derivative hypotheses; the linear twists
 have zero derivative of order k. The resulting Type II
 square estimate is bounded by
 
-\[
- O\big(P^2(\log n)^5
+$$
+O\big(P^2(\log n)^5
        (n^{-\eta_0/2}+W^{-1}+n^{-\zeta'})\big).
-\]
+$$
 
 Taking square roots, summing at most O((log n)^2) dyadic
 pieces and removing prime powers of exponent >=2 (cost
@@ -2385,11 +2517,11 @@ being zero modulo four. Here h may first be arbitrary.
 On the rational line with fixed coprime positive A,B, the
 single digit-pair law is
 
-\[
- \mu_{A,B}=\operatorname{law}
+$$
+\mu_{A,B}=\operatorname{law}
   (\lfloor h B t\rfloor\bmod h,\lfloor h A t\rfloor\bmod h),
   \qquad t\text{ uniform in }[0,1).
-\]
+$$
 
 ### 23.1 A nonnegative one-digit correlation
 
@@ -2405,9 +2537,9 @@ of their means: integrate
 (f_A(u)-f_A(v))(f_B(u)-f_B(v))>=0 over the unit square.
 Consequently
 
-\[
- \mu_{A,B}(0,0)\ge 1/h^2.                                  \tag{23.1}
-\]
+$$
+\mu_{A,B}(0,0)\ge 1/h^2.                                  \tag{23.1}
+$$
 
 This uses the common starting endpoint of both digit
 intervals. It would not be justified for arbitrary translated
@@ -2417,10 +2549,10 @@ intervals, or for sums of several digits by this argument alone.
 
 Define the homomorphism
 
-\[
- \phi:(\mathbb Z/h\mathbb Z)^2\longrightarrow\mathbb Z/h\mathbb Z,
+$$
+\phi:(\mathbb Z/h\mathbb Z)^2\longrightarrow\mathbb Z/h\mathbb Z,
       \qquad (r,s)\longmapsto A r-B s.
-\]
+$$
 
 It is surjective since gcd(A,B)=1; its kernel has size h
 and is generated by (B,A). Write instead
@@ -2442,9 +2574,9 @@ decomposition holds for B. Taking their difference gives
 convolution is (1-q^J)U_h+q^J nu^{*J}. Kernel invariance
 is preserved by convolution, so
 
-\[
- \boxed{\mu_{A,B}^{*J}(0,0)\ge(1-q^J)/h^2.}                 \tag{23.2}
-\]
+$$
+\boxed{\mu_{A,B}^{\ast J}(0,0)\ge(1-q^J)/h^2.}                 \tag{23.2}
+$$
 
 In particular if either A or B is divisible by h the
 joint law of the summed residues is exactly uniform.
@@ -2459,9 +2591,9 @@ for actual prime assignments.
 For the boundary ratio A/B=7/5 and h=4, a useful exact
 one-digit improvement is
 
-\[
- \mu_{7,5}(0,0)=1/16+1/560.                                \tag{23.3}
-\]
+$$
+\mu_{7,5}(0,0)=1/16+1/560.                                \tag{23.3}
+$$
 
 Indeed in the first representation above,
 f_7(u)=(1+1_{u<3/4})/7 and
@@ -2480,9 +2612,9 @@ similarly at m. Let R=N_m/N_n=m!/n!>1.
 
 The known pair identity (C5.40) is
 
-\[
- Rx-y=y^2-Rx^2\ne0.
-\]
+$$
+Rx-y=y^2-Rx^2\ne0.
+$$
 
 Nonvanishing follows by substituting y=Rx into
 y(y+1)=R x(x+1), which would give R(R-1)x^2=0.
@@ -2491,19 +2623,19 @@ v_p(y)=e_p(m)=e_p(n)+v_p(R). Both terms on the right
 are divisible by p^(e_p(n)+e_p(m)), including when
 the valuation increases between indices. Therefore
 
-\[
- \boxed{\prod_{p\mid\gcd(D_n,D_m)}p^{e_p(n)+e_p(m)}
+$$
+\boxed{\prod_{p\mid\gcd(D_n,D_m)}p^{e_p(n)+e_p(m)}
                \ \mid\ Rx-y.}                             \tag{24.1}
-\]
+$$
 
 This is the full-valuation part of the sharper C5.40
 divisibility, not merely the square of the earlier gcd.
 The direct proof avoids confusion of the two sets of
 factorial powers. Also
 
-\[
- \log|Rx-y|\le\log R+\tfrac12 L_n+O(1).
-\]
+$$
+\log|Rx-y|\le\log R+\tfrac12 L_n+O(1).
+$$
 
 When m/n->r<infinity, Stirling gives
 log R=(r-1)n log n+o(n log n).
@@ -2514,12 +2646,12 @@ the fixed normalization at 2, and use PNT.
 The same holds at m, with O(m). In particular for common
 prime support P_{n,m},
 
-\[
- \liminf\frac1{\log n}
+$$
+\liminf\frac1{\log n}
        \sum_{p\in P_{n,m}}\frac{\log p}{p}\ge c_1
  \quad\Longrightarrow\quad
  \boxed{(1+r)c_1\le r-1/2.}                                \tag{24.2}
-\]
+$$
 
 The assertion holds with c_1 any valid lower limit;
 the normalization on the two indices is kept separately
@@ -2545,9 +2677,9 @@ PNT and partial summation, the union of these two sets
 has normalized reciprocal logarithmic weight tending
 from below, as epsilon decreases to zero, to
 
-\[
- b+(1-b)/4=1/3.
-\]
+$$
+b+(1-b)/4=1/3.
+$$
 
 We can add the disjoint set of primes congruent to 3,5,7
 modulo 8 above n^(b+epsilon) with both e_p(n) and
@@ -2574,12 +2706,12 @@ the fixed-band bounds as in Section 22.2.
 Denote a valid lower bound for common reference support
 weight, divided by log n, by c_ref. We have proved
 
-\[
- \begin{split}
+$$
+\begin{split}
  c_{\rm ref}&\ge 3/8 &&(r\text{ irrational or }r=1),\\
  c_{\rm ref}&\ge 3/8-(7/384)q^2 &&(r=A/B>1).
  \end{split}                                               \tag{25.1}
-\]
+$$
 
 Indeed the base uniform added mass is
 (3/4)(1-b)/16=1/24, and the possible loss is at most
@@ -2599,9 +2731,9 @@ uses log m/log n->1 at finite ratio. If the corresponding
 upper exponent at m is s', a valid lower bound for the
 common actual mass in (24.2) is therefore
 
-\[
- c_1=c_{\rm ref}-\rho(s+s'-2b).                            \tag{25.2}
-\]
+$$
+c_1=c_{\rm ref}-\rho(s+s'-2b).                            \tag{25.2}
+$$
 
 Only the moved-out products are subtracted; the moved-in
 products do not destroy common reference primes.
@@ -2618,9 +2750,9 @@ Suppose a sequence of pairs n<m of Brown indices tending
 to infinity has both selected support exponents b+o(1).
 Then
 
-\[
- \boxed{\liminf m/n\ge7/5.}                                \tag{25.3}
-\]
+$$
+\boxed{\liminf m/n\ge7/5.}                                \tag{25.3}
+$$
 
 Proof: if this fails, take a subsequence with m/n->r
 in [1,7/5). The actual common mass satisfies (25.1)
@@ -2631,19 +2763,19 @@ Otherwise write r=A/B>1 in lowest terms. B=1 or 2
 is impossible for 1<r<7/5. For B=3 necessarily A=4,
 so q=0 and again the bound is 3/8. For B>=4 use
 
-\[
- q\le9/(AB)\le9/B^2,\qquad
+$$
+q\le9/(AB)\le9/B^2,\qquad
  (7/384)q^2\le189/(128 B^4).
-\]
+$$
 
 On the other hand the required common mass upper bound
 from (24.2) differs from 3/8 by
 
-\[
- \frac38-\frac{r-1/2}{1+r}
+$$
+\frac38-\frac{r-1/2}{1+r}
  =\frac{7B-5A}{8(A+B)}
- >\frac5{96B}.
-\]
+ \gt\frac5{96B}.
+$$
 
 The numerator is a positive integer and A/B<7/5.
 For B>=4, B^3>=64>567/20, so
@@ -2662,11 +2794,11 @@ m/n>=7/5-eta by the compactness argument above.
 Ordering those indices and multiplying successive ratios
 gives
 
-\[
- \boxed{\limsup_{Y\to\infty}
-       \frac{\#\{\text{qualifying Brown }n\le Y\}}{\log Y}
+$$
+\boxed{\limsup_{Y\to\infty}
+       \frac{\operatorname{card}\lbrace\text{qualifying Brown }n\le Y\rbrace}{\log Y}
                        \le\frac1{\log(7/5)}.}               \tag{25.4}
-\]
+$$
 
 The same bound holds for every fixed multiplicative
 excess k_S(D)<=C K_n. To see inclusion, take a fixed
@@ -2682,9 +2814,9 @@ all Brown indices.
 Suppose both exponents are b+o(1) and m/n->7/5.
 Then necessarily
 
-\[
- \boxed{\frac{\log(1+|5m-7n|)}{\log n}\longrightarrow 1.}   \tag{25.5}
-\]
+$$
+\boxed{\frac{\log(1+|5m-7n|)}{\log n}\longrightarrow 1.}   \tag{25.5}
+$$
 
 Otherwise pass to a subsequence with the limit chi<1.
 On a subband with power x<chi, the first digit pair is
@@ -2711,9 +2843,9 @@ nor establish a larger fixed gap constant.
 
 For n<m with m/n->1, pass to a subsequence on which
 
-\[
- \chi=\lim\frac{\log(1+m-n)}{\log n}\in[0,1]
-\]
+$$
+\chi=\lim\frac{\log(1+m-n)}{\log n}\in[0,1]
+$$
 
 exists. Now A=B=1. For x<chi the first digit pair
 is full torus and the summed residue pair is uniform;
@@ -2721,10 +2853,10 @@ for x>chi all digit pairs are diagonal and the summed
 residues coincide uniformly. The integrated common
 reference mass is at least
 
-\[
- c_{\rm ref}=\frac38+\frac9{64}
+$$
+c_{\rm ref}=\frac38+\frac9{64}
                   (1-\max(\chi,1/9)).                     \tag{25.6}
-\]
+$$
 
 This follows from the base 1/3, plus the class factor
 3/4 times probability 1/16 on the part of (b,1)
@@ -2735,10 +2867,10 @@ Let the two upper support exponents be s,s' in [b,1].
 Inserting (25.6) and (25.2) in (24.2), with r=1,
 proves the tradeoff
 
-\[
- \boxed{\frac{s+s'}2\ge
+$$
+\boxed{\frac{s+s'}2\ge
    \frac29+\frac{1-\max(\chi,1/9)}8.}                       \tag{25.7}
-\]
+$$
 
 For example if both neighbors have support at most
 n^(s+o(1)) at their respective indices, with s<2/9,
@@ -2751,9 +2883,9 @@ requires chi>=25/9-8s. Equivalently, for any fixed
 epsilon>0, sufficiently late pairs in this specified
 class satisfy
 
-\[
- m-n\ge n^{25/9-8s-\epsilon}.
-\]
+$$
+m-n\ge n^{25/9-8s-\epsilon}.
+$$
 
 If this failed, select a sequence violating it.
 The exponent on the right is at most one and below

@@ -17,7 +17,7 @@ $\lambda=J2^{-h-1}$.
 For every fixed integer $m\ge1$,
 
 $$
- \sum_{\mathbf n}\left(1+\sum_{i,r}(r+1)n_{i,r}\right)^m
+\sum_{\mathbf n}\left(1+\sum_{i,r}(r+1)n_{i,r}\right)^m
              |P(\mathbf n)-Q(\mathbf n)|=o(1).
  \tag{1}
 $$
@@ -26,11 +26,11 @@ In particular, at every fixed order $k\ge1$, the factorial moment
 measures on the **whole** marked site space agree up to $o(1)$ in
 summed absolute error. This even holds with a fixed polynomial weight
 in the marks. If $N$ counts runs of length at least $h$ and $Z$ counts
-all overlapping length-$h$ negative words, their joint law and all
+all overlapping length $h$ negative words, their joint law and all
 fixed mixed moments agree up to $o(1)$ with
 
 $$
- \left(K,\ \sum_{a=1}^K G_a\right),\qquad
+\left(K,\ \sum_{a=1}^K G_a\right),\qquad
  K\sim{\rm Poisson}(\lambda),\qquad
  \Pr(G_a=s)=2^{-s}\quad(s=1,2,\ldots),
  \tag{2}
@@ -44,7 +44,7 @@ moment also agrees up to $o(1)$ with that of the integer variable $T_u$
 given by
 
 $$
- \Pr(T_u<b)=\exp(-u2^{-b-1}),\qquad
+\Pr(T_u<b)=\exp(-u2^{-b-1}),\qquad
  u=J2^{-\lfloor\log_2J\rfloor}.
  \tag{3}
 $$
@@ -65,7 +65,7 @@ Let $Y\to\infty$, $D=\log Y$, $V=\log D$. Fix a positive integer $k$,
 a constant $C$ and a length $l$ with
 
 $$
- \tfrac13\log_2 Y\le l\le\log_2 Y+C.
+\tfrac13\log_2 Y\le l\le\log_2 Y+C.
 $$
 
 Consider blocks of rows $W_j,\ldots,W_{j+l-1}$ with $Y\le j<2Y$,
@@ -91,7 +91,7 @@ For ordered tuples of $k$ disjoint ordinary blocks let $\rho$ be their
 joint squareclass rank. We prove that, for some $c=c(k)>0$,
 
 $$
- \sum_{\rm tuples} 2^{-\rho}\ll_{k,C}(Y2^{-l})^k,\qquad
+\sum_{\rm tuples} 2^{-\rho}\ll_{k,C}(Y2^{-l})^k,\qquad
  \sum_{\rho<kl} 2^{-\rho}\ll_{k,C}Y^{-c}(Y2^{-l})^k .
  \tag{4}
 $$
@@ -109,7 +109,7 @@ whose squarefree part is supported there is bounded, for
 $\sigma=0.51$, by
 
 $$
- (3Y)^\sigma\zeta(2\sigma)\prod_{q\in\mathcal U}(1+q^{-\sigma})
+(3Y)^\sigma\zeta(2\sigma)\prod_{q\in\mathcal U}(1+q^{-\sigma})
  \le Y^{0.51+o(1)}.
 $$
 
@@ -121,7 +121,7 @@ $Y^{0.51+o(1)}$ current starts with $g<l-1$.
 For a much smaller gain we have the stronger uniform estimate
 
 $$
- \#\{j:g<3l/4\}\le\exp(O_k(D/V)).
+\operatorname{card}\lbrace j:g<3l/4\rbrace\le\exp(O_k(D/V)).
  \tag{5}
 $$
 
@@ -137,9 +137,9 @@ Select $\dim K$ independent current coordinate functionals $x_t$ on
 $K$. For every prime $q\mid Q_{j,t}$ we have the functional identity
 
 $$
- x_t=\sum_{v\in A(q)}\alpha_v,
+x_t=\sum_{v\in A(q)}\alpha_v,
  \qquad
- A(q)=\{v:q\text{ occurs to odd order in increment }v\}.
+ A(q)=\lbrace v:q\text{ occurs to odd order in increment }v\rbrace.
  \tag{6}
 $$
 
@@ -197,7 +197,7 @@ again $O_k(D^2)$ in number. The sum of $1/d$ over their squarefree
 products $d>Y^\eta$ is at most
 
 $$
- Y^{-\eta/4}\prod_{q\in\mathcal U}(1+q^{-3/4})
+Y^{-\eta/4}\prod_{q\in\mathcal U}(1+q^{-3/4})
  \le Y^{-\eta/4+o(1)}.
 $$
 
@@ -230,7 +230,7 @@ Thus $\dim K\ge d-g-o(l)$. In particular $\dim K>0.85l$ for large $Y$.
 In the representation of a current sum by previous vectors, every
 previous coefficient $\alpha_v$ equals either zero or some current
 coordinate $x_t$ as a functional on $K$, by reading any prime in $P_v$.
-The map $x\mapsto(\alpha_v(x))_v$ is injective by independence of the
+The map $x\mapsto(\alpha_v(x)) _ v$ is injective by independence of the
 current vectors. Select $\dim K$ independent $\alpha_v$. Each equals
 a different nonzero coordinate functional $x_t$. At most $d-\dim K$
 of these functionals can be repeated among the current coordinates.
@@ -247,7 +247,7 @@ different $u$ with $a\mid j'+u$. Hence one previous block accounts for
 at most $1+l/a\le1+l/2$ matches. At least two previous blocks must
 each account for $l/(10k)$ or more. Their numerators and denominators
 are at most $20k$ for large $Y$. Eliminating $j$ from the two equations
-$b'_i j'_i=a_i j+O_k(l)$ contradicts the third exclusion. This proves
+$b' _ i j' _ i=a_i j+O_k(l)$ contradicts the third exclusion. This proves
 the claimed gain.
 
 ### 2.3. Summing the weights
@@ -260,7 +260,7 @@ $g=l-1$ cost $O(1)$ after normalization. Choices with
 $3l/4\le g<l-1$ cost at most
 
 $$
- Y^{-0.49+o(1)}2^{l/4}\le Y^{-0.24+o(1)}.
+Y^{-0.49+o(1)}2^{l/4}\le Y^{-0.24+o(1)}.
 $$
 
 Those with $g<3l/4$ cost at most $Y^{o(1)}$ by (5), even when
@@ -294,7 +294,7 @@ equation (14). For a block in $[Y,2Y)$, meaning its **start** is there,
 of length comparable to $\log Y$, the rank is at least
 
 $$
- c\Phi(Y),\qquad \Phi(Y)=\frac{D\log V}{V}.
+c\Phi(Y),\qquad \Phi(Y)=\frac{D\log V}{V}.
 $$
 
 The rank is at least the length minus one outside at most
@@ -304,16 +304,16 @@ $\exp(-a\Phi(Y))$ are summable over sufficiently large dyadic $Y$.
 
 In $[Y,2Y)$ consider a random collection of starts such that each
 selected start has $l=\lfloor\log_2Y\rfloor+b$ consecutive minuses
-fitting the list, and the selected length-$l$ blocks are disjoint.
+fitting the list, and the selected length $l$ blocks are disjoint.
 Selection can depend on all the symbols. Its size has bounded moments
 of every fixed order, uniformly for large $Y\le J$. For ordinary
-starts bound the $k$th falling factorial by summing simultaneous word
+starts bound the $k$-th falling factorial by summing simultaneous word
 probabilities over disjoint ordered tuples. Equation (4) and B3.35
 give $O_{b,k}(1)$. For the exceptional starts the $L^k$ norm of their
 count is at most
 
 $$
- \exp(O(D/V))\,O_k(2^{-c\Phi(Y)/k})\ll_k \exp(-c_k\Phi(Y))
+\exp(O(D/V))\thinspace O_k(2^{-c\Phi(Y)/k})\ll_k \exp(-c_k\Phi(Y))
 $$
 
 by the triangle inequality, decreasing $c_k>0$ as needed.
@@ -326,7 +326,7 @@ length $h$, comparable to $\log Y$. By Hölder interpolation between
 $L^1$ and $L^{2k}$, its $L^k$ norm is
 
 $$
- \ll_{k,b} (Y/J)^{1/(2k-1)}+\exp(-c_k\Phi(Y)).
+\ll_{k,b} (Y/J)^{1/(2k-1)}+\exp(-c_k\Phi(Y)).
 $$
 
 These bounds sum to $O_{k,b}(1)$ over the segments. For $i<\sqrt J$
@@ -340,7 +340,7 @@ $O(Y^{-1/2})+O(\exp(-c\Phi(Y)))$. Interpolating and summing as before
 gives $o(1)$ in $L^k$ for these early starts. We conclude that
 
 $$
- \mathbb E N^k=O_{k,b}(1)
+\mathbb E N^k=O_{k,b}(1)
  \quad\text{for every fixed }k.
  \tag{7}
 $$
@@ -350,7 +350,7 @@ $$
 For every fixed $A>0$, uniformly for integers $h\le n\le J$,
 
 $$
- \Pr(L_p\ge n)\ll_{A,b} J2^{-n}+n^{-A}.
+\Pr(L_p\ge n)\ll_{A,b} J2^{-n}+n^{-A}.
  \tag{8}
 $$
 
@@ -364,10 +364,10 @@ the exceptional costs $\exp(-c_A\Phi(Y))$ here gives $O_A(n^{-A})$.
 Indeed $\log Y\gg_A n$ and $\Phi(Y)\ge\sqrt{\log Y}$ eventually.
 
 In the other segments put $l'=\lfloor(A+2)\log_2Y\rfloor$. The run
-contains length-$l'$ words starting at each of the consecutive points
+contains length $l'$ words starting at each of the consecutive points
 
 $$
- i+\lfloor n/4\rfloor+u,\quad 0\le u\le\lfloor n/8\rfloor.
+i+\lfloor n/4\rfloor+u,\quad 0\le u\le\lfloor n/8\rfloor.
 $$
 
 These lie in $[Y,4Y)$. If one of the tested words has rank at least
@@ -377,7 +377,7 @@ exceptional set of size at most $\exp(C_A D/V)$ must contain at
 least $n/8$ points. In this case
 
 $$
- n^A\exp(-c_A\Phi(Y))\ll_A\exp(-c_A\Phi(Y)/2)
+n^A\exp(-c_A\Phi(Y))\ll_A\exp(-c_A\Phi(Y)/2)
 $$
 
 for large $Y$, since $\log V\to\infty$. The left side bounds, up to a
@@ -402,14 +402,14 @@ remaining configurations the order $m+1$ bounds give $O_{m,b}(1/M)$.
 Letting $M\to\infty$ proves (1).
 
 More explicitly let $a_1,\ldots,a_k$ range over ordered tuples of sites,
-with repetitions allowed. Put $m_a=\#\{j:a_j=a\}$, let $r_j$ be the
-mark of $a_j$, and use $(x)_s=x(x-1)\cdots(x-s+1)$ with $(x)_0=1$.
+with repetitions allowed. Put $m_a=\operatorname{card}\lbrace j:a_j=a\rbrace$, let $r_j$ be the
+mark of $a_j$, and use $(x) _ s=x(x-1)\cdots(x-s+1)$ with $(x) _ 0=1$.
 For any fixed nonnegative integer $d$,
 
 $$
- \sum_{a_1,\ldots,a_k}
+\sum_{a_1,\ldots,a_k}
  \prod_{j=1}^k(1+r_j)^d
- \left|\mathbb E_P\prod_a(n_a)_{m_a}-\prod_{j=1}^k w_{a_j}\right|
+ \left|\mathbb E_P\prod_a(n_a) _ {m_a}-\prod_{j=1}^k w_{a_j}\right|
  =o(1).
  \tag{9}
 $$
@@ -425,10 +425,10 @@ $\mathbb E G_a^2=6$.
 ## 6. Lower tail and moments of the longest run
 
 Uniformly for $\tfrac12\log_2J\le l\le\log_2J$, any prescribed
-word in $\{-1,+1\}^l$ has absence probability
+word in $\lbrace-1,+1\rbrace^l$ has absence probability
 
 $$
- \ll 2^l/J+J^{-c}
+\ll 2^l/J+J^{-c}
  \tag{10}
 $$
 
@@ -460,7 +460,7 @@ by independence on the longer block. Summing gives $O(Y2^{-l})$.
 For disjoint deficient pairs use (4) with $k=2$. This gives
 
 $$
- \mathbb E|F-M|^2\ll Y2^{-l}+Y^{-c}(Y2^{-l})^2 .
+\mathbb E|F-M|^2\ll Y2^{-l}+Y^{-c}(Y2^{-l})^2 .
 $$
 
 Since $M\asymp Y2^{-l}$, Markov's inequality at $M^2$ gives (10).

@@ -22,13 +22,19 @@ by a factor at most $R$, hence have identical logarithmic limits.
 ### J8.15 Bounded-gap local kth-power indices
 
 **Plain statement:** Fix an odd prime $p\nmid k$. Define
+
 $$
 E_p(n)=v_p(F),\quad U_p(n)=F/p^{E_p(n)},\qquad
-\mathcal G_{p,k}=\{n:k\mid E_p(n),\ U_p(n)\bmod p\in(\mathbb F_p^\times)^k\}.
+\mathcal G_{p,k}=\lbrace n:k\mid E_p(n),\ U_p(n)\bmod p\in(\mathbb F_p^\times)^k\rbrace.
 $$
+
 Then $\mathcal G_{p,k}$ is precisely the set on which $F$ has a kth root
 in $\mathbb Q_p$. It has natural density
-$$d_{p,k}=\frac1{k\gcd(k,p-1)},$$
+
+$$
+d_{p,k}=\frac1{k\gcd(k,p-1)},
+$$
+
 and bounded gaps. These claims are unconditional. The proof below also
 gives a (very large) explicit block length that suffices for every index
 prefix.
@@ -40,8 +46,12 @@ uniform digit blocks then mix toward the uniform distribution.
 
 Write $n=\sum_{j\ge0}d_jp^j$, $0\le d_j<p$, and
 $w_j=(p^j-1)/(p-1)$. Legendre's formula and Wilson's theorem give
-$$E_p(n)=\sum_j d_jw_j,\qquad
-U_p(n)\equiv(-1)^{E_p(n)}\prod_jd_j!\pmod p.$$
+
+$$
+E_p(n)=\sum_j d_jw_j,\qquad
+U_p(n)\equiv(-1)^{E_p(n)}\prod_jd_j!\pmod p.
+$$
+
 Indeed the factors not divisible by $p$ in $n!$ contribute
 $(-1)^{\lfloor n/p\rfloor}(n\bmod p)!$ modulo $p$, while the multiples of
 $p$, after removing powers of $p$, contribute $U_p(\lfloor n/p\rfloor)$.
@@ -56,10 +66,14 @@ $T_0\le K$, and $w_j\equiv1$ whenever $j\equiv1\bmod T_0$.
 Set $b=T_0(p+K)$. Prescribe all digits at positions $j\ge b$, i.e.
 fix an arbitrary high prefix. Initially put zero in the low $b$ digits.
 Let $z$ be the current product of digit factorials modulo $p$ and let
-$z_*$ be its desired target. Take the integer $a$ in $1,\ldots,p-1$
-representing $z_*/z$. At positions $0,\ldots,p-2$ put the digit $a$ once
+$z_\ast$ be its desired target. Take the integer $a$ in $1,\ldots,p-1$
+representing $z_\ast/z$. At positions $0,\ldots,p-2$ put the digit $a$ once
 and the digit $a-1$ another $p-2$ times. Their factorial product is
-$$a!((a-1)!)^{p-2}\equiv a\pmod p$$
+
+$$
+a!((a-1)!)^{p-2}\equiv a\pmod p
+$$
+
 by Fermat's theorem. Thus the product has its desired target. There
 remain at least $K-1$ positions $j$ with $p-1\le j<b$ and
 $j\equiv1\bmod T_0$. Set a suitable number between zero and $K-1$ of these
@@ -112,14 +126,22 @@ audit in this research run.
 
 **Plain statement:** For fixed $k\ge2$, suppose $X/F\to1$ and the following
 four logarithmic limits exist:
-$$\gamma=\lim\frac{\log g}{L},\quad
+
+$$
+\gamma=\lim\frac{\log g}{L},\quad
 \delta=\lim\frac{\log D}{L},\quad
 A=\lim\frac{\log S_n(m)-(\log g)/k}{L},\quad
-B=\lim\frac{\log S_n(D)-\log g}{L}.$$
+B=\lim\frac{\log S_n(D)-\log g}{L}.
+$$
+
 Set $c=(1-\gamma)/k$, $\sigma=\delta-(1-c)$. Under ordinary integer abc
 the exact set of limiting quadruples, for either sign, is
-$$0\le\gamma\le1,\quad 1-c\le\delta\le1,\quad
-A,B\ge0,\quad A+B\le\sigma.$$
+
+$$
+0\le\gamma\le1,\quad 1-c\le\delta\le1,\quad
+A,B\ge0,\quad A+B\le\sigma.
+$$
+
 Every such point is unconditionally realized on all sufficiently large
 indices of any one fixed $\mathcal G_{p,k}$ with $p$ odd and $p\nmid k$.
 The endpoint $\gamma=1$ can instead be attained on every sufficiently
@@ -134,16 +156,28 @@ the displacement from the real kth root.
 
 **Necessity.** By J8.1/J7.1, or directly by abc applied after division by
 $g$, for every $\varepsilon>0$ some $C\ge1$ satisfies
-$$r_n(m)r_n(D)\ge\frac{(H/g)^{1/(1+\varepsilon)}}{C^{1/(1+\varepsilon)}R},
-\qquad H=\max(F,X).$$
+
+$$
+r_n(m)r_n(D)\ge\frac{(H/g)^{1/(1+\varepsilon)}}{C^{1/(1+\varepsilon)}R},
+\qquad H=\max(F,X).
+$$
+
 All primes of the normalized triple at most $n$ cost at most one factor
 of $R$; primes greater than $n$ come only from $m$ or $D$.
 As $H/F\to1$, taking logarithms and then letting
 $\varepsilon\downarrow0$ gives
-$$\liminf\frac{\log r_n(m)+\log r_n(D)}L\ge1-\gamma=kc.$$
+
+$$
+\liminf\frac{\log r_n(m)+\log r_n(D)}L\ge1-\gamma=kc.
+$$
+
 The upper capacities from $r_n(z)\le z/S_n(z)$ are respectively
 $c-A$ and $\delta-\gamma-B$. Thus
-$$kc\le c-A+\delta-\gamma-B=kc+\sigma-A-B.$$
+
+$$
+kc\le c-A+\delta-\gamma-B=kc+\sigma-A-B.
+$$
+
 Since $g\mid S_n(m)^k$ and $g\mid S_n(D)$, the extra masses are nonnegative.
 The gcd bound $1\le g\le F$ gives the gamma range; $D\ge1$ and $D=o(F)$
 give $\delta\le1$. In particular $\sigma\ge0$.
@@ -151,9 +185,13 @@ give $\delta\le1$. In particular $\sigma\ge0$.
 **Construction.** First take $\gamma<1$, so $c>0$, and fix an odd prime
 $p\nmid k$. Restrict $n$ to $\mathcal G_{p,k}$ and take $n\ge p$.
 Let $q=2$ and $e_\ell=v_\ell(F)$. Define
-$$h=\prod_{\ell\le n}\ell^{f_\ell},\qquad
+
+$$
+h=\prod_{\ell\le n}\ell^{f_\ell},\qquad
  f_\ell=\begin{cases}\lfloor e_\ell/k\rfloor&\ell=p,q,\\
- \lfloor\gamma e_\ell/k\rfloor&\ell\ne p,q.\end{cases}$$
+ \lfloor\gamma e_\ell/k\rfloor&\ell\ne p,q.\end{cases}
+$$
+
 Here $h^k\mid F$, and the two changed valuations cost at most $O(n)$
 in the logarithm because $e_\ell\le n/(\ell-1)$.
 Rounding the other valuations costs at most $\log R=o(L)$.
@@ -164,13 +202,25 @@ and division by the unit part of $h^k$ preserves that property.
 For $n\ge2$, $F$ is not a perfect kth power (J1.2), so neither is $Y$.
 
 Set the fractions
-$$u=A/c,\quad v=B/c,\quad w=(\sigma-A-B)/c.$$
+
+$$
+u=A/c,\quad v=B/c,\quad w=(\sigma-A-B)/c.
+$$
+
 They are nonnegative with $u+v+w=\sigma/c\le1$. Define the integer scale
-$$T=\left\lfloor\frac{t_0}{4pq nR}\right\rfloor.$$
+
+$$
+T=\left\lfloor\frac{t_0}{4pq nR}\right\rfloor.
+$$
+
 Eventually $T\ge1$ and $\log T/L\to c$. Choose
-$$Q=q^{1+\lfloor\log_q T^u\rfloor},\qquad
+
+$$
+Q=q^{1+\lfloor\log_q T^u\rfloor},\qquad
 P=p^{1+\lfloor\log_p T^v\rfloor},\qquad
-J=\lfloor T^w\rfloor.$$
+J=\lfloor T^w\rfloor.
+$$
+
 Thus $T^u<Q\le qT^u$, $T^v<P\le pT^v$,
 $J\ge1$, $\log Q/L\to A$, $\log P/L\to B$ and
 $\log J/L\to\sigma-A-B$. The rational-parameter implementation uses
@@ -180,25 +230,41 @@ Because $P$ is a multiple of $p$, $Y+P$ has the same unit kth-power
 residue as $Y$ modulo $p$. The finite lifting argument in J8.15
 supplies a unit $a$ with $a^k\equiv Y+P\pmod{pP}$.
 Impose the pairwise coprime congruences
-$$t\equiv Q\pmod{qQ},\quad
+
+$$
+t\equiv Q\pmod{qQ},\quad
 t\equiv a\pmod{pP},\quad
-t\equiv1\pmod{\ell}\quad(\ell\le n,\ \ell\ne p,q).$$
+t\equiv1\pmod{\ell}\quad(\ell\le n,\ \ell\ne p,q).
+$$
+
 They define one class $r\bmod M$ with modulus $M=QPR$. In particular
 $v_q(t)=v_q(Q)$ exactly, $t$ is a unit at every other prime at most $n$,
 and $v_p(t^k-Y)=v_p(P)$ exactly (the residue modulo $pP$ is $P$).
 Since $u+v+w\le1$,
-$$MJ\le pqR T\le t_0/(4n)\le y/(4n).$$
+
+$$
+MJ\le pqR T\le t_0/(4n)\le y/(4n).
+$$
+
 Take the first representative of the class at least $t_0+MJ+1$
 and the last representative at most $t_0-MJ$. Denote them by $t_+,t_-$.
 Both are positive for large $n$, and
-$$MJ<|t_\pm-y|\le M(J+1)\le2MJ,\qquad t_\pm/y\to1.$$
+
+$$
+MJ<|t_\pm-y|\le M(J+1)\le2MJ,\qquad t_\pm/y\to1.
+$$
+
 The bounds follow from $t_0<y<t_0+1$ and the spacing $M$.
 Take $m_\pm=ht_\pm$. Their powers lie on the required strict sides
 of $F$, and $m_\pm^k/F\to1$, including at $\delta=1$.
 
 The exact identities for both signs are
-$$g=h^k q^{e_q\bmod k},\qquad
-S_n(m)=hQ,\qquad S_n(D)=gP.$$
+
+$$
+g=h^k q^{e_q\bmod k},\qquad
+S_n(m)=hQ,\qquad S_n(D)=gP.
+$$
+
 To check them, consider each prime at most $n$. At $q$, the valuation
 of $m^k$ exceeds $e_q$, so the valuations of $g,D$ equal $e_q$.
 At $p$, the valuation of $m^k$ equals $e_p=kf_p$ and that of $D$ equals
@@ -209,8 +275,12 @@ primes in $g$. This proves all three identities.
 
 For large $n$ both $t_\pm$ and $y$ lie in $[y/2,3y/2]$. The mean value
 theorem, or the factorization of the difference of kth powers, gives
-$$k2^{-(k-1)}hMJ F^{1-1/k}
- \le D\le 2k(3/2)^{k-1}hMJ F^{1-1/k}.$$
+
+$$
+k2^{-(k-1)}hMJ F^{1-1/k}
+ \le D\le 2k(3/2)^{k-1}hMJ F^{1-1/k}.
+$$
+
 Here $h^k y^{k-1}=h F^{1-1/k}$. Since $\log M/L\to A+B$,
 $\log D/L\to1-1/k+\gamma/k+\sigma=\delta$.
 The exact identities give $\log g/L\to\gamma$ and the required extra
@@ -229,8 +299,12 @@ construction and the abc-conditional converse.
 
 **Plain statement:** Under abc the limiting triples $(\gamma,\delta,r_D)$,
 where $r_D=\lim\log\operatorname{rad}(D)/L$, are precisely
-$$0\le\gamma\le1,\quad 1-c\le\delta\le1,\quad
-(k-1)c\le r_D\le\delta-\gamma,\qquad c=(1-\gamma)/k.$$
+
+$$
+0\le\gamma\le1,\quad 1-c\le\delta\le1,\quad
+(k-1)c\le r_D\le\delta-\gamma,\qquad c=(1-\gamma)/k.
+$$
+
 The analogous triples $(\gamma,\delta,r_m)$ for the base radical are
 precisely those with $1-\delta\le r_m\le c$.
 Each is attained on either side along any fixed $\mathcal G_{p,k}$
@@ -252,7 +326,11 @@ coordinate is needed) and $r_m\ge kc-(\delta-\gamma)=1-\delta$.
 The inequalities also hold for subsequential limits.
 
 For sufficiency, fix an allowed $r_D=b$. Choose
-$$A=b-(k-1)c,\qquad B=\delta-\gamma-b.$$
+
+$$
+A=b-(k-1)c,\qquad B=\delta-\gamma-b.
+$$
+
 These are nonnegative and sum to $\sigma$. J8.16 constructs the
 integers with those smooth masses. Their rough-part logarithmic
 capacities are $c-A=kc-b$ and $\delta-\gamma-B=b$.
@@ -326,7 +404,11 @@ projections of J8.17 inherit this density-one index set.
 **Proof idea:** For any finite set of odd primes not dividing $k$,
 the stated joint equidistribution implies independence in the limit of
 the local good-index events. The union has density
-$$1-\prod_{p}(1-d_{p,k}).$$
+
+$$
+1-\prod_{p}(1-d_{p,k}).
+$$
+
 As $d_{p,k}\ge1/k^2$ and there are infinitely many such primes, these
 finite-union densities tend to one. The set of indices $n$ with at
 least one eligible $p\le n$ consequently has natural density one:

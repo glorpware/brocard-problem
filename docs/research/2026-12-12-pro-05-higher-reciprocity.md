@@ -11,29 +11,29 @@
 
 The strongest statement concerns
 
-\[
- n=40,\qquad A=805,\qquad B=4756609,\qquad
+$$
+n=40,\qquad A=805,\qquad B=4756609,\qquad
  D=AB=\operatorname{sf}(40!)=3829070245,
-\]
+$$
 
-\[
- \mathcal O=\mathbb Z[\sqrt D],\qquad C=\mathrm{Cl}^{+}(\mathcal O),
+$$
+\mathcal O=\mathbb Z[\sqrt D],\qquad C=\mathrm{Cl}^{+}(\mathcal O),
  \qquad \mathfrak b=(B,\sqrt D).
-\]
+$$
 
 This pair passes the baseline `Q(40;A,B)` defined in Section 1, including the factorial valuations at `2`, every support-prime placement, real signs, and independent local unit conditions outside the support. Nevertheless,
 
-\[
- \boxed{0\ne[\mathfrak b]\in4C\setminus8C.}
-\]
+$$
+\boxed{0\ne[\mathfrak b]\in4C\setminus8C.}
+$$
 
 Thus **every class character of order dividing four misses the obstruction, while an exact order-eight character detects it**. Section 3 constructs an explicit normalized quartic class field and a genus twist yielding a character `ψ′` that is trivial on all two-torsion. The family of characters `λ` satisfying `λ²=ψ′` in the specified class-field setting is nonempty. Every member has order eight and takes the computed value `λ([b])=−1`. Its common restriction to `2C` is evaluated through a choice-independent half-ideal pairing. No octic defining polynomial is needed for this value; no particular polynomial has been constructed.
 
 A positive integral solution of `Bv²−Au²=1` would make `b` narrow principal, contradicting this value. This supplies a small-certificate exclusion without reconstructing the factorial factors and independently of the large Pell witness retained as a separate check. The two-primary class-group structure is also determined:
 
-\[
- C[2^\infty]\simeq\mathbb Z/8\mathbb Z\times(\mathbb Z/2\mathbb Z)^6.
-\]
+$$
+C[2^\infty]\simeq\mathbb Z/8\mathbb Z\times(\mathbb Z/2\mathbb Z)^6.
+$$
 
 Three complementary results delimit what this changes:
 
@@ -49,33 +49,33 @@ The `n=40` pair is also rejected by the elementary quartic factorial-placement s
 
 Throughout, `sf(r)` denotes the positive squarefree part of a positive integer `r`. Fix `n≥4` and write
 
-\[
+$$
 F=n!,\qquad N=F/4=\prod_{p\le n}p^{e_p},
 \qquad D=\operatorname{sf}(F)=\operatorname{sf}(N),
 \qquad T=\sqrt{N/D}.
-\]
+$$
 
 Here `e₂=v₂(n!)−2`, and `e_p=v_p(n!)` for odd `p`. All these exponents are positive. Also `D>1`: a prime in `(n/2,n]`, supplied by Bertrand's theorem, has factorial valuation one.
 
 At a Brown index, `m` is odd and
 
-\[
+$$
 a=(m-1)/2,\quad b=a+1,\quad ab=N,
 \quad a=Au^2,\quad b=Bv^2,
 \quad Bv^2-Au^2=1. \tag{1}
-\]
+$$
 
 The integers `A,B` are coprime, positive, and squarefree, and `AB=D`. Since consecutive integers are coprime, every complete block `p^{e_p}` goes to exactly one side. Define a placement bit `x_p=0` for the lower side and `x_p=1` for the upper side. Then
 
-\[
- A=\prod_{e_p\text{ odd}}p^{1-x_p},\qquad
+$$
+A=\prod_{e_p\text{ odd}}p^{1-x_p},\qquad
  B=\prod_{e_p\text{ odd}}p^{x_p}, \tag{2}
-\]
+$$
 
-\[
- u=\prod_p p^{(1-x_p)\lfloor e_p/2\rfloor},\qquad
+$$
+u=\prod_p p^{(1-x_p)\lfloor e_p/2\rfloor},\qquad
  v=\prod_p p^{x_p\lfloor e_p/2\rfloor},\qquad uv=T. \tag{3}
-\]
+$$
 
 Equations (3) describe a global factorial allocation. The screening algorithm below retains only the information it needs from them.
 
@@ -83,19 +83,19 @@ Equations (3) describe a global factorial allocation. The screening algorithm be
 
 Define `Q₀(A,B)` by
 
-\[
-(-A,B)_w=1\qquad\text{at every place }w\text{ of }\mathbb Q, \tag{4}
-\]
+$$
+(-A,B) _ w=1\qquad\text{at every place }w\text{ of }\mathbb Q, \tag{4}
+$$
 
 where the Hilbert symbol is `+1` precisely when the associated quaternion algebra splits, equivalently when `X²+AY²−BZ²=0` has a nonzero local point. Hasse–Minkowski makes (4) equivalent to rational solubility of this conic; see [R1, Theorem 2.7.1 and Definition 2.7.2, pp. 35–36]. In this setting a nonzero rational point has `X≠0`, because `A/B` is not a rational square. Normalizing `X=1` gives (1) with rational `u,v`; the trivial point when `B=1` can be replaced by a nonzero rational point using the usual parametrization.
 
 For odd primes dividing `AB`, (4) reads
 
-\[
+$$
 \left(\frac Bp\right)=1\ (p\mid A),
 \qquad
 \left(\frac{-A}p\right)=1\ (p\mid B). \tag{5}
-\]
+$$
 
 At an odd prime not dividing `AB`, both entries are units and the Hilbert symbol is automatically `+1`. At infinity it is `+1` because `B>0`. The condition at `2` is included in (4), but in this positive-coefficient setting it is already forced by all the odd-prime conditions (5), through the Hilbert product formula [R5, V.5.4]. This redundancy for the rational conic does not remove the stronger factorial valuation conditions at `2` given below.
 
@@ -123,9 +123,9 @@ At `2`, every odd square is `1 mod 8`, and every odd `2`-adic unit congruent to 
 
 For an odd prime `p>n`, both coefficients are units. Write `χ_p` for the Legendre character. The number of affine solutions of (1) over `F_p` is `p−χ_p(AB)`: this follows from `Σ_t χ_p(t²−c)=−1` for `c≠0`, which in turn counts `(t−s)(t+s)=c`. Removing the disjoint coordinate axes leaves
 
-\[
+$$
 N_p^{\times}=p-2-\chi_p(AB)-\chi_p(B)-\chi_p(-A). \tag{6}
-\]
+$$
 
 For `p≥7`, this is at least `p−5>0`. Every such unit point is nonsingular and lifts. The only possible omitted case is `n=4,p=5`. The four partitions of `D=6` reduce, by the dyadic row, to `(A,B)=(2,3)`, and `u=v=1` works modulo `5`. Finally, positive real points exist by choosing any sufficiently large positive `u` and setting `v=sqrt((1+Au²)/B)`. This proves the equivalence. ∎
 
@@ -135,9 +135,9 @@ The distinction in the last sentence of L1 is substantive. Independent local sol
 
 From (1), the element `1+u√(−A)` has norm `Bv²`. Hence the global quaternion class `(-A,B)` is zero. Bilinearity and `(r,−r)=0` give
 
-\[
+$$
 (-A,D)=(-A,AB)=0,\qquad (B,D)=(B,AB)=0. \tag{7}
-\]
+$$
 
 Thus asking again whether `n!` is a rational norm from `Q(√(−A))` or `Q(√B)` cannot add to (4). The integral norm witnesses in repository N4.69 supply more concrete identities, but do not by themselves prove principality for an arbitrary candidate split. When `B=1`, its Kummer class is zero and there is no nontrivial real quadratic field `Q(√B)`. This case must be retained.
 
@@ -155,19 +155,19 @@ Each passes `Q` and every necessary condition proved below.
 
 For a prime `p≡1 mod 4` and a nonzero quadratic residue `c mod p`, define the real quartic symbol
 
-\[
-Q_p(c)=\left(\frac cp\right)_4=c^{(p-1)/4}\pmod p\in\{+1,-1\}. \tag{8}
-\]
+$$
+Q_p(c)=\left(\frac cp\right) _ 4=c^{(p-1)/4}\pmod p\in\lbrace+1,-1\rbrace. \tag{8}
+$$
 
 It is `+1` when `c` is a fourth power. No symbol in this section is evaluated unless the quadratic baseline has made it defined.
 
 **PRO-05-L2 — Quartic placement restriction.** Let a Brown split have the data (1)–(3). For every `p≡1 mod 4` dividing `A` or `B`, respectively,
 
-\[
+$$
 Q_p(B)=\chi_p(v)\quad(p\mid A),
 \qquad
 Q_p(-A)=\chi_p(u)\quad(p\mid B). \tag{9}
-\]
+$$
 
 For a fixed candidate `(A,B)` passing `Q`, all equations (9) form an affine linear system over `F₂` in the remaining placement bits. Among the even-exponent blocks, only those with `e_q≡2 mod 4` can occur in the system. If it is inconsistent, that pair cannot occur in a Brown split.
 
@@ -175,10 +175,10 @@ For a fixed candidate `(A,B)` passing `Q`, all equations (9) form an affine line
 
 Put `h_q=floor(e_q/2) mod 2`, and for `q≠p` put `ℓ_p(q)=(1−χ_p(q))/2∈F₂`. The character exponents are
 
-\[
+$$
 \chi_p(v)=(-1)^{\sum_{q\ne p}h_q\ell_p(q)x_q}\quad(p\mid A),\qquad
 \chi_p(u)=(-1)^{\sum_{q\ne p}h_q\ell_p(q)(1-x_q)}\quad(p\mid B). \tag{10}
-\]
+$$
 
 The odd-exponent locations are fixed by `(A,B)`, and the baseline may force additional locations. Substitution leaves affine equations in the free even-exponent bits. A block with even `e_q` contributes only when `h_q=1`, equivalently `e_q≡2 mod 4`. This proves the statement. ∎
 
@@ -192,11 +192,11 @@ Only rows at `p|D`, `p≡1 mod 4`, are included in this theorem and the reported
 
 Here
 
-\[
+$$
 N=22!/4=2^{17}3^9 5^4 7^3 11^2\cdot13\cdot17\cdot19,
 \quad A=13\cdot17\cdot19=4199,
 \quad B=2\cdot3\cdot7=42.
-\]
+$$
 
 The baseline is completely explicit:
 
@@ -213,26 +213,26 @@ The baseline is completely explicit:
 
 Let `t=1` mean that `11²` is upper. The squareclass of `v` is then `7·11^t`. In particular, at both `p=13` and `p=17`,
 
-\[
+$$
 \chi_p(v)=\chi_p(7)\chi_p(11)^t=-(-1)^t. \tag{11}
-\]
+$$
 
 But
 
-\[
+$$
 Q_{13}(42)=3^3\bmod13=+1,
 \qquad Q_{17}(42)=8^4\bmod17=-1. \tag{12}
-\]
+$$
 
 Equations (9)–(12) give `t=1` and `t=0`. Their sum over `F₂` is the certificate `0=1`. This rejects the proposed squareclasses without selecting the final block placement and without computing the exact factors.
 
 Two hostile controls prevent weaker interpretations. First, reconstructing the two possible allocations **only for verification** gives
 
-\[
+$$
 (a,b)=(508079,553063956480000)
 \quad\text{or}\quad
 (4199,66920738734080000).
-\]
+$$
 
 Both satisfy `b>a`; a reversed orientation is not the reason for the exclusion. Second, `u=1,v=10` satisfies (1). Thus no condition on `(A,B)` alone that holds for every integral point of the conic can reject this pair. The extra information in L2 is exactly the factorial exponent pattern and the shared placement bit.
 
@@ -250,18 +250,18 @@ The preceding test needs factorial placement information. A different route reta
 
 Let `D>1` be squarefree and `AB=D` with `A,B` coprime positive squarefree integers. Work in the **specified order**
 
-\[
+$$
 \mathcal O=\mathbb Z[\sqrt D],\qquad
 \mathfrak b=(B,\sqrt D).
-\]
+$$
 
 Then
 
-\[
+$$
 Bv^2-Au^2=1\text{ for some }u,v\in\mathbb Z_{>0}
 \quad\Longleftrightarrow\quad
 [\mathfrak b]=0\text{ in }\mathrm{Cl}^{+}(\mathcal O). \tag{13}
-\]
+$$
 
 Here `Cl⁺` is the group of proper invertible fractional ideals modulo principal ideals generated by totally positive elements. Additive notation is used for classes.
 
@@ -269,10 +269,10 @@ Here `Cl⁺` is the group of proper invertible fractional ideals modulo principa
 
 A solution gives `β=Bv+u√D∈b` with
 
-\[
+$$
 N_{K/\mathbb Q}(\beta)=B^2v^2-Du^2=B,
 \qquad K=\mathbb Q(\sqrt D).
-\]
+$$
 
 Both embeddings are positive, since `Bv>u√D`. The containment `(β)⊂b` and equal index give equality, proving narrow principality. Conversely, a totally positive generator `β=x+y√D` of `b` has `B|x` and norm `B`. Put `v=x/B` and `u=|y|`. If `y=0`, necessarily `B=1`; multiplying by a sufficiently large totally positive Pell unit gives nonzero `y`. Conjugation or multiplication by a unit can ensure positive coordinates. This proves (13). ∎
 
@@ -280,12 +280,12 @@ The order matters: write `f=[O_K:O]` for its conductor parameter. It equals `2` 
 
 In class-field language, (13) is an identity test for the Artin class of `b` in the narrow ring class field. For ideals prime to the conductor, the reciprocity pairing is
 
-\[
+$$
 \mathrm{Cl}^{+}(\mathcal O)\times
 \operatorname{Hom}(\mathrm{Cl}^{+}(\mathcal O),\mathbb C^\times)
 \longrightarrow\mathbb C^\times,
 \quad(c,\chi)\longmapsto\chi(c). \tag{14}
-\]
+$$
 
 The finite conductor divides `f O_K`, with the real places included for the narrow condition; a minimal conductor is not asserted. This is the usual global Artin reciprocity/existence construction applied to the congruence subgroup of the order [R5, Chapter V, §§3 and 5]. A solution forces `χ([b])=1` for **every** such character. Rejection needs **one** character with a nontrivial value. The ideal class itself, not a freely chosen norm witness, is the input.
 
@@ -293,42 +293,42 @@ The finite conductor divides `f O_K`, with the real places included for the narr
 
 For fixed squarefree `D>1`, there is at most one pair `(A,B)` with `AB=D` and `B>1` for which (1) has positive integral solutions. The pair `(D,1)` always has positive integral solutions. More explicitly, define
 
-\[
-H=\{x+y\sqrt D\in\mathbb Z[\sqrt D]:
-x^2-Dy^2=1,\ x\text{ odd},\ y\text{ even},\ x+y\sqrt D>0\}.
-\]
+$$
+H=\lbrace x+y\sqrt D\in\mathbb Z[\sqrt D]:
+x^2-Dy^2=1,\ x\text{ odd},\ y\text{ even},\ x+y\sqrt D>0\rbrace.
+$$
 
 The conjugate of each element of `H` is its positive inverse. Let `ε=x₀+y₀√D>1` generate this infinite cyclic group and put
 
-\[
+$$
 A_0=\operatorname{sf}((x_0-1)/2),\qquad
 B_0=\operatorname{sf}((x_0+1)/2).
-\]
+$$
 
 The integrally soluble pairs are exactly the distinct pairs in
 
-\[
-\{(D,1),(A_0,B_0)\}. \tag{15}
-\]
+$$
+\lbrace(D,1),(A_0,B_0)\rbrace. \tag{15}
+$$
 
 **Proof.** Pell's equation supplies a nontrivial positive norm-one unit; squaring it puts it in `H`. This subgroup is cyclic by the elementary discreteness argument: a bounded interval for a positive unit and its inverse bounds the integer coordinates, so a least element `ε>1` exists, and division by a power of `ε` leaves no element strictly between `1` and `ε`.
 
 The two consecutive integers `(x₀−1)/2` and `(x₀+1)/2` have product `D(y₀/2)²`, so their squarefree parts are coprime and multiply to `D`. Any solution of (1) gives
 
-\[
+$$
 \eta=Bv^2+Au^2+2uv\sqrt D\in H,
 \quad\eta=\varepsilon^k\quad(k\ge1).
-\]
+$$
 
 For `k=2r`, the doubling identity gives `(x_k+1)/2=x_r²` and `(x_k−1)/2=Dy_r²`; hence `(A,B)=(D,1)`.
 
 For odd `k`, choose positive integers `u₀,v₀` with `(x₀−1)/2=A₀u₀²`, `(x₀+1)/2=B₀v₀²`. Set
 
-\[
+$$
 \lambda=v_0\sqrt{B_0}+u_0\sqrt{A_0},\qquad
 \lambda^{-1}=v_0\sqrt{B_0}-u_0\sqrt{A_0};
 \quad\lambda^2=\varepsilon.
-\]
+$$
 
 The binomial expansion of `(λ^k+λ^(−k))/2` is an integer multiple of `√B₀`; that of `(λ^k−λ^(−k))/2` is an integer multiple of `√A₀`. Squaring gives `(x_k+1)/2` and `(x_k−1)/2`, respectively. Thus their squareclasses remain `B₀,A₀`. The powers `ε` and `ε²` realize the listed pairs. ∎
 
@@ -340,10 +340,10 @@ This is classical Pell descent, closely related to Dirichlet's result presented 
 
 Take
 
-\[
+$$
 A=805=5\cdot7\cdot23,\qquad
 B=4756609=11\cdot13\cdot29\cdot31\cdot37.
-\]
+$$
 
 Their product is `D=3829070245=sf(40!)`. A baseline-admissible placement is
 
@@ -355,19 +355,19 @@ Every relevant odd Legendre symbol is `+1`, and the dyadic condition is `B≡1 m
 
 A different nontrivial pair with the same `D` has the following exact integral point:
 
-\[
+$$
 \begin{aligned}
 A_1&=509795,& B_1&=7511,\\
 u_1&=59429332046972077566819731,\\
 v_1&=489609407511731041655494194.
 \end{aligned}
-\]
+$$
 
 Direct integer multiplication gives
 
-\[
+$$
 A_1B_1=D,\qquad B_1v_1^2-A_1u_1^2=1. \tag{16}
-\]
+$$
 
 Because `B₁>1`, L6 says that the only integrally soluble pairs are `(D,1)` and `(509795,7511)`. Our candidate is neither. Therefore it has no positive integral point, and L5 gives `[b]≠0`. This is a finite **certificate for a theorem excluding all integral points of this fixed conic**, not a bounded search for `u,v`.
 
@@ -377,23 +377,23 @@ Continued fractions and an independent Chakravala recurrence produced exactly th
 
 For the same `A,B,D`, the identity
 
-\[
+$$
 B-A\cdot32^2=1983^2,\qquad 1983=3\cdot661 \tag{17}
-\]
+$$
 
 gives the totally positive norm witness
 
-\[
+$$
 \alpha=\frac{B+32\sqrt D}{1983},\qquad N\alpha=B.
-\]
+$$
 
 Since `D≡1 mod 4`, the order has conductor `2`. The denominator is odd, the irrational coefficient is even, and the norm is odd; thus `α` is a unit of `O⊗Z₂`. This verifies the conductor condition directly.
 
 Define the split ideals
 
-\[
+$$
 I=(3,\sqrt D-1)(661,\sqrt D-19).
-\]
+$$
 
 The two displayed roots are legitimate, and the numerator selects precisely these primes:
 
@@ -404,27 +404,27 @@ The two displayed roots are legitimate, and the numerator selects precisely thes
 
 The numerator norm is
 
-\[
+$$
 B^2-1024D=B\cdot1983^2=18704361248001.
-\]
+$$
 
 At each displayed split prime the numerator therefore has valuation two at the selected prime and zero at its conjugate. At each ramified prime over `p|B`, it has valuation one. The norm accounts for all other primes, and the conductor has already been checked. Hence
 
-\[
-(\alpha)=\mathfrak b\,I/\overline I.
-\]
+$$
+(\alpha)=\mathfrak b\thinspace I/\overline I.
+$$
 
 Because `I overline(I)=(1983)` with a positive rational generator, narrow ideal classes satisfy
 
-\[
+$$
 [\mathfrak b]=-2[I]. \tag{18}
-\]
+$$
 
 Together with L5 and L7, this proves
 
-\[
+$$
 0\ne[\mathfrak b]\in2C\cap C[2],\qquad C=\mathrm{Cl}^{+}(\mathcal O). \tag{19}
-\]
+$$
 
 Every homomorphism `C→{±1}` is trivial on `2C`. Finite abelian characters separate points, so some character of the `2`-primary part takes value `−1` on `[b]`; it must have order at least `4`. This was the initial higher-character conclusion. The continuation in L13–L17 sharpens it: order four does not suffice, the minimal detecting order is eight, and a normalized higher Artin pairing is explicitly evaluated.
 
@@ -436,12 +436,12 @@ The distinction from Section 2 is useful: the `n=22` pair passes even (13), by `
 
 For every coprime positive squarefree pair `A,B` with `D=AB>1`, let `O=Z[√D]`, `C=Cl⁺(O)`, and `b=(B,√D)`. Then
 
-\[
- Q_0(A,B)
+$$
+Q_0(A,B)
  \iff B\in N_{\mathbb Q(\sqrt D)/\mathbb Q}(\mathbb Q(\sqrt D)^\times)
  \iff [\mathfrak b]\in2C
- \iff \chi([\mathfrak b])=1\quad\text{for every }\chi:C\longrightarrow\{\pm1\}.
-\]
+ \iff \chi([\mathfrak b])=1\quad\text{for every }\chi:C\longrightarrow\lbrace\pm1\rbrace.
+$$
 
 This specifies a complete family of tests that adds no obstruction after the rational Hilbert baseline. It is a principal-genus criterion, with the conductor of the particular order included; compare the maximal-order treatment in [R3, §6.3, Theorem 6.4].
 
@@ -451,17 +451,17 @@ Suppose a rational norm witness exists. When `D≡1 mod 4`, the order has conduc
 
 Starting from any rational norm witness `α₀`, the parametrization
 
-\[
- \alpha(t)=\alpha_0\frac{1+t\sqrt D}{1-t\sqrt D},\qquad t\in\mathbb Q,
-\]
+$$
+\alpha(t)=\alpha_0\frac{1+t\sqrt D}{1-t\sqrt D},\qquad t\in\mathbb Q,
+$$
 
 covers the norm conic except one point. Density of `Q` in `Q₂` therefore supplies a rational witness in the open set of these conductor units. There are infinitely many local points in that open set, so the omitted point is harmless. Change the sign if necessary to make the witness totally positive. When `D≡2,3 mod 4`, the order is maximal and the conductor-unit adjustment is unnecessary.
 
 Factor its invertible fractional principal ideal away from the conductor. The valuation at the ramified prime over `p|B` is one; at other ramified primes and inert primes it is zero; at a split pair the two valuations are opposite. Thus
 
-\[
- (\alpha)=\mathfrak b I/\overline I
-\]
+$$
+(\alpha)=\mathfrak b I/\overline I
+$$
 
 for an integral ideal `I` prime to the conductor. Since `I overline(I)=(NI)` with positive rational generator, `[b]=−2[I]`. Conversely, if `[b]=−2[I]`, choose a totally positive generator `γ` of `b I²`. Its norm is `B(NI)²`, and `γ/NI` is a rational norm-`B` witness. The same proof applies to a general invertible integral ideal prime to the conductor, with its positive ideal norm replacing `B`. ∎
 
@@ -469,20 +469,20 @@ for an integral ideal `I` prime to the conductor. Since `I overline(I)=(NI)` wit
 
 For the remainder of this section fix the `n=40` data. Write
 
-\[
- K=\mathbb Q(\sqrt D),\quad
+$$
+K=\mathbb Q(\sqrt D),\quad
  \mathcal O_K=\mathbb Z[(1+\sqrt D)/2],\quad
  C_K=\mathrm{Cl}^{+}(\mathcal O_K),\quad
  C=\mathrm{Cl}^{+}(\mathbb Z[\sqrt D]).
-\]
+$$
 
 Extension of ideals gives a surjection `C→C_K` with kernel killed by three. Consequently it induces an isomorphism on the two-primary parts and preserves membership in `2ʳC` for every `r≥1`.
 
 **Proof.** Every maximal-order ideal class has an ideal representative prime to the conductor, whose contraction extends back to that ideal. If such a contracted ideal becomes `(α)` with `α` totally positive, then `α` is a unit at the prime above `2`. Here `D≡5 mod 8`, so
 
-\[
- (\mathcal O_K/2\mathcal O_K)^\times\simeq\mathbb F_4^\times
-\]
+$$
+(\mathcal O_K/2\mathcal O_K)^\times\simeq\mathbb F_4^\times
+$$
 
 has order three. Hence `α³` reduces to `1`, is a unit in the local order `Z₂[√D]`, and generates the cube of the contracted ideal. Away from `2` the orders coincide. The cube is therefore narrow principal in the original order. This proves the kernel assertion. It is the narrow variant of the conductor exact sequence; see [R7, §5, equations (5.5)–(5.7)], with the positive-generator argument supplied here.
 
@@ -494,55 +494,55 @@ The same symbols for ideals below denote their extensions to `O_K` when taking c
 
 Put
 
-\[
- d_1=14245=5\cdot7\cdot11\cdot37,\qquad
+$$
+d_1=14245=5\cdot7\cdot11\cdot37,\qquad
  d_2=268801=13\cdot23\cdot29\cdot31,
-\]
+$$
 
-\[
- \delta=3221+7\sqrt{d_1},\qquad
+$$
+\delta=3221+7\sqrt{d_1},\qquad
  N\delta=9676836=d_2\cdot6^2,
-\]
+$$
 
-\[
- E=\mathbb Q(\sqrt{d_1},\sqrt{d_2}),\qquad
+$$
+E=\mathbb Q(\sqrt{d_1},\sqrt{d_2}),\qquad
  F=E(\sqrt{-2\delta}).
-\]
+$$
 
 Then `F/K` is cyclic of degree four and unramified at every finite prime. It is complex at infinity. Its quadratic subfield over `K` is `E`. A splitting polynomial over `Q` is
 
-\[
- X^4+12884X^2+38707344.
-\]
+$$
+X^4+12884X^2+38707344.
+$$
 
 **Verification of the inputs and conductor.** The positive coprime integers `d₁,d₂` are squarefree fundamental discriminants with product `D`. At each prime of one, the other is a square. The primitive conic witness `(3221,7,6)` gives the cyclic quartic/dihedral construction. The odd unramification assertion follows from the primitive-conic lemma [R6, Corollary 7.4], not merely from the norm identity.
 
 At `2` one must normalize explicitly. Write
 
-\[
- \omega=(1+\sqrt{d_1})/2,\quad \omega^2=\omega+3561,
+$$
+\omega=(1+\sqrt{d_1})/2,\quad \omega^2=\omega+3561,
  \quad \beta=-\delta/2=-1607-7\omega.
-\]
+$$
 
 Since `−2δ=4β`, the relevant square root is also `√β`. We have
 
-\[
- \beta-\omega^2=-8(646+\omega).
-\]
+$$
+\beta-\omega^2=-8(646+\omega).
+$$
 
 The polynomial whose root is `(ω+√β)/2` is
 
-\[
- T^2-\omega T+1292+2\omega.
-\]
+$$
+T^2-\omega T+1292+2\omega.
+$$
 
 Its reduction is `T(T+ω)` over `F₄`, with two distinct roots because `ω` is a unit. Thus `F/E` splits locally at `2`. The extension `E/K` is also unramified there, as it comes from a discriminantal decomposition. This proves the required finite conductor condition. Both real conjugates of `δ` are positive, so `−2δ` is totally negative; ramification at infinity is permitted by the narrow class group. In particular, replacing `Cl⁺` by the ordinary class group here would be wrong.
 
 Choose either faithful quartic Artin character `ψ:C_K→μ₄` of `F/K`. Its two choices are inverses. All values used below are central, hence lie in `{±1}` and agree for both choices. For a relevant prime `p`, select a square root `r` of `d₁ mod p` for which `3221+7r` is nonzero, and evaluate
 
-\[
- \left(\frac{-2(3221+7r)}p\right).
-\]
+$$
+\left(\frac{-2(3221+7r)}p\right).
+$$
 
 When `p|d₁` the root is `0`. When a root makes the radicand zero, use the other unit root. The decomposition in `E/K` and centrality make the answer independent of the permissible root and of conjugation of the prime of `K`. The two independent arithmetic checks are Euler's criterion and direct root enumeration for the displayed polynomial.
 
@@ -552,9 +552,9 @@ When `p|d₁` the root is `0`. When a root makes the radicand zero, use the othe
 
 For the candidate `B=11·13·29·31·37`, the product is `+1`. The additive Rédei symbol is therefore
 
-\[
- [d_1,d_2,B]=0.
-\]
+$$
+[d_1,d_2,B]=0.
+$$
 
 This symbol is defined: all three pairwise Hilbert symbols are `+1` at every place, the triple discriminant gcd is one, and the dyadic normalization has just been proved. Experiment D verifies the finite inputs and the local Hilbert formulas. This is a genuine quartic class field that misses the candidate, rather than a trivial lift.
 
@@ -562,41 +562,41 @@ This symbol is defined: all three pairwise Hilbert symbols are `+1` at every pla
 
 Let `η=χ_{−403}` be the quadratic genus character of `K` corresponding to the signed discriminantal divisor
 
-\[
- -403=13\cdot(-31),\qquad
+$$
+-403=13\cdot(-31),\qquad
  K(\sqrt{-403})/K.
-\]
+$$
 
 Set `ψ′=ψη`. Then `ψ′` is trivial on all of `C_K[2]` and has exact order four. Hence there exists a character `λ:C_K→μ₈` with `λ²=ψ′`. **Every** such `λ` has exact order eight and satisfies
 
-\[
- \boxed{\lambda([\mathfrak b])=-1.}
-\]
+$$
+\boxed{\lambda([\mathfrak b])=-1.}
+$$
 
 This is the promised obstruction before the factorial factors are reconstructed.
 
 **Proof of the twist condition.** Order the ramified primes as
 
-\[
- P=(5,7,11,13,23,29,31,37).
-\]
+$$
+P=(5,7,11,13,23,29,31,37).
+$$
 
 For a class prime to `D`, the genus character belonging to `p_i^*=(-1)^{(p_i-1)/2}p_i` is computed by the Kronecker symbol of its ideal norm. On the ramified prime classes the additive matrix is
 
-\[
- R_{ij}=\begin{cases}
+$$
+R_{ij}=\begin{cases}
  \mathbf1_{(p_j/p_i)=-1},&i\ne j,\\
  \mathbf1_{((-D/p_i)/p_i)=-1},&i=j.
  \end{cases}
-\]
+$$
 
 For example, the diagonal formula follows by replacing the ramified ideal over `p` by the positive-norm equivalent ideal obtained from `(pt+√D)/p_p`, with sufficiently large `t` coprime to `D`. Its norm is `pt²−D/p` and is coprime to `D`. The same argument gives the off-diagonal entries.
 
 The genus values of `η` are the sum of rows `13` and `31` of `R`. They are precisely the values of `ψ` in the preceding table. Gauss's ambiguous-class theorem says that these ramified prime classes generate `C_K[2]` [R6, Theorem 2.1 and its first proof]. Thus `ψ′` is trivial on that entire group. The corresponding field is explicitly
 
-\[
- F'=E(\sqrt{806\delta}),
-\]
+$$
+F'=E(\sqrt{806\delta}),
+$$
 
 because the genus twist multiplies the radicand by `−403`. It is totally real and unramified at all finite primes: both class characters used in its construction are finitely unramified. Its square is the nontrivial genus character for `E/K`, so it still has order four.
 
@@ -604,10 +604,10 @@ For a finite abelian group `G`, a character `χ` is a square of another characte
 
 There is no need to select one global square-root character for the evaluation. Define
 
-\[
- \Phi:2C_K\longrightarrow\mu_4,\qquad
+$$
+\Phi:2C_K\longrightarrow\mu_4,\qquad
  \Phi(c)=\psi'(h)\quad\text{for any }h\text{ with }2h=c.
-\]
+$$
 
 Two choices of `h` differ by an element of `C_K[2]`, annihilated by `ψ′`, so `Φ` is well-defined and is a homomorphism. It is the restriction to `2C_K` of every character satisfying `λ²=ψ′`. Thus the quantifier over global square-root choices is universal after the explicit field and genus twist have been fixed.
 
@@ -620,9 +620,9 @@ Use the already verified norm witness and ideal `I` from (18). Both `3` and `661
 
 The last column uses `(-403/3)=(-403/661)=−1`. Consequently `ψ(I)=−1`, `η(I)=+1`, and `ψ′(I)=−1`. Since `[b]=−2[I]`,
 
-\[
- \Phi([\mathfrak b])=\psi'(-[I])=-1.
-\]
+$$
+\Phi([\mathfrak b])=\psi'(-[I])=-1.
+$$
 
 This proves `[b]≠0` directly from the small certificates `3221,7,6` and `B,32,1983`. It is independent of the large Pell witness, a class-number computation, or an octic defining polynomial. By L5 it excludes every positive integral solution of `Bv²−Au²=1`, and therefore excludes this candidate at `n=40`. Pulling `λ` back along `C→C_K` gives the same order-eight value in the originally specified order. ∎
 
@@ -630,42 +630,42 @@ This proves `[b]≠0` directly from the small certificates `3221,7,6` and `B,32,
 
 For this candidate,
 
-\[
- 0\ne[\mathfrak b]\in4C\setminus8C.
-\]
+$$
+0\ne[\mathfrak b]\in4C\setminus8C.
+$$
 
 Hence the minimal order of a two-primary class character detecting it is exactly eight. In particular, the preliminary proposed next lemma `[b]∉4C` is **false**.
 
 **First proof of fourth divisibility.** The genus vector of `I` is
 
-\[
- g(I)=(1,0,0,1,1,1,1,1)=g(\mathfrak p_{37}).
-\]
+$$
+g(I)=(1,0,0,1,1,1,1,1)=g(\mathfrak p_{37}).
+$$
 
 The principal genus theorem therefore puts `J=I p_37` in `2C_K`. Since `2[p_37]=0`, equation (18) gives `[b]=−2[J]∈4C_K`.
 
 **Independent exact ideal certificate.** Put
 
-\[
- \mathfrak p_{43}=(43,\sqrt D-15),\quad
+$$
+\mathfrak p_{43}=(43,\sqrt D-15),\quad
  j=[\mathfrak p_{43}]-[\mathfrak p_{661}],\quad
  \gamma=(66119+\sqrt D)/2.
-\]
+$$
 
 The element `γ` is an algebraic integer of the maximal order and is totally positive. Its norm is
 
-\[
- N\gamma=135662979=37\cdot3\cdot661\cdot43^2.
-\]
+$$
+N\gamma=135662979=37\cdot3\cdot661\cdot43^2.
+$$
 
 The numerator selects the roots `1 mod 3`, `−19 mod 661`, and `15 mod 43`. At each split prime its conjugate numerator is nonzero; the ramified factor at `37` has exponent one. Thus
 
-\[
- (\gamma)=\mathfrak p_{43}^{2}\mathfrak p_3
-          \overline{\mathfrak p}_{661}\mathfrak p_{37},
+$$
+(\gamma)=\mathfrak p_{43}^{2}\mathfrak p_3
+          \overline{\mathfrak p} _ {661}\mathfrak p_{37},
  \qquad 2j=-[I]-[\mathfrak p_{37}],
  \qquad 4j=[\mathfrak b].
-\]
+$$
 
 Experiment E checks these equalities independently using exact norms and residue sets. L14 transfers fourth divisibility back to `C`.
 
@@ -673,18 +673,18 @@ An order-eight character is trivial on `8C`, whereas L16 gives value `−1` on `
 
 There is a second check of the higher obstruction using only the genus matrix and the existing Pell certificate. The matrix has rank six, so `r₂(C_K)=7` and `r₄(C_K)=1`. Equation (18), nonzero `[b]`, and the one-dimensional space `C_K[2]∩2C_K` imply
 
-\[
- C_K[4]=C_K[2]\ \cup\ \bigl([I]+C_K[2]\bigr).
-\]
+$$
+C_K[4]=C_K[2]\ \cup\ \bigl([I]+C_K[2]\bigr).
+$$
 
 The genus character `θ=χ_{268801}` is trivial on this group but has `θ(j)=−1`; its row vector is `(0,0,0,1,1,1,1,0)` and `g(j)=(1,1,1,1,0,1,1,0)`. If `[b]=8x`, then `j−2x∈C_K[4]`, contradicting that value. This supplies a separate genus-descent check of the minimal-order conclusion.
 
 Finally, `r₂=7`, `r₄=1`, and the exact depth just proved determine the two-primary structure:
 
-\[
- C[2^\infty]\simeq C_K[2^\infty]
+$$
+C[2^\infty]\simeq C_K[2^\infty]
  \simeq \mathbb Z/8\mathbb Z\times(\mathbb Z/2\mathbb Z)^6.
-\]
+$$
 
 There is only one cyclic factor of order at least four. Its nonzero element of order two is `[b]`; membership in `4C` and failure of membership in `8C` force that factor to have order eight. No full class-number value or odd-part structure is asserted here.
 
@@ -712,24 +712,24 @@ Consider any predicate of `(A,B)` which is necessary for **every rational soluti
 
 Assume `Q₀(A,B)` and `B>1`. Then
 
-\[
+$$
 E=\mathbb Q(\sqrt{-A},\sqrt B)
-\]
+$$
 
 is contained in a degree-eight dihedral extension `L/Q` unramified at every finite prime outside
 
-\[
-S=\{2\}\cup\{p:p\mid AB\}. \tag{20}
-\]
+$$
+S=\lbrace2\rbrace\cup\lbrace p:p\mid AB\rbrace. \tag{20}
+$$
 
 Infinity is allowed. No additional Frobenius or conductor prescription at the primes in `S` is asserted.
 
 **Proof.** From (4), choose a nonzero rational norm witness
 
-\[
+$$
 \gamma=x+y\sqrt{-A}\in K_0=\mathbb Q(\sqrt{-A}),
 \qquad N\gamma=Bz^2.
-\]
+$$
 
 Here `z,y≠0`. At any odd `ℓ∤AB`, the quadratic field `K₀` is unramified. If `ℓ` splits, the valuations of `γ` at its two primes have even sum and therefore the same parity. If it is inert, there is one prime valuation. Multiply `γ` by the squarefree product `t` of those finitely many `ℓ` where this common or unique valuation is odd. Then `δ=tγ` has even valuation at every prime outside `S`, and `Nδ=B(tz)²`.
 
@@ -737,15 +737,15 @@ Set `L=E(√δ)`. A quadratic extension of an odd-residue-characteristic local f
 
 The extension `L/E` is genuinely quadratic. An element of `K₀` which becomes a square in `K₀(√B)` lies in `K₀^{×2}` or `B K₀^{×2}`; either possibility would make its rational norm a square, contrary to `Nδ=B(tz)²`. The squareclasses `−A,B` are independent. If `w=√δ`, define involutions `s,r` by
 
-\[
+$$
 s(\sqrt{-A})=-\sqrt{-A},\quad s(\sqrt B)=\sqrt B,
 \quad s(w)=tz\sqrt B/w,
-\]
+$$
 
-\[
+$$
 r(\sqrt{-A})=\sqrt{-A},\quad r(\sqrt B)=-\sqrt B,
 \quad r(w)=w.
-\]
+$$
 
 They respect the defining relations, and `(sr)²(w)=−w`. Thus they generate the dihedral group of order eight. ∎
 
@@ -757,26 +757,26 @@ This proves a restriction on one **precisely specified** restricted-ramification
 
 Put
 
-\[
+$$
 \alpha=[-A],\qquad\beta=[B]\quad\text{in }H^1(G_{\mathbb Q},\mathbb F_2).
-\]
+$$
 
 The baseline gives `α∪β=β∪α=0`. Both alternating triple products are therefore defined. Harpaz–Wittenberg prove that every defined higher Massey product of degree-one classes over a number field contains zero, for every length at least three and every prime coefficient [R4, Theorem 1.3]. Their Corollary 2.3 and Remark 2.4 distinguish existence of a lift from a lift of a prescribed defining system.
 
 In particular,
 
-\[
+$$
 0\in\langle\alpha,\beta,\alpha\rangle,
 \qquad0\in\langle\beta,\alpha,\beta\rangle. \tag{21}
-\]
+$$
 
 These existential tests reject no baseline survivor. More generally, an algorithm which has already established that a higher product is defined gains nothing by asking only whether *some* defining system makes it zero.
 
 The opposite quantifier is wrong as well. Choose a zero-valued defining system for `⟨α,β,α⟩`. Write its two intermediate cochains as `c,d`, so its value is represented by `α∪d+c∪α`. Adding the cocycle `[-1]` to `c` preserves the defining-system equations and changes the value by `[-1]∪α`. This is nonzero: its real Hilbert symbol is
 
-\[
-(-1,-A)_\infty=-1.
-\]
+$$
+(-1,-A) _ \infty=-1.
+$$
 
 Consequently this triple has **both zero and nonzero values for every pair under consideration**, including the three true solutions and including `B=1`. A rule demanding vanishing for all defining systems rejects even those controls.
 
@@ -786,10 +786,10 @@ For products of length at least four, adjacent cup-product vanishing alone is no
 
 Use additive symbols in `F₂`. For squareclasses `a,b,c`, the standard admissibility conditions are all pairwise Hilbert symbols equal to `+1` everywhere and
 
-\[
+$$
 \gcd(\Delta(a),\Delta(b),\Delta(c))=1,
 \qquad\Delta(1)=1. \tag{22}
-\]
+$$
 
 With the required minimal ramification, `[a,b,c]` is the Artin value of an ideal of norm `|c₀|` in a cyclic quartic extension of `Q(√ab)`; negative `c` includes an infinite prime. A trivial input gives zero. The normalization removes the allowed twisting indeterminacy, and reciprocity makes the symbol trilinear and symmetric under permutations [R6, Definitions 7.5–7.8, Lemma 7.7, Theorem 7.9]. At `2`, minimality is essential; an arbitrary norm witness does not automatically give the normalized field.
 
@@ -797,22 +797,22 @@ The natural-looking choice `[-A,B,AB]` satisfies the pairwise cup conditions by 
 
 **PRO-05-L12 — An admissible auxiliary symbol need not vanish at a Brown index.** At the true solution `n=4`, take
 
-\[
+$$
 a=-2,\quad b=3,\quad \gamma=1+\sqrt{-2},\quad N\gamma=3,
-\]
+$$
 
-\[
+$$
 L=\mathbb Q(\sqrt{-2},\sqrt3,\sqrt{1+\sqrt{-2}}),
 \qquad K=\mathbb Q(\sqrt{-6}).
-\]
+$$
 
 This is the splitting field of `f(X)=X⁴−2X²+3`. Its polynomial discriminant is `2¹⁰·3`, so no odd prime other than `3` can ramify. At `3`, `√(−2)` already belongs to `Q₃`. The splitting field is locally a compositum of quadratic extensions and has ramification index at most two, while `K/Q` already has index two there. Hence `L/K` is unramified at every odd prime. Both quadratic discriminants `−8,12` are even, so the dyadic clauses in the cited minimal-ramification definition impose no additional condition for this pair. Thus this is a permissible Rédei field, cyclic quartic over `K`.
 
 For `q=73,97`, we have `q≡1 mod 24`. The three pairwise Hilbert conditions for `(-2,3,q)` hold at `2,3,q,∞` and are automatic elsewhere. The gcd in (22) is one. If `r²≡−2 mod q`, the multiplicative symbol is
 
-\[
+$$
 (-1)^{[-2,3,q]}=\left(\frac{1+r}{q}\right). \tag{23}
-\]
+$$
 
 The two root choices agree because `(1+r)(1−r)=3` and `3` is a square modulo `q`. At `73` the roots are `12,61`, giving two nonresidues `13,62`. At `97` the roots are `17,80`, giving residues `18,81`. Therefore the additive values are `1` and `0`, respectively. Direct enumeration of roots of `f` independently gives zero roots at `73` and four roots at `97`; see Experiment B.
 

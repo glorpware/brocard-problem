@@ -27,15 +27,19 @@ for j in range(11, 22):
 **Proof idea:** Almost every increment in the block has a prime above $H$ to odd order. Such a prime belongs to just one increment. After removing a second explicit exceptional set, it contributes no valuation to any shifted factorial factor. These primes detect the transitions between adjacent rows. One more prime detects the initial row.
 
 To count the first exceptions, choose $c<b<1/(2c)$ and $\sigma=1-b\sqrt{\log L/L}$. The number of $m\le3N$ whose squarefree part has all primes at most $H$ is at most
+
 $$
- (3N)^\sigma\zeta(2\sigma)\prod_{p\le H}(1+p^{-\sigma}).
+(3N)^\sigma\zeta(2\sigma)\prod_{p\le H}(1+p^{-\sigma}).
 $$
+
 This follows by writing $m=d t^2$ and majorizing the indicator of $m\le3N$ by $(3N/m)^\sigma$ on that range. For large $N$, $\zeta(2\sigma)$ is bounded and the logarithm of the product is $O(H^{1-\sigma}\log\log H)=o(S)$ by the reciprocal-prime estimate and $bc<1/2$. Each exceptional integer spoils at most $H$ starts. The number of starts lost is at most $N\exp(-(b-c+o(1))S)$. For every other start, each $J+i$ with $1\le i<H$ has a prime $q_i>H$ of odd valuation. These primes are distinct.
 
 Write $f_j=j!-(-1)^j$. For $q_i\le J$ every $f_j$ in the block is a unit at $q_i$. For $q_i>J$ apply Wilson at $q_i$ itself. At $j<q_i$, setting $d=q_i-1-j$ gives
+
 $$
- f_j\equiv (-1)^{j+1}(1+d!)/d!\pmod{q_i}.
+f_j\equiv (-1)^{j+1}(1+d!)/d!\pmod{q_i}.
 $$
+
 Here $0\le d<H$; at $j\ge q_i$ we again have a unit. Exclude every $J$ for which a prime in $(J,J+H]$ divides $\prod_{0\le d\le H}(d!+1)$. The logarithm of that product is $O(H^2\log H)$, so at most $O(H^3\log H/\log N)=o(N)$ starts are lost. This addresses primes of the block itself as well as its composite increments.
 
 In squareclasses replace the row list by $W_J$ and the transitions $W_{J+i-1}W_{J+i}$. At $q_k$ the valuation parity of transition $i$ is exactly $v_{q_k}(J+i)\bmod2$. This matrix is the identity. For large $N$, the prime number theorem gives a prime $r\in((J+H)/2,J]$ uniformly in $J\in[N,2N]$, since $H=o(N)$. Each row has valuation one at $r$, so $r$ detects the initial row and kills all transitions. This proves full rank. In particular all detecting primes exceed $H$, a property needed for independence across different blocks.
@@ -44,4 +48,4 @@ In squareclasses replace the row list by $W_J$ and the transitions $W_{J+i-1}W_{
 
 **Plain statement:** Fix any integer function $D(p)\to\infty$ with $D(p)<p-1$. For every fixed $h\ge1$, the fraction of primes witnessing at least one run of $h$ consecutive nonsolutions at offsets $1\le j\le D(p)$ tends to one as the prime cutoff tends to infinity.
 
-**Proof idea:** Construct any fixed number $k$ of disjoint length-$h$ blocks, jointly independent. After choosing some blocks, take $N$ so large in I3.10 that $H$ exceeds $h$ and every prime in the previous squareclass support. Choose a good block beyond the earlier endpoints. Its detecting primes vanish on every old row, so independence holds even modulo the old span. Retain its first $h$ rows. For the resulting fixed collection the failure density is exactly $(1-2^{-h})^k$ by joint sign uniformity. Every one of these fixed offsets eventually lies within $D(p)$. Take an upper limit in the prime cutoff and only then let $k$ tend to infinity. This controls runs behind a varying prime. It gives no coverage theorem for a prespecified factorial index.
+**Proof idea:** Construct any fixed number $k$ of disjoint length $h$ blocks, jointly independent. After choosing some blocks, take $N$ so large in I3.10 that $H$ exceeds $h$ and every prime in the previous squareclass support. Choose a good block beyond the earlier endpoints. Its detecting primes vanish on every old row, so independence holds even modulo the old span. Retain its first $h$ rows. For the resulting fixed collection the failure density is exactly $(1-2^{-h})^k$ by joint sign uniformity. Every one of these fixed offsets eventually lies within $D(p)$. Take an upper limit in the prime cutoff and only then let $k$ tend to infinity. This controls runs behind a varying prime. It gives no coverage theorem for a prespecified factorial index.

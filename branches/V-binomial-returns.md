@@ -28,7 +28,7 @@ altered inputs identify the hypotheses a successful test must exploit.
 
 **Plain statement:** For $r_p=\rho(p)$ and $z_p=v_p(B_{r_p})$, $\rho(p^e)=r_pp^{\max(e-z_p,0)}$ for $e\ge1$. For any positive $d$, $\rho(d)$ is the least common multiple of its prime-power returns. At two, odd $b$ gives $(r_2,z_2)=(2,1+v_2(a))$.
 
-**Proof idea:** After the first return, raising to a prime-to-$p$ power keeps the valuation of the coefficient. Raising to $p$ increases it by one by the binomial expansion, also at two by $2XY$ with $X$ odd. Intersect the subgroups for the prime powers. For odd $p\nmid C$, scalar norm-one elements are the two signs, so $r_p$ divides $(p-(C/p))/2$. A generator of negative norm in a larger unit group needs its square before this computation in the totally positive group.
+**Proof idea:** After the first return, raising to a $\text{prime-to-}p$ power keeps the valuation of the coefficient. Raising to $p$ increases it by one by the binomial expansion, also at two by $2XY$ with $X$ odd. Intersect the subgroups for the prime powers. For odd $p\nmid C$, scalar norm-one elements are the two signs, so $r_p$ divides $(p-(C/p))/2$. A generator of negative norm in a larger unit group needs its square before this computation in the totally positive group.
 
 **Lean:** [`Brocard.Orders.all_returns`](../lean/Brocard/V/PrimePowerReturns.lean) The prime-power step follows from a divisibility equivalence for every divisor of the discriminant parameter, including composite moduli.
 
@@ -52,7 +52,7 @@ altered inputs identify the hypotheses a successful test must exploit.
 
 **Plain statement:** Suppose $p$ is odd, $p^2\parallel C$, $d=C/p^2$ and the Brown unit generates the top order. If the index in $\mathbb Z[\sqrt d]$ is $r>1$ with larger-order generator $x+y\sqrt d$, then $p\nmid y$, $r\mid(p-(d/p))/2$ and $v_p(U_r(2x,1))=1+v_p(L)$.
 
-**Proof idea:** The index is the first scalar return at $p$ in the larger order. The coefficient identity is $yU_r(2x,1)=pL$ with Lucas sequence $U_0=0,U_1=1,U_{j+2}=2xU_{j+1}-U_j$. This gives the depth exactly. For general comparisons take $x=pL/2$, $d=x^2-1$ and $C^*=p^2d$ for any odd prime $p\le k$. The first return is two with exactly the target depth. Even the actual $n=16,p=3$ attains depth three without attaining the full coordinate.
+**Proof idea:** The index is the first scalar return at $p$ in the larger order. The coefficient identity is $yU_r(2x,1)=pL$ with Lucas sequence $U_0=0,U_1=1,U_{j+2}=2xU_{j+1}-U_j$. This gives the depth exactly. For general comparisons take $x=pL/2$, $d=x^2-1$ and $C^\ast=p^2d$ for any odd prime $p\le k$. The first return is two with exactly the target depth. Even the actual $n=16,p=3$ attains depth three without attaining the full coordinate.
 
 **Lean:** [`Brocard.Orders.last_prime_return`](../lean/Brocard/V/LastPrimeReturn.lean) Frobenius on a square root in an algebraic closure gives the two possible half-orders. The final identity uses the Lucas multiplier defined by the Pell power.
 

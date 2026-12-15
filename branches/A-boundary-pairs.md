@@ -8,16 +8,20 @@ $H_N(t)$ for the minimum such height. A split $ab=N$ using whole
 blocks is accepted when $a\mid vb-u$ and $b\mid ua+v$.
 
 Take two different accepted splits in increasing order of $b$. Write
+
 $$
- (a_1,b_1)=(GV,BU),\qquad (a_2,b_2)=(BV,GU),\qquad C=UV.
+(a_1,b_1)=(GV,BU),\qquad (a_2,b_2)=(BV,GU),\qquad C=UV.
 $$
+
 Here $G,B,U,V$ are pairwise coprime positive integers, $G>B$, and
 $N=GBC$. The products $U,V$ are common to both $b$'s and both $a$'s
 respectively. By [A4.3](A-assignment-lists.md) equality of targets
 amounts to
+
 $$
- C\mid G-B,\qquad G\mid 1+CB^2,\qquad B\mid1+CG^2.       \tag{1}
+C\mid G-B,\qquad G\mid 1+CB^2,\qquad B\mid1+CG^2.       \tag{1}
 $$
+
 Complementing both assignments and restoring the order interchanges
 $U,V$ and sends $(u,v)$ to $(-v,u)$. These arguments are AI-written.
 
@@ -41,13 +45,17 @@ few shorter combinations.
 
 **Proof.** With $B=1$, (1) gives $G=C+1$. Arrange $U\ge V$ by
 complementation. Define
+
 $$
- e=(vU-u)/(GV),\qquad f=(uV+v)/(GU).
+e=(vU-u)/(GV),\qquad f=(uV+v)/(GU).
 $$
+
 They are integers by acceptance, and
+
 $$
- u=fU^2-eV,\qquad v=eV^2+fU.                            \tag{2}
+u=fU^2-eV,\qquad v=eV^2+fU.                            \tag{2}
 $$
+
 If $e=0$, primitivity gives $|v|=1$ and $U\mid u$ forces $U=1$,
 impossible at height at least two. The same reasoning gives $f\ne0$.
 Negate both coordinates if necessary to take $f>0$. If $U=V$ then
@@ -55,9 +63,11 @@ $U=V=1$ and $N=2$ forces both coordinates odd, hence $H\ge3$.
 
 Write $g=U-V\ge1$. Then $(V+1)H\ge fGU$. For $f\ge2$ this gives
 $H\ge2G>C+U+V$. For $g\ge3$ use
+
 $$
- GU-(V+1)(C+U+V)=V\big(U(g-2)-V-1\big)>0.
+GU-(V+1)(C+U+V)=V\big(U(g-2)-V-1\big)>0.
 $$
+
 Thus take $f=1$, $g=1$ or $2$. For $e\le-1$, (2) gives
 $u\ge U^2+V\ge C+U+V$. For $e=1$ we would have $u=v=G$ if $g=1$.
 If $g=2$ both $U,V$ are odd by coprimality, so $u,v$ would both be
@@ -85,9 +95,11 @@ height one. The nested bound then gives minimality.
 - [`Brocard.Draft.UnitHeight.Pair.nested_example`](../lean/drafts/UnitHeightNestedExample.lean) — Primitivity, the four tests, height and exclusion of the two height-one classes.
 
 **Proof.** Put
+
 $$
- u=U^2+V=C+2k+1,\qquad v=U-V^2=-C+2k+1<0 .
+u=U^2+V=C+2k+1,\qquad v=U-V^2=-C+2k+1<0 .
 $$
+
 Both are odd. Their difference is $2C$, their sum $2(2k+1)$
 and $\gcd(C,2k+1)=1$, so they are primitive and units modulo $C$.
 Modulo the odd integer $G$ the coordinates are $2k,2(k+1)$,
@@ -106,8 +118,9 @@ $(G,B)$ obtained from $(2,1)$ by repeating $(G,B)\mapsto(3G-B,G)$,
 when the factors are unions of blocks. They have precisely two
 assignments at $t=G+B\bmod N$. Choose $s=\pm1$ with
 $G+B\equiv2s\bmod5$. Then
+
 $$
- H_N(t)=(2(G+B)+s)/5,\qquad
+H_N(t)=(2(G+B)+s)/5,\qquad
  4N=5H_N(t)^2-2sH_N(t)+1.
 $$
 
@@ -136,17 +149,21 @@ the target. It fixes no assignment, so the upper bound three
 in [A4.28](A-assignment-lists.md) leaves exactly two.
 Now $T^2\equiv4\bmod5$, which gives the unique sign $s$.
 The integers $u=(2T+s)/5$ and $v=(2-sT)/5$ satisfy
+
 $$
- u-Tv=sN,\qquad su+2v=1,\qquad u^2+v^2=N.
+u-Tv=sN,\qquad su+2v=1,\qquad u^2+v^2=N.
 $$
+
 They are nonzero and primitive, hence also units modulo $N$ by
 the first equation and $T^2\equiv-1\bmod N$. Since $T\ge3$,
 $u\ge|v|$. For any representative $(x,y)$ both $ux+vy$ and
 $uy-vx$ are divisible by $N$ by reduction modulo $N$.
 Write the quotients as $a,b$. Then
+
 $$
- x=au-bv,\qquad y=av+bu,\qquad x^2+y^2=N(a^2+b^2).
+x=au-bv,\qquad y=av+bu,\qquad x^2+y^2=N(a^2+b^2).
 $$
+
 If $\max(|x|,|y|)<u$, we would have $0<x^2+y^2<2N$, forcing
 $a^2+b^2=1$. These four rotations all have height $u$, a
 contradiction. Substitute $2v=1-su$ to get the formula for $4N$.
@@ -170,9 +187,11 @@ congruences then bounds the entire modulus.
 
 **Proof.** Complement if necessary to have $U=m$. The two tests
 $GV\mid vBU-u$ and $BV\mid vGU-u$, with $(B,G)=1$, give
+
 $$
- BG\mid v(B+G)U-u.
+BG\mid v(B+G)U-u.
 $$
+
 If the right side is zero then $H\ge(B+G)U$. Otherwise
 $BG\le H((B+G)U+1)\le2HGU$ since $G\ge B+1$.
 Equality throughout would force $|u|=|v|=H$, contrary to

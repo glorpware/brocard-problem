@@ -4,14 +4,18 @@
 
 Let $n\ge304$. Suppose $X,Y$ are consecutive positive integers, all
 their prime divisors are at most $n$, and
+
 $$
- v_2(X)\ge v_2(n!)-2,\qquad v_3(X)\ge v_3(n!).
+v_2(X)\ge v_2(n!)-2,\qquad v_3(X)\ge v_3(n!).
 $$
+
 If $Y$ has exactly two distinct prime divisors then $XY$ has **at
 least seven**. In particular, this rules out the six-prime arrangement
+
 $$
- X=2^i3^j t^k z^l,\qquad Y=p^{r_0}q^{s_0}=X\pm1
+X=2^i3^j t^k z^l,\qquad Y=p^{r_0}q^{s_0}=X\pm1
 $$
+
 with positive exponents and six distinct primes. The argument also allows
 fewer primes on $X$. It gives no general six-prime classification when
 $Y$ has three or more prime divisors.
@@ -20,9 +24,11 @@ $Y$ has three or more prime divisors.
 
 Suppose $\omega(XY)\le6$ and put $H=\log\max(X,Y)$. Both 2 and 3
 divide $X$ and $p,q\ge5$. By T1.13, using $\log n>1$,
+
 $$
- n<3\cdot30^9 6^{9/2}(\log n)^5.
+n<3\cdot30^9 6^{9/2}(\log n)^5.
 $$
+
 Since $n/(\log n)^5$ is increasing for $n>e^5$, evaluation at
 $10^{30}$ with $\log(10^{30})<70$ proves $n<10^{30}$.
 The real logarithm estimate of Bugeaud, Mignotte and Siksek,
@@ -30,9 +36,11 @@ The real logarithm estimate of Bugeaud, Mignotte and Siksek,
 applies to the ratio of the smaller member to the larger. As in the
 [five-prime derivation](T4-logarithm-bounds.md), using all six factors
 as an upper bound yields
+
 $$
- H<1.4\cdot30^9 6^{9/2}\log2\log3\,(\log n)^4(1+\log(H/\log2)).
+H<1.4\cdot30^9 6^{9/2}\log2\log3\thinspace(\log n)^4(1+\log(H/\log2)).
 $$
+
 For each row below, evaluating this inequality at $H=2^B\log 2$
 gives a contradiction. The function $H/(1+\log(H/\log2))$
 increases for $H>\log2$, so every exponent is below $2^B$.
@@ -56,21 +64,26 @@ $2^{314}$ thus gives the full 294 zero bits required in the audit.
 Take $10^6\le n<10^{30}$. Write $d=\gcd(r_0,s_0)$,
 $u=r_0/d,\ v=s_0/d,\ W=p^u q^v$. Here **both parities of $d$ are
 allowed**. Since $W^2\equiv1\bmod24$, for $\ell=2,3$ lifting gives
+
 $$
- v_\ell(W^2-1)=v_\ell(Y^2-1)-v_\ell(d)\ge v_\ell(X)-v_\ell(d).
+v_\ell(W^2-1)=v_\ell(Y^2-1)-v_\ell(d)\ge v_\ell(X)-v_\ell(d).
 $$
+
 The exponent bound gives $v_\ell(d)<90$. Using the digit formula
 and $\log n<70<\min(102\log2,64\log3)$ gives
 $v_2(X)>n-105,\ v_3(X)>n/2-65$. Consequently
+
 $$
- v_2(W^2-1)\ge n-250,\qquad v_3(W^2-1)\ge n/2-250.
+v_2(W^2-1)\ge n-250,\qquad v_3(W^2-1)\ge n/2-250.
 $$
 
 Apply the [mixed interpolation determinant proof](T4-mixed-determinant.md)
 with
+
 $$
- \alpha=p^2,\qquad\beta=q^{-2},\qquad b_1=u,\qquad b_2=v.
+\alpha=p^2,\qquad\beta=q^{-2},\qquad b_1=u,\qquad b_2=v.
 $$
+
 Both rational bases are 1 modulo 24 and multiplicatively independent.
 The exponents are coprime, each below $2^{90}$, and
 $\alpha^{b_1}\beta^{-b_2}=W^2$.
@@ -88,20 +101,19 @@ Below are all changes to that proof.
   The normalized lower bound for
   $2(v_2(D)\log2+v_3(D)\log3)/N$ is the sum over
   $\ell=2,3$ of
-  $$
-    \log\ell\left(cK(L-1)-\frac{\max(0,cN-V)^2}{cN}\right),
-    \qquad c=v_\ell(24).
-  $$
+
+  $$\log\ell\left(cK(L-1)-\frac{\max(0,cN-V)^2}{cN}\right), \qquad c=v_\ell(24).$$
+
 * In the upper bound, the exponent forms are $f_p=2r,\ f_q=-2s$.
-  For the norm $\|Ar+Cs\|_*=\sqrt{A^2/4+C^2}$, their norms are
+  For the norm $\Vert Ar+Cs\Vert_\ast=\sqrt{A^2/4+C^2}$, their norms are
   1 and 2 and the norm of their sum is $\sqrt5$. Hence the
   maximum of the four corner values is $3+\sqrt5$.
-  Formula (3) holds with $G\ge(LS/6)\sqrt{RS/N}\,(3+\sqrt5)$.
+  Formula (3) holds with $G\ge(LS/6)\sqrt{RS/N}\thinspace(3+\sqrt5)$.
   In all rows $T=(R+S)2^{90}\le K2^{89}$ and $\log N<20$,
   giving the upper bound
-  $$
-    40+89(K-1)\log2+2K+G\log M
-  $$
+
+  $$40+89(K-1)\log2+2K+G\log M$$
+
   for the same normalized quantity, where $M$ is the interval endpoint.
 
 | Index interval | $\log M$ upper | $a$ | $K$ | $G$ | Lower | Upper |

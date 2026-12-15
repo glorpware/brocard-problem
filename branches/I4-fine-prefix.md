@@ -8,9 +8,11 @@ $y\to\infty$ with $y=o(n)$ from
 
 **Plain statement:** Given $r=\frac12\log y+O(1)$, there is a
 set $S$ of primes through $2Z$ such that
+
 $$
- 0<\sum_{p\in S}b_p-r=o((\log y)/y).
+0<\sum_{p\in S}b_p-r=o((\log y)/y).
 $$
+
 Moreover every prime through $2Z$ has
 $(y/\log y)b_p\gg y^{1/4}$. Thus one can make the excess
 very small using only signs that are strongly biased in the
@@ -31,21 +33,25 @@ $D\to\infty$ contains $O(D/\log D)$ primes, uniformly in its
 position. Here is a proof to specify exactly the input. Take
 $R=\lfloor D^{1/5}\rfloor$, let $\mu$ denote the Möbius
 function and put
+
 $$
- G=\sum_{r\le R}\mu(r)^2/\varphi(r),\qquad
+G=\sum_{r\le R}\mu(r)^2/\varphi(r),\qquad
  u_r=\frac{\mu(r)}{\varphi(r)G},\qquad
  \lambda_d=d\sum_{k\le R/d}\mu(k)u_{kd}\quad(d\le R).
 $$
+
 Then $G\ge\sum_{m\le R}1/m$ by grouping all integers by
 their radical. For squarefree $r$ the reciprocal sum over the
 positive integers with radical $r$ is $1/\varphi(r)$ by
 geometric series. We have $\lambda_1=1$, $|\lambda_d|\le d$
 and $\sum_{r\mid d,\ d\le R}\lambda_d/d=u_r$ by the divisor
 sum of $\mu$. Thus
+
 $$
- \sum_{d,e\le R}\frac{\lambda_d\lambda_e}{\operatorname{lcm}(d,e)}
+\sum_{d,e\le R}\frac{\lambda_d\lambda_e}{\operatorname{lcm}(d,e)}
   =\sum_{r\le R}\varphi(r)u_r^2=1/G
 $$
+
 by $\sum_{r\mid m}\varphi(r)=m$. Sum
 $(\sum_{d\mid m,\ d\le R}\lambda_d)^2$ over integers in the
 interval. This counts each prime above $R$ with weight one
@@ -53,10 +59,12 @@ and gives $D/G+O(R^4)$ after expansion. The at most $R$
 smaller primes do not affect the bound.
 
 **Fine adjustments.** Put
+
 $$
- \eta=\max\{(\log y)^{-1/2},(y\log n/(n\log y))^{1/2}\},
+\eta=\max\lbrace(\log y)^{-1/2},(y\log n/(n\log y))^{1/2}\rbrace,
  \qquad H=\eta Z^2/y.
 $$
+
 Here $\eta\to0$ by I4.27, $H=y^{1/2+o(1)}$.
 Partition $(Z,2Z]$ into intervals of length $H$, allowing
 a shorter final interval. Repeatedly pair the extreme
@@ -71,9 +79,11 @@ disjoint pairs.
 
 For each such $p<q$, the derivative of $\log x/(x-1)$ on
 this band gives
+
 $$
- a_p-a_q\asymp H\log y/Z^2=\eta\log y/y.
+a_p-a_q\asymp H\log y/Z^2=\eta\log y/y.
 $$
+
 By I4.27 the replacement error in using $b_p,b_q$ is
 $O((\log n)/n)=O(\eta^2\log y/y)$, so all increments
 $b_p-b_q$ are positive and of the same order as displayed.

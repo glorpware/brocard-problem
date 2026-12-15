@@ -18,16 +18,16 @@ and awaits a referee.
 
 The main window throughout the local-classification sections is
 
-\[
- n\ge32,\qquad p\text{ prime},\qquad p+2\le n<2p,
+$$
+n\ge32,\qquad p\text{ prime},\qquad p+2\le n<2p,
  \qquad p\equiv5,7\pmod8.
-\]
+$$
 
 Put
 
-\[
- G_{n,p}(W)=(W^2+p+1)^2-(n!+1).
-\]
+$$
+G_{n,p}(W)=(W^2+p+1)^2-(n!+1).
+$$
 
 A prime witness for A10.1 means an odd prime q at which both -p and -p-2
 are quadratic nonresidues. Zero is a square residue, so a zero character
@@ -39,19 +39,19 @@ is never counted as a witness.
 q dividing p+2, and 2 a nonsquare modulo q. If n!+1=m²,
 m=w²+p+1, and q^k divides n!, then
 
-\[
- q^k\mid w^2+p+2,
+$$
+q^k\mid w^2+p+2,
  \qquad -(p+2)\text{ is a square modulo }q^k.
-\]
+$$
 
 This statement needs neither primality of p nor the close-window bounds.
 The k=0 conclusion uses the one-element residue ring and is included.
 
 **Proof idea:** The factorization
 
-\[
- n!=(w^2+p)(w^2+p+2)
-\]
+$$
+n!=(w^2+p)(w^2+p+2)
+$$
 
 is exact. The first factor is a q-unit: if it were zero modulo q,
 then w² would equal 2 modulo q. Cancel that unit from the prime-power
@@ -65,18 +65,18 @@ local sufficiency statements that follow.
 ### A10.33 Complete companion criterion and all smooth local tests
 
 **Plain statement:** In the stated window, let q be an odd prime dividing p+2 with
-\((2/q)=-1\), and put
+$(2/q)=-1$, and put
 
-\[
- r=v_q(p+2),\qquad c=(p+2)/q^r.
-\]
+$$
+r=v_q(p+2),\qquad c=(p+2)/q^r.
+$$
 
 Then E=v_q(n!) is strictly greater than r. The quartic G_{n,p} has a
 root in the q-adic integers if and only if
 
-\[
- \boxed{r\text{ is even and }-c\bmod q\text{ is a nonzero square}.}\tag{C}
-\]
+$$
+\boxed{r\text{ is even and }-c\bmod q\text{ is a nonzero square}.}\tag{C}
+$$
 
 If C fails, the first impossible modulus at this prime is q^(r+1).
 Every lower power has the root W=0. If C passes, roots exist to all
@@ -94,16 +94,16 @@ from q>=3. Thus q^(r+1) divides n! in every case.
 
 **Necessity and first failure:** Modulo q,
 
-\[
- G_{n,p}(W)\equiv W^2(W^2-2).
-\]
+$$
+G_{n,p}(W)\equiv W^2(W^2-2).
+$$
 
 The nonsquare hypothesis forces W=0 modulo q. Its other factor
 W²+p is a unit. At precision q^(r+1), the equation therefore requires
 
-\[
- W^2\equiv-(p+2)\pmod{q^{r+1}},
-\]
+$$
+W^2\equiv-(p+2)\pmod{q^{r+1}},
+$$
 
 which holds precisely when r is even and -c is square modulo q.
 If that fails, there is no root at that power. At every power q^j
@@ -115,9 +115,9 @@ congruent to 1 modulo q. Simple-root Hensel lifting gives b, and
 would require W²=b-p-1=2 modulo q and is impossible. The other branch
 requires
 
-\[
- W^2=-b-p-1=-(p+2)-(b-1).
-\]
+$$
+W^2=-b-p-1=-(p+2)-(b-1).
+$$
 
 Its valuation is r and its leading unit is -c, since E>r. The usual
 odd-prime square criterion therefore proves sufficiency and gives
@@ -176,21 +176,21 @@ Let p>=5 be prime with p=5 or 7 mod 8 and let n>=p+2. Assume:
 Every actual exceptional lower-square configuration satisfies H and C.
 For each integer 1<=r<p, put
 
-\[
+$$
 M_r=(2r+1)p-2r^2=2r(p-r)+p>0,
 \qquad x=p-2r,
 \qquad D=p(p+2).
-\]
+$$
 
 Then M_r is odd, M_r=p mod 4, and
 
-\[
+$$
 D=x^2+2M_r,\qquad
 \left(\frac{-p}{M_r}\right)
 =\left(\frac{M_r}{p}\right)
 =\left(\frac{-2r^2}{p}\right)
 =\left(\frac{-2}{p}\right)=-1.\tag{1}
-\]
+$$
 
 The first equality in the Jacobi calculation follows from reciprocity:
 M_r and p have the same residue modulo 4, so the reciprocity sign cancels
@@ -211,9 +211,9 @@ v_q(M_r)=v_q(D-x^2) must be even, a contradiction.
 Thus any negative-character prime occurring to odd multiplicity is
 unramified in D. From D=x^2 mod q, x is then a unit and
 
-\[
+$$
 \left(\frac{-p-2}{q}\right)=\left(\frac{-p}{q}\right)=-1.
-\]
+$$
 
 Equation (1) guarantees at least one such prime. By H it must exceed n.
 
@@ -221,9 +221,9 @@ Equation (1) guarantees at least one such prime. By H it must exceed n.
 
 Every M_r has a prime divisor q_r>n. Moreover,
 
-\[
+$$
 M_r=c_rq_r,\qquad c_r\text{ positive and odd},\qquad c_r<2r+1.\tag{2}
-\]
+$$
 
 The bound follows from q_r>n>p and M_r/p<2r+1. In fact
 M_r<=p(p+2)/2<p^2 for p>2. Thus q_r is the unique prime divisor of M_r
@@ -232,9 +232,9 @@ above n, and occurs to exponent one.
 Optional exact corollary: q_r are distinct for 1<=r<=(p-1)/2. If a
 prime q>n>p divides both M_r and M_s, then it divides
 
-\[
+$$
 M_r-M_s=2(r-s)(p-r-s).
-\]
+$$
 
 For distinct r,s in this half interval, neither nonzero factor on the
 right can be divisible by q, because its absolute value is <p.
@@ -246,9 +246,9 @@ from this count in the present note.
 
 Under the same hypotheses with p>7, each of
 
-\[
+$$
 p,\quad3p-2,\quad5p-8,\quad7p-18,\quad9p-32,\quad11p-50
-\]
+$$
 
 is prime. Actual A10.15 configurations have p>=17, so these six values
 are distinct. Here is a concise proof from (2).
@@ -275,8 +275,8 @@ are distinct. Here is a concise proof from (2).
 
 #### Standalone first form
 
-For every prime \(p\equiv5,7\pmod8\), there is a simultaneous
-nonsquare witness \(q\mid3p-2\), so \(q\le3p-2\). If \(3p-2\)
+For every prime $p\equiv5,7\pmod8$, there is a simultaneous
+nonsquare witness $q\mid3p-2$, so $q\le3p-2$. If $3p-2$
 is composite, such a witness lies below p. Thus the necessary primality
 of 3p-2 under H does not require C. For r=1,
 gcd(p-2,3p-2)=gcd(p-2,4)=1. Hence every negative Jacobi factor from
@@ -288,10 +288,10 @@ short specialization of the mechanism of A10.4.
 
 For actual p>7, the prime pattern implies
 
-\[
+$$
 p=2\pmod3,\qquad p=1\text{ or }2\pmod5,
-\qquad p\bmod7\in\{1,4,5,6\}.
-\]
+\qquad p\bmod7\in\lbrace1,4,5,6\rbrace.
+$$
 
 Together with p=5 or 7 mod 8, the first two conditions give
 p mod 120 in {47,71,77,101}.
@@ -299,15 +299,15 @@ p mod 120 in {47,71,77,101}.
 These six of the necessary primes are not sufficient, and they are not all
 of the necessary primes: [A10.39](#a1039-the-even-half-of-the-norm-family-heuristic)
 adds 4p-1 and 8p-9 from the other half of the same family. The actual Wilson candidate
-\((n,p)=(274,167)\) passes the full companion and exceptional-prime tests,
+$(n,p)=(274,167)$ passes the full companion and exceptional-prime tests,
 and all six numbers
 
-\[
+$$
 167,\ 499,\ 827,\ 1151,\ 1471,\ 1787
-\]
+$$
 
 are prime. Nevertheless its least A10.1 witness is 23: both
-\(-167\equiv17\) and \(-169\equiv15\pmod{23}\) are nonsquares.
+$-167\equiv17$ and $-169\equiv15\pmod{23}$ are nonsquares.
 This example is independently checked in the computation report.
 Its value 4p-1=667=23*29 is composite, and 23 is exactly the witness (A10.39).
 No sufficiency for Brown solutions or for all local tests is asserted.
@@ -318,27 +318,25 @@ No sufficiency for Brown solutions or for all local tests is asserted.
 
 #### Statement
 
-**Plain statement:** Let \(n,m,w,t\in\mathbb N\) with \(t\ge2\). Suppose
+**Plain statement:** Let $n,m,w,t\in\mathbb N$ with $t\ge2$. Suppose
 
-\[
+$$
 n!+1=m^2,\qquad m=w^2+t^2-1.
-\]
+$$
 
 Then **n<2t+3**. More specifically:
 
 1. If t is odd and 3 does not divide t, then n<2t-3.
 2. If t is even and 3 does not divide t, then n<2t+3.
 3. If 3 divides t, then
-   \[
-   v_3(n!)\le 2v_3(t),\qquad n\le6v_3(t)+2,
-   \qquad t\ge3^{\lceil v_3(n!)/2\rceil}.
-   \]
+
+   $$v_3(n!)\le 2v_3(t),\qquad n\le6v_3(t)+2, \qquad t\ge3^{\lceil v_3(n!)/2\rceil}.$$
 
 Consequently, for n>=3, a distance s=t^2-1 of this form satisfies
 
-\[
+$$
 4(s+1)>(n-3)^2.
-\]
+$$
 
 The first two bounds are explicit certificates, not claims of optimal constants.
 
@@ -352,9 +350,9 @@ Choose L=2t-3 if t is odd and L=2t+3 if t is even. Then L is positive,
 L=3 mod 4, and gcd(t,L)=gcd(t,3)=1. Its factorization therefore contains a
 prime q=3 mod 4 to odd exponent, and q does not divide t. Modulo q,
 
-\[
+$$
 t\equiv\pm3/2,\qquad 2-t^2\equiv-1/4.
-\]
+$$
 
 Both -t^2 and 2-t^2 are nonzero negatives of squares, hence nonsquares
 modulo q. If q<=n, the Brown equation gives m=+1 or -1 modulo q, while
@@ -365,16 +363,16 @@ Thus n<q<=L, proving the stated parity bounds.
 
 Factor exactly:
 
-\[
+$$
 n!=(w^2+t^2)(w^2+t^2-2).
-\]
+$$
 
 The second factor is w^2+1 modulo 3 and is a 3-adic unit. In the first
 factor there is no cancellation between the two square terms at 3:
 
-\[
+$$
 v_3(w^2+t^2)=2\min(v_3(w),v_3(t))\le2v_3(t),
-\]
+$$
 
 with the obvious interpretation for w=0. Indeed, after removing their
 common 3-power, a sum of two squares with at least one unit is 1 or 2
@@ -415,8 +413,8 @@ The cumulative counts are:
 | 20001–100000 | 3278 | 1127 | 954 | 505 | 89 | 22 | 13 | 4 | 2 |
 | 32–100000 | 4326 | 1517 | 1258 | 671 | 135 | 38 | 21 | 7 | 5 |
 
-The five final pairs are \((274,167)\), \((6950,6101)\),
-\((11976,6101)\), \((66598,62927)\), and \((94389,62927)\).
+The five final pairs are $(274,167)$, $(6950,6101)$,
+$(11976,6101)$, $(66598,62927)$, and $(94389,62927)$.
 Their existing A10.1 witnesses still exclude each one.
 
 Reproduction (about one minute; it recomputes both baseline tables of A10.29):
@@ -456,9 +454,9 @@ No claim asserts that 107 bounds the least witness in general: A10.30 found
 that bound only for n up to 100000. A targeted extension beyond that range
 found the exact Wilson pair
 
-\[
- (n,p)=(119191,115781).
-\]
+$$
+(n,p)=(119191,115781).
+$$
 
 Both p and p+2=115783 are prime. The companion condition passes.
 Every A10.1 prime test q<=107 passes, and the report supplies 27 explicit
@@ -467,17 +465,17 @@ lift to every q-power. The dyadic branch also passes, as p=5 modulo 8.
 
 Nevertheless the exceptional-prime test fails:
 
-\[
- A\equiv1348\pmod p,
+$$
+A\equiv1348\pmod p,
  \qquad A/2\equiv674\pmod p,
-\]
+$$
 
 and 674 is a nonresidue. The first exceptional failure is therefore p³.
 An exact factorial independently reproduces the modular product:
 
-\[
- n!\bmod p^3=18083668938951.
-\]
+$$
+n!\bmod p^3=18083668938951.
+$$
 
 The least full A10.1 witness is 149, so the pair is still excluded once
 that larger prime is admitted. This is one targeted example, not an
@@ -501,9 +499,9 @@ every q in Q, so none of those q is an A10.1 witness.
 **Proof idea:** For every finite set Q of odd primes, let L=8 times their product.
 Dirichlet's theorem gives infinitely many primes
 
-\[
+$$
 p=-1\pmod L.
-\]
+$$
 
 Such primes are 7 mod 8, and for every q in Q one has -p=1 mod q.
 Thus none of those q can be a simultaneous nonsquare witness. In
@@ -532,9 +530,9 @@ and no referee yet, so nothing may build on it.
 is 5 or 7 modulo 8, n at least p+2, no A10.1 witness up to n, and the
 companion criterion). For an integer j with 0 <= j <= (p-3)/2 put
 
-\[
+$$
 N_j=p(p+2)-(p-1-2j)^2=4(j+1)p-(2j+1)^2 .
-\]
+$$
 
 Then every N_j has a prime divisor q_j>n, and N_j=c_j q_j with c_j positive,
 odd and less than 4(j+1). In particular, for p>7:
@@ -557,9 +555,7 @@ exceptional prime.
    gives (p/N_j)(N_j/p)=(-1)^((p-1)/2), because (N_j-1)/2 is odd. Also
    (N_j/p)=(-(2j+1)^2/p)=(-1/p)=(-1)^((p-1)/2). So (p/N_j)=1 and
 
-   \[
-   \left(\frac{-p}{N_j}\right)=-1 .
-   \]
+   $$\left(\frac{-p}{N_j}\right)=-1 .$$
 
    This step holds for every odd prime p; it needs no condition modulo 8.
 3. So some prime q divides N_j to an odd power with (-p/q)=-1. If q divided

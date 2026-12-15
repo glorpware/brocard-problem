@@ -14,12 +14,14 @@ coefficient is itself a written proof candidate.
 Let $K(N,H)$ count Brown indices in $[N,N+H]$ and $L_n(U)$ count
 positive $m>1$ with $m^2-1=R n!$ for $1\le R\le U$ integral.
 The strongest short-range statements, C5.141 and C5.143, propose
+
 $$
 \begin{aligned}
  H=o(N/\log N) &\implies K(N,H)\le(1/(2\log2)+o(1))\log N,\\
  \log U=o(n) &\implies L_n(U)\le(1/(2\log2)+o(1))\log n.
 \end{aligned}
 $$
+
 The second includes the first by taking $n=N$ and
 $U=(N+H)!/N!$. The proofs handle different spacing assumptions.
 The first has further bounds for several prescribed signs and

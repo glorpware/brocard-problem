@@ -39,23 +39,23 @@ mathematical priority is made.
 
 ## Findings and scope
 
-**V1, direct relevance to Brocard.** With \(F=n!=Ds^2\), \(D\) squarefree,
-the binomial Pell order with radicand \(C=F/(\lfloor n/2\rfloor!)^2\)
-has the support mass necessary for primitivity through \(10^7\) and
+**V1, direct relevance to Brocard.** With $F=n!=Ds^2$, $D$ squarefree,
+the binomial Pell order with radicand $C=F/(\lfloor n/2\rfloor!)^2$
+has the support mass necessary for primitivity through $10^7$ and
 eventually (V1.4–V1.8). There is no numerical onset for the eventual
 binomial theorem. V1.11 is a candidate asymptotic reduction to a single
 prime conductor; V1.13 is a candidate effective different-order
-construction using even-valuation primes through \(\lfloor4\sqrt n\rfloor\)
-for \(n\ge65536\). V1.15's greedy scan through 5000 has maximum multiplier
+construction using even-valuation primes through $\lfloor4\sqrt n\rfloor$
+for $n\ge65536$. V1.15's greedy scan through 5000 has maximum multiplier
 210. Primitivity does not bound the height of the generator, and does
 not by itself exclude an additional Brown solution.
 
 **V2, signed factorials and square shifts.** V2.5 classifies the powerful
-values of \(k!\pm j!\), \(k>j\ge2\): 4, 8, 144, and \(13!-10!\).
+values of $k!\pm j!$, $k>j\ge2$: 4, 8, 144, and $13!-10!$.
 The last is not a perfect power. V2.6 reduces signed triple squares
 to the two fixed positive square shifts and two isolated solutions.
-V2.15 checks both fixed shifts through 100000: \(n!+4\) has no square
-for \(4\le n\le100000\), while \(n!+144\) is square only at \(n=7\).
+V2.15 checks both fixed shifts through 100000: $n!+4$ has no square
+for $4\le n\le100000$, while $n!+144$ is square only at $n=7$.
 The same scan recovers the three known Brown indices in that interval.
 This is not a new Brown search frontier. V2.11–12 give candidate
 uniform small-square-shift exclusion and the least-shift logarithmic
@@ -72,7 +72,7 @@ unconditional asymptotic exponent restrictions for sufficiently large
 multinomials with exponential size, and abc-dependent power gaps.
 V3.11–V3.14 extend the candidate scalar radical criterion to general
 proportions and constrain its sharp uniform cap to
-\([0.1427045,0.14275]\). The rational lower/upper certificates replay.
+$[0.1427045,0.14275]$. The rational lower/upper certificates replay.
 The upper-cap example disproves a proposed *radical margin*, not a
 claim that an adjacent square actually occurs. The asymptotic analytic
 assembly remains unrefereed. All abc-dependent conclusions concern
@@ -83,7 +83,7 @@ classification to 2000. V4.12 then leaves exactly 525 unresolved
 indices in 2001..5000 (first 4344); V4.16 excludes all indices from
 4344 through 10000, conditional only on correctness of its written
 mathematical reductions, not on abc. Thus the finite sieve gives only
-\(2!=1^3+1^3\) and no positive difference of cubes through 10000,
+$2!=1^3+1^3$ and no positive difference of cubes through 10000,
 allowing unrestricted gcd. The newer recursive Eisenstein argument
 V4.13 is still a candidate proof, and a finite computation agreeing
 in two implementations does not independently establish its shared

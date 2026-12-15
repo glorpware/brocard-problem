@@ -18,7 +18,7 @@ $N_n=u v$. Each prime $p\le n$ occurs with positive exponent in $N_n$, and
 its entire block must go to exactly one of $u,v$. Give every assignment
 probability $2^{-\pi(n)}$.
 
-On a common probability space, let $(\epsilon_p)_p$ be independent signs with
+On a common probability space, let $(\epsilon_p) _ p$ be independent signs with
 $\Pr(\epsilon_p=1)=\Pr(\epsilon_p=-1)=1/2$. Define
 
 $$
@@ -60,7 +60,9 @@ fourth cumulant is negative, which excludes a Gaussian law.
 
 The variance
 
-$$V=\sum_p a_p^2$$
+$$
+V=\sum_p a_p^2
+$$
 
 is finite by comparison with $\sum_{m\ge2}(\log m/(m-1))^2$. Therefore the
 series defining $X$ converges in $L^2$ by orthogonality. It also converges
@@ -93,7 +95,9 @@ $\eta\downarrow0$, proves $X_n\to X$ almost surely.
 
 The characteristic function is
 
-$$\phi(t)=\prod_p\cos(t a_p).$$
+$$
+\phi(t)=\prod_p\cos(t a_p).
+$$
 
 The products converge uniformly on compact real intervals because
 $\sum_p a_p^2<\infty$. They are also the characteristic functions of
@@ -126,12 +130,14 @@ $$
 
 Thus, for every $0<c<\pi/4$, there is a $T_c$ such that
 
-$$|\phi(t)|\le e^{-c|t|}\qquad(|t|\ge T_c).\tag{I4.4.2}$$
+$$
+|\phi(t)|\le e^{-c|t|}\qquad(|t|\ge T_c).\tag{I4.4.2}
+$$
 
 Fourier inversion gives the bounded continuous density
 
 $$
-f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\phi(t)\,dt.
+f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\phi(t)\thinspace dt.
 \tag{I4.4.3}
 $$
 
@@ -149,7 +155,7 @@ Separate the primes into odd and even positions in increasing prime order,
 and write $X=Y_0+Y_1$ for the independent subseries. For either subsequence,
 
 $$
-T_j(y):=\sum_{\substack{p>y\\p\text{ in subsequence }j}}a_p^2
+T_j(y):=\sum_{\substack{p>y\cr p\text{ in subsequence }j}}a_p^2
 \sim\frac12T(y).
 $$
 
@@ -163,9 +169,11 @@ Neither density is identically zero, because its integral is one. A
 nonzero real-analytic function has isolated real zeros, and hence at most
 countably many. For every real $x$,
 
-$$f(x)=\int_{\mathbb R}g_0(x-y)g_1(y)\,dy>0.$$
+$$
+f(x)=\int_{\mathbb R}g_0(x-y)g_1(y)\thinspace dy>0.
+$$
 
-The integrand is positive for $g_1(y)\,dy$-almost every $y$, and that measure
+The integrand is positive for $g_1(y)\thinspace dy$-almost every $y$, and that measure
 has total mass one. The convolution is continuous, so it equals the
 continuous density (I4.4.3) at every point, not just almost everywhere.
 Smoothness alone would not imply this positivity; the independent
@@ -192,7 +200,7 @@ the moments; no numerical value of $f(0)$ is part of I4.4.
 
 ### I4.6 Exact coupling error and its asymptotic constant
 
-**Plain statement:** Let $s_p(n)$ be the sum of the base-$p$ digits of $n$.
+**Plain statement:** Let $s_p(n)$ be the sum of the base $p$ digits of $n$.
 For the common-sign coupling, the exact mean-square error is
 
 $$
@@ -215,7 +223,7 @@ $1.2606614015$. This asymptotic specifies no finite numerical cutoff.
 
 **Proof idea:** Legendre's digit-sum identity gives the exact coefficient
 error. An elementary digit bound controls small primes. For primes of
-size comparable to $n$, the error is governed by $\{n/p\}$; scaled prime
+size comparable to $n$, the error is governed by $\lbrace n/p\rbrace$; scaled prime
 counting turns its squared contribution into a convergent integral.
 Partial summation supplies the tail, and Stirling's expansion evaluates
 the integral constant.
@@ -224,17 +232,21 @@ the integral constant.
 
 Legendre's formula is
 
-$$v_p(n!)=\frac{n-s_p(n)}{p-1}.$$
+$$
+v_p(n!)=\frac{n-s_p(n)}{p-1}.
+$$
 
 Subtracting $b_{n,p}$ from $a_p$ and using orthogonality of the centered
 signs gives (I4.6.1).
 
 For every integer base $p\ge2$ and $n\ge1$,
 
-$$s_p(n)\le\frac{(p-1)\log(n+1)}{\log p}.\tag{I4.6.3}$$
+$$
+s_p(n)\le\frac{(p-1)\log(n+1)}{\log p}.\tag{I4.6.3}
+$$
 
 To prove this, write $n=\sum_jd_jp^j$. The product $\prod_j(d_j+1)$ counts
-the distinct integers whose base-$p$ digits are at most the respective
+the distinct integers whose base $p$ digits are at most the respective
 $d_j$. All lie between zero and $n$, so the product is at most $n+1$.
 Concavity of $\log$ gives
 $\log(d+1)\ge d\log p/(p-1)$ for $0\le d\le p-1$. Summing over the
@@ -269,21 +281,25 @@ generally loose upper estimate.
 The [prime number theorem, NIST DLMF (27.2.3)](https://dlmf.nist.gov/27.2.E3)
 implies
 
-$$\sum_{p>y}a_p^2\sim\frac{\log y}{y}.\tag{I4.6.5}$$
+$$
+\sum_{p>y}a_p^2\sim\frac{\log y}{y}.\tag{I4.6.5}
+$$
 
 Replacing $(p-1)^{-2}$ by $p^{-2}$ changes the tail by
 $O((\log y)^2/y^2)$. For $g(x)=(\log x)^2/x^2$, partial summation gives
 
 $$
-\sum_{p>y}g(p)=-g(y)\pi(y)-\int_y^\infty\pi(x)g'(x)\,dx.
+\sum_{p>y}g(p)=-g(y)\pi(y)-\int_y^\infty\pi(x)g'(x)\thinspace dx.
 $$
 
 The boundary term is asymptotic to $-\log y/y$. Since
 $-g'(x)=2\log x(\log x-1)/x^3$, the integral with the minus sign is
 asymptotic to
 
-$$2\int_y^\infty\frac{\log x-1}{x^2}\,dx
-=\frac{2\log y}{y}.$$
+$$
+2\int_y^\infty\frac{\log x-1}{x^2}\thinspace dx
+=\frac{2\log y}{y}.
+$$
 
 The relative prime-counting error is uniformly small for $x\ge y$ as
 $y\to\infty$, and the integrand is eventually nonnegative. This proves
@@ -293,7 +309,9 @@ $y\to\infty$, and the integrand is eventually nonnegative. This proves
 
 The correction at two changes the squared-error sum by at most
 
-$$\frac{4\log2\log(n+1)+4(\log2)^2}{n^2},$$
+$$
+\frac{4\log2\log(n+1)+4(\log2)^2}{n^2},
+$$
 
 which is negligible compared with $\log n/n$. Consider the uncorrected
 coefficients for this asymptotic calculation.
@@ -303,7 +321,7 @@ has $p^2>n$, so $v_p(n!)=\lfloor n/p\rfloor$. Exactly,
 
 $$
 a_p-\frac{v_p(n!)\log p}{n}
-=\frac{\log p}{n}\left\{\frac np\right\}
+=\frac{\log p}{n}\left\lbrace\frac np\right\rbrace
 +\frac{\log p}{p(p-1)}.
 \tag{I4.6.6}
 $$
@@ -312,17 +330,19 @@ The second term is $O_\eta(\log n/n^2)$ uniformly on this interval and
 is negligible, including its cross terms. Also $\log p/\log n\to1$
 uniformly there. From the prime number theorem, the measures
 
-$$\frac{\log n}{n}\sum_{\eta n\le p\le n}\delta_{p/n}$$
+$$
+\frac{\log n}{n}\sum_{\eta n\le p\le n}\delta_{p/n}
+$$
 
 converge to Lebesgue measure on $[\eta,1]$. This follows for intervals
 directly from prime counting, and then for bounded Riemann-integrable
-functions by step-function approximation. The function $\{1/x\}^2$
+functions by step-function approximation. The function $\lbrace1/x\rbrace^2$
 has only finitely many discontinuities on this fixed interval. Hence
 
 $$
 \frac n{\log n}\sum_{\eta n\le p\le n}
 \left(a_p-\frac{v_p(n!)\log p}{n}\right)^2
-\longrightarrow\int_\eta^1\{1/x\}^2\,dx.
+\longrightarrow\int_\eta^1\lbrace1/x\rbrace^2\thinspace dx.
 \tag{I4.6.7}
 $$
 
@@ -330,31 +350,37 @@ For $p<\eta n$, (I4.6.3) bounds the limsup of the same normalized sum
 by $\eta$, since
 
 $$
-\frac n{\log n}\,
+\frac n{\log n}\thinspace
 \frac{\pi(\eta n)\log^2(n+1)}{n^2}\longrightarrow\eta.
 $$
 
 Letting $\eta\downarrow0$ gives the inside contribution
 
-$$I=\int_0^1\{1/x\}^2\,dx
-   =\int_1^\infty\frac{\{t\}^2}{t^2}\,dt.$$
+$$
+I=\int_0^1\lbrace1/x\rbrace^2\thinspace dx
+   =\int_1^\infty\frac{\lbrace t\rbrace^2}{t^2}\thinspace dt.
+$$
 
 On each unit interval,
 
 $$
-\int_k^{k+1}\frac{(t-k)^2}{t^2}\,dt
+\int_k^{k+1}\frac{(t-k)^2}{t^2}\thinspace dt
 =2-\frac1{k+1}-2k\log(1+1/k).
 $$
 
 Writing $H_j=\sum_{i=1}^j1/i$, the sum through $k=K$ is
 
-$$2K+1-H_{K+1}-2K\log(K+1)+2\log(K!).$$
+$$
+2K+1-H_{K+1}-2K\log(K+1)+2\log(K!).
+$$
 
 The [logarithmic Stirling expansion, NIST DLMF
 (5.11.1)](https://dlmf.nist.gov/5.11.E1) and
 $H_{K+1}-\log K\to\gamma$ therefore give
 
-$$I=\log(2\pi)-\gamma-1.$$
+$$
+I=\log(2\pi)-\gamma-1.
+$$
 
 Adding the tail coefficient one proves (I4.6.2).
 
@@ -362,7 +388,9 @@ Adding the tail coefficient one proves (I4.6.2).
 
 For any real-valued function with Lipschitz constant one,
 
-$$|\mathbb Eh(X_n)-\mathbb Eh(X)|\le\sqrt{E_n}.$$
+$$
+|\mathbb Eh(X_n)-\mathbb Eh(X)|\le\sqrt{E_n}.
+$$
 
 Both the first and second Wasserstein distances are therefore at most
 $\sqrt{E_n}=O(\sqrt{\log n/n})$. This is the cost of the specified
@@ -373,7 +401,7 @@ coupling; no assertion of optimality is made.
 ### I4.7 A local law at a proved shrinking scale
 
 **Plain statement:** Let $F_n,F$ be the distribution functions of $X_n,X$,
-and let $M=\|f\|_\infty$. Whenever $0<E_n<1$, their Kolmogorov distance
+and let $M=\Vert f\Vert_\infty$. Whenever $0<E_n<1$, their Kolmogorov distance
 satisfies
 
 $$
@@ -398,8 +426,10 @@ distribution functions at the two ends of a short interval.
 
 For every $h>0$,
 
-$$F_n(x)\le F(x+h)+\Pr(|X_n-X|>h)
-\le F(x)+Mh+2\exp\left(-\frac{h^2}{2E_n}\right),$$
+$$
+F_n(x)\le F(x+h)+\Pr(|X_n-X|>h)
+\le F(x)+Mh+2\exp\left(-\frac{h^2}{2E_n}\right),
+$$
 
 using the Rademacher deviation bound proved in I4.4. The reverse comparison
 is identical. For $0<E_n<1$, choose
@@ -411,12 +441,14 @@ $\log(1/E_n)\sim\log n$, giving the stated rate.
 An alternative bound valid for every $n\ge4$ follows from Chebyshev's
 inequality:
 
-$$d_K(F_n,F)\le Mh+E_n/h^2
+$$
+d_K(F_n,F)\le Mh+E_n/h^2
 \quad\Longrightarrow\quad
-d_K(F_n,F)\le3\,2^{-2/3}M^{2/3}E_n^{1/3}.$$
+d_K(F_n,F)\le3\thinspace2^{-2/3}M^{2/3}E_n^{1/3}.
+$$
 
 The sharper asymptotic statement (I4.7.1) uses the additional exponential
-deviation bound. The constants $M$ and $K=\|f'\|_\infty$ are finite by
+deviation bound. The constants $M$ and $K=\Vert f'\Vert_\infty$ are finite by
 I4.4; no explicit numerical values are required. For every $w>0$,
 
 $$
@@ -458,7 +490,7 @@ builds the blocks independently, and counts divisor products using two
 halves, sorted products and exact integer intervals. Their complete rows
 must agree before a certificate is written.
 
-| $n$ | Ordered assignments | $|X_n|\le\log2$ | $|X_n|\le\log(3/2)$ | Factor ratio $\le2$ | Factor gap $\le n$ |
+| $n$ | Ordered assignments | $\vert X_n\vert\le\log2$ | $\vert X_n\vert\le\log(3/2)$ | Factor ratio $\le2$ | Factor gap $\le n$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4 | 4 | 4 | 2 | 2 | 2 |
 | 5 | 8 | 8 | 6 | 2 | 2 |
@@ -523,26 +555,32 @@ inside the primary enclosure.
 The primary program reduces an integer $q$ as $q=2^e r$, $1\le r<2$,
 and puts $z=(r-1)/(r+1)\in[0,1/3)$. It uses 32 terms of
 
-$$\log r=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}+R,
-\qquad 0\le R\le\frac{2z^{65}}{65(1-z^2)}.$$
+$$
+\log r=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}+R,
+\qquad 0\le R\le\frac{2z^{65}}{65(1-z^2)}.
+$$
 
 The same formula with $z=1/3$ encloses $\log2$. Every term is bounded
 using integer division at scale $10^{24}$; the positive remainder is
 rounded upward. All moment arithmetic thereafter retains rational
 enclosures. Prime blocks use a sieve and factorial valuations use floor
 sums. The independent program instead generates primes by trial division
-and uses the base-$p$ digit-sum identity for factorial valuations.
+and uses the base $p$ digit-sum identity for factorial valuations.
 
 For an integer cutoff $P\ge3$, monotonicity and comparison with all integers give
 
-$$\sum_{p>P}a_p^2\le
+$$
+\sum_{p>P}a_p^2\le
 \left(\frac{P+1}{P}\right)^2
-\frac{\log^2P+2\log P+2}{P},$$
+\frac{\log^2P+2\log P+2}{P},
+$$
 
-$$\sum_{p>P}a_p^4\le
+$$
+\sum_{p>P}a_p^4\le
 \left(\frac{P+1}{P}\right)^4\frac1{P^3}
 \left(\frac{\log^4P}{3}+\frac{4\log^3P}{9}
-+\frac{4\log^2P}{9}+\frac{8\log P}{27}+\frac8{81}\right).$$
++\frac{4\log^2P}{9}+\frac{8\log P}{27}+\frac8{81}\right).
+$$
 
 These are integral bounds for $(\log x/x)^2$ and $(\log x/x)^4$.
 They require no numerical prime number theorem and are deliberately
@@ -558,8 +596,10 @@ the arithmetic runtime.
 
 Write
 
-$$A_n=\sum_{p\le n}(a_p-b_{n,p})^2,\qquad
-E_n=A_n+\sum_{p>n}a_p^2.$$
+$$
+A_n=\sum_{p\le n}(a_p-b_{n,p})^2,\qquad
+E_n=A_n+\sum_{p>n}a_p^2.
+$$
 
 | $n$ | Lower bound on $nA_n/\log n$ | Upper bound |
 | ---: | ---: | ---: |
@@ -583,19 +623,25 @@ error. Confusing $A_n$ with $E_n$ would miss most of the leading constant.
 atoms, each of mass $2^{-\pi(n)}$. If $h_n>0$ and
 $2^{\pi(n)}h_n\to0$, then for any fixed real $x$ the quantities
 
-$$\frac{\Pr(|X_n-x|\le h_n)}{2h_n}$$
+$$
+\frac{\Pr(|X_n-x|\le h_n)}{2h_n}
+$$
 
 cannot converge to the strictly positive finite value $f(x)$.
 For the plateau window
 
-$$h_n=\frac2n\operatorname{arsinh}\left(\frac{n}{2\sqrt{N_n}}\right)
-\sim\frac1{\sqrt{N_n}},$$
+$$
+h_n=\frac2n\operatorname{arsinh}\left(\frac{n}{2\sqrt{N_n}}\right)
+\sim\frac1{\sqrt{N_n}},
+$$
 
 the exact probability is
 
-$$\Pr(|X_n|\le h_n)
-=2^{1-\pi(n)}\mathbf1_{\{n!+1\text{ is a square}\}}.
-\tag{I4.9.1}$$
+$$
+\Pr(|X_n|\le h_n)
+=2^{1-\pi(n)}\mathbf1_{\lbrace n!+1\text{ is a square}\rbrace}.
+\tag{I4.9.1}
+$$
 
 **Proof idea:** Unique prime factorization makes the assignments and their
 log-ratios distinct. The smallest positive interval probability is one
@@ -610,14 +656,18 @@ gives $2^{\pi(n)}$ different values of $u$. Since $v/u=N_n/u^2$, their
 log-ratios are also different. An interval mass is an integer multiple
 of $2^{-\pi(n)}$. Its normalized value is either zero or at least
 
-$$\frac1{2^{\pi(n)+1}h_n}\longrightarrow\infty.$$
+$$
+\frac1{2^{\pi(n)+1}h_n}\longrightarrow\infty.
+$$
 
 Such a sequence cannot converge to any finite positive constant. This
 argument uses no conjecture about which indices solve Brocard's equation.
 
 For any ordered split, elementary algebra gives the exact identity
 
-$$|v-u|=2\sqrt{N_n}\sinh\left(\frac n2|X_n|\right).$$
+$$
+|v-u|=2\sqrt{N_n}\sinh\left(\frac n2|X_n|\right).
+$$
 
 Consequently $|X_n|\le h_n$ is equivalent to $|v-u|\le n$. A zero gap
 is impossible because $N_n>1$ and the factors are coprime. By I4.1 every
@@ -634,8 +684,10 @@ $2^{\pi(n)}h_n\to0$: indeed $2^n/\sqrt{n!}\to0$, as seen either
 from Stirling's formula or its successive ratio $2/\sqrt{n+1}$.
 The literal unit-gap half-width is smaller still,
 
-$$h_n^{(1)}=\frac2n\operatorname{arsinh}
-\left(\frac1{2\sqrt{N_n}}\right)\sim\frac1{n\sqrt{N_n}}.$$
+$$
+h_n^{(1)}=\frac2n\operatorname{arsinh}
+\left(\frac1{2\sqrt{N_n}}\right)\sim\frac1{n\sqrt{N_n}}.
+$$
 
 Both windows contain exactly the same atoms by the plateau property.
 The positive analytic limit in I4.4 therefore cannot be extrapolated to

@@ -13,14 +13,14 @@ $$
 **Theorem.** Under the GRH assumption below, the equations
 
 $$
- x^2=1+n!,\qquad y^2=1+R n!
+x^2=1+n!,\qquad y^2=1+R n!
  \tag{1}
 $$
 
 have no simultaneous positive integer solution. In particular any two Brown indices $n,n+h$ with $h>0$ satisfy
 
 $$
- \boxed{h>\frac{\sqrt n}{12(\log n)^2}}\qquad(n\ge10^9).
+\boxed{h>\frac{\sqrt n}{12(\log n)^2}}\qquad(n\ge10^9).
  \tag{2}
 $$
 
@@ -29,12 +29,12 @@ Indeed if $h$ were at most this bound, then $R=(n+1)\cdots(n+h)$ would have $\lo
 For a putative solution with nonsquare $R$, put $K=\mathbb Q(\sqrt R)$ and
 
 $$
- \alpha=y+x\sqrt R,\qquad
+\alpha=y+x\sqrt R,\qquad
  u_+=\sqrt R+1,\quad u_-=\sqrt R-1,\qquad
  \gamma_\pm=\alpha/u_\pm .
 $$
 
-For odd primes $\ell\le 2L$ form $F=K(\zeta_\ell)$ with $\zeta_\ell$ a primitive $\ell$th root of unity, and $E_\pm=F(\gamma_\pm^{1/\ell})$. We assume that every nontrivial zero of the Dedekind zeta functions of $F,E_+,E_-$ has real part $1/2$. Only the fields for one prime in §2 will be used. The assumption can be made uniformly for all these choices or simply for all number fields. Dirichlet GRH alone is not the stated hypothesis.
+For odd primes $\ell\le 2L$ form $F=K(\zeta_\ell)$ with $\zeta_\ell$ a primitive $\ell$-th root of unity, and $E_\pm=F(\gamma_\pm^{1/\ell})$. We assume that every nontrivial zero of the Dedekind zeta functions of $F,E_+,E_-$ has real part $1/2$. Only the fields for one prime in §2 will be used. The assumption can be made uniformly for all these choices or simply for all number fields. Dirichlet GRH alone is not the stated hypothesis.
 
 The idea is to count prime ideals that split completely in either of two extensions of $F$. The factorial forces all but a small exceptional set to do so up to norm $n$. An important point is to count in each extension separately. The compositum could cost degree $\ell^2$ over $F$. The large size of $x$ and $y$ does not enter the discriminant estimate.
 
@@ -45,60 +45,60 @@ For $n\ge10^9$ we have $L>20.72$, $U>127$ and $n!\ge 2^{n-1}>R$. If $R=s^2$ then
 The three elements $\alpha,u_+,u_-$ have the same norm $1-R$. Consequently the $\gamma_\pm$ have norm one and
 
 $$
- 1<\gamma_\pm\le 3\sqrt{2n!},\qquad \log\gamma_\pm<0.501\,nL .
+1<\gamma_\pm\le 3\sqrt{2n!},\qquad \log\gamma_\pm<0.501\thinspace nL .
 $$
 
 Indeed $y,x>1$, $\alpha\le2\sqrt{2Rn!}$ and $\sqrt R/(\sqrt R-1)<3/2$. At least one of $\gamma_+,\gamma_-$ has a nonzero finite valuation. Their quotient $u_+/u_-$ has nonintegral trace $2+4/(R-1)$.
 
-For either $\gamma$ let $J_\gamma$ be the product of those odd primes $\ell\le2L$ for which $\gamma$ is an $\ell$th power in $K^\times$. If some finite valuation is nonzero, a negative one exists by norm one. The denominator ideal divides $(u_\pm)$, and each prime exponent in it is a multiple of $J_\gamma$. Thus $J_\gamma\le\log(R-1)/\log 2$. Otherwise $\gamma$ and all its roots in $K$ are units. Write $\gamma$ as a positive power of the least unit $\xi>1$. Units positive in this embedding are cyclic by discreteness of their logarithms (bounded logarithm gives bounded integral trace and norm $\pm1$). The trace also gives $\xi\ge(1+\sqrt5)/2$, hence $\log\xi>0.48$. Every relevant $\ell$ divides the exponent, giving $J_\gamma<0.501\,nL/0.48$. This looser bound holds in both cases. Hence
+For either $\gamma$ let $J_\gamma$ be the product of those odd primes $\ell\le2L$ for which $\gamma$ is an $\ell$-th power in $K^\times$. If some finite valuation is nonzero, a negative one exists by norm one. The denominator ideal divides $(u_\pm)$, and each prime exponent in it is a multiple of $J_\gamma$. Thus $J_\gamma\le\log(R-1)/\log 2$. Otherwise $\gamma$ and all its roots in $K$ are units. Write $\gamma$ as a positive power of the least unit $\xi>1$. Units positive in this embedding are cyclic by discreteness of their logarithms (bounded logarithm gives bounded integral trace and norm $\pm1$). The trace also gives $\xi\ge(1+\sqrt5)/2$, hence $\log\xi>0.48$. Every relevant $\ell$ divides the exponent, giving $J_\gamma<0.501\thinspace nL/0.48$. This looser bound holds in both cases. Hence
 
 $$
- J_{\gamma_+} J_{\gamma_-}
- < \frac{1.00001 U}{\log 2}\frac{0.501\,nL}{0.48}<0.13\,n^{3/2}.
+J_{\gamma_+} J_{\gamma_-}
+ < \frac{1.00001 U}{\log 2}\frac{0.501\thinspace nL}{0.48}<0.13\thinspace n^{3/2}.
  \tag{3}
 $$
 
 The product of all odd primes up to $2L$ is greater than $n^{3/2}/2$. In fact $\theta(v)=\sum_{p\le v}\log p>3v/4$ for $v\ge41$. From $101$ onward use Rosser and Schoenfeld, Theorem 10, with $c=0.84$. For $41\le v<101$ a short integer certificate, on each interval before the next prime $q$, is
 
 $$
- \left(\prod_{p<q}p\right)^4\,1000^{3q}>2719^{3q},
- \quad q\in\{43,47,53,59,61,67,71,73,79,83,89,97,101\}.
+\left(\prod_{p<q}p\right)^4\thinspace1000^{3q}>2719^{3q},
+ \quad q\in\lbrace43,47,53,59,61,67,71,73,79,83,89,97,101\rbrace.
 $$
 
-These inequalities are direct multiplications, and $e<2.719$ by its exponential series. Choose an odd prime $\ell\le 2L$ dividing neither factor on the left of (3). Neither $\gamma$ can become an $\ell$th power in $F$, since $[F:K]$ divides $\ell-1$ and taking the relative norm followed by Bézout's identity would give such a power already in $K$. Thus both $E_\pm/F$ have degree $\ell$. Indeed they are splitting fields of $T^\ell-\gamma_\pm$ over $F$ and their nontrivial Galois groups inject into the $\ell$th roots of unity. The two extensions are allowed to coincide.
+These inequalities are direct multiplications, and $e<2.719$ by its exponential series. Choose an odd prime $\ell\le 2L$ dividing neither factor on the left of (3). Neither $\gamma$ can become an $\ell$-th power in $F$, since $[F:K]$ divides $\ell-1$ and taking the relative norm followed by Bézout's identity would give such a power already in $K$. Thus both $E_\pm/F$ have degree $\ell$. Indeed they are splitting fields of $T^\ell-\gamma_\pm$ over $F$ and their nontrivial Galois groups inject into the $\ell$-th roots of unity. The two extensions are allowed to coincide.
 
 ## 3. The ramification cost of both extensions
 
 Let $d_M=[M:\mathbb Q]$ and $r_M=\log|\Delta_M|/d_M$, the logarithm of the root discriminant of a number field $M$. Write $m=d_F\le2(\ell-1)$. The cyclotomic polynomial of prime index gives $r_{\mathbb Q(\zeta_\ell)}\le \log\ell$ (its discriminant has absolute value $\ell^{\ell-2}$ by differentiation). Adjoining $\sqrt R$ costs at most $\tfrac12\log(4R)$ by the discriminant of the quadratic polynomial, with no cost if it is already present. Thus
 
 $$
- r_F\le \tfrac12\log R+\log 2+\log\ell .
+r_F\le \tfrac12\log R+\log 2+\log\ell .
 $$
 
 Here is a local discriminant calculation to avoid using the size of the numerators. For a prime ideal $\mathfrak q$ of $F$, take the integer-normalized valuation $v$ and a local uniformizer $\varpi$. If $\beta^\ell=\gamma$ generates $E/F$ and $c=v(\gamma)$, the $\ell$ elements
 
 $$
- \beta^i/\varpi^{\lfloor ic/\ell\rfloor},\qquad 0\le i<\ell
+\beta^i/\varpi^{\lfloor ic/\ell\rfloor},\qquad 0\le i<\ell
 $$
 
-are integral over the local ring by taking $\ell$th powers. They are a basis over the field. The discriminant of their lattice bounds the relative discriminant exponent from above, even if $c<0$. By the discriminant of $T^\ell-\gamma$ and the squared change of basis determinant the bound is
+are integral over the local ring by taking $\ell$-th powers. They are a basis over the field. The discriminant of their lattice bounds the relative discriminant exponent from above, even if $c<0$. By the discriminant of $T^\ell-\gamma$ and the squared change of basis determinant the bound is
 
 $$
- \ell v(\ell)+(\ell-1)c-2\sum_{i=0}^{\ell-1}\lfloor ic/\ell\rfloor
+\ell v(\ell)+(\ell-1)c-2\sum_{i=0}^{\ell-1}\lfloor ic/\ell\rfloor
  =\ell v(\ell)+(\ell-1)\mathbf 1_{\ell\nmid c}.
 $$
 
 For the two extensions together the number of nonzero indicators at $\mathfrak q$ is at most $v(R-1)$. Indeed $b_\pm=v(u_\pm)\ge0$ have sum $v(R-1)$, and $0\le a=v(\alpha)\le v(R-1)$ by $\alpha\bar\alpha=1-R$ where the bar denotes quadratic conjugation. Each indicator is bounded by $|a-b_\pm|$, and their absolute differences sum to at most $v(R-1)$ by convexity on that interval. Taking norms and using the discriminant tower formula gives
 
 $$
- r_{E_+}+r_{E_-}\le 2r_F+2\log\ell+\log(R-1).
+r_{E_+}+r_{E_-}\le 2r_F+2\log\ell+\log(R-1).
 $$
 
 It follows that
 
 $$
- r_F+r_{E_+}+r_{E_-}\le \tfrac52\log R+3\log2+5\log(2L)
- <2.67\, U .
+r_F+r_{E_+}+r_{E_-}\le \tfrac52\log R+3\log2+5\log(2L)
+ <2.67\thinspace U .
  \tag{4}
 $$
 
@@ -106,18 +106,20 @@ For the last inequality, $\log2/U<0.006$, $\log(2L)/U<0.030$ at $n=10^9$ and the
 
 ## 4. The factorial forces too much splitting
 
-For every prime ideal $\mathfrak q$ of $F$ of norm at most $n$, away from $\ell(R-1)$, the underlying rational prime is at most $n$. By (1), $x$ and $y$ reduce to signs. If the signs agree then $\gamma_+$ reduces to a sign. If they differ, $\gamma_-$ does. This also covers characteristic two by choosing equal signs. Both denominators are units at the primes under consideration. Since $\ell$ is odd, either sign is an $\ell$th power. All $\ell$th roots of unity are present and distinct modulo $\mathfrak q$. Simple-root lifting then gives complete splitting in at least one of the two extensions.
+For every prime ideal $\mathfrak q$ of $F$ of norm at most $n$, away from $\ell(R-1)$, the underlying rational prime is at most $n$. By (1), $x$ and $y$ reduce to signs. If the signs agree then $\gamma_+$ reduces to a sign. If they differ, $\gamma_-$ does. This also covers characteristic two by choosing equal signs. Both denominators are units at the primes under consideration. Since $\ell$ is odd, either sign is an $\ell$-th power. All $\ell$-th roots of unity are present and distinct modulo $\mathfrak q$. Simple-root lifting then gives complete splitting in at least one of the two extensions.
 
 Use the weight
+
 $$
- S_M=\sum_{N\mathfrak p^a\le n,\ a\ge1}
+S_M=\sum_{N\mathfrak p^a\le n,\ a\ge1}
  (\log N\mathfrak p)(1-N\mathfrak p^a/n)
  =\psi_M^{(1)}(n)/n,
 $$
+
 where $\mathfrak p$ runs over prime ideals of $M$. Every power of a completely splitting prime of $F$ contributes $\ell$ times as much upstairs. Each rational prime excluded from the argument costs at most $m L$ in $S_F$, by summing powers at each prime above it. Hence, unconditionally,
 
 $$
- S_F\le (S_{E_+}+S_{E_-})/\ell
+S_F\le (S_{E_+}+S_{E_-})/\ell
        +m L\log(\ell(R-1))/\log2 .
  \tag{5}
 $$
@@ -125,8 +127,8 @@ $$
 Now use Grenié and Molteni, Theorem 1.1, under the stated GRH. For each of these three fields their bound implies
 
 $$
- \left| S_M-\frac n2\right|/\sqrt n
- \le 0.538\,d_M r_M +5.388+d_M (L+9)/\sqrt n .
+\left| S_M-\frac n2\right|/\sqrt n
+ \le 0.538\thinspace d_M r_M +5.388+d_M (L+9)/\sqrt n .
  \tag{6}
 $$
 
@@ -135,18 +137,18 @@ Indeed their coefficient of $\log|\Delta_M|$ after division by $n^{3/2}$ is $0.5
 By (4)–(6),
 
 $$
- \frac{1-2/\ell}{2}\sqrt n
+\frac{1-2/\ell}{2}\sqrt n
  \le m\left(0.538\cdot2.67 U+
        \frac{3(L+9)}{\sqrt n}+
        \frac{L\log(\ell(R-1))}{\sqrt n\log2}\right)
        +5.388(1+2/\ell)
- < 1.44\,m U+9 .
+ < 1.44\thinspace m U+9 .
 $$
 
 Here $3(L+9)/\sqrt n<0.003$, and the last term inside parentheses is $<(1.00001+0.030)/(12\log2)<0.125$. Divide by $2(\ell-1)U$ and use $U>127$, $m\le 2(\ell-1)$. The result requires
 
 $$
- \frac{3L(\ell-2)}{\ell(\ell-1)}
+\frac{3L(\ell-2)}{\ell(\ell-1)}
  < 1.44+\frac{9}{4\cdot127}<1.458 .
 $$
 
@@ -160,6 +162,6 @@ This conclusion concerns **pairs**. It does not imply a bound on the number of i
 
 ## References
 
-- B. C. Berndt and W. F. Galway (2000), [On the Brocard–Ramanujan Diophantine equation $n!+1=m^2$](https://doi.org/10.1023/A:1009873805276), *Ramanujan Journal* 4, 41–42, p. 41, paragraph containing (2). The bound through $10^9$ is their computation.
+- B. C. Berndt and W. F. Galway (2000), [On the Brocard–Ramanujan Diophantine equation](https://doi.org/10.1023/A:1009873805276) $n!+1=m^2$, *Ramanujan Journal* 4, 41–42, p. 41, paragraph containing (2). The bound through $10^9$ is their computation.
 - J. B. Rosser and L. Schoenfeld (1962), [Approximate formulas for some functions of prime numbers](https://doi.org/10.1215/ijm/1255631807), *Illinois Journal of Mathematics* 6, 64–94, Theorem 10, p. 71.
 - L. Grenié and G. Molteni (2016), [Explicit smoothed prime ideals theorems under GRH](https://doi.org/10.1090/mcom3039), *Mathematics of Computation* 85, 1875–1899, [Theorem 1.1, first estimate, and the definition of the weight](https://arxiv.org/pdf/1312.4465#page=3). Only the stated conditional inequality is used.

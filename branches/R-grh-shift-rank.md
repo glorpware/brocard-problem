@@ -43,14 +43,18 @@ rational squareclasses. Thus $t-r$ counts independent ways to multiply
 nontrivial probes and obtain a square. All logs below are natural.
 
 **Plain statement:** Assume B3.15. Put
+
 $$
- h=\left\lfloor\frac{\sqrt{(n+1)/2}}{2\log n}\right\rfloor+1.
+h=\left\lfloor\frac{\sqrt{(n+1)/2}}{2\log n}\right\rfloor+1.
 $$
+
 Every nonempty relation among the nonsquare probes (each used once) involves at least $h+1$ probes. Moreover,
+
 $$
- 0\le t-r\le\left\lfloor\frac{t}{h+1}\right\rfloor
+0\le t-r\le\left\lfloor\frac{t}{h+1}\right\rfloor
        =O(\sqrt n\log n).
 $$
+
 The bound is uniform in $Q$ and $m$.
 
 **Proof idea:** A squarefree part with only small shared prime factors has conflicting upper and lower size bounds unless it is shared with many probes.

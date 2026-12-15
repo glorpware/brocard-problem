@@ -32,7 +32,7 @@ result with certified examples, not a classification of factorial kernels.
 Let $K_D=\mathbb Q(\sqrt D)$, with fundamental discriminant $\Delta_D$, and set
 
 $$
-f_0=\begin{cases}2&D\equiv1\pmod4,\\1&D\equiv2,3\pmod4.\end{cases}
+f_0=\begin{cases}2&D\equiv1\pmod4,\cr1&D\equiv2,3\pmod4.\end{cases}
 \qquad
 \mathcal O_0=\mathbb Z[\sqrt D]
             =\mathbb Z+f_0\mathcal O_{K_D},\qquad
@@ -58,10 +58,10 @@ its first scalar rank modulo $p$ and let $b_p$ be the valuation of the
 $\sqrt D$ coefficient in $\varepsilon^{r_p}$. A6.38–39 give, for $w\ge1$,
 
 $$
-t_{p^w}=r_pp^{(w-b_p)_+},\qquad
+t_{p^w}=r_pp^{(w-b_p) _ +},\qquad
 \frac{H_{p,1}}{H_{p,0}}=\frac{p-\chi_{4D}(p)}{r_p},\qquad
 \frac{H_{p,j+1}}{H_{p,j}}=
-\begin{cases}p&1\le j<b_p,\\1&j\ge b_p.\end{cases}
+\begin{cases}p&1\le j<b_p,\cr1&j\ge b_p.\end{cases}
 $$
 
 The first plateau in this statement is sought at **$j\ge1$**. An equality
@@ -72,7 +72,7 @@ with $T_0(c)=1$, $T_1(c)=c$, and
 $T_{j+2}(c)=2cT_{j+1}(c)-T_j(c)$. The exact finite cap is
 
 $$
-B(n,D)=\max\{j\ge0:T_j(c)^2\le n!+1\}.
+B(n,D)=\max\lbrace j\ge0:T_j(c)^2\le n!+1\rbrace.
 $$
 
 This is the quantity called $K$ in A6.37; a different letter here avoids
@@ -87,9 +87,11 @@ $$
 depths makes a certified divisor of $L$ exceed this finite cap. It is enough
 to establish either
 
-$$t_{2^u}>B(n,D)
+$$
+t_{2^u}>B(n,D)
 \quad\text{or}\quad
-t_{3^v}>B(n,D).$$
+t_{3^v}>B(n,D).
+$$
 
 Here $t_1=1$. The rank formula for $t_{p^w}$ applies when $w\ge1$.
 For example $4!=6\cdot2^2$ gives $v=0$ and $t_{3^v}=1$, as required by
@@ -111,7 +113,9 @@ modulo eight forces depth two, whose finite order exceeds the Chebyshev cap.
 The initial class-number ratio is $2/r_2$. Equality therefore forces
 $r_2=2$, so $y$ is odd. The norm equation and the congruence on $D$ imply
 
-$$x^2=1+Dy^2\equiv4\pmod8.$$
+$$
+x^2=1+Dy^2\equiv4\pmod8.
+$$
 
 Consequently $v_2(x)=1$, and the coefficient in the square of the unit is
 $2xy$, of valuation exactly two. Thus $b_2=2$ and
@@ -125,7 +129,9 @@ The equality at levels zero and one is followed by growth. The first plateau
 to which A6.39 applies is $H_{2,2}=H_{2,3}$, not the initial equality.
 For $u\ge2$ the exact order is
 
-$$t_{2^u}=2\cdot2^{u-2}=2^{u-1}.$$
+$$
+t_{2^u}=2\cdot2^{u-2}=2^{u-1}.
+$$
 
 The elementary inequalities established below give
 $2^{u-1}>n>B(n,D)$ for every $n\ge12$, which contradicts the required
@@ -157,11 +163,15 @@ Here $D/3\equiv1\pmod3$ and $y^2\equiv1\pmod3$, so the parenthesized
 factor is two modulo three. Therefore **$b_3=1$ exactly**, including the
 ramified local calculation, and
 
-$$H_{3,0}=H_{3,1}=H_{3,2}=H_{3,3}=\cdots.$$
+$$
+H_{3,0}=H_{3,1}=H_{3,2}=H_{3,3}=\cdots.
+$$
 
 For $v\ge1$ the exact local order is
 
-$$t_{3^v}=3\cdot3^{v-1}=3^v.$$
+$$
+t_{3^v}=3\cdot3^{v-1}=3^v.
+$$
 
 The elementary inequalities below give $3^v>n>B(n,D)$ for every $n\ge15$.
 This contradicts $t_{3^v}\mid k$ and proves the statement. $\square$
@@ -192,7 +202,9 @@ applied at $\lfloor n/2\rfloor$ gives a prime $q$ with $n/2<q\le n$. Its factori
 valuation is one, so $q\mid D$ and $D>n/2$. For
 $\alpha=c+\sqrt{c^2-1}$, the definition of $c$ gives
 
-$$\alpha\ge\sqrt{D+1}+\sqrt D>\sqrt{2n}.$$
+$$
+\alpha\ge\sqrt{D+1}+\sqrt D>\sqrt{2n}.
+$$
 
 The identity $T_n(c)=(\alpha^n+\alpha^{-n})/2$ now implies
 
@@ -256,7 +268,9 @@ conductors in the initial comparison are **two and six**.
 The statement “the first equality, including level zero, is the depth” is
 false. The dyadic factorial example $n=13$ already has
 
-$$H_{2,0}=H_{2,1}=16,\qquad H_{2,2}=H_{2,3}=32,$$
+$$
+H_{2,0}=H_{2,1}=16,\qquad H_{2,2}=H_{2,3}=32,
+$$
 
 so equality at zero is followed by growth. A6.39 explicitly begins its
 plateau search at level one.
@@ -264,8 +278,10 @@ plateau search at level one.
 A second tempting criterion is “if $3\mid D$ and
 $h^+(36D)=h^+(4D)$, then $b_3=1$.” It is false even for factorial kernels:
 
-$$12!=231\cdot1440^2,\qquad
-(H_{3,0},H_{3,1},H_{3,2},H_{3,3})=(8,8,24,24).$$
+$$
+12!=231\cdot1440^2,\qquad
+(H_{3,0},H_{3,1},H_{3,2},H_{3,3})=(8,8,24,24).
+$$
 
 Here $D=231\equiv6\pmod9$. The initial equality gives $r_3=3$, but the
 first plateau after level one occurs at level two: $b_3=2$. In general,

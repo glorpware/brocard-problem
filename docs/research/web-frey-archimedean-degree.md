@@ -117,7 +117,7 @@ It is semistable, and a global minimal Néron differential is
 
 $$
 \omega=\frac{dX}{2Y+X}
-       =2\,\frac{dx}{2y}.
+       =2\thinspace\frac{dx}{2y}.
 \tag{7}
 $$
 
@@ -158,8 +158,8 @@ For either sign in (3),
 
 $$
 \boxed{
-V(E_A)=\frac{16}{b}\,
- K(b^{-1/2})\,K\!\left(\sqrt{1-b^{-1}}\right).
+V(E_A)=\frac{16}{b}\thinspace
+ K(b^{-1/2})\thinspace K\negthinspace\left(\sqrt{1-b^{-1}}\right).
 }
 \tag{10}
 $$
@@ -168,7 +168,7 @@ $$
 
 $$
 \Omega_1=\frac{2}{\sqrt b}K(b^{-1/2}),\qquad
-\Omega_2=\frac{2i}{\sqrt b}K\!\left(\sqrt{1-b^{-1}}\right).
+\Omega_2=\frac{2i}{\sqrt b}K\negthinspace\left(\sqrt{1-b^{-1}}\right).
 \tag{11}
 $$
 
@@ -179,7 +179,7 @@ For the second cut, $x=a\sin^2\theta$, followed by $\theta\mapsto\pi/2-\theta$, 
 When $A=-b$, the complex isomorphism
 
 $$
-x_A=-x_a-1,\qquad y_A=i\,y_a
+x_A=-x_a-1,\qquad y_A=i\thinspace y_a
 \tag{12}
 $$
 
@@ -192,7 +192,7 @@ For every $b\ge2$ the following bounds hold for $16K(k)K(k')/b$. Under (1)–(3)
 $$
 \boxed{
 \frac{4\pi\log(16b)}b
-\ \le\ V(E_A)\ \le\
+\ \le\ V(E_A)\ \le\space
 \frac{4\pi\log(16b)}
      {b(1-b^{-1})^{3/2}}.
 }
@@ -220,16 +220,16 @@ For clarity, the exact special-function input used for the other factor is the c
 $$
 K(\sqrt{1-k^2})
 =\sum_{r=0}^{\infty}
-  \left(\frac{(1/2)_r}{r!}\right)^2 k^{2r}
+  \left(\frac{(1/2) _ r}{r!}\right)^2 k^{2r}
   \bigl(\log(1/k)+d_r\bigr),\qquad 0<k<1,
 \tag{16}
 $$
 
-where $(1/2)_r/r!=\binom{2r}{r}/4^r$ and
+where $(1/2) _ r/r!=\binom{2r}{r}/4^r$ and
 
 $$
 d_r=\psi(r+1)-\psi(r+1/2)
-    =2\int_0^1\frac{t^{2r}}{1+t}\,dt.
+    =2\int_0^1\frac{t^{2r}}{1+t}\thinspace dt.
 \tag{17}
 $$
 
@@ -272,21 +272,21 @@ $$
 be the normalized weight-two newform of $E_A$. Exact conductor $Q$ and multiplicity one identify the pullback of differentials with the line spanned by $f$. We use the Petersson norm
 
 $$
-\|f\|^2=
+\Vert f\Vert^2=
 \int_{\Gamma_0(Q)\backslash\mathbb H}
-             |f(x+iy)|^2\,dx\,dy.
+             |f(x+iy)|^2\thinspace dx\thinspace dy.
 \tag{22}
 $$
 
-Equivalently the integrand is $y^2|f(z)|^2$ against hyperbolic measure $dx\,dy/y^2$.
+Equivalently the integrand is $y^2|f(z)|^2$ against hyperbolic measure $dx\thinspace dy/y^2$.
 
 ### AD4. Degree and area identity
 
 For every (19),
 
 $$
-\phi^*\omega=2\pi i\,c_\phi f(z)\,dz,
-\qquad c_\phi\in\mathbb Z\setminus\{0\},
+\phi^\ast\omega=2\pi i\thinspace c_\phi f(z)\thinspace dz,
+\qquad c_\phi\in\mathbb Z\setminus\lbrace0\rbrace,
 \tag{23}
 $$
 
@@ -294,12 +294,12 @@ and
 
 $$
 \boxed{
-\deg\phi\;V(E_A)=4\pi^2c_\phi^2\|f\|^2.
+\deg\phi\mkern5mu V(E_A)=4\pi^2c_\phi^2\Vert f\Vert^2.
 }
 \tag{24}
 $$
 
-**Proof.** The integrality assertion in (23), including nonoptimal elliptic quotients, is the precise external input [MC, Lemma 6.5, printed p. 627]. It applies to the quotient induced by the translated map (19). The scalar is nonzero because a nonconstant morphism of smooth curves in characteristic zero has nonzero pullback on this differential. Pulling back the area form in (8), and using $(i/2)\,dz\wedge d\bar z=dx\wedge dy$, gives the right side of (24). Integration of a pulled-back area form over a degree-$d$ finite map multiplies its integral by $d$, giving the left side. $\square$
+**Proof.** The integrality assertion in (23), including nonoptimal elliptic quotients, is the precise external input [MC, Lemma 6.5, printed p. 627]. It applies to the quotient induced by the translated map (19). The scalar is nonzero because a nonconstant morphism of smooth curves in characteristic zero has nonzero pullback on this differential. Pulling back the area form in (8), and using $(i/2)\thinspace dz\wedge d\bar z=dx\wedge dy$, gives the right side of (24). Integration of a pulled-back area form over a degree $d$ finite map multiplies its integral by $d$, giving the left side. $\square$
 
 The lower bounds need $c_\phi^2\ge1$, not the stronger assertion $c_\phi=\pm1$. For an **optimal** parametrization of a semistable elliptic quotient the latter assertion is a theorem [SC, Theorem 1.2 / 2.13]; it is used only in the upper estimate in Section 4.
 
@@ -319,7 +319,7 @@ At a multiplicative prime $p\mid Q$ it is $(1-p^{-s-1})^{-1}$. Thus this value e
 For squarefree $Q$ the exact identity is
 
 $$
-\|f\|^2=\frac{Q}{8\pi^3}\mathcal L(f).
+\Vert f\Vert^2=\frac{Q}{8\pi^3}\mathcal L(f).
 \tag{26}
 $$
 
@@ -339,7 +339,7 @@ $$
 
 Unfolding the Eisenstein series at infinity gives
 $\Gamma(s+1)D(s)/(4\pi)^{s+1}$. Its residue at $s=1$ equals
-$\|f\|^2/\operatorname{vol}(\Gamma_0(Q)\backslash\mathbb H)$, where the volume is
+$\Vert f\Vert^2/\operatorname{vol}(\Gamma_0(Q)\backslash\mathbb H)$, where the volume is
 $\frac{\pi Q}{3}\prod_{p\mid Q}(1+p^{-1})$.
 Taking residues in (27) and using $\zeta(2)=\pi^2/6$ proves (26). This check retains the bad-prime factors until they cancel.
 
@@ -360,18 +360,11 @@ We use two proved general estimates, not new claims of this manuscript.
 1. **Explicit lower bound.** In the author-hosted revision of Watkins [W, Lemma 3.4, printed p. 9],
    $\mathcal L(f)\ge0.057/\log R$ once the symmetric-square conductor $R$ exceeds the stated threshold. The restricted domain $R\ge210^2$ suffices here and is within that lemma's domain. At every multiplicative prime the Weil–Deligne monodromy on the symmetric square has rank two, so its conductor exponent is two; this holds at $2$ as well. Hence in our semistable case $R=Q^2$. Since $n\ge8$ gives $Q\ge210$, the estimate reads
 
-   $$
-   \mathcal L(f)\ge\frac{57}{2000\log Q}.
-   \tag{29}
-   $$
+   $$\mathcal L(f)\ge\frac{57}{2000\log Q}. \tag{29}$$
 
 2. **Uniform logarithmic upper and lower estimates.** There are absolute positive constants $u,v$ such that
 
-   $$
-   \frac{u}{\log(2Q)}
-   \le\mathcal L(f)\le v\log(2Q).
-   \tag{30}
-   $$
+   $$\frac{u}{\log(2Q)} \le\mathcal L(f)\le v\log(2Q). \tag{30}$$
 
    The precise squarefree-level formulation is [LW, equation (1.12), author-PDF p. 4], with weight $k=2$ and symmetric power $2$. It applies to every relevant newform, not just an average or a density-one subset. The classical analytic basis is the Hoffstein–Lockhart estimate and the Goldfeld–Hoffstein–Lieman zero-free result [HL, GHL]. No GRH is assumed.
 
@@ -389,8 +382,8 @@ $$
 \boxed{
 \deg\phi\ge
 \mathfrak B(n):=
-\frac{57Q\,b(1-b^{-1})^{3/2}}
-     {16000\pi^2\log Q\,\log(16b)}.
+\frac{57Q\thinspace b(1-b^{-1})^{3/2}}
+     {16000\pi^2\log Q\thinspace\log(16b)}.
 }
 \tag{31}
 $$
@@ -401,7 +394,7 @@ Here $b=(1+\sqrt{F+1})/2$ at a hypothetical solution, so the expression is deter
 
 $$
 \deg\phi\ge\frac{57Q}
-                   {4000\pi\,V(E_A)\log Q}.
+                   {4000\pi\thinspace V(E_A)\log Q}.
 $$
 
 Insert the upper bound for $V(E_A)$ from (13). This proves (31), including its direction and constants. $\square$
@@ -411,7 +404,7 @@ In particular,
 $$
 \delta(E_A)\ge
 \left(\frac{57}{16000\pi^2}+o(1)\right)
- \frac{Q\sqrt F}{\log Q\,\log F}
+ \frac{Q\sqrt F}{\log Q\thinspace\log F}
 \tag{32}
 $$
 
@@ -423,9 +416,9 @@ $b/\log(16b)\sim\sqrt F/\log F$.
 There are absolute constants $C_1,C_2>0$ such that every solution (1) satisfies
 
 $$
-\frac{C_1Q\sqrt F}{\log F\,\log(2Q)}
+\frac{C_1Q\sqrt F}{\log F\thinspace\log(2Q)}
 \le\delta(E_A)\le
-\frac{C_2Q\sqrt F\,\log(2Q)}{\log F}.
+\frac{C_2Q\sqrt F\thinspace\log(2Q)}{\log F}.
 \tag{33}
 $$
 
@@ -440,8 +433,8 @@ Choose a rational isogeny $\psi:E_0\to E_A$ of least degree $d$. Its geometric k
 For global minimal differentials write
 
 $$
-\psi^*\omega=\alpha\omega_0,\qquad
-\widehat\psi^{\,*}\omega_0=\beta\omega.
+\psi^\ast\omega=\alpha\omega_0,\qquad
+\widehat\psi^{\thinspace\ast}\omega_0=\beta\omega.
 $$
 
 Extension to Néron models gives nonzero integers $\alpha,\beta$. Since
@@ -451,7 +444,7 @@ $|c_{\psi\circ\phi_0}|\le163$. Applying (28) and the upper bound in (30) to this
 
 $$
 \delta(E_A)\le
-\frac{163^2 v\,Q\log(2Q)}{2\pi V(E_A)}.
+\frac{163^2 v\thinspace Q\log(2Q)}{2\pi V(E_A)}.
 \tag{34}
 $$
 
@@ -487,7 +480,7 @@ In conductor variables, a consequence requiring only the ordinary prime number t
 
 $$
 \log\delta(E_A)
-=\left(\frac12+o(1)\right)\log Q\,\log\log Q.
+=\left(\frac12+o(1)\right)\log Q\thinspace\log\log Q.
 \tag{37}
 $$
 
@@ -499,7 +492,7 @@ $\delta(E_A)\sim C Q\sqrt F/\log F$: the adjoint $L$-value and the isogeny multi
 ### AD7. Faltings height in a fixed normalization
 
 Give invariant differentials the metric
-$\|\omega\|^2=(i/2)\int\omega\wedge\bar\omega$.
+$\Vert\omega\Vert^2=(i/2)\int\omega\wedge\bar\omega$.
 For a semistable elliptic curve over $\mathbb Q$ a global minimal differential generates its integral differential module. Its finite module-index term in the Arakelov degree is zero. In this convention the stable Faltings height therefore is
 
 $$
@@ -533,10 +526,10 @@ Changing the convention for the archimedean metric adds a universal constant to 
 ### AD8. Exact isogeny compensation
 
 Let $\psi:E\to E'$ be a rational isogeny of degree $d$ between semistable elliptic curves over $\mathbb Q$. For their global minimal differentials let
-$\psi^*\omega_{E'}=\alpha\omega_E$. Then
+$\psi^\ast\omega_{E'}=\alpha\omega_E$. Then
 
 $$
-\alpha\in\mathbb Z\setminus\{0\},\qquad |\alpha|\mid d,
+\alpha\in\mathbb Z\setminus\lbrace0\rbrace,\qquad |\alpha|\mid d,
 \qquad \alpha^2V(E)=dV(E'),
 \tag{41}
 $$
@@ -643,15 +636,13 @@ The first missing step toward an exclusion is an independent upper bound for $\d
 Fix $0<\varepsilon<1/2$. The following is a sufficient target:
 
 > **Upper-degree target U($\varepsilon$).** There is an integer $n_0$ such that every positive integer solution of (1) with $n\ge n_0$ has a rational modular parametrization to $E_A$ of degree at most
-> $$
-> \exp\!\left((1/2-\varepsilon)\log Q\,\log\log Q\right).
-> \tag{51}
-> $$
+>
+> $$\exp\negthinspace\left((1/2-\varepsilon)\log Q\thinspace\log\log Q\right). \tag{51}$$
 
 Equivalently, the minimum degree satisfies that bound. No construction or proof of (51) is supplied in this manuscript. It is a restricted proposed lemma, not an assumed general theorem and not a claim of equivalence to abc.
 
 **Why it would suffice for finiteness.** If Brown indices were unbounded, (37) would eventually give
-$\log\delta(E_A)>(1/2-\varepsilon/2)\log Q\,\log\log Q$.
+$\log\delta(E_A)>(1/2-\varepsilon/2)\log Q\thinspace\log\log Q$.
 That is incompatible with (51). Hence U($\varepsilon$) would imply that only finitely many Brown indices exist. A fixed-power bound $\delta(E_A)\le C Q^\kappa$, with fixed $C,\kappa$, is a stronger sufficient target.
 
 Finiteness alone would not prove that the known three indices are the only ones. To obtain a fully specified classification from this route, one would need an explicit upper function $U(n)$, an explicit threshold, and a rigorous proof that
@@ -686,8 +677,8 @@ The provisional reservation can be completed without the estimates (29)–(30). 
 For any normalized weight-two newform as in (21),
 
 $$
-\|f\|^2\ge\frac1{4\pi}
- \sum_{r\ge1}\frac{|a_r|^2}{r}\,e^{-4\pi r/Q}
+\Vert f\Vert^2\ge\frac1{4\pi}
+ \sum_{r\ge1}\frac{|a_r|^2}{r}\thinspace e^{-4\pi r/Q}
 \ge\frac{e^{-4\pi/Q}}{4\pi}.
 \tag{53}
 $$
@@ -696,14 +687,14 @@ Consequently every (19) satisfies
 
 $$
 \deg\phi\ge
-\frac{e^{-4\pi/Q}\,b(1-b^{-1})^{3/2}}
+\frac{e^{-4\pi/Q}\thinspace b(1-b^{-1})^{3/2}}
      {4\log(16b)}.
 \tag{54}
 $$
 
 **Proof.** The strip $0\le x<1$, $y>1/Q$ embeds in
 $\Gamma_0(Q)\backslash\mathbb H$, apart from boundary identifications. Indeed, if
-$\gamma=\begin{pmatrix}u&v\\c&d\end{pmatrix}$ has $c\ne0$, then $|c|\ge Q$ and
+$\gamma=\begin{pmatrix}u&v\cr c&d\end{pmatrix}$ has $c\ne0$, then $|c|\ge Q$ and
 
 $$
 \operatorname{Im}(\gamma z)
@@ -725,18 +716,18 @@ Let
 
 $$
 R_Q=\sqrt{\frac{Q}{8\pi}},\qquad
-M(Q,n)=\#\{p:\ p\text{ prime},\ n<p\le R_Q\}.
+M(Q,n)=\operatorname{card}\lbrace p:\ p\text{ prime},\ n<p\le R_Q\rbrace.
 \tag{56}
 $$
 
 The count in (56) is a symbolic definition; no primes are enumerated. For each prime in that set the indices $p,p^2$ are at most $Q/(8\pi)$, so both exponential weights in (53) are at least $e^{-1/2}$. These pairs of indices are distinct for distinct primes. Retaining them in (53) gives
 
 $$
-\|f\|^2\ge\frac{3e^{-1/2}}{16\pi}M(Q,n),
+\Vert f\Vert^2\ge\frac{3e^{-1/2}}{16\pi}M(Q,n),
 \qquad
 \deg\phi\ge
 \frac{3e^{-1/2}b(1-b^{-1})^{3/2}}
-     {16\log(16b)}\,M(Q,n).
+     {16\log(16b)}\thinspace M(Q,n).
 \tag{57}
 $$
 
@@ -746,7 +737,7 @@ $M(Q,n)\sim\sqrt Q/(\sqrt{2\pi}\log Q)$, since $\log Q\sim n$ and the excluded p
 $$
 \deg\phi\ge
 \left(\frac{3}{16\sqrt{2\pi e}}+o(1)\right)
-\frac{\sqrt{FQ}}{\log F\,\log Q}.
+\frac{\sqrt{FQ}}{\log F\thinspace\log Q}.
 \tag{58}
 $$
 
@@ -793,7 +784,7 @@ The initial reservation was committed immediately after creating this branch fro
 
 ### Proof review performed
 
-Separate AI reviews checked the primitive periods, both signs of the model, the factor from the minimal differential, the exact Petersson normalization, nonoptimal Manin integrality, squarefree bad-prime cancellation, the symmetric-square conductor at $2$, the degree-$163$ isogeny argument, and the logical distinction between a lower bound and an exclusion. The author-hosted Watkins revision was checked separately from the earlier arXiv version. All numerical coefficients displayed here were obtained by symbolic algebra or quoted from a specified theorem; no value was obtained by an experiment.
+Separate AI reviews checked the primitive periods, both signs of the model, the factor from the minimal differential, the exact Petersson normalization, nonoptimal Manin integrality, squarefree bad-prime cancellation, the symmetric-square conductor at $2$, the degree $163$ isogeny argument, and the logical distinction between a lower bound and an exclusion. The author-hosted Watkins revision was checked separately from the earlier arXiv version. All numerical coefficients displayed here were obtained by symbolic algebra or quoted from a specified theorem; no value was obtained by an experiment.
 
 A final review fetched the completed manuscript at [b414182c9cb1c928aa296e7cd2ba1ed4a93820fe](https://github.com/glorpware/brocard-problem/commit/b414182c9cb1c928aa296e7cd2ba1ed4a93820fe). Separate reviewers checked Sections 1–2 and 5, and Sections 3–4 and 6–7, against the actual committed text. They reported no necessary mathematical or scope corrections. A remote comparison against the recorded base confirmed that only this manuscript was changed; its fetched contents agreed with the submitted text. That initial closeout added only the review record and left the mathematical statements unchanged. Sections 10–15 record the subsequent continuation.
 
@@ -811,7 +802,7 @@ The reviewers identified two presentation risks that are resolved in the text: a
 
 **[SC] Kęstutis Česnavičius.** *The Manin constant in the semistable case*, Compositio Mathematica 154 (2018). [Author preprint](https://arxiv.org/pdf/1703.02951). Theorem 1.2 / 2.13 proves the optimal Manin assertion at primes whose square does not divide the level. Thus it applies at every prime, including $2$, for squarefree $Q$.
 
-**[KS] Timo Keller and Michael Stoll.** *Complete verification of strong BSD for many modular abelian surfaces over $\mathbb Q$*, Forum of Mathematics, Sigma 13 (2025), e20, DOI [10.1017/fms.2024.133](https://doi.org/10.1017/fms.2024.133). [Publisher article](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/complete-verification-of-strong-bsd-for-many-modular-abelian-surfaces-over-mathbf-q/8154162660F5F225C45787570719D85D). Section 3.5, Proposition 3.8 and Corollary 3.9 verify the norm convention and exact symmetric-square formula. Only that unconditional analytic identity is used; no BSD assertion is used.
+**[KS] Timo Keller and Michael Stoll.** *Complete verification of strong BSD for many modular abelian surfaces over* $\mathbb Q$, Forum of Mathematics, Sigma 13 (2025), e20, DOI [10.1017/fms.2024.133](https://doi.org/10.1017/fms.2024.133). [Publisher article](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/complete-verification-of-strong-bsd-for-many-modular-abelian-surfaces-over-mathbf-q/8154162660F5F225C45787570719D85D). Section 3.5, Proposition 3.8 and Corollary 3.9 verify the norm convention and exact symmetric-square formula. Only that unconditional analytic identity is used; no BSD assertion is used.
 
 **[W] Mark Watkins.** *Explicit lower bounds on the modular degree of an elliptic curve*. [Author-hosted revised manuscript](https://magma.maths.usyd.edu.au/~watkins/papers/degphi.pdf), Section 1, Lemma 3.4 on printed p. 9, and the semistable specialization in Theorem 5.1. Lemma 3.4 gives $0.057/\log R$ in this version. For the continuation, the proof of that lemma on printed p. 9 supplies the Mellin inequality (62), including the absolute contour-error constant $5$; Lemma 3.1 supplies the real zero-free interval. Those proof inputs, not merely the final numerical lower bound, are used in AD10–AD12. Its relevant pages were verified through the primary PDF's indexed text when direct opening failed. The [2004 arXiv version](https://arxiv.org/pdf/math/0408126) instead gives $0.033/\log R$; it was checked for comparison and is not the source of $0.057$. No revision date is asserted.
 
@@ -821,7 +812,7 @@ The reviewers identified two presentation risks that are resolved in the text: a
 
 **[GHL] Dorian Goldfeld, Jeffrey Hoffstein and Daniel Lieman.** *An effective zero-free region*, Annals of Mathematics 140 (1994), 177–181. [Author-hosted PDF](https://www.math.columbia.edu/~goldfeld/EffectiveZeroFreeRegion.pdf). Main theorem and the holomorphic-form discussion remove the exceptional-zero obstruction in the non-dihedral case.
 
-**[P] Hector Pasten.** *Shimura curves and the abc conjecture*, [arXiv:1705.09251](https://arxiv.org/pdf/1705.09251), Section 3, especially equations (5)–(6) and Remark 3.3; Section 18.1 for the height metric. This is the attribution for the classical degree–height mechanism and cusp argument. Section 3 also records the uniform degree-$163$ isogeny transfer from Mazur–Kenku. Its discussion explains why a global polynomial modular-degree upper bound is substantial extra input.
+**[P] Hector Pasten.** *Shimura curves and the abc conjecture*, [arXiv:1705.09251](https://arxiv.org/pdf/1705.09251), Section 3, especially equations (5)–(6) and Remark 3.3; Section 18.1 for the height metric. This is the attribution for the classical degree–height mechanism and cusp argument. Section 3 also records the uniform degree $163$ isogeny transfer from Mazur–Kenku. Its discussion explains why a global polynomial modular-degree upper bound is substantial extra input.
 
 **[PS] Classical asymptotics.** NIST DLMF [Section 5.11, equation 5.11.1](https://dlmf.nist.gov/5.11) for Stirling, and [Section 27.12](https://dlmf.nist.gov/27.12) for the prime number theorem. Only $\log(n!)=n\log n-n+O(\log n)$ and $\vartheta(n)=n+o(n)$ are used for (S2).
 
@@ -892,7 +883,7 @@ $$
 S_X:=\sum_{r\ge1}u_r r^{-\sigma}e^{-r/X}
 \le
 \mathcal L(f)\Gamma(\eta)X^\eta
-+5\sqrt R\,X^{-1/2+\eta}.
++5\sqrt R\thinspace X^{-1/2+\eta}.
 }
 \tag{62}
 $$
@@ -904,7 +895,7 @@ For completeness, the direction of (62) is important. Mellin inversion and the c
 $$
 S_X=\mathcal L(f)\Gamma(\eta)X^\eta+Z(\sigma)+E(X),
 \qquad
-|E(X)|\le5\sqrt R\,X^{-1/2+\eta}.
+|E(X)|\le5\sqrt R\thinspace X^{-1/2+\eta}.
 $$
 
 The stated real zero-free interval implies $L(\sigma)>0$: it is positive to the right of $1$ and has no zero between $\sigma$ and $1$. Also $\zeta(\sigma)<0$ for $0<\sigma<1$. Thus $Z(\sigma)<0$, and discarding this residue gives an upper bound for $S_X$. Here $Z(\sigma)$ denotes analytic continuation; the unsmoothed Dirichlet series is not evaluated to the left of its convergence half-plane. This is why a lower estimate for selected positive coefficients in $S_X$ gives a lower estimate for $\mathcal L(f)$. The coefficient $5$ is the published contour bound, not a numerical estimate made in this investigation. No GRH enters (62).
@@ -938,8 +929,8 @@ Consequently, every parametrization (19) satisfies the unconditional pointwise b
 $$
 \boxed{
 \deg\phi\ge\mathfrak B_{\mathrm{bad}}(n):=
-\frac{Q\mathcal P(Q)\,b(1-b^{-1})^{3/2}}
-     {480\pi^2\log Q\,\log(16b)}.
+\frac{Q\mathcal P(Q)\thinspace b(1-b^{-1})^{3/2}}
+     {480\pi^2\log Q\thinspace\log(16b)}.
 }
 \tag{65}
 $$
@@ -960,8 +951,8 @@ $$
 \Gamma(\eta)X^\eta
 &\le\frac1\eta e^{1/10}
  \le\frac{55}{2}\log R<28\log R,\\
-5\sqrt R\,X^{-1/2+\eta}
-&\le5\sqrt R\,X^{-49/100}
+5\sqrt R\thinspace X^{-1/2+\eta}
+&\le5\sqrt R\thinspace X^{-49/100}
  =\frac5{\sqrt{10^5}}<\frac1{50}.
 \end{aligned}
 \tag{66}
@@ -1015,7 +1006,7 @@ The finite divisor set in (63) is not the full set whose coefficients are fixed.
 Define its convergent harmonic mass by
 
 $$
-T_n=\sum_{\substack{r\ge1\\r\ n\text{-smooth}}}
+T_n=\sum_{\substack{r\ge1\cr r\ n\text{-smooth}}}
         \frac{\sigma_{-1}(r)}r
 =\prod_{p\le n}\frac1{(1-p^{-1})(1-p^{-2})}.
 \tag{68}
@@ -1027,7 +1018,7 @@ $$
 \begin{aligned}
 \mu_n
 &=\frac1{T_n}
- \sum_{\substack{r\ge1\\r\ n\text{-smooth}}}
+ \sum_{\substack{r\ge1\cr r\ n\text{-smooth}}}
  \frac{\sigma_{-1}(r)\log r}{r}\\
 &=\sum_{p\le n}
   \left(\frac{\log p}{p-1}+
@@ -1049,7 +1040,7 @@ The prime-product estimate there, and the Euler product for $\zeta(2)$, prove th
 The normalized weights $\sigma_{-1}(r)/(rT_n)$ can be regarded as a probability distribution on the $n$-smooth integers. Formula (69) states that its expected value of $\log r$ is $\log n+O(1)$. This permits a cutoff far smaller than the analytic conductor without losing a fixed proportion of its harmonic mass. Only the following elementary first-moment estimate is needed: for $Y>1$,
 
 $$
-\sum_{\substack{r>Y\\r\ n\text{-smooth}}}
+\sum_{\substack{r>Y\cr r\ n\text{-smooth}}}
  \frac{\sigma_{-1}(r)}r
 \le \frac{T_n\mu_n}{\log Y}.
 \tag{70}
@@ -1062,7 +1053,7 @@ $$
 \mathcal L(f)\ge
 \frac{
  e^{-Y/X}T_n(1-\mu_n/\log Y)
- -5\sqrt R\,X^{-1/2+\eta}}
+ -5\sqrt R\thinspace X^{-1/2+\eta}}
  {\Gamma(\eta)X^\eta}.
 }
 \tag{71}
@@ -1087,9 +1078,9 @@ $$
 \Gamma(\eta)X^\eta
  &=\left(1+o(1)\right)
     \frac{\log R}{c_0}e^{c_0},\\
-5\sqrt R\,X^{-1/2+\eta}
+5\sqrt R\thinspace X^{-1/2+\eta}
  &=5e^{c_0}(\log R)^{-2}
-   \exp\!\left(\frac{4c_0\log\log R}{\log R}\right)
+   \exp\negthinspace\left(\frac{4c_0\log\log R}{\log R}\right)
  =o(1).
 \end{aligned}
 \tag{73}
@@ -1175,7 +1166,7 @@ $$
 \boxed{
 \log\mathcal L(f)
 =\sum_{p\le x}\log L_p(1)
-+O\!\left(
++O\negthinspace\left(
  \frac{\log R}{\sqrt x\log x}+\frac1{\log x}
 \right).
 }
@@ -1234,7 +1225,7 @@ $$
  \frac{\Lambda_L(r)}{r\log r}
  \frac{\log(x/r)}{\log x}
  +\frac{H_R-B}{\log x}
- +O\!\left(\frac{B}{\sqrt x\log^2x}
+ +O\negthinspace\left(\frac{B}{\sqrt x\log^2x}
            +\frac1{x\log^2x}\right),\\
 (1+1/x+O(x^{-1/2}))B
 &=H_R(1-1/x)-T_x+O(1/x).
@@ -1252,7 +1243,7 @@ $$
 \log\mathcal L(f)
 =\sum_{2\le r\le x}\frac{\Lambda_L(r)}{r\log r}
  -\frac1{x\log x}\sum_{2\le r\le x}\Lambda_L(r)
- +O\!\left(\frac{\log R}{\sqrt x\log x}\right).
+ +O\negthinspace\left(\frac{\log R}{\sqrt x\log x}\right).
 \tag{83}
 $$
 
@@ -1263,7 +1254,7 @@ Alternatively the needed bound follows immediately from the prime number theorem
 
 It remains to replace the first sum in (83) by complete local factors.
 At a prime $p\le x$ its omitted terms have absolute sum at most
-$3\sum_{k:\,p^k>x}1/(kp^k)$.
+$3\sum_{k:\thinspace p^k>x}1/(kp^k)$.
 For $\sqrt x<p\le x$, these terms start at $k=2$, whose total over all such primes is $O(x^{-1/2})$ by comparison with the sum over integers.
 For $p\le\sqrt x$, the geometric tail is $O(1/x)$ per prime, and there are at most $\sqrt x$ such primes.
 The total error is therefore $O(x^{-1/2})$, which is absorbed by the error in (78).
@@ -1374,9 +1365,9 @@ The initial gap in Section 6 remains the first gap toward an exclusion by this d
 
 $$
 U(n)<\mathfrak B_{\mathrm{bad}}(n)
-=
-\frac{P_n\mathcal P(P_n)\,b(1-b^{-1})^{3/2}}
- {480\pi^2\log P_n\,\log(16b)},
+{}=
+\frac{P_n\mathcal P(P_n)\thinspace b(1-b^{-1})^{3/2}}
+ {480\pi^2\log P_n\thinspace\log(16b)},
 \qquad b=\frac{1+\sqrt{n!+1}}2,
 \tag{89}
 $$

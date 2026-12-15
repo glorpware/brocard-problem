@@ -119,10 +119,11 @@ Values at primes dividing the original integers, even if not in
 M, are excluded when transferring to primes.
 
 For u,v in {0,1}, define the local average
+
 $$
 K_q(u,v;d)=
 \frac{\sum_{x\in F_q,\ x(x+d)\ne0}\chi_q(x)^u\chi_q(x+d)^v}
-{q-\#\{0,-d\}}.
+{q-\operatorname{card}\lbrace0,-d\rbrace}.
 $$
 
 The exact table is
@@ -144,7 +145,7 @@ of q in A_r^eps1 B_r^eps2, v_q that in A_s^eps3 B_s^eps4.
 CRT gives the exact rational number
 
 $$
-\alpha_{r,s}=\frac1{16}\sum_{\epsilon\in\{0,1\}^4}
+\alpha_{r,s}=\frac1{16}\sum_{\epsilon\in\lbrace0,1\rbrace^4}
 (-1)^{|\epsilon|}\prod_{j=1}^4\sigma(U_j)^{\epsilon_j}
 \prod_{q|M} K_q(u_q,v_q;d).
 $$
@@ -254,7 +255,9 @@ the error O(sqrt(X) log(qX)) is O(X^(5/6)log X)=o(X/log X).
 Primes dividing the original coefficients contribute at most
 O(r log r/log X) exceptions. Hence if N(n)=sum_r 1_Er(n),
 
-$$ \sum_n N(n)=(1/4+o(1))XH/\log X. $$
+$$
+\sum_n N(n)=(1/4+o(1))XH/\log X.
+$$
 
 Let T(n) count all primes 2n+1<p<=2n+2H+1 with p=3 mod 4.
 It bounds N(n). Koukoulopoulos, Primes in short arithmetic
@@ -274,7 +277,9 @@ $$
 Write E={n:N(n)>0}. Since N=0 off E and N<=T,
 sum N <= |E|H/log X+sum |T-H/log X|. It follows that
 
-$$ \liminf_{X\to\infty}|E|/X\ge1/4. $$
+$$
+\liminf_{X\to\infty}|E|/X\ge1/4.
+$$
 
 The prior U2.12 bound was 1/2048 in a *logarithmic* radius window.
 This much larger density bound uses a wider polynomial window;
@@ -374,7 +379,7 @@ weighted summation gives H^2/2 for unordered pairs and H^2 ordered.
 We obtain for the falling factorial (N)_k
 
 $$
-\frac1X\sum_{X\le n<2X}(N_H(n))_k
+\frac1X\sum_{X\le n<2X}(N_H(n)) _ k
 =(1+o(1))(H/(4\log X))^k.
 $$
 

@@ -2,13 +2,15 @@
 
 Work over $\mathbb Q$. Take $a>0$, $b=a+1$, $32\mid ab$ and
 $m=2a+1$. Write
+
 $$
- E:y^2=x(x+a)(x+b),\qquad C:y^2=x(x^2-2mx+1).
+E:y^2=x(x+a)(x+b),\qquad C:y^2=x(x^2-2mx+1).
 $$
+
 The isogeny $\phi:E\to C$ kills $(0,0)$ and has dual
 $\widehat\phi$. In the notation of
 [E3.72–73](E-selmer-growth.md), the radical $W$ on the
-dual-isogeny Selmer space is identified with $\operatorname{Sel}_2(E)$.
+dual-isogeny Selmer space is identified with $\operatorname{Sel} _ 2(E)$.
 This gives a precise link to one more stage of descent on the Brown
 curve $C$ when $ab=n!/4$. The arguments below are AI-written.
 They require neither abc nor finiteness of a Tate–Shafarevich group.
@@ -18,20 +20,24 @@ They require neither abc nor finiteness of a Tate–Shafarevich group.
 **Plain statement:** For $[d],[e]\in W$, let $(d_1,d_2,d_3)=(d,u,v)$
 be the canonical lift in E3.73, so $d=uv$. Use $(e_1,e_2,e_3)$
 for the other lift. On the intersection
+
 $$
- d_i X_i^2=(x-\theta_i)T^2,\quad
+d_i X_i^2=(x-\theta_i)T^2,\quad
  (\theta_1,\theta_2,\theta_3)=(0,-a,-b)                 \tag{1}
 $$
+
 eliminate $x$ by taking differences. Let $L_i$ be a tangent line
 at any rational point of the conic omitting $X_i$. With cyclic
 indices take $f_i=L_{i+1}/L_{i+2}$. The Cassels–Tate pairing on
-$\operatorname{Sel}_2(E)$ in sign notation is
+$\operatorname{Sel} _ 2(E)$ in sign notation is
+
 $$
- \beta_2(d,e)=\prod_w\prod_{i=1}^3 (f_i(P_w),e_i)_w,   \tag{2}
+\beta_2(d,e)=\prod_w\prod_{i=1}^3 (f_i(P_w),e_i) _ w,   \tag{2}
 $$
+
 where $P_w$ is any point of (1) over the completion at $w$
 off the three lines, and the parentheses denote the quadratic
-Hilbert symbol. Its radical is the image of $\operatorname{Sel}_4(E)$.
+Hilbert symbol. Its radical is the image of $\operatorname{Sel} _ 4(E)$.
 
 **Proof idea:** Projection away from each coordinate is a double
 cover of a soluble conic. The pullback of a tangent cuts out twice
@@ -57,9 +63,11 @@ $z_i=\sqrt{d_i}X_i/T$, taking the product of the square roots
 to be $d$. Then $z_i^2=x-\theta_i$ and the covering has ordinate
 $y=z_1z_2z_3$. Write $s=\sum z_i$, $h=\sum_{i<j} z_i z_j$.
 The map to $E$ with coordinates
+
 $$
- \xi=x+h,\qquad \upsilon=sh-y=\prod_{i<j}(z_i+z_j)
+\xi=x+h,\qquad \upsilon=sh-y=\prod_{i<j}(z_i+z_j)
 $$
+
 identifies the geometric covering with $E$. Indeed
 $\xi-\theta_i=(z_i+z_j)(z_i+z_k)$ for distinct indices.
 At a generic point the tangent has slope $s$, as follows by
@@ -71,11 +79,13 @@ one since the covering and doubling both have degree four.
 
 Let $\sigma_i$ change the sign of $X_i$. Changing both $z_j,z_k$
 for $j,k\ne i$, $j\ne k$, sends
+
 $$
- (\xi-\theta_i,\upsilon)\longmapsto
+(\xi-\theta_i,\upsilon)\longmapsto
  (A_i/(\xi-\theta_i),-A_i\upsilon/(\xi-\theta_i)^2),
  \quad A_i=(\theta_i-\theta_j)(\theta_i-\theta_k).
 $$
+
 This is translation by $T_i=(\theta_i,0)$ by the chord rule.
 The class of a fiber $F_j$ of projection away from $X_j$ is
 represented by $P+\sigma_j P$ for geometric $P$, since the

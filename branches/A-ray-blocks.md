@@ -86,7 +86,7 @@ For odd primes $p\le n$ put $e_p=v_p(F)$ and $\lambda_p=v_2(\operatorname{ord}(\
 
 **Plain statement:** Whenever $C_+\mid D$, in particular for $D$ even or $D\equiv1\bmod4$, the odd-valuation rows admit the upper part $C_+>1$. It extends to all odd quadratic rows exactly if no odd $p\le n$ with $(-D/p)=1$ has $\lambda_p=v_2(p-\chi_p)$.
 
-**Proof idea:** At an unramified prime either block placement works according to one of two quadratic symbols. Their product is $(-D/p)$, so only a positive product can obstruct both placements. For those primes the trace plus two detects whether the unit is a square in the cyclic norm-one group, with the case $\eta\equiv-1$ checked separately. A nonsquare has order with maximal 2-part. The [proof](../docs/research/2026-12-11-ramified-growth.md) also explains why the even-$D$ case occurs infinitely often.
+**Proof idea:** At an unramified prime either block placement works according to one of two quadratic symbols. Their product is $(-D/p)$, so only a positive product can obstruct both placements. For those primes the trace plus two detects whether the unit is a square in the cyclic norm-one group, with the case $\eta\equiv-1$ checked separately. A nonsquare has order with maximal 2-part. The [proof](../docs/research/2026-12-11-ramified-growth.md) also explains why the even $D$ case occurs infinitely often.
 
 ### A6.94 Full powers of a maximal-order unit
 

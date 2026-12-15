@@ -16,7 +16,7 @@ particular local signs of B6.25.
 
 ### B6.32 A distinguished rejecting-prime target without the size assumption
 
-**Plain statement:** At every Brown index $n\ge8$, the unique nonempty totally positive ramified relation $\delta_D$ lies in $Z_3\setminus\{1\}$. Every ordered allocation admitting the prescribed lift requires $Z_3\ne\{1\}$.
+**Plain statement:** At every Brown index $n\ge8$, the unique nonempty totally positive ramified relation $\delta_D$ lies in $Z_3\setminus\lbrace1\rbrace$. Every ordered allocation admitting the prescribed lift requires $Z_3\ne\lbrace1\rbrace$.
 
 **Proof idea:** An identity lift over $B=1$ places the upper product entirely on primes splitting in $\mathbb Q(\sqrt2)$, so $b^2\le Y^2<N$ contradicts the ordering. Nontrivial $B$ already contributes a nonidentity word. At a solution a fourth power of the unit would make $b=(v^2/2-1)^2\le Y$ by the trace identity. Thus PRO-01 applies to the unit or its nonsquare square root without an extra size test. For that unit $\beta$, write $\operatorname{Tr}\beta+2=dt^2$. The positive generator $(1+\beta)/t$ has norm $d$ and square $d\beta$, identifying the word with $\delta_D$.
 
@@ -24,7 +24,7 @@ particular local signs of B6.25.
 
 **Plain statement:** Among ordered allocations the prescribed lift and the local fourth powers are incomparable. At nineteen the lift passes but a fourth-power row fails, whereas at forty-eight every local fourth power passes but the lift fails.
 
-**Proof idea:** At nineteen put $A=4199$, $B=55$ and place $3^8,13,17,19$ below. The conic point $(367,3,56)$ and adjusting multiplier $1615$ satisfy all the specified character signs including two. Yet $b-a\equiv10\bmod13$, outside $\{1,3,9\}$. B6.28 supplies the reverse example.
+**Proof idea:** At nineteen put $A=4199$, $B=55$ and place $3^8,13,17,19$ below. The conic point $(367,3,56)$ and adjusting multiplier $1615$ satisfy all the specified character signs including two. Yet $b-a\equiv10\bmod13$, outside $\lbrace1,3,9\rbrace$. B6.28 supplies the reverse example.
 
 ### B6.34 Quadratic polarization of the placement test
 
@@ -36,7 +36,7 @@ particular local signs of B6.25.
 
 **Plain statement:** For the modified product $N=2^6\cdot401\cdot(449\cdot881\cdot929)^5$ on its support, two ordered lifted placements pass all fourth powers and their ordered lifted sum fails.
 
-**Proof idea:** Take the first two upper supports $\{449,881\},\{449,929\}$. The three conic points and residues in §4 certify the prescribed lift with two below. The table of fourth powers gives the stated failure pattern. Here $K_0=0$ so adjustment within the same class cannot repair it.
+**Proof idea:** Take the first two upper supports $\lbrace449,881\rbrace,\lbrace449,929\rbrace$. The three conic points and residues in §4 certify the prescribed lift with two below. The table of fourth powers gives the stated failure pattern. Here $K_0=0$ so adjustment within the same class cannot repair it.
 
 ### B6.36 The combined placement test through 736
 

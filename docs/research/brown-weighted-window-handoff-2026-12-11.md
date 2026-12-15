@@ -11,14 +11,14 @@ this session. They are unconditional deductions if the written
 arguments are accepted; they have not been promoted to the project's
 derived or formalized statuses.
 
-1. For the unrestricted Brown count, let \(a=\log2+\frac12\log3\).
+1. For the unrestricted Brown count, let $a=\log2+\frac12\log3$.
    The weighted moving-anchor argument gives
-   \[
-   B(X)\le\frac{\pi^2}{6a^2}(\log X)^3+O((1+\log X)^2).
-   \]
+
+   $$B(X)\le\frac{\pi^2}{6a^2}(\log X)^3+O((1+\log X)^2).$$
+
    The new leading coefficient is approximately 1.065585567671005.
    In particular the ratio to r3's two-prime disjoint-window
-   coefficient \(8/(3a^2)\) is \(\pi^2/16\). The improvement comes
+   coefficient $8/(3a^2)$ is $\pi^2/16$. The improvement comes
    from retaining the pair-specific later-index error and integrating
    a nonnegative cosine weight over all anchor positions. The
    preliminary count on two half-windows is needed to absorb the
@@ -29,18 +29,16 @@ derived or formalized statuses.
 2. For every fixed integral polynomial with a repeated root, degree
    d>=2, and fixed nonzero integer s, the argument using stable
    factorial valuations gives
-   \[
-   B_{P,s}(X)\ll_{P,s}\frac{(\log X)^3}{(\log\log X)^2}
-   \quad(X\ge e^e).
-   \]
+
+   $$B_{P,s}(X)\ll_{P,s}\frac{(\log X)^3}{(\log\log X)^2} \quad(X\ge e^e).$$
+
    The precise asymptotic coefficient depends on the periodic
    multiplicity gain; the no-simple-root case is eventually
    impossible. For the rationally split doubled-Pell quartic
-   \(P=4X^2(X-1)(X+1)\), the bound is
-   \[
-   B_{\rm dbl}(X)\le(16+o(1))
-                 \frac{(\log X)^3}{(\log\log X)^2}.
-   \]
+   $P=4X^2(X-1)(X+1)$, the bound is
+
+   $$B_{\rm dbl}(X)\le(16+o(1)) \frac{(\log X)^3}{(\log\log X)^2}.$$
+
    This applies to the actual exact-coefficient quartic, not just
    to local or dilated Pell candidates. It supplies no eventual
    exclusion of individual doubled solutions.

@@ -55,7 +55,7 @@ uses AD1.
 
 **Plain statement:** Every map $\phi$ as above has a nonzero integral Manin
 multiplier $c_\phi$ and satisfies
-$\deg\phi\,V=4\pi^2 c_\phi^2\|f\|^2=Q c_\phi^2\mathcal L/(2\pi)$.
+$\deg\phi\thinspace V=4\pi^2 c_\phi^2\Vert f\Vert^2=Q c_\phi^2\mathcal L/(2\pi)$.
 
 **Proof idea:** Apply Manin integrality also to quotients with disconnected kernel.
 Pull the minimal differential back to the modular curve and integrate. The
@@ -90,7 +90,7 @@ asymptotic.
 
 ### E3.59 Exact compensation under isogeny (AD8)
 
-**Plain statement:** For a rational degree-$d$ isogeny of semistable curves with
+**Plain statement:** For a rational degree $d$ isogeny of semistable curves with
 minimal differential multiplier $\alpha$, $\alpha^2 V(E)=dV(E')$ and the height
 difference is $\tfrac12\log d-\log|\alpha|$. For the displayed degree-two quotient
 of the signed model, $|\alpha|=1$.

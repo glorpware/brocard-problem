@@ -17,10 +17,12 @@ Taking $T=0$ proves the former [H3.37 conjecture](H-higher-order-laurent.md#h337
 ### H3.45 · How far the next coefficients can drop
 
 **Plain statement:** For $r\ge3$, let $s_{m+q}$ be the coefficient at $X^{-q}$ of the Laurent root. For integers $q\ge1,w\ge0$,
+
 $$
- v(s_{m+q})+wq\ge d+\min(r+w,\Delta_r(w)),\quad
- \Delta_r(w)=\min_{u\ge1}\{((1+w)2^{r-1}-3)u+s_2(h+u)-s_2(h)\}.
+v(s_{m+q})+wq\ge d+\min(r+w,\Delta_r(w)),\quad
+ \Delta_r(w)=\min_{u\ge1}\lbrace((1+w)2^{r-1}-3)u+s_2(h+u)-s_2(h)\rbrace.
 $$
+
 If the second term is smaller, the first equality occurs at $q=2^{r-1}$ times its least minimizer.
 
 **Proof idea:** At the base a minimizing index is odd, so exactly one binomial term contributes there. Pairing doubles that index and replaces $w$ upstairs by $1+2w$ downstairs. When changing a representative, the two terms that could break the bound cancel by H3.44. The case $h=1$ gives the [H3.36 tail](H-higher-order-laurent.md). At $k=56$ we have $v(s_{28})=10$ and $v(s_{32})=9$, disproving a uniform extension of that stronger tail.

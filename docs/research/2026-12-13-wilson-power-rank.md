@@ -26,10 +26,12 @@ or has full column rank modulo every prime. This is strictly stronger than
 full rational rank or squareclass independence alone.
 
 Let V^+ be V with the following additional **factorial-only** rows:
+
 $$
 (v_p(j_1!),\ldots,v_p(j_k!)),\qquad N<p\le N+H,\quad p\text{ prime}.
 \tag{1}
 $$
+
 For p<=N these rows already belong to V, because shifted factorials are
 units at such primes. For p>N+H the factorial-only row is zero. These
 extra rows are formal auxiliary constraints, NOT asserted to be rows
@@ -61,18 +63,23 @@ possible widths, nor that every start works at polynomial width.
 ### 2.1 Statement
 
 Let ell be a prime, F>=6 an integer, and
+
 $$
 1=A_1<A_2<\cdots<A_r=L,\qquad A_i\mid L,\qquad
 A_{i+1}/A_i\ge64 .
 $$
+
 Suppose integers 1<=e_i<ell have sum m ell, m>=1, and e_1/ell is in
 [1/3,2/3]. With arbitrary signs sigma_i assume both
+
 $$
 D=\prod_i A_i^{e_i}\in\mathbb Z^\ell,\qquad
 D\prod_i(FA_i+\sigma_i)^{e_i}\in\mathbb Z^\ell .
 \tag{2}
 $$
+
 All factors are positive. Then
+
 $$
 \boxed{F< L^m\ell^{m+v_\ell(m!)}\le(2\ell L)^m.}
 \tag{3}
@@ -88,15 +95,19 @@ does not claim (3) from the second condition in (2) alone.
 
 Write alpha_i=e_i/ell and use the analytic branches with constant term
 one:
+
 $$
 G(z)=\prod_i(1+\sigma_i z/A_i)^{\alpha_i}
 =\sum_{d\ge0}g_d z^d,\qquad |z|<1.
 $$
+
 For any 0<e<ell and d>=0,
+
 $$
 \ell^{d+v_\ell(d!)}\binom{e/\ell}{d}\in\mathbb Z.
 \tag{4}
 $$
+
 Indeed the coefficient is the product of e-a ell, a=0,...,d-1,
 divided by ell^d d!. At a prime p different from ell, for each
 p^t there are at least floor(d/p^t) divisible terms in the numerator:
@@ -107,9 +118,11 @@ the assertion is immediate.
 In a product contributing to g_d, with indices d_i summing to d,
 one has sum_i v_ell(d_i!)<=v_ell(d!) by the integral multinomial
 coefficient, and product_i A_i^{d_i} divides L^d. Therefore
+
 $$
 L^d\ell^{d+v_\ell(d!)}g_d\in\mathbb Z.                  \tag{5}
 $$
+
 In particular the single integer
 Q=L^m ell^(m+v_ell(m!)) clears all g_d with d<=m. By Legendre's
 formula v_ell(m!)<=m/(ell-1), and ell^(1/(ell-1))<=2 for integer
@@ -122,21 +135,27 @@ an absolute exponential in m, rather than a second full power of ell.
 Let b_d=|binom(alpha_1,d)|. These are positive for every d, with b_0=1.
 For d>=1 they decrease, since b_(d+1)/b_d=(d-alpha_1)/(d+1).
 The ratio b_0/b_1 is <=3, and for d>=2,
+
 $$
 b_{d-1}/b_d=d/(d-1-\alpha_1)\le6.
 $$
+
 It follows that b_(d-e)<=6^e b_d for 0<=e<=d. The other factors have
 absolute binomial coefficients <=1. Separating the first factor,
+
 $$
 |g_d-\binom{\alpha_1}{d}\sigma_1^d|
 \le b_d\left(\prod_{i\ge2}(1-6/A_i)^{-1}-1\right).
 $$
+
 The ratios A_(i+1)/A_i>=64 give sum_(i>=2)6/A_i<=6/63<1/3.
 For numbers x_i>=0 with sum<1, product(1-x_i)>=1-sum x_i;
 therefore the factor in parentheses is <1/2. Consequently for all d,
+
 $$
 \tfrac12 b_d<|g_d|<\tfrac32 b_d.                        \tag{6}
 $$
+
 The result is uniform in ell, r, and the signs. The central interval
 for alpha_1 is essential for the uniform ratio estimate; merely
 assuming alpha_1 is positive would not suffice.
@@ -144,21 +163,27 @@ assuming alpha_1 is positive would not suffice.
 Write D=B^ell. The two power conditions in (2) imply that
 product_i (FA_i+sigma_i)^{e_i}=Y^ell for an integer Y>0, by prime
 valuations. Taking positive real roots,
+
 $$
 Y=B F^m G(1/F).
 $$
+
 Also B divides L^m because D divides L^(m ell). Define
+
 $$
 T=B F^m\sum_{d=0}^m g_d F^{-d}.
 $$
+
 The omitted first term is nonzero, and its absolute value before
 multiplication by B F^m is > b_(m+1)/(2 F^(m+1)).
 The sum of all subsequent terms is bounded above by
 3 b_(m+1)/(2 F^(m+1)(F-1)), strictly smaller since F>=6.
 Thus Y!=T. Since m>=1, b_(m+1)<=b_2<=1/8, and
+
 $$
 0<|Y-T|\le\frac{3B b_{m+1}}{2(F-1)}<\frac{B}{F}.
 $$
+
 By (5), Q/B is an integer and (Q/B)T is an integer, as is (Q/B)Y.
 A nonzero distance is therefore at least B/Q. Comparison yields
 F<Q, proving (3). QED.
@@ -174,10 +199,12 @@ If necessary multiply the resulting vector by -1, replacing every
 e_i by ell-e_i. If the sum was m ell, the complemented sum is
 (r-m)ell. The first exponent remains in the central interval, and
 we obtain simultaneously
+
 $$
 1\le m\le r/2.
 \tag{7}
 $$
+
 This step explains why the proof need only rule out prime moduli.
 It does not attempt the same normalization over a composite ring.
 
@@ -199,16 +226,19 @@ Since F^(m ell) is a power, D=product A_i^{e_i} is a power. The
 full V equations imply the second part of (2) after division by
 F^(m ell). Thus (3) applies. With L<=(N+H)^H, a necessary condition
 for such a relation is
+
 $$
-\log N! < m\,[H\log(N+H)+\log(2\ell)],
+\log N! < m\thinspace[H\log(N+H)+\log(2\ell)],
 \qquad m\le r/2.                                           \tag{8}
 $$
 
 Here is a completely finite way of making (8) uniform in the modulus.
 Set
+
 $$
 M=\lceil4(N+H)\log_2(N+H)\rceil.
 $$
+
 The l1 norm, hence the Euclidean norm, of each column of V^+ is at
 most M. Indeed log_2 W_j<=1+2j log_2 j, and all additional
 factorial valuation entries together contribute at most log_2 j!.
@@ -217,10 +247,12 @@ determinant at most M^k, by Hadamard applied to the restricted
 columns.
 
 **Finite theorem.** If
+
 $$
-\boxed{N!\ge [\,2M^k (N+H)^H\,]^{\lfloor k/2\rfloor},}
+\boxed{N!\ge [\thinspace2M^k (N+H)^H\thinspace]^{\lfloor k/2\rfloor},}
 \tag{9}
 $$
+
 then V^+ is primitive. For k=1 this follows immediately from q.
 Otherwise the condition excludes a kernel modulo 2 by (8), since
 2<=M^k. Thus V^+ has full rational rank and at least one nonzero
@@ -276,16 +308,20 @@ all bad gaps of the support, since the nonzero-tail gaps are a
 subunion; alternatively the proof in WG2 applies directly to
 any union of at most H/s runs. Each gap has length at least s.
 Consequently by (7),
+
 $$
 m\le b'\le(1/3+o(1))H/s.                                  \tag{10}
 $$
+
 At ell=2, (8) and (10) are impossible for sufficiently large N
 because c^2<3. Thus V^+ has full rational rank and a nonzero
 minor of size k. For a prime ell at which rank could drop,
 ell<=M^k, and k<=1+H/s gives
+
 $$
 \log(2\ell)\le\log2+(1+H/s)\log M=o(H\log N).
 $$
+
 Here H->infinity and s->infinity, so the determinant term is
 asymptotically negligible. Equations (8) and (10) again force
 1<=(1/3+o(1))c^2, a contradiction. Therefore V^+ is primitive
@@ -311,9 +347,11 @@ Write rho_u=2211/5000 and rho_a=4247/10000, the unrestricted and
 nonconsecutive densities from B3.75 and B3.74. For fixed s>=1
 and H~c sqrt(sN), take c sqrt(s)>1 initially. The full family's
 number b of bad gaps satisfies
+
 $$
 b\le(\rho_u+o(1))H/s,                                     \tag{11}
 $$
+
 because their total increments consist of H-smooth integers
 except for o(H) prime positions, and each gap has length >=s.
 For a putative relation, the same bound with b' holds on its
@@ -327,6 +365,7 @@ smooth representative in each chain; between chains there is at
 least one unused increment, so the representatives are
 nonconsecutive. The number b' is at most (rho_u+o(1))H.
 Therefore r<= (rho_u+rho_a+o(1))H and
+
 $$
 m\le ((\rho_u+\rho_a)/2+o(1))H \quad(s=1).                 \tag{12}
 $$
@@ -346,10 +385,12 @@ coordinates. If b=0 primitive rank is immediate. Otherwise,
 after showing rank modulo 2 using (8), (11), (12), the projected
 matrix has a nonzero b-by-b minor. Thus any prime of rank drop
 satisfies
+
 $$
 \log\ell\le b\log(2M)
 \le(\rho_u/s+o(1))H\log N.                               \tag{13}
 $$
+
 The same b for the original family bounds the modulus of any
 relation on a reduced support, so no assumption that support
 equals the full family is made.
@@ -357,14 +398,16 @@ equals the full family is made.
 Substituting the respective m bounds and (13) into (8) proves
 primitive V^+ at every sufficiently large N for the following
 constants:
+
 $$
 \boxed{
 \begin{array}{ll}
-c< [\rho_u(1+\rho_u/s)]^{-1/2}, & s\ge2\text{ fixed},\\[2mm]
+c< [\rho_u(1+\rho_u/s)]^{-1/2}, & s\ge2\text{ fixed},\\
 c< [(\rho_u+\rho_a)(1+\rho_u)/2]^{-1/2}, & s=1.
 \end{array}}
 \tag{14}
 $$
+
 Indeed the right-hand side of (8), divided by N log N, has
 limsup bounded by the corresponding coefficient times c^2.
 Rank modulo 2 is established first by the same calculation
@@ -390,15 +433,19 @@ prime modulus ell with the short-interval length, denote the
 latter by d_X=floor(s_0(X)^(1/2)). Fix 0<epsilon<1/2,
 s_0(X)->infinity, s_0<=X^(1-epsilon), put
 a_epsilon=log(1/(1-epsilon/2))/8, and
+
 $$
 R_X=(\log d_X)^{1/3}d_X^{-a_\epsilon/25}
        +(\log X)^{-1/50}.
 $$
+
 For N in [X,2X] consider simultaneously
+
 $$
 2\sqrt X\le H\le X^{1-\epsilon},\quad
 s_0\le s\le H,\quad H^2\le L_X s X,\quad L_X\ge1 .
 $$
+
 WG5, using Matomaki--Radziwill Theorem 1, supplies an exceptional
 set E of short-interval starts in [X,4X] of size O_epsilon(X R_X).
 In each bad gap of length at least s, at least s-d_X of the
@@ -413,17 +460,21 @@ Outside O_epsilon(X R_X L_X) starts, V is square-independent
 by WG5, so V^+ has full rational rank and a nonzero k-by-k
 minor. If a prime ell causes a rank drop in V^+, it is at most
 M^k. Uniformly in the allowed ranges,
+
 $$
 \log(2\ell)\ll (1+H/s)\log X=o(H\log X),
 $$
+
 because s>=s_0->infinity. From (8), using N>=X and H=o(X),
 we have mH>=X/2 for sufficiently large X. Every nonzero-tail
 gap is bad, so r<=2b', m<=r/2<=b'. Each contributes at least
 s-d_X>=s/2 exceptional starts. Hence
+
 $$
 E_N(H)\ge(s-d_X)b'\ge sX/(4H),
 \qquad E_N(H)/H\ge1/(4L_X).
 $$
+
 The maximal-counting lemma excludes all such N, simultaneously
 over every admissible width, spacing, family, signs and prime
 modulus, at the same cost O_epsilon(X R_X L_X). The union with
@@ -460,10 +511,12 @@ prime and no clean internal prime. If the gap already has
 a good old-prime suffix supplied by WG1, it can also be
 removed from D_gap; use that optional removal only under
 WG1's hypotheses. Put d=|D_gap|. If V^+ is primitive, then
+
 $$
 \boxed{\mathbb Z^k/L(V)\text{ is generated by at most }d
 \text{ classes of suffix rows}.}                          \tag{15}
 $$
+
 Indeed by definition L(V^+)=L(V)+ the subgroup generated by
 the internal factorial rows. Their images generate the quotient
 if L(V^+)=Z^k. The redundant rows just identified contribute
@@ -477,9 +530,11 @@ number of modular kernel vectors is at most h^d (identify
 them with homomorphisms from the quotient to Z/hZ; a
 homomorphism is determined by the images of these generators).
 The bound is simultaneous in h. Also
+
 $$
 d\le \pi(N+H)-\pi(N)=o(H)
 $$
+
 uniformly if H->infinity and H=o(N), by the elementary fixed
 sieve in WG1. We do not conclude that the quotient is finite:
 full rational rank of V^+ alone does not imply that of V.
@@ -497,15 +552,19 @@ d=o(H) must never be rounded down to zero.
 
 From now on fix sigma_j=-(-1)^j. For an odd prime p>N and a
 selected j<p put d=p-j, 1<=d<=H. Wilson's theorem gives
+
 $$
-j!\,(-1)^{d-1}(d-1)!\equiv -1\pmod p,\qquad
+j!\thinspace(-1)^{d-1}(d-1)!\equiv -1\pmod p,\qquad
 j!\equiv (-1)^d((d-1)!)^{-1}\pmod p .
 $$
+
 Since p is odd, sigma_j=(-1)^d, and therefore
+
 $$
 \boxed{p\mid j!+\sigma_j
 \ \Longleftrightarrow\ p\mid (d-1)!+1.}                   \tag{16}
 $$
+
 All denominators are units because d-1<p. In particular d=1,2
 cause no systematic interference; the right-hand integer is 2.
 This is why the sign restriction matters. For arbitrary signs
@@ -519,9 +578,11 @@ If (H-1)!+1<=N (for H>=1), no prime p>N can divide any
 of the positive integers (d-1)!+1 with d<=H. All internal
 primes are clean, so L(V^+)=L(V). In particular for every
 fixed 0<eta<1 and
+
 $$
 0\le H\le\left\lfloor(1-\eta)\frac{\log N}{\log\log N}\right\rfloor,
 $$
+
 the factorial inequality holds for large N by integral
 comparison, and (9) holds because H=o(sqrt N). This proves
 actual primitive rank for every family, including all
@@ -536,23 +597,29 @@ Fix large integer X and an integer T>=1 with T<=X/2.
 We want one exceptional set for all widths 0<=H<=T and
 all N in [X,2X]. Let P_T(X) be the set of primes in
 (X,3X] dividing the positive integer
+
 $$
 Q_T=\prod_{d=1}^T((d-1)!+1).
 $$
+
 By counting distinct prime factors using their product,
+
 $$
 |P_T(X)|\le\log Q_T/\log X
 \ll T^2\log(T+2)/\log X.                                 \tag{17}
 $$
+
 This uses only log((d-1)!+1)<=log 2+(d-1)log(max(d-1,1)),
 not a distribution conjecture for the factors. For a dirty
 prime in any allowed block, (16) implies p in P_T(X).
 A given p can lie in (N,N+T] for at most T integer starts
 N. Hence the number of starts where at least one internal
 prime is dirty in any such block is at most
+
 $$
 \boxed{T |P_T(X)|\ll T^3\log(T+2)/\log X.}                \tag{18}
 $$
+
 Every other start has all internal primes clean for the full
 Wilson family of width T, hence also for its subfamilies and
 all smaller widths. The estimate counts actual starts,
@@ -598,9 +665,11 @@ and is a good old prime.
 
 We claim that for almost all N in [X,2X], the number b of
 bad gaps satisfies
+
 $$
 b=(1+\log\beta+o(1))H.                                   \tag{19}
 $$
+
 Here the quantifier means for each fixed tolerance the
 fraction of starting indices violating it tends to zero.
 We prove this with Matomaki--Radziwill Theorem 1 (Annals
@@ -662,18 +731,22 @@ fixed sieve argument. This proves (19).
 Apply WF4 to the old-prime matrix V_old. Its exact
 rank over a field K is k-b+rank_K(M_bad), where
 k=H+1 and M_bad has only pi(H) rows. Thus
+
 $$
-k-b\le\operatorname{rank}_K V_{\rm old}
+k-b\le\operatorname{rank} _ K V_{\rm old}
 \le k-b+\pi(H).
 $$
+
 Since pi(H)=o(H), (19) proves, in every field K
 simultaneously and with the same exceptional starts,
+
 $$
-\boxed{\operatorname{rank}_K V_{\rm old}
+\boxed{\operatorname{rank} _ K V_{\rm old}
 =(-\log\beta+o(1))H,\quad
 \dim_K\ker V_{\rm old}
 =(1+\log\beta+o(1))H.}                                  \tag{20}
 $$
+
 For beta=1/2 this is rank fraction log 2 and deficiency
 fraction 1-log 2, about 0.30685. The free rank of the
 integral old-prime quotient is at least b-pi(H),

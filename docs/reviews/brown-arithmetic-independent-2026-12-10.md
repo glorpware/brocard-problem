@@ -4,9 +4,9 @@
 
 This report was derived independently from the elementary identity
 
-\[
+$$
 n!+1=m_n^2,\qquad a_n=(m_n-1)/2,\qquad a_n(a_n+1)=n!/4.
-\]
+$$
 
 The specified baseline is `glorpware/brocard-problem` commit
 `1b9187c444631a7887f18b80a284ffe490832830`, tree
@@ -25,18 +25,18 @@ formalization or a claim of project build verification.
 Let `N >= 4`, let `H >= 0` be an integer, and put `K=N+H`. The indices under
 consideration lie in `[N,K]`. Set
 
-\[
- M=N!/4,\qquad W=\log M,\qquad
+$$
+M=N!/4,\qquad W=\log M,\qquad
  q_p=p^{v_p(M)}\quad(p\le N).
-\]
+$$
 
 Thus
 
-\[
+$$
 q_2=2^{v_2(N!)-2},\qquad
 q_p=p^{v_p(N!)}\quad(p\text{ odd}),\qquad
 \prod_{p\le N}q_p=M.
-\]
+$$
 
 Here and below logarithms are natural. The lower-endpoint condition is
 essential: if an interval "about N" contains an index `i<N`, its split is not a
@@ -49,23 +49,23 @@ factorial anchor.
 For each Brown index `i>=N`, choose the positive square root `m_i` and define
 the two signed roots
 
-\[
+$$
 x_{i,\varepsilon}=\frac{\varepsilon m_i-1}{2},
-\qquad\varepsilon\in\{+1,-1\}.
-\]
+\qquad\varepsilon\in\lbrace+1,-1\rbrace.
+$$
 
 They are `a_i` and `-a_i-1`. Each satisfies
 
-\[
+$$
 x_{i,\varepsilon}(x_{i,\varepsilon}+1)=i!/4.
-\]
+$$
 
 Because consecutive integers are coprime, exactly one of
 
-\[
+$$
 x_{i,\varepsilon}\equiv0\pmod{q_p},\qquad
 x_{i,\varepsilon}\equiv-1\pmod{q_p}
-\]
+$$
 
 holds for every `p<=N`. Encode this by a sign `sigma_p(x)=+1` in the first case
 and `sigma_p(x)=-1` in the second. Passing from `x` to `-x-1` reverses every
@@ -78,24 +78,24 @@ of one prime as freely assignable is incorrect.
 
 For any two integer roots `x,y` of `z(z+1)=0 (mod M)`, define
 
-\[
+$$
 A(x,y)=\prod_{\sigma_p(x)=\sigma_p(y)}q_p,
 \qquad
 D(x,y)=\prod_{\sigma_p(x)\ne\sigma_p(y)}q_p.
-\]
+$$
 
 Then the following identities are exact, including all zero-difference and
 zero-sum cases:
 
-\[
+$$
 \boxed{A(x,y)=\gcd(M,x-y)},\qquad
 \boxed{D(x,y)=\gcd(M,x+y+1)},
-\]
+$$
 
-\[
+$$
 \boxed{A(x,y)D(x,y)=M},\qquad
 \boxed{\gcd(A(x,y),D(x,y))=1}.
-\]
+$$
 
 The gcd is positive and `gcd(M,0)=M`.
 
@@ -109,9 +109,9 @@ also covers `p=2` without an exception.
 Consequently, for any specified subset `S` of blocks on which the two rows
 agree,
 
-\[
+$$
 \prod_{p\in S}q_p\le A(x,y).
-\]
+$$
 
 Thus each upper bound on `A` below immediately restricts arbitrary common
 partial assignments, not merely complete coincidence of the rows.
@@ -120,16 +120,16 @@ partial assignments, not merely complete coincidence of the rows.
 
 Take distinct indices `N<=i<j<=K`, and abbreviate
 
-\[
+$$
 d_{ij}=\frac{m_j-m_i}{2}>0,
 \qquad s_{ij}=\frac{m_j+m_i}{2}>0.
-\]
+$$
 
 Both are integers, and `d_ij<s_ij`. Define
 
-\[
+$$
 A_{ij}=\gcd(M,d_{ij}),\qquad D_{ij}=\gcd(M,s_{ij}).
-\]
+$$
 
 For equally signed roots, the agreement product is `A_ij` and the
 disagreement product is `D_ij`. For oppositely signed roots, these two
@@ -148,17 +148,17 @@ unitary divisors of `M`.
 
 Equivalently, for arbitrary signs and distinct indices,
 
-\[
+$$
 \boxed{
 A(x_{i,\varepsilon},x_{j,\eta})
 \le\frac{|\varepsilon m_i-\eta m_j|}{2}},
-\]
+$$
 
-\[
+$$
 \boxed{
 \frac{M}{A(x_{i,\varepsilon},x_{j,\eta})}
 \le\frac{|\varepsilon m_i+\eta m_j|}{2}}.
-\]
+$$
 
 This is the principal pairwise arithmetic restriction. Its two denominators
 are nonzero exactly because the indices are distinct.
@@ -167,28 +167,28 @@ are nonzero exactly because the indices are distinct.
 
 The size bounds come with an integer factorization. Put
 
-\[
+$$
 P_i=i!/N!,\qquad P_j=j!/N!,\qquad\Delta_{ij}=P_j-P_i>0.
-\]
+$$
 
 There exist positive integers
 
-\[
+$$
 r_{ij}=d_{ij}/A_{ij},\qquad t_{ij}=s_{ij}/D_{ij}
-\]
+$$
 
 such that
 
-\[
+$$
 \boxed{r_{ij}t_{ij}=\Delta_{ij}},\qquad
 \gcd(r_{ij},D_{ij})=\gcd(t_{ij},A_{ij})=1.
-\]
+$$
 
 Indeed,
 
-\[
+$$
 d_{ij}s_{ij}=\frac{j!-i!}{4}=M\Delta_{ij},
-\]
+$$
 
 and `A_ij D_ij=M`. The coprimality claims follow from the exact gcd formulas.
 Thus `A_ij` is not just a unitary divisor in the displayed real interval: its
@@ -196,11 +196,11 @@ residual quotient `d_ij/A_ij` must be an integer divisor of `Delta_ij`.
 
 An equivalent exact logarithmic restriction is
 
-\[
+$$
 2\log A_{ij}-W
 =\log(d_{ij}/s_{ij})+\log(t_{ij}/r_{ij}),
 \qquad r_{ij}t_{ij}=\Delta_{ij}.
-\]
+$$
 
 No assertion of optimality beyond these exact identities is intended.
 
@@ -208,49 +208,49 @@ No assertion of optimality beyond these exact identities is intended.
 
 Assume `H>=1`. Define the explicit bounds
 
-\[
+$$
 B_{N,H}
 =\frac{\sqrt{K!+1}+\sqrt{(K-1)!+1}}{2},
-\]
+$$
 
-\[
+$$
 L_{N,H}
 =\frac{\sqrt{K!+1}-\sqrt{N!+1}}{2}.
-\]
+$$
 
 The letters refer only to real numerical bounds; the endpoint indices need
 not themselves be Brown indices. Monotonicity of factorial gives
 
-\[
+$$
 s_{ij}\le B_{N,H},\qquad d_{ij}\le L_{N,H}<B_{N,H}.
-\]
+$$
 
 The first bound uses `i<=j-1`, so it is sharper than replacing the sum by
 `sqrt(K!+1)`.
 
 It follows that every pair of distinct indices, for arbitrary signs, obeys
 
-\[
+$$
 \boxed{M/B_{N,H}\le A(x,y)\le B_{N,H}}.
-\]
+$$
 
 The orientation-sensitive uniform bounds are stronger:
 
-\[
+$$
 \begin{array}{ll}
 \varepsilon=\eta:
-&M/B_{N,H}\le A(x,y)\le L_{N,H},\\[2mm]
+&M/B_{N,H}\le A(x,y)\le L_{N,H},\\
 \varepsilon=-\eta:
 &M/L_{N,H}\le A(x,y)\le B_{N,H}.
 \end{array}
-\]
+$$
 
 For a partial common assignment on `S`, this gives, without any assumption on
 the other columns,
 
-\[
+$$
 \boxed{\sum_{p\in S}\log q_p\le\log B_{N,H}}.
-\]
+$$
 
 When `B>=M`, the elementary bound `A<=M` is stronger than the displayed upper
 bound; the informative range is `B<M`.
@@ -259,63 +259,63 @@ bound; the informative range is `B<M`.
 
 Put
 
-\[
-v(x)=\bigl(\sigma_p(x)\sqrt{\log q_p}\bigr)_{p\le N}.
-\]
+$$
+v(x)=\bigl(\sigma_p(x)\sqrt{\log q_p}\bigr) _ {p\le N}.
+$$
 
 Then
 
-\[
-\|v(x)\|^2=W,
+$$
+\Vert v(x)\Vert^2=W,
 \qquad
 \langle v(x),v(y)\rangle=2\log A(x,y)-W.
-\]
+$$
 
 Define
 
-\[
+$$
 \Gamma_{N,H}=2\log B_{N,H}-W.
-\]
+$$
 
 For distinct indices, all sign choices satisfy
 
-\[
+$$
 \boxed{|\langle v(x),v(y)\rangle|\le\Gamma_{N,H}}.
-\]
+$$
 
 For equally signed roots there is the sharper, asymmetric interval
 
-\[
+$$
 W-2\log s_{ij}
 \le\langle v(x_{i,+}),v(x_{j,+})\rangle
 \le2\log d_{ij}-W.
-\]
+$$
 
 The two endpoints have width `2 log Delta_ij`. Reversing either sign negates
 the inner product.
 
 The constant is fully explicit. With `P=K!/N!`,
 
-\[
+$$
 \Gamma_{N,H}
 =\log P+\log(1+1/K!)
  +2\log\left(1+\sqrt{\frac{(K-1)!+1}{K!+1}}\right).
-\]
+$$
 
 Since `(K-1)!>=N!`, it follows that
 
-\[
+$$
 \boxed{
 \Gamma_{N,H}
 \le H\log K+\frac1{K!}
  +2\sqrt{\frac{1+1/N!}{K}}}.
-\]
+$$
 
 For completeness, the elementary integral bound
 
-\[
+$$
 W\ge N\log N-N+1-\log4
-\]
+$$
 
 gives an entirely explicit upper bound on the normalized correlation
 `Gamma/W`. In particular, when `H>=1` and `H=o(N)`, the normalized error is
@@ -324,9 +324,9 @@ gives an entirely explicit upper bound on the normalized correlation
 For **all distinct signed rows**, including the antipodal pair from one
 index, the one-sided inequality
 
-\[
+$$
 \langle v(x),v(y)\rangle\le\Gamma_{N,H}
-\]
+$$
 
 remains valid. The absolute-value inequality does not extend to antipodal
 rows from the same index.
@@ -339,22 +339,22 @@ without modification.
 
 In the original square-root variable, the two assignments correspond to
 
-\[
+$$
 m_i\equiv+1\text{ or }-1\pmod{2q_2}
 =\pmod{2^{v_2(N!)-1}}.
-\]
+$$
 
 Using `+1/-1` modulo `2^{v_2(N!)}` instead would lose the two additional
 dyadic square roots of unity. The `x=(m-1)/2` formulation avoids this error.
 Equivalently, for signed square roots,
 
-\[
+$$
 \gcd\left(N!/2,\varepsilon m_i-\eta m_j\right)=2A(x,y),
-\]
+$$
 
-\[
+$$
 \gcd\left(N!/2,\varepsilon m_i+\eta m_j\right)=2D(x,y).
-\]
+$$
 
 The factor 2 in both formulas is essential.
 
@@ -362,9 +362,9 @@ There is also an exact valuation statement. For `i<j`, set `T=j!/i!` and
 `e_i=v_2(i!)-2`. The integers `d_ij,s_ij` have opposite parity, and their even
 member has valuation
 
-\[
+$$
 \boxed{e_i+v_2(T-1)}.
-\]
+$$
 
 If `(i,j]` contains an even integer, then `T` is even and this valuation is
 exactly `e_i`. In particular that is always the case when `j-i>=2`. For the
@@ -380,9 +380,9 @@ independently: the available operation reverses all columns at once.
 
 For `i<j`,
 
-\[
+$$
 \gcd(d_{ij},s_{ij})=\gcd(m_i,m_j).
-\]
+$$
 
 To see this, their sum and difference are the odd numbers `m_j,m_i`, and
 `d_ij,s_ij` have opposite parity; the usual factor-of-two ambiguity in the gcd
@@ -391,16 +391,16 @@ because a prime at most `j` cannot divide `m_j` when `m_j^2=j!+1`.
 
 The cross-coprimality in Section 3 then gives
 
-\[
+$$
 \gcd(r_{ij},t_{ij})=\gcd(d_{ij},s_{ij}),
-\]
+$$
 
 so this common cofactor has no prime factor at most `j`. If the common gcd is
 `g`, then also
 
-\[
+$$
 g^2\mid T-1,\qquad T=j!/i!.
-\]
+$$
 
 Indeed `g^2` divides `d_ij s_ij=(i!/4)(T-1)`, and `g` is coprime to `i!/4`.
 For `j-i<=2`, `T-1<j^2`, whereas a nontrivial `g` would exceed `j`; hence
@@ -409,9 +409,9 @@ For `j-i<=2`, `T-1<j^2`, whereas a nontrivial `g` would exceed `j`; hence
 For any odd prime `p<=i`, exactly one of `d_ij,s_ij` carries the whole
 valuation
 
-\[
+$$
 v_p(i!)+v_p(T-1).
-\]
+$$
 
 For a prime `i<p<=j`, neither `d_ij` nor `s_ij` is divisible by `p`, since
 `p|T` and `p` does not divide `i!`. These refinements are unconditional but do

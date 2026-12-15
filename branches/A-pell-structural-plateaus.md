@@ -27,39 +27,39 @@ file alone does not assert a successful Lean build or a `formalized` status.
 
 For `n >= 4`, write
 
-\[
- n!=D s^2,\qquad D>1\text{ squarefree},\qquad
+$$
+n!=D s^2,\qquad D>1\text{ squarefree},\qquad
  v=v_3(s)=\left\lfloor\frac{v_3(n!)}2\right\rfloor.
-\]
+$$
 
 Let `F = Q(sqrt(D))`. Distinguish the following orders:
 
-\[
- \mathcal O_0=\mathbf Z[\sqrt D],\qquad
+$$
+\mathcal O_0=\mathbf Z[\sqrt D],\qquad
  \mathcal O_{3,j}=\mathbf Z+3^j\mathcal O_0
                  =\mathbf Z[3^j\sqrt D].
-\]
+$$
 
 Their discriminants are `4D` and `4D 3^(2j)`. Relative to the maximal
 order `O_F`, the conductor of `O_0` is
 
-\[
- f_0=\begin{cases}2&D\equiv1\pmod4,\\1&D\equiv2,3\pmod4,
+$$
+f_0=\begin{cases}2&D\equiv1\pmod4,\cr1&D\equiv2,3\pmod4,
  \end{cases}
-\]
+$$
 
 and the conductor of `O_(3,j)` is `f_0 3^j`. Put
 
-\[
- H_{3,j}=h^+(4D3^{2j}).
-\]
+$$
+H_{3,j}=h^+(4D3^{2j}).
+$$
 
 Let `epsilon = x+y sqrt(D) > 1` generate the positive norm-one units of
 `O_0`. With the scalar rank `r_3` and seed depth `b_3` of A6.38–39,
 
-\[
- t_{3^w}=r_3\,3^{\max(w-b_3,0)}\quad(w\ge1).
-\]
+$$
+t_{3^w}=r_3\thinspace3^{\max(w-b_3,0)}\quad(w\ge1).
+$$
 
 The first equality `H_(3,j+1)=H_(3,j)` with `j >= 1` occurs at `j=b_3`.
 An equality between levels 0 and 1 is not this first positive-level
@@ -68,18 +68,18 @@ plateau: it identifies the scalar rank.
 For a particular index, define `c=ceil(sqrt(D+1))`, `T_0=1`, `T_1=c`,
 `T_(j+2)=2cT_(j+1)-T_j`, and
 
-\[
- K=\max\{j:T_j(c)^2\le n!+1\}.
-\]
+$$
+K=\max\lbrace j:T_j(c)^2\le n!+1\rbrace.
+$$
 
 A6.37 says that a Brown solution has a Pell exponent `1 <= k <= K`
 divisible by the exact joint local order. Therefore **early enough** here
 means that an independently certified lower bound `B_3` for `t_(3^v)`
 satisfies the strict finite inequality
 
-\[
-                 B_3>K.                                      \tag{1}
-\]
+$$
+B_3>K.                                      \tag{1}
+$$
 
 This single-prime inequality already contradicts the joint depth
 requirement. Every exclusion reported at a particular index must retain
@@ -89,17 +89,17 @@ the actual integers `B_3` and `K`; equality is inconclusive.
 
 Define the negative squarefree radicand
 
-\[
- q(D)=\begin{cases}-3D&3\nmid D,\\-D/3&3\mid D,
+$$
+q(D)=\begin{cases}-3D&3\nmid D,\cr-D/3&3\mid D,
  \end{cases}
-\]
+$$
 
 and its fundamental discriminant
 
-\[
- \Delta^*(D)=\begin{cases}q(D)&q(D)\equiv1\pmod4,\\4q(D)&\text{otherwise}.
+$$
+\Delta^\ast(D)=\begin{cases}q(D)&q(D)\equiv1\pmod4,\cr4q(D)&\text{otherwise}.
  \end{cases}
-\]
+$$
 
 Thus `M=Q(sqrt(-3D))=Q(sqrt(q(D)))` is imaginary quadratic and
 `h(Delta*)` is its ordinary maximal-order class number, with conductor 1.
@@ -111,27 +111,27 @@ PARI/GP programs*, Publications mathématiques de Besançon 2019/2,
 [published PDF](https://numdam.org/item/10.5802/pmb.35.pdf).
 Example 1.5 gives, for real quadratic `F`, the equivalence
 
-\[
- F\text{ is 3-rational}\quad\Longleftrightarrow\quad
- D\not\equiv6\pmod9\ \text{ and }\ 3\nmid h(\Delta^*(D)).       \tag{2}
-\]
+$$
+F\text{ is 3-rational}\quad\Longleftrightarrow\quad
+ D\not\equiv6\pmod9\ \text{ and }\ 3\nmid h(\Delta^\ast(D)).       \tag{2}
+$$
 
 The same paper's §5.1.3, printed page 42, supplies the normalized regulator
 criterion. If `xi > 1` is a maximal-order fundamental unit, 3-rationality
 implies that
 
-\[
- \frac{\xi^q-1}{3}\text{ is a 3-adic unit},\quad
- q=\begin{cases}2&D\equiv1\pmod3,\\8&D\equiv2\pmod3,
+$$
+\frac{\xi^q-1}{3}\text{ is a 3-adic unit},\quad
+ q=\begin{cases}2&D\equiv1\pmod3,\cr8&D\equiv2\pmod3,
  \end{cases}                                                 \tag{3}
-\]
+$$
 
 when 3 is unramified, and that
 
-\[
-                 \frac{\xi^2-1}{\sqrt D}
+$$
+\frac{\xi^2-1}{\sqrt D}
                  \text{ is a 3-adic unit}                    \tag{4}
-\]
+$$
 
 when `D = 3 (mod 9)`. The real quadratic specialization is unconditional.
 The local roots of unity responsible for the exception `D = 6 (mod 9)`
@@ -170,9 +170,9 @@ Let `eta=A+B sqrt(D)>1` generate the maximal-order positive norm-one
 units. Its coordinates lie in `(1/2)Z`, which causes no denominator issue
 at 3. There is an integer `e >= 1` such that
 
-\[
-                         \epsilon=\eta^e.
-\]
+$$
+\epsilon=\eta^e.
+$$
 
 If `D = 2 or 3 (mod 4)`, the orders coincide and `e=1`. For
 `D = 1 (mod 4)`, reduction modulo 2 gives the remaining cases. A
@@ -182,10 +182,10 @@ is the scalar unit 1. If `D = 1 (mod 8)`, the residue algebra is
 `F_4`, whose unit group has order 3. This also applies to the positive
 norm-one subgroup, so
 
-\[
- e=1\quad(D\not\equiv5\pmod8),\qquad
- e\in\{1,3\}\quad(D\equiv5\pmod8).                          \tag{5}
-\]
+$$
+e=1\quad(D\not\equiv5\pmod8),\qquad
+ e\in\lbrace1,3\rbrace\quad(D\equiv5\pmod8).                          \tag{5}
+$$
 
 The factor 3 in (5) is a real obstruction to transferring a maximal-order
 depth statement unchanged. Neither the finite certificate nor the
@@ -209,16 +209,16 @@ are prime to 3. Consequently (3), together with the elementary fact
 that raising a principal unit to an exponent prime to 3 preserves the
 valuation of its difference from 1, gives
 
-\[
-                 v_{\mathfrak p}(\eta^{2r_{\rm bar}}-1)=1
+$$
+v_{\mathfrak p}(\eta^{2r_{\rm bar}}-1)=1
                  \quad\text{for each }\mathfrak p\mid3.
-\]
+$$
 
 The norm-one identity
 
-\[
- (a+b\sqrt D)^2-1=2b\sqrt D\,(a+b\sqrt D)
-\]
+$$
+(a+b\sqrt D)^2-1=2b\sqrt D\thinspace(a+b\sqrt D)
+$$
 
 then implies `v_3(b)=1`: all other factors on the right are local units.
 This proves `b_bar=1` for the maximal-order seed.
@@ -226,16 +226,16 @@ This proves `b_bar=1` for the maximal-order seed.
 If `e=1`, no change is needed. If `e=3`, the scalar rank is unchanged
 because `r_bar` is prime to 3. The coefficient after cubing is
 
-\[
- (4a^2-1)b=(3+4Db^2)b.
-\]
+$$
+(4a^2-1)b=(3+4Db^2)b.
+$$
 
 Since `v_3(b)=1` and `3` does not divide `D`, the first factor has
 valuation exactly 1. Hence
 
-\[
- r_3=r_{\rm bar}\in\{1,2\},\qquad b_3=1+v_3(e).              \tag{6}
-\]
+$$
+r_3=r_{\rm bar}\in\lbrace1,2\rbrace,\qquad b_3=1+v_3(e).              \tag{6}
+$$
 
 In particular, the first positive-level plateau occurs by level 2, and
 already at level 1 if `D` is not 5 modulo 8.
@@ -248,28 +248,28 @@ in (4) may be taken to be `eta`.
 
 For `eta=A+B sqrt(D)`, identity (4) becomes
 
-\[
-             \frac{\eta^2-1}{\sqrt D}=2B\eta.
-\]
+$$
+\frac{\eta^2-1}{\sqrt D}=2B\eta.
+$$
 
 It follows that `3` does not divide `B`. Also `A^2=1 (mod 3)`. The
 maximal-order scalar rank is therefore 3, and the coefficient of
 `sqrt(D)` in `eta^3` is
 
-\[
- (4A^2-1)B
+$$
+(4A^2-1)B
  =3B\left(1+4\frac D3 B^2\right).
-\]
+$$
 
 The expression in parentheses is 2 modulo 3, because `D/3=1 (mod 3)`
 and `B^2=1 (mod 3)`. Its valuation is exactly zero. Thus the cubic seed
 has valuation 1. Passing through (5) gives the complete alternatives
 
-\[
- (r_3,b_3)=
- \begin{cases}(3,1)&e=1,\\(1,1)&e=3.
+$$
+(r_3,b_3)=
+ \begin{cases}(3,1)&e=1,\cr(1,1)&e=3.
  \end{cases}                                                \tag{7}
-\]
+$$
 
 The positive-level tower always plateaus at level 1. Its initial ratio
 is 1 when `e=1`, and 3 when `e=3`. This is why the statement “the first
@@ -292,22 +292,22 @@ the final column is a divisor, not merely a numerical lower bound.
 
 Define
 
-\[
- \lambda(D)=
+$$
+\lambda(D)=
  \begin{cases}
  0&D\equiv3\pmod9,\ D\not\equiv5\pmod8,\\
  1&D\equiv3\pmod9,\ D\equiv5\pmod8,\\
  1&3\nmid D,\ D\not\equiv5\pmod8,\\
  2&3\nmid D,\ D\equiv5\pmod8.
  \end{cases}
-\]
+$$
 
 **Mirror plateau sufficient condition.** Suppose `n >= 4`,
 `D != 6 (mod 9)`, and `3` does not divide `h(Delta*(D))`. Set
 
-\[
-                 B_3=3^{\max(v-\lambda(D),0)}.
-\]
+$$
+B_3=3^{\max(v-\lambda(D),0)}.
+$$
 
 Then `B_3` divides the triadic scalar order. If `B_3>K`, then
 `n!+1` is not a square.
@@ -343,9 +343,9 @@ A6.40 already proves `K<n` and `3^v>n` for `n>=15`. For the new
 thresholds, any six consecutive positive integers contain two multiples
 of 3, so
 
-\[
-                         v(n+6)\ge v(n)+1.
-\]
+$$
+v(n+6)\ge v(n)+1.
+$$
 
 For `n=18,...,23`, all six values of `v(n)` are 4, and
 `3^(v-1)=27>n`. For `n=24,...,29`, the values are
@@ -370,9 +370,9 @@ positive forms are `(1,1,4)` and `(2,1,2)`, so its class number is 2.
 The maximal-order norm-one generator is `(3+sqrt(5))/2`, whereas the
 integer-order generator is its cube, `9+4sqrt(5)`. Thus
 
-\[
-                 r_3=2,\qquad b_3=v_3(2\cdot9\cdot4)=2.
-\]
+$$
+r_3=2,\qquad b_3=v_3(2\cdot9\cdot4)=2.
+$$
 
 Minimality in the integer order is checked by the absence of a square
 among `5y^2+1` for `y=1,2,3`, and equality `5*4^2+1=9^2`.
@@ -393,18 +393,18 @@ the first square is `21*12^2+1=55^2`.
 For `D=42=6 (mod 9)`, the mirror is `Q(sqrt(-14))`, with
 discriminant `-56`. Its four reduced positive forms are
 
-\[
-               (1,0,14),\ (2,0,7),\ (3,2,5),\ (3,-2,5).
-\]
+$$
+(1,0,14),\ (2,0,7),\ (3,2,5),\ (3,-2,5).
+$$
 
 Thus `h(-56)=4` is prime to 3. Nevertheless the integer fundamental
 unit is `13+2sqrt(42)`: `42+1` is not a square, and
 `42*2^2+1=13^2`. Its triadic scalar rank and seed are
 
-\[
- r_3=3,\qquad
+$$
+r_3=3,\qquad
  b_3=v_3\bigl(2(4\cdot13^2-1)\bigr)=v_3(1350)=3.
-\]
+$$
 
 This contradicts even a proposed universal bound `b_3<=2` based solely
 on a 3-free mirror class number. The corresponding tower has equal

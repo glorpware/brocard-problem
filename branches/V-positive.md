@@ -30,7 +30,7 @@
 
 ### V5.24 A sharp range for monomial positivity
 
-**Plain statement:** Put $a=(|G|/d)^{1/n}$. For sufficiently large $n$, if $a\ge C n^{1/3}$ and a degree-$d$ representation is a sum of inductions from dimensions $k$ with $1+\log k\le c\min(a,a^3/n)$, its trace on two disjoint three-cycles is at least $c'd(a/n)^6$ for absolute positive constants. For representations permuting lines the factorial exponent $2/3$ in the degree range is sharp.
+**Plain statement:** Put $a=(|G|/d)^{1/n}$. For sufficiently large $n$, if $a\ge C n^{1/3}$ and a degree $d$ representation is a sum of inductions from dimensions $k$ with $1+\log k\le c\min(a,a^3/n)$, its trace on two disjoint three-cycles is at least $c'd(a/n)^6$ for absolute positive constants. For representations permuting lines the factorial exponent $2/3$ in the degree range is sharp.
 
 **Proof idea:** Count double three-cycles in each inducing subgroup. Separate those whose two individual cycles belong to it. Large alternating blocks force positive traces by the orbit sizes of weights on many disjoint triples. A small-support bound of Kempe, Pyber and Shalev controls the possible exceptions. Cosets of an alternating group acting diagonally on three blocks give trace zero at degree $(n!)^{2/3}\exp(O(n))$.
 
@@ -129,12 +129,12 @@
 
 ### V5.49 A family of tests isolates central hooks
 
-**Plain statement:** For sufficiently large odd $L=2d+1$ one may take $N=d-r$ for every $r_0\le r\le\lfloor\sqrt L\rfloor$ with $r_0=O(\log L)$ as in the hook family proof. Each contributing non-hook has degree $\gg \sqrt L\,2^L$, and the tested traces on the hooks $(L-j,1^j)$ have generating polynomial $4^{d-r}t^{d-r}(1+t)^{2r}$ in the index $j$.
+**Plain statement:** For sufficiently large odd $L=2d+1$ one may take $N=d-r$ for every $r_0\le r\le\lfloor\sqrt L\rfloor$ with $r_0=O(\log L)$ as in the hook family proof. Each contributing non-hook has degree $\gg \sqrt L\thinspace2^L$, and the tested traces on the hooks $(L-j,1^j)$ have generating polynomial $4^{d-r}t^{d-r}(1+t)^{2r}$ in the index $j$.
 
 **Proof idea:** Decreasing $N$ leaves the corrections in V5.46 strong enough. For residual size at least $\sqrt L$ there is enough entropy gain to absorb the polynomial factors of the dimension estimate. For smaller positive residual size, retain the two exact row-removal products and bound their losses separately. The resulting binomial coefficient for choosing the residual cells pays at least a factor of order $L$. Expand the determinant for a hook down to its exterior character and substitute the hook restriction of the test.
 
 ### V5.50 Both degrees without the polynomial loss
 
-**Plain statement:** For one odd block of size $L$ as in V5.49, let $\alpha$ be the sign at two, $\beta=-\alpha$ that at $\tau$, and $u=(\beta-\alpha)2^{1-L}\bmod q$. Each signed degree is $\gg 2^L\min(|4u|_q,\sqrt L/\log L)$ where $|x|_q$ is the least absolute residue. Taking the largest allowed odd block gives $\gg2^{n-q}$ for both degrees and both fixed graph counts when $n-q$ is sufficiently large, and for the Tate dimensions if $q>L$.
+**Plain statement:** For one odd block of size $L$ as in V5.49, let $\alpha$ be the sign at two, $\beta=-\alpha$ that at $\tau$, and $u=(\beta-\alpha)2^{1-L}\bmod q$. Each signed degree is $\gg 2^L\min(|4u| _ q,\sqrt L/\log L)$ where $|x| _ q$ is the least absolute residue. Taking the largest allowed odd block gives $\gg2^{n-q}$ for both degrees and both fixed graph counts when $n-q$ is sufficiently large, and for the Tate dimensions if $q>L$.
 
 **Proof idea:** A contributing non-hook with multiplicity nonzero modulo $q$ already suffices. Otherwise V5.49 forces all the binomial averages of the central hook multiplicities to equal $u$ modulo $q$. Symmetry gives a finite difference equation of order $O(\log L)$ after removing an alternating sign. For small $q$ a suitable power of $q$ gives a two-term relation with nonzero constant. For large $q$ a polynomial root bound or the adjacent-pair relation forces a large sum of least absolute residues. Multiply by the central hook degrees and use the fixed difference between positive and negative degrees.

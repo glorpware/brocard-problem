@@ -5,21 +5,25 @@ $k=\mathbb Q(M)$. Thus $k$ is a number field for every index, including
 the indices at which $M$ is an integer. Work over an algebraic closure
 with the absolute height, normalized as in [R1.36](R-elliptic-probe-heights.md).
 Keep its offsets $2\le a\le L$ and $v=L-1$. Put
+
 $$
- E_M:y^2=x(x^2+2Mx+1),\qquad
+E_M:y^2=x(x^2+2Mx+1),\qquad
  P_b=(b,\sqrt{b(b^2+2Mb+1)})\quad (b=a\text{ or }-a).
 $$
-The Kummer coordinate is the image in $E_M/\{\pm1\}\simeq\mathbb P^1$,
+
+The Kummer coordinate is the image in $E_M/\lbrace\pm1\rbrace\simeq\mathbb P^1$,
 namely $x(P_b)=b$. Every doubled Kummer coordinate belongs to $k$.
 
 ### R1.39 Two heights detect whether the root is rational
 
 **Plain statement:** For every $n\ge12$ one has the exact equivalence
+
 $$
- F+1\text{ is nonsquare}\quad\Longleftrightarrow\quad
+F+1\text{ is nonsquare}\quad\Longleftrightarrow\quad
  \widehat h_{E_M}(P_2)=\widehat h_{E_M}(P_{-2}).
  \tag{12}
 $$
+
 In the square case the absolute difference is at least
 $\delta=\tfrac12(\tfrac45\log3-\tfrac78\log2)>0$.
 Its sign for the difference in the order $2,-2$ is negative if
@@ -34,9 +38,11 @@ error keeps these two alternatives apart at every index in the statement.
 Write $f_m(x)=(x^2-1)^2/(4x(x^2+2mx+1))$. As maps of the projective
 line, $f_{-M}(x)=-f_M(-x)$. If $[k:\mathbb Q]=2$, absolute logarithmic
 height is invariant under conjugation and negation. Consequently
+
 $$
- h(f_M^j(a))=h(f_{-M}^j(a))=h(f_M^j(-a))
+h(f_M^j(a))=h(f_{-M}^j(a))=h(f_M^j(-a))
 $$
+
 for every $j\ge0$. This proves equality of the canonical heights for
 every offset. It also proves equality at each finite stage.
 
@@ -73,11 +79,13 @@ the canonical height gap. It supplies no faster integer-square test.
 
 For any fixed even offset $a\ge2$ there is a more detailed formula along
 integer configurations $m^2=Qn!+1$ as $n$ tends to infinity:
+
 $$
- 2(\widehat h(P_a)-\widehat h(P_{-a}))=
+2(\widehat h(P_a)-\widehat h(P_{-a}))=
  \log\frac{\gcd(m-a,a^2-1)}{\gcd(m+a,a^2-1)}+o(1).
  \tag{13}
 $$
+
 To check the real error, the first two denominators have ratio
 $(2ma+a^2+1)/(2ma-a^2-1)\to1$. After the first step both orbits are
 nonnegative, with $W_1\le a^2$ for $m>a^6$. For each fixed $j\ge1$,
@@ -99,9 +107,11 @@ the two neighbors of the root. In particular $|\widehat h(P_2)-\widehat h(P_{-2}
 points over $k(\sqrt{aH_a}:a\in I)$, with $H_a=a^2+2Ma+1$. They
 are independent. If $G$ is their height Gram matrix and $H=(\log M)/8$,
 then, over all indices $n\to\infty$,
+
 $$
- \frac{\det G}{H^v}\longrightarrow e^{-4/3}. \tag{14}
+\frac{\det G}{H^v}\longrightarrow e^{-4/3}. \tag{14}
 $$
+
 Thus the determinant from R1.37, extended by absolute heights to the
 natural number field of the factorial root, takes its cofactor-one
 asymptotic even when the root is quadratic irrational. For every prime $p\equiv3\bmod8$ with $p\ge19$, Wilson gives $(p-2)!+1\equiv2\bmod p$, a quadratic nonresidue. This supplies infinitely many nonsolutions in the range of (14). [Prime witnesses](B-witness-scales.md)
@@ -136,7 +146,7 @@ these places cost zero, even when $k/\mathbb Q$ ramifies. At the two
 places over a bad prime apply the local formulas of R1.36 in
 $\mathbb Q_p$ and take their arithmetic mean. At the negative real
 embedding conjugate the dynamics by $x\mapsto-x$. The first step then
-starts from $(-a,1)$ on the positive-$M$ curve. Both raw coordinates
+starts from $(-a,1)$ on the positive $M$ curve. Both raw coordinates
 after this step are positive, with their maximum between $4Ma^2$ and
 $16Ma^2$ and $W_1\le a^2$. The positive embedding keeps the bounds
 of R1.36. Hence (10) holds with averaged losses. Inequality (1)
@@ -153,9 +163,11 @@ ideal above a rational $p>n$ can then divide both $H_a,H_b$ for
 $a\ne b$. But $H_a$ must have an odd valuation at at least one such
 prime ideal. Otherwise its norm has even valuation at every rational
 prime, and
+
 $$
- N_{k/\mathbb Q} H_a=(a^2-1)^2-4a^2F<0
+N_{k/\mathbb Q} H_a=(a^2-1)^2-4a^2F<0
 $$
+
 would be the negative of a rational square. At 2 this norm is the
 product of the two nonzero local squares, contradicting
 $-1\notin\mathbb Q_2^{\times2}$. The sign of the norm follows from
@@ -196,23 +208,27 @@ $\ell_m(b)=\sum_p\mu_{p,b}\log p$, the finite gcd loss of (2) starting
 at $(b,1)$. Formula (5) concerns primitive local coordinates and remains
 valid for any signed $b$. There is no dyadic loss for even $b$.
 For odd $p\mid m^2-1$ put $e_p=v_p(m^2-1)$, take
-$t_p\equiv-m\bmod p$ in $\{-1,1\}$, and define
+$t_p\equiv-m\bmod p$ in $\lbrace-1,1\rbrace$, and define
 $J_p(u)=b_{e_p}(\min(v_p(u),e_p/2))$ for positive integers $u$.
 For every $h\ge1$ this gives
+
 $$
- \sum_{j=1}^h\bigl(\ell_m(-2j)-\ell_m(2j)\bigr)
-   =\sum_{p\mid m^2-1,\ p\ {\rm odd}}t_p\,J_p(2h+1)\log p. \tag{15}
+\sum_{j=1}^h\bigl(\ell_m(-2j)-\ell_m(2j)\bigr)
+   =\sum_{p\mid m^2-1,\ p\ {\rm odd}}t_p\thinspace J_p(2h+1)\log p. \tag{15}
 $$
+
 In fact the summand at $p$ on the left equals
 $t_p(J_p(2j+1)-J_p(2j-1))\log p$, and $J_p(1)=0$.
 There is no restriction tying $h$ to the earlier positive-offset window.
 
 For an odd prime $l$ take $h=(l-1)/2$ and denote the left side by $S_m(l)$.
 It vanishes if $l\nmid m^2-1$. Otherwise
+
 $$
- S_m(l)=t_l c(e_l)\log l,\qquad
+S_m(l)=t_l c(e_l)\log l,\qquad
  c(1)=1/4,\quad c(e)=1-1/e\quad(e\ge2). \tag{16}
 $$
+
 The clipping at exponent one matters for every prime in $(n/2,n]$ at
 $Q=1$. The positive numbers $c(e)$ are distinct. At general cofactor $Q$, the recovered exponent is $v_l(QF)$. If instead $M=\sqrt{F+1}$
 has degree two, the absolute finite losses at $-2j$ and $2j$ agree
@@ -224,12 +240,14 @@ corresponding absolute sum is zero.
 In the integer case the exact cofactor fixes the full support in (16).
 At $Q=1$ the following identity uses only the odd-prime signals through $n$
 and the two-adic orientation:
+
 $$
- \sum_{2<p\le n}\frac{v_p(F)}{c(v_p(F))}\,S_m(p)
+\sum_{2<p\le n}\frac{v_p(F)}{c(v_p(F))}\thinspace S_m(p)
  +\bigl(v_2(m+1)-v_2(m-1)\bigr)\log2
  =\log\frac{m+1}{m-1}.
  \tag{17}
 $$
+
 Here and in (17) the sum is over primes. The right side is of order
 $F^{-1/2}$. The formula follows by factoring the two neighbors, with
 $t_p=1$ exactly at the odd primes dividing $m+1$.

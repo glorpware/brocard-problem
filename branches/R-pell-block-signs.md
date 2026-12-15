@@ -23,18 +23,22 @@ Every assignment gives exactly one ordered coprime factorization $(u,v)$ of $N$.
 **Plain statement:** Choose any nonempty set $S$ of primes dividing $N$. At most two assignments on $S$ can come from the positive norm-one Pell units of the order below, and a Brown solution must have one of them. One auxiliary unit with a nonidentity residue determines both assignments and can rule out a solution by the sizes of the forced blocks. All the local sign choices can be realized separately at the prescribed coefficient.
 
 **Proof idea:** Use modulus $\ell_2=4$ and $\ell_p=p$ at odd $p$. Set
+
 $$
 L=\prod_{p\in S}\ell_p,\qquad
-c=2^{\mathbf1_{2\in S}}\prod_{\substack{p\in S,\ p\text{ odd}\\p\nmid D}}p,\qquad d=Dc^2.
+c=2^{\mathbf1_{2\in S}}\prod_{\substack{p\in S,\ p\text{ odd}\cr p\nmid D}}p,\qquad d=Dc^2.
 $$
+
 Then $L\mid d$ and $c\mid Y$. Indeed, an odd tested prime outside $D$ has positive even valuation in $F$, and $v_2(F)\ge3$ gives $2\mid Y$. A solution supplies the unit $m+(Y/c)\sqrt d$ in the integer order $\mathbb Z[c\sqrt D]$. At odd $p$, its residue $+1$ puts $p$ in $a$ and $-1$ puts $p$ in $a+1$. At 2, the residue modulo 4 distinguishes the same two choices. Coprimality then places the **whole block** $p^{v_p(N)}$ on that side, including the reduced exponent $v_2(n!)-2$ at 2. R4.10 applies to the single product modulus $L$, so the parity of the unit exponent is shared across all the tested primes.
 
 All $2^{|S|}$ sign choices are possible **locally with the same prescribed second coordinate** $Y/c$. At every tested odd prime $p$, the roots $\pm1$ of $F+1$ modulo $p$ lift since the derivative is a unit. At 2, $F+1\equiv1\bmod8$ has a 2-adic square root and its negative has the other sign modulo 4. For each sign independently select a $p$-adic root $x_p$. Then $x_p+(Y/c)\sqrt d$ has norm one in the local order. A global unit would have to supply one common first coordinate. For $|S|\ge2$, at least $2^{|S|}-2$ of these local assignments cannot arise from any positive global norm-one unit in this order, even after freeing its second coordinate. [Local square roots B1.2](B-local-power-audit.md)
 
 For either possible residue let $U$ be the product of its plus blocks and $V$ the product of its minus blocks, with an empty product equal to one. The assignment is impossible if
+
 $$
 U(U+1)>N \quad\text{or}\quad V(V-1)>N.
 $$
+
 Indeed $U\mid a$ and $V\mid a+1$. A solution needs at least one surviving assignment. Discarding both excludes the index. A witness congruent to $1$ alone leaves the other residue unknown. An arbitrary tuple of local norm-one units also lacks the common global exponent. This step uses first-coordinate signs. A6.37 uses scalar *orders* to bound an exponent, and A6.22 controls a square class under odd powers. [A6.37](A-pell-order-witnesses.md) · [A6.22](A-arithmetic.md#a622-odd-pell-powers-share-a-square-class) · [Existing factor-capacity bounds](R-factor-support.md)
 
 If $S$ includes every prime, the all-plus assignment would put $N$ in $a$, which is too large. When a nonidentity witness exists, its two block products are the only remaining ordered factorization. It gives a solution **if and only if** $V=U+1$, since $UV=N$. In fact the two capacity inequalities then give $U+1\le V\le U+1$. For partial $S$, the products give lower bounds and there can be other blocks to allocate. Computing the unit of the full order $\mathbb Z[Y\sqrt D]$ with second coordinate one in the basis $1,Y\sqrt D$ would already decide the original square test. R4.11 permits a smaller coefficient $c$. Since $c\mid Y$, the auxiliary order $\mathbb Z[c\sqrt D]$ contains $\mathbb Z[Y\sqrt D]$ and admits witnesses with other second coordinates. The cost is finding a unit with an informative residue.
@@ -44,10 +48,12 @@ If $S$ includes every prime, the all-plus assignment would put $N$ in $a$, which
 **The solution at 7.** Here $N=1260=4\cdot9\cdot5\cdot7$, $D=35$ and $Y=12$. Taking all four primes gives $c=6$. The unit $(6+\sqrt{35})^2=71+12\sqrt{35}$ lies in that order. Its signs at $(2,3,5,7)$ are $(-,-,+,+)$. Thus $U=35$ and $V=36$, and $m=71$. Of the 16 CRT classes, the least positive root is 35, with quotient one. For comparison, $(20,63)$ is a coprime split of 1260 with its own CRT class. Its plus signs at 2 and 5 and minus signs at 3 and 7 differ from both global patterns. The two global sign patterns are attained by even and odd powers. The higher odd powers already illustrate the missing height.
 
 **Local squareness at 12.** We have
+
 $$
-N=2^8\,3^5\,5^2\,7\,11=119{,}750{,}400,\qquad F=231\cdot1440^2.
+N=2^8\thinspace3^5\thinspace5^2\thinspace7\thinspace11=119{,}750{,}400,\qquad F=231\cdot1440^2.
 $$
-Take $S=\{2,3,7,11\}$, hence $c=2$ and $d=L=924$. Squaring $76+5\sqrt{231}$ gives $11{,}551+380\sqrt{924}$. Its first coordinate is $463\bmod924$, which is $3\bmod4$ and $1\bmod3,7,11$. Both possible global residues, $1$ and $463$, put $3^5\cdot7\cdot11=18{,}711$ in $a$. Already $18{,}711\cdot18{,}712=350{,}120{,}232>N$. The certificate uses coefficient 380, whereas a Brown unit would require 720.
+
+Take $S=\lbrace2,3,7,11\rbrace$, hence $c=2$ and $d=L=924$. Squaring $76+5\sqrt{231}$ gives $11{,}551+380\sqrt{924}$. Its first coordinate is $463\bmod924$, which is $3\bmod4$ and $1\bmod3,7,11$. Both possible global residues, $1$ and $463$, put $3^5\cdot7\cdot11=18{,}711$ in $a$. Already $18{,}711\cdot18{,}712=350{,}120{,}232>N$. The certificate uses coefficient 380, whereas a Brown unit would require 720.
 
 For the different question of squareness of $F+1$ modulo prime powers, $F+1\equiv1\bmod8$ handles 2. At odd $p\le12$ the root 1 modulo $p$ lifts. At $17,19,23$ the roots $8,7,6$ lift. At 13, $F+1=13^2\cdot2{,}834{,}329$ and the remaining unit is $4\bmod13$, so it too has a 13-adic square root. CRT gives a square modulo **every** modulus supported through 24. A prime outside that set certifies nonsquareness by $F+1\equiv17\bmod29$ and $17^{14}\equiv-1\bmod29$. In the factor-allocation CRT, the least positive root among the 32 classes is $7{,}775{,}999$, with quotient $504{,}935$. These are two different congruence problems for the same factorial. [B1.2, B3.17–B3.18 and the refuted universal window B3.16](B-local-power-audit.md)
 
@@ -64,15 +70,17 @@ For the different question of squareness of $F+1$ modulo prime powers, $F+1\equi
 Here $M$ is fixed **before** choosing the infinitely many pairs. The result gives no single larger $r$ congruent to $a$ for every $M$. At $n=7$ alone this construction supplies arbitrarily high pairs that pass any prescribed finite congruence precision, even with exact internal valuations and the same quadratic field.
 
 The converse fails even for factorials. At $n=10$, take $N=907{,}200$ and
+
 $$
 r=4{,}096{,}575=3^4 5^2 7\cdot17^2,\qquad
 r+1=4{,}096{,}576=2^6 11^2 23^2.
 $$
+
 Thus $r(r+1)=N\cdot4301^2$ with $4301=11\cdot17\cdot23$ coprime to $N$. The unit is $(8+3\sqrt7)^6=8{,}193{,}151+4301\sqrt{10!}$. For each fixed $M$, powers returning to this unit modulo $2NM$ reproduce its block assignment and its exact internal valuations at unbounded heights. Nevertheless $1904^2<10!+1<1905^2$. An entire such family of neighboring pairs can therefore exist at a nonsolution.
 
 ### R4.13 A bounded test with the target coefficient omitted
 
-For each $4\le n\le50$, take $S=\{2\}\cup\{p\text{ odd}:p\mid D\}$, hence $d=4D$. Accept an auxiliary witness only for $1\le z\le1000$, $2z\ne Y$, and a first coordinate different from $1\bmod L$. There are witnesses at 17 of the 47 indices. Both assignment sizes rule out exactly **8, 12 and 22** within this experiment. At 15 and 23 a witness exists and its second assignment fits, although B3.18 supplies outside-prime exclusions for both.
+For each $4\le n\le50$, take $S=\lbrace2\rbrace\cup\lbrace p\text{ odd}:p\mid D\rbrace$, hence $d=4D$. Accept an auxiliary witness only for $1\le z\le1000$, $2z\ne Y$, and a first coordinate different from $1\bmod L$. There are witnesses at 17 of the 47 indices. Both assignment sizes rule out exactly **8, 12 and 22** within this experiment. At 15 and 23 a witness exists and its second assignment fits, although B3.18 supplies outside-prime exclusions for both.
 
 One implementation gets the blocks by Legendre's formula, scans coefficients and compares products. The other factors $N$ by division, finds the fundamental unit by continued fractions, generates its powers, and assigns blocks by gcd before comparing each side with the largest $r$ satisfying $r(r+1)\le N$. They compare every witness, both block products and both methods' final verdict at each index, including empty lists. The cap measures the availability of small auxiliary units. An empty list supplies no exclusion. [Reproduction script](../scripts/arithmetic/pell_block_signs.py) · [Worked-example checks](../tests/test_pell_block_signs.py)
 

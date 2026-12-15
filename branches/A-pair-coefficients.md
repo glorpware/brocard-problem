@@ -11,9 +11,11 @@ unit-residue problem. The resulting moduli need not be factorials.
 **Plain statement:** Assume the pair condition (1) of A4.80 and put
 $A=(B^2C+1)/G$. The integer pairs $(u,v)$ satisfying all four split
 tests are in bijection with integers $e,f$ satisfying
+
 $$
- A\mid f(BU)^3+e,\qquad B\mid fU^3-eA^3.                     \tag{1}
+A\mid f(BU)^3+e,\qquad B\mid fU^3-eA^3.                     \tag{1}
 $$
+
 A pair of coordinates represents the required unit target exactly
 when it is primitive in addition.
 
@@ -27,13 +29,17 @@ congruence, and the remaining tests then follow on each factor.
 - [`Brocard.Draft.UnitHeight.Pair.coefficient_tests`](../lean/drafts/UnitHeightCoefficients.lean) — Both directions for integral solutions with the recovered coordinates, before imposing primitivity.
 
 **Proof.** Write
+
 $$
- vBU-u=eGV,\qquad uBV+v=fGU.
+vBU-u=eGV,\qquad uBV+v=fGU.
 $$
+
 The unique rational solution is
+
 $$
- Au=fBU^2-eV,\qquad Av=eBV^2+fU.                            \tag{2}
+Au=fBU^2-eV,\qquad Av=eBV^2+fU.                            \tag{2}
 $$
+
 Since $B^2UV\equiv-1\bmod A$, multiplication of the first
 numerator by $B^2U$ tests the first congruence of (1).
 If the first numerator vanishes modulo $A$, so does the second,
@@ -56,9 +62,11 @@ and $G=B^2C+1$. Then
 $B=C+1$, exactly two assignments have the given target, and
 $N^2<H^5$ at every representative. For $C>1$, put
 $s=(1+\sqrt{4C+1})/2$. The stronger inequality
+
 $$
- H\ge BC+Bs+s-1                                           \tag{3}
+H\ge BC+Bs+s-1                                           \tag{3}
 $$
+
 holds, with equality possible only for consecutive $U,V$.
 
 **Proof idea:** The loss product and the agreement product must
@@ -82,9 +90,11 @@ extreme gain, loss and agreement by $G',B',C'$. By
 $G'<(B')^3$ and $C'>B'$ (see also the
 [adjacent inequalities](../docs/research/2026-12-11-structure.md)).
 But $G'/B'\ge G/B$, so
+
 $$
- (B')^3<(B')^2 C'=N/(G'/B')\le B^2 C<B^3 .
+(B')^3<(B')^2 C'=N/(G'/B')\le B^2 C<B^3 .
 $$
+
 It follows that $G'/B'<(B')^2\le(B-1)^2<G/B$, impossible.
 
 If $C=1$ then $(G,B)=(5,2)$, $N=10$ and the minimum height
@@ -92,10 +102,12 @@ is three by [A4.82](A-boundary-pairs.md). Now let $C>1$.
 Arrange $U>V$ by complementation and put $g=U-V\ge1$.
 In (2) we have $A=1$. Since $BV>1$ and $v$ is a unit, $f\ne0$.
 Negate the coordinates if necessary to make $f>0$. Then
+
 $$
- (BV+1)H\ge fGU,\qquad
+(BV+1)H\ge fGU,\qquad
  GU-(BV+1)(BC+BU+V)=B^2C(g-1)-B(V^2+C+U)+g .
 $$
+
 For $g\ge2$ the difference is positive since $V^2+C+U\le3C$
 and $B\ge4$. For $g=1$ and $f\ge2$ the extra $GU$ more than
 covers the negative term since $B\ge3$, $U\ge2$. Also
@@ -134,14 +146,18 @@ proves minimality. The leading terms give the limit.
 than one as blocks, omitting $V=1$ for $k=1$. At that endpoint
 $N=114$, $(u,v)=(13,-1)$ and the two $b$'s are $6$ and $38$.
 By (1)–(2) the choice $e=-1$, $f=1$ gives
+
 $$
- u=BU^2+V,\qquad v=U-BV^2 .
+u=BU^2+V,\qquad v=U-BV^2 .
 $$
+
 Indeed $U^3\equiv-1\bmod B$, and the modulus $A$ is one.
 The coordinates are odd, $u>|v|$ and
+
 $$
- u-v=C(2B+1),\qquad u+v=(2k+1)(B+1).
+u-v=C(2B+1),\qquad u+v=(2k+1)(B+1).
 $$
+
 Since $C$ is coprime to $2k+1$ and $\gcd(C,B+1)\mid2$,
 any common prime must divide $2B+1$. It is prime to $B+1$,
 so it divides $2k+1$. Now $2(2B+1)=(2k+1)^2+5$ would force

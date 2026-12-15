@@ -13,7 +13,7 @@ Brown index by [E3.71](E-selmer-growth.md) and is used for the
 negative sign. Below $D=\pm1$. We use the twist notation of
 [E3.93](E-twist-pairing.md), with $\pm$ as subscripts for
 $D=1,-1$ respectively. We now take the **full** dual Selmer
-space $V_D^*=\operatorname{Sel}_{\widehat\phi_D}(C_D/\mathbb Q)$.
+space $V_D^\ast=\operatorname{Sel} _ {\widehat\phi_D}(C_D/\mathbb Q)$.
 Write $W_D$ for the radical of its Cassels–Tate form and
 $w_D=\dim W_D$. Dimensions are over the binary field.
 
@@ -21,18 +21,21 @@ $w_D=\dim W_D$. Dimensions are over the binary field.
 
 **Plain statement:** For either sign the $\phi_D$-Selmer group
 of $E_D$ is zero. The full dual space at negative sign consists of
-positive squareclasses on $\{2\}\cup P_b\cup R_a\cup T_a$,
+positive squareclasses on $\lbrace2\rbrace\cup P_b\cup R_a\cup T_a$,
 subject only to odd part one modulo four when $\eta_a=0$. Thus
+
 $$
- \dim V_-^*=c_b+f_a+t_a+\eta_a.
+\dim V_-^\ast=c_b+f_a+t_a+\eta_a.
 $$
+
 For either sign, writing $r_D$ for the common Mordell–Weil rank,
+
 $$
- \begin{aligned}
- w_D&=\dim\operatorname{Sel}_2(E_D)
+\begin{aligned}
+ w_D&=\dim\operatorname{Sel} _ 2(E_D)
       =r_D+2+\dim\operatorname{Sha}(E_D)[2],\\
  w_D-1&=\dim\operatorname{im}(
-   \operatorname{Sel}_4(C_D)\to\operatorname{Sel}_2(C_D)),\\
+   \operatorname{Sel} _ 4(C_D)\to\operatorname{Sel} _ 2(C_D)),\\
  \dim\operatorname{Sha}(E_D)[2]&=
      \dim\big(2\operatorname{Sha}(C_D)[4]\big).
  \end{aligned} \tag{1}
@@ -75,10 +78,12 @@ At two only $1,-1$ can occur on $C_-$. If $b$ is even,
 $-m\equiv1\bmod8$, giving just $1$, and $\eta_a=1$.
 For even $a$ repeat (5.4) of FS5 with $B=-a$. A point
 $x=-u^2$ for odd $u$ requires
+
 $$
- a=\left(\frac{y}{2u^2}\right)^2+
+a=\left(\frac{y}{2u^2}\right)^2+
       \left(\frac{u^2-1}{2u}\right)^2.
 $$
+
 Conversely, in a representation $a=X^2+Y^2$ over
 $\mathbb Q_2$ both coordinates belong to $4\mathbb Z_2$
 by $v_2(a)\ge5$ and the valuation calculation in FS4.
@@ -94,10 +99,10 @@ around it](https://arxiv.org/pdf/1509.03234#page=2) and
 with references as in E3.93. The sequences and radical
 statements were checked in the preprint. Taking his isogeny
 to be $\widehat\phi_D$ identifies $W_D$ with
-$\operatorname{Sel}_2(E_D)$ since the opposite Selmer group
+$\operatorname{Sel} _ 2(E_D)$ since the opposite Selmer group
 is zero. The three rational roots on $E_D$ give rational
 two-torsion dimension two. With his isogeny $\phi_D$ the
-map $V_D^*\to\operatorname{Sel}_2(C_D)$ is onto, with kernel
+map $V_D^\ast\to\operatorname{Sel} _ 2(C_D)$ is onto, with kernel
 the Kummer class of $(0,0)$ on $E_D$, namely $[D^2N]=[N]$.
 This is a nonzero rational line since $U>0$. The pairing is
 pulled back along this map by the natural maps to
@@ -112,14 +117,16 @@ Taking two-torsion gives the last line of (1).
 
 ### E3.104 The full negative-sign form
 
-**Plain statement:** For $d,e$ in $V_-^*$ write
+**Plain statement:** For $d,e$ in $V_-^\ast$ write
 $\alpha_q(d)=v_q(d)\bmod2$ and $d_q=d/q^{v_q(d)}$ for a positive
 squarefree representative, and similarly for $e$. Then the pairing
 is
+
 $$
- \prod_{q\mid a}
+\prod_{q\mid a}
  (d_q/q)^{\alpha_q(e)}(e_q/q)^{\alpha_q(d)}. \tag{2}
 $$
+
 Here $(z/2)=(-1)^{(z^2-1)/8}$ on odd units, and the product is
 over prime divisors, including two when $a$ is even. In particular
 the classes supported on $b$ are isotropic. The classes supported
@@ -143,13 +150,13 @@ mapping to the dual generator by E3.93–94. The real symbol is
 trivial since $e>0$. At odd primes the proof in §14.2 of
 [the Selmer paper](../docs/research/web-frey-two-selmer-growth.md)
 or E3.94 uses only $B-A=1$, the local supports and the valuations.
-Thus on $b$ the symbol is $(d,e)_p$, on $a$ it is
+Thus on $b$ the symbol is $(d,e) _ p$, on $a$ it is
 $(-1)^{(p-1)\alpha_p(d)\alpha_p(e)/2}$, and elsewhere one.
 The case of $p\equiv3\bmod4$ with even valuation on $a$
 uses that neither class is divisible by $p$.
 
 Write $\chi(d)$ for the parity of the number of prime factors
-$3\bmod4$ in $d$, so $(d,-1)_2=(-1)^{\chi(d)}$. When $b$ is
+$3\bmod4$ in $d$, so $(d,-1) _ 2=(-1)^{\chi(d)}$. When $b$ is
 even the same two ranges for $v_2(x)$ as in E3.94 show
 $[x+A]=[d]$. When $a$ is even they give $[x+A]=[1]$ or
 $[-1]$. We claim the resulting symbol for even $a$ is
@@ -158,12 +165,14 @@ from E3.102. Otherwise $b=s^2$ locally since $b\equiv1\bmod32$,
 and $\chi(a)=1$ where we use the squareclass of $a$. When
 $x+A=t^2$, $x=s^2+t^2$ gives $\chi(d)=0$ by E3.69. When
 $x+A=-t^2$, the curve equation gives
+
 $$
- a/x=1+(y/(xt))^2,
+a/x=1+(y/(xt))^2,
 $$
+
 so $\chi(d)=1$. As usual generic points avoid zero denominators.
 
-Multiply the local product by $\prod_v(d,e)_v=1$.
+Multiply the local product by $\prod_v(d,e) _ v=1$.
 All places outside $a$ cancel. At each odd prime of $a$ this
 removes the diagonal sign in (14.8), and at two if $a$ is even
 it removes the first sign in (14.9). This leaves exactly (2).
@@ -179,23 +188,28 @@ unavailable singly.
 
 **Plain statement:** Put $\sigma_i=1$ if $i$ is nonsquare and
 zero otherwise. Write
+
 $$
- l_+=c_a+\delta_a+1-\eta_b,\qquad
+l_+=c_a+\delta_a+1-\eta_b,\qquad
  l_-=c_b+\delta_b-1+\eta_a,\qquad
  g_i=f_i+\delta_i.
 $$
+
 Then
+
 $$
- \begin{aligned}
- w_+&\ge\max\{2,\ l_+-g_b-t_b+2\sigma_b,\ g_b-l_++2\},\\
- w_-&\ge\max\{2,\ l_--g_a-t_a+2\sigma_a,\
-                      g_a-c_b-\delta_b+2\sigma_b\}.
+\begin{aligned}
+ w_+&\ge\max\lbrace2,\ l_+-g_b-t_b+2\sigma_b,\ g_b-l_++2\rbrace,\\
+ w_-&\ge\max\lbrace2,\ l_--g_a-t_a+2\sigma_a,\space
+                      g_a-c_b-\delta_b+2\sigma_b\rbrace.
  \end{aligned} \tag{3}
 $$
+
 In particular if $Z$ counts odd primes $3\bmod4$ of **even positive**
 valuation in $N$, then
+
 $$
- w_++w_-\ge Z+\eta_a-\eta_b+2\sigma_a+2\sigma_b. \tag{4}
+w_++w_-\ge Z+\eta_a-\eta_b+2\sigma_a+2\sigma_b. \tag{4}
 $$
 
 **Proof idea:** The lower side in each orientation is isotropic.
@@ -219,7 +233,7 @@ The lower bounds of two in (3) follow from (1).
 For $D=1$ use the basis in [§16 of the Selmer paper](../docs/research/web-frey-two-selmer-growth.md).
 The lower subspace consists of classes supported on $a$ and
 the sign, subject to the dyadic condition. It is isotropic,
-of dimension $l_+$, and $\dim V_+^*=l_++g_b+t_b$.
+of dimension $l_+$, and $\dim V_+^\ast=l_++g_b+t_b$.
 Here $\varepsilon=\eta_b$ since $b$ is positive. The
 two-torsion point $(-b,0)$ on $E_+$ gives the rational class
 $[-b]$ in the radical. If $b$ is nonsquare it has a nonzero
@@ -257,16 +271,19 @@ because distinct positive squares cannot be consecutive.
 
 **Plain statement:** At a Brown index $n$ set $P=n/\log n$,
 $u=(\log2)/2$, $z=(1-\log2)/2$ and let $\rho_D$ be the pairing
-rank on $V_D^*$. For every fixed $0<\tau<1/2$, at all sufficiently
+rank on $V_D^\ast$. For every fixed $0<\tau<1/2$, at all sufficiently
 large such indices one can choose a **single** sign $D$ with
+
 $$
- \rho_D>n^\tau,\qquad w_D\ge Z/2+1=(z/2+o(1))P. \tag{5}
+\rho_D>n^\tau,\qquad w_D\ge Z/2+1=(z/2+o(1))P. \tag{5}
 $$
+
 Thus for the same $C_D$ there is an orthogonal elementary summand
 of dimension greater than $n^\tau$ and the four-to-two Selmer
 image has dimension at least $Z/2$. Across both signs,
+
 $$
- \sum_{D=\pm1}
+\sum_{D=\pm1}
  \left(r_D+\dim\big(2\operatorname{Sha}(C_D)[4]\big)\right)
  \ge Z-2=(z+o(1))P. \tag{6}
 $$

@@ -51,7 +51,7 @@ different indices. No result here covers every possible index.
 
 **Plain statement:** At $d=2$ and $d=q+1,q+2$ for all odd primes $q\le H-2$, the central changes are independent. In primes $1\bmod M$ for any multiple of $M_H$ in (2), all these $1+2r$ tests are independent fair bits while every corresponding ordinary test passes.
 
-**Proof idea:** Kill the sign class first. At each new $q$ project onto the pairs $\{q,\ell\}$ for primes $\ell>q+1$. The rows show $q!+1$ and $(q+1)!-1$ modulo squares. Their nonzero images are distinct by reduction modulo eight or inspection at three. The second image never vanishes. Recover any missing rows as $[q!]\wedge[-1]$, independent with $[2]\wedge[-1]$ by the largest prime. Now prescribe trivial abelian restriction and count each central pattern by Chebotarev.
+**Proof idea:** Kill the sign class first. At each new $q$ project onto the pairs $\lbrace q,\ell\rbrace$ for primes $\ell>q+1$. The rows show $q!+1$ and $(q+1)!-1$ modulo squares. Their nonzero images are distinct by reduction modulo eight or inspection at three. The second image never vanishes. Recover any missing rows as $[q!]\wedge[-1]$, independent with $[2]\wedge[-1]$ by the largest prime. Now prescribe trivial abelian restriction and count each central pattern by Chebotarev.
 
 ### B3.69 Exponential upper bound for complete passage
 

@@ -97,7 +97,7 @@ $\varphi(M)$ generators, so quotienting the orbit gives the third degree.
 
 ### E7.34 Normal closures of point and kernel fields (ODF8)
 
-**Plain statement:** The normal closure for an order-$M$ point is the full division
+**Plain statement:** The normal closure for an order $M$ point is the full division
 field $K_M$. For the cyclic subgroup it is the fixed field of the scalars.
 
 **Proof idea:** Intersect all conjugates of the relevant stabilizer. Fixing every
@@ -288,7 +288,7 @@ depth bound.
 
 **Plain statement:** Under the hypotheses of ODF21 the field
 $K=\mathbb Q(T)\mathbb Q(\zeta_{\ell^s})^+$ has the stated degree. The inverse
-square of the quotient eigenvalue modulo $\ell^s$ cuts out a cyclic degree-$h$
+square of the quotient eigenvalue modulo $\ell^s$ cuts out a cyclic degree $h$
 extension $J/K$ split above all $p\le n$ and all real places.
 
 **Proof idea:** Special linear matrices act transitively on the lines and diagonal

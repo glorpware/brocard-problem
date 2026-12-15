@@ -33,13 +33,13 @@ $\log r=\tfrac12\log(n!)-\log 2+o(1)\sim\tfrac12 n\log n$. Such a
 sequence forces the global limsup to be at least $1/2$. A non-strict upper bound
 at $1/2$ leaves this possibility open.
 
-**A finite application.** Lehmer's Table A gives $H(41)=63\,927\,525\,375$.
+**A finite application.** Lehmer's Table A gives $H(41)=63\thinspace927\thinspace525\thinspace375$.
 For $23\le n\le42$ the prime divisors of $n!$ are all at most $41$. Hence a
 solution would require $n!\le4H(41)(H(41)+1)$. In fact,
 
 $$
-4H(41)(H(41)+1)=16\,346\,914\,002\,540\,785\,664\,000
-< 25\,852\,016\,738\,884\,976\,640\,000=23!.
+4H(41)(H(41)+1)=16\thinspace346\thinspace914\thinspace002\thinspace540\thinspace785\thinspace664\thinspace000
+< 25\thinspace852\thinspace016\thinspace738\thinspace884\thinspace976\thinspace640\thinspace000=23!.
 $$
 
 This recovers an interval already covered by P3 using one table entry. At $43$
@@ -123,9 +123,9 @@ possibility. This application takes the table entry as input. [Rational points o
 
 ## T3 — Group orders and generalized factorials
 
-For $S=\{1,q,q^2,\ldots\}$ and integer $q\ge2$, Bhargava's generalized factorial
+For $S=\lbrace1,q,q^2,\ldots\rbrace$ and integer $q\ge2$, Bhargava's generalized factorial
 of index $k$ is $P_k(q)=\prod_{i=0}^{k-1}(q^k-q^i)$. For prime powers $q$, this
-is $|\mathrm{GL}_k(\mathbb F_q)|$. After choosing $i$ independent columns, their
+is $|\mathrm{GL} _ k(\mathbb F_q)|$. After choosing $i$ independent columns, their
 span has $q^i$ elements, leaving $q^k-q^i$ choices for the next column.
 The direct link back to $k!$ is the polynomial identity
 
@@ -139,7 +139,7 @@ Dividing away those prefactors changes the square-shift equation. [Bhargava, Exa
 ### T3.1 Complete classification in dimension two
 
 **Plain statement:** For every integer $q\ge2$, $N=(q^2-1)(q^2-q)+1$ is a
-square exactly when $q=3$. Thus $|\mathrm{GL}_2(\mathbb F_3)|+1=49$ is the
+square exactly when $q=3$. Thus $|\mathrm{GL} _ 2(\mathbb F_3)|+1=49$ is the
 unique solution in this finite-group family.
 
 **Proof idea:** Let $K=2q^2-q-1$. Expansion gives

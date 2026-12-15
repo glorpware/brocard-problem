@@ -12,9 +12,9 @@ Fix n≥12, F=n!, an integer m≥2 with F | m²−1, and Q=(m²−1)/F≥1.
 The exact Brocard equation is the case Q=1. Let q=q_n be the least
 prime >n/3, L=q−2, and I={2,...,L}. Write
 
-\[
- H_a=a^2+2am+1=(m+a)^2-QF,\quad a\in I.
-\]
+$$
+H_a=a^2+2am+1=(m+a)^2-QF,\quad a\in I.
+$$
 
 Bertrand's postulate gives q≤2 floor(n/3)≤n, so 2≤a≤L<n.
 The primes up to n will be called small; a positive integer is n-rough
@@ -25,10 +25,12 @@ We repeat the necessary arithmetic margin from R1.19 so that the
 present proofs are self-contained apart from the standard local square
 criterion and Bertrand's postulate. For any integer 1≤w<q, let
 e_p=v_p(F), t=v_p(w). Then
-\[
- e_p\ge2t+1\quad(p\le n,\ p\text{ odd}),\qquad
+
+$$
+e_p\ge2t+1\quad(p\le n,\ p\text{ odd}),\qquad
  e_2\ge2t+4 .
-\]
+$$
+
 Indeed, an odd-prime failure has t≥1 and n<(2t+1)p.
 For t=1 this implies p>n/3 and w≥p≥q, impossible.
 For t≥2, p^{t-1}≥2t+1 except for (p,t)=(3,2);
@@ -46,11 +48,13 @@ The odd-prime and dyadic unit-square criteria are those in
 R1.13–R1.16 (L135, Conrad, Example 2.9 and Theorem 4.5).
 
 We also use the elementary height bound
-\[
- n^8<64n!,\quad m>n^4/8,\quad
+
+$$
+n^8<64n!,\quad m>n^4/8,\quad
  2\sqrt{2m}>n^2 .
 \tag{1}
-\]
+$$
+
 For n=12 the first inequality is direct integer arithmetic.
 Its induction step uses ((n+1)/n)^8≤(13/12)^8<2<n+1.
 The others follow from m²≥F+1. None of these estimates
@@ -59,33 +63,43 @@ uses the equality Q=1.
 ### R1.23 Exact smooth parts and factor-pair gcd
 
 **Plain statement.** For every n,m,a as above, set
-\[
- G_a=\gcd(m+a,a^2-1).
-\]
+
+$$
+G_a=\gcd(m+a,a^2-1).
+$$
+
 Then G_a is exactly the n-smooth part of m+a and
-\[
- G_a=\gcd(m+a,F),\qquad
+
+$$
+G_a=\gcd(m+a,F),\qquad
  G_a^2=\gcd(H_a,F)=\gcd(H_a,m^2-1).
 \tag{2}
-\]
+$$
+
 The n-smooth part of H_a is exactly G_a², and
-\[
- R_a=H_a/G_a^2>1
+
+$$
+R_a=H_a/G_a^2>1
 \tag{3}
-\]
+$$
+
 is n-rough. All H_a are squares in Z_p for p≤n.
 In particular the identity
-\[
- \frac{QF}{G_a^2}+R_a=\left(\frac{m+a}{G_a}\right)^2
+
+$$
+\frac{QF}{G_a^2}+R_a=\left(\frac{m+a}{G_a}\right)^2
 \tag{4}
-\]
+$$
+
 is a positive coprime integer triple: the two summands are coprime.
 Both R_a and (m+a)/G_a are n-rough.
 
 If H_a=z² with z>0, then
-\[
- x=(m+a-z)/2,\quad y=(m+a+z)/2
-\]
+
+$$
+x=(m+a-z)/2,\quad y=(m+a+z)/2
+$$
+
 are positive integers with xy=QF/4 and gcd(x,y)=G_a.
 In the Brocard case Q=1, every integer-square probe therefore
 corresponds to a coprime factor pair of F/(4G_a²), with difference
@@ -99,9 +113,11 @@ the two factors have minimum valuation 1, so choose the sign
 with v_2(m−s_2)≥e_2−1; it is the sign of m modulo 4.
 Put t=v_p(a+s_p). The margins above give
 v_p(m+a)=t and, from
-\[
- H_a=(a+s_p)^2+2a(m-s_p),
-\]
+
+$$
+H_a=(a+s_p)^2+2a(m-s_p),
+$$
+
 v_p(H_a)=2t. For odd p, after dividing by p^{2t} the
 unit remains a square mod p. At 2 the perturbation has
 valuation at least e_2≥2t+4, so its normalized unit
@@ -117,9 +133,11 @@ and gcd(H_a,F). If p>n divided both H_a and m²−1,
 then m=±1 mod p and H_a=(a±1)² mod p, impossible since
 1≤a±1<p. Thus gcd(H_a,m²−1)=G_a² as well, proving (2).
 Because G_a≤a²−1<a², (1) yields
-\[
- R_a>2am/a^4=2m/a^3>n/4>1.
-\]
+
+$$
+R_a>2am/a^4=2m/a^3>n/4>1.
+$$
+
 This proves (3). Dividing the defining identity by G_a²
 gives (4), with coprimality from the exact gcd in (2).
 
@@ -139,11 +157,13 @@ The converse follows from the identity for the difference of squares.
 ### R1.24 Global prime production and squareclass rank
 
 **Plain statement.** Let
-\[
- v=|I|=L-1,\qquad
- S_I=\#\{\operatorname{sf}(a):a\in I\},\qquad
+
+$$
+v=|I|=L-1,\qquad
+ S_I=\operatorname{card}\lbrace\operatorname{sf}(a):a\in I\rbrace,\qquad
  \nu=v-S_I .
-\]
+$$
+
 Here sf(a) is the positive squarefree part, obtained by
 retaining precisely the primes of odd valuation.
 Let r be the dimension over F_2 of the span of the rational
@@ -158,18 +178,16 @@ satisfying the factorial congruence:
   squares, they cannot share any prime >n.
 - There are at least ceil(v/2) distinct primes >n dividing
   the product of the H_a, and
-  \[
-    r\ge\left\lceil \frac{\nu}{2}\right\rceil .
-  \tag{5}
-  \]
+
+  $$r\ge\left\lceil \frac{\nu}{2}\right\rceil . \tag{5}$$
+
   At least r distinct primes >n occur to odd valuation in
   one or more H_a. For offsets in any one squarefree-part
   group, their nontrivial squareclasses are independent.
 - As n increases, q_n~n/3 and
-  \[
-   r\ge\left(\frac{1-6/\pi^2}{6}-o(1)\right)n.
-  \tag{6}
-  \]
+
+  $$r\ge\left(\frac{1-6/\pi^2}{6}-o(1)\right)n. \tag{6}$$
+
   The largest prime dividing the product of the H_a
   is at least (1/6−o(1)) n log n, and the largest prime
   with odd valuation in at least one H_a is at least
@@ -180,27 +198,33 @@ satisfying the factorial congruence:
 **Proof of the height restriction.** Write distinct offsets in
 one group as a=d u², b=d w² with squarefree d>0, 1≤u<w.
 If H_a=x² and H_b=y², then
-\[
- (u y)^2-(w x)^2
+
+$$
+(u y)^2-(w x)^2
  =(w^2-u^2)(ab-1)=D>0 .
 \tag{7}
-\]
+$$
+
 In fact
-\[
- D<w^2 ab=d^2u^2w^4
+
+$$
+D<w^2 ab=d^2u^2w^4
  \le uw b^2\le uw L^2
  <2uw\sqrt{2m}\le 2w x .
-\]
+$$
+
 The middle inequality uses u≤w, and x≥u sqrt(2dm).
 This contradicts the integer square gap, which is at
 least 2wx+1. Thus at most one square is possible in each
 group. This is a global height argument, not a local-square test.
 
 **Proof of the sharing restriction.** The exact identity
-\[
- bH_a-aH_b=(a-b)(ab-1)
+
+$$
+bH_a-aH_b=(a-b)(ab-1)
 \tag{8}
-\]
+$$
+
 shows that a prime p>n dividing both values divides ab−1,
 since 0<|a−b|<p. It follows that their entire n-rough gcd
 divides ab−1: for each such prime its valuation in the gcd
@@ -232,10 +256,12 @@ argument, so all its nonzero rows are independent.
 For L≥4, S_I equals the number S(L) of squarefree integers
 up to L, including 1 (represented by a=4). By inclusion-exclusion
 over square divisors,
-\[
- S(L)=\sum_{j\le\sqrt L}\mu(j)\lfloor L/j^2\rfloor
+
+$$
+S(L)=\sum_{j\le\sqrt L}\mu(j)\lfloor L/j^2\rfloor
      =L/\zeta(2)+O(\sqrt L)=6L/\pi^2+O(\sqrt L).
-\]
+$$
+
 The error estimate follows by summing the floor errors and
 bounding the tail of sum 1/j²; the Euler product gives the
 main coefficient. The prime number theorem gives q_n~n/3:
@@ -251,24 +277,29 @@ in NIST DLMF 27.2.3–4.
 **Plain statement.** For a fixed positive integer Q define an
 undirected graph Γ(n,Q) on I. Put an edge {a,b}, a<b, when
 there exists a prime p>n satisfying
-\[
- p\mid ab-1,\qquad 4Qn!\equiv(a-b)^2\pmod p .
+
+$$
+p\mid ab-1,\qquad 4Qn!\equiv(a-b)^2\pmod p .
 \tag{9}
-\]
+$$
+
 Such p is unique for each edge, since ab−1<n².
 Write mu_G for the maximum matching size of this graph.
 For every congruence candidate having this exact Q,
 the actual sharing graph (edges when gcd(R_a,R_b)>1)
 is a subgraph of Γ(n,Q). Then
-\[
- \#\{p>n:p\mid\prod_{a\in I}H_a\}
+
+$$
+\operatorname{card}\lbrace p>n:p\mid\prod_{a\in I}H_a\rbrace
  \ \ge\ \max(\lceil v/2\rceil,v-\mu_G),
 \tag{10}
-\]
-\[
- r\ge\max(\lceil\nu/2\rceil,\nu-\mu_G).
+$$
+
+$$
+r\ge\max(\lceil\nu/2\rceil,\nu-\mu_G).
 \tag{11}
-\]
+$$
+
 The number of primes occurring to odd valuation is also
 at least the bound (11). The same inequalities hold with
 the computable upper bound |E(Γ)| in place of mu_G.
@@ -278,10 +309,12 @@ a hypothetical Brown root.
 **Proof.** If p>n is shared, (8) gives p|ab−1.
 Subtracting H_b−H_a gives 2m=−(a+b) mod p.
 Consequently
-\[
- 4QF=4(m^2-1)\equiv(a+b)^2-4
+
+$$
+4QF=4(m^2-1)\equiv(a+b)^2-4
        \equiv(a-b)^2\pmod p ,
-\]
+$$
+
 which proves (9). Its converse is only a potential edge:
 for a specified actual m satisfying m²=QF+1, p is shared
 exactly when also 2m=−(a+b) mod p. The other square-root
@@ -344,9 +377,11 @@ valuation exactly one (there are p root lifts mod p², one
 of which is a root mod p²). Such a p cannot divide another
 H_b, by (8), since p>ab−1. For y>Z, the CRT gives an
 exact fraction
-\[
- \prod_{Z<p\le y}\left(1-\frac{p-1}{p^2}\right)
-\]
+
+$$
+\prod_{Z<p\le y}\left(1-\frac{p-1}{p^2}\right)
+$$
+
 of residue classes modulo M=prod_{Z<p≤y}p² avoiding all
 these witnesses. The proportion of t<T avoiding them is
 at most this fraction plus M/T, by complete blocks
@@ -356,10 +391,12 @@ For the product, compare each factor to 1−1/p:
 their ratio is 1+1/(p(p−1)), and the product of these
 ratios is bounded by exp(sum_{k≥2}1/(k(k−1)))=e.
 Also the finite Euler product satisfies
-\[
- \prod_{p\le y}(1-1/p)^{-1}
+
+$$
+\prod_{p\le y}(1-1/p)^{-1}
  \ge\sum_{k\le y}1/k\ge\log y .
-\]
+$$
+
 Removing the finitely many primes ≤Z changes the bound
 by a constant depending only on n. This yields the
 exceptional fraction O_n(1/log log T) for a, and the

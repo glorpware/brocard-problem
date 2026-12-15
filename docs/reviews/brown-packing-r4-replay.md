@@ -51,9 +51,9 @@ contexts and sixteen signed pairs.
 
 The independent synthetic domain is all **14,304** positive pairs
 
-\[
+$$
 1\le a\le64,\qquad a<b\le256.
-\]
+$$
 
 Exactly **844** have integral
 `R=b(b+1)/(a(a+1))`; each has `R>1`. Every one is tested with all four
@@ -104,11 +104,11 @@ Hamming distance `D_ij`, and independently counts positive and negative
 entries in each column. If a column has `a` positive entries, it contributes
 `a(K-a)` disagreeing unordered row pairs. It checks
 
-\[
+$$
 \sum_{i<j}D_{ij}
 =\sum_t w_t a_t(K-a_t)
 \le\lfloor K^2/4\rfloor(M-w).
-\]
+$$
 
 For `K>=2`, the tight inner-product ceiling is computed from the minimum
 pair distance as `E_max=M-2 min(D_ij)`. If `E_max<w`, the bound is checked
@@ -149,16 +149,16 @@ excluded from finite valuation calculations.
 
 The remaining parameters are
 
-\[
-p\in\{2,3,5,7\},\quad
-s\in\{-12,-1,1,2,6,30\},\quad 1\le N\le24.
-\]
+$$
+p\in\lbrace2,3,5,7\rbrace,\quad
+s\in\lbrace-12,-1,1,2,6,30\rbrace,\quad 1\le N\le24.
+$$
 
 The local premise tested is
 
-\[
+$$
 v_p(P(x))\ge v_p(s)+v_p(N!),\qquad P(x)\ne0.
-\]
+$$
 
 It includes every exact equation `P(x)=s*n!` with `n>=N` in these
 integer domains, but does not require such an equation. Thus the test
@@ -193,9 +193,9 @@ are tested for the two-root examples.
 Every actual difference valuation is computed directly from the nonzero
 integer `x-y`. For every eligible same-color pair the exact comparison is
 
-\[
+$$
 m_\alpha v_p(x-y)\ge v_p(N!)-C_p.
-\]
+$$
 
 This form retains negative right-hand sides without rounding, truncation,
 or a sign-dependent change of inequality.

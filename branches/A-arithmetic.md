@@ -74,39 +74,42 @@ solving linear congruences with different moduli in 0/1 unknowns. Not implemente
 
 ### A5 The squarefree kernel of n!
 
-**Plain statement:** Every \(n!\) has a unique expression \(D_n Y_n^2\)
-with \(D_n\) squarefree and \(Y_n\) a positive integer.
+**Plain statement:** Every $n!$ has a unique expression $D_n Y_n^2$
+with $D_n$ squarefree and $Y_n$ a positive integer.
 
 **Proof idea:** Extract prime squares until no more divide. Modulo two,
-the exponent of each prime recovers its exponent in \(D_n\), hence
-\(D_n\) is the product of the primes of odd valuation. Positive square
-roots give uniqueness of \(Y_n\).
+the exponent of each prime recovers its exponent in $D_n$, hence
+$D_n$ is the product of the primes of odd valuation. Positive square
+roots give uniqueness of $Y_n$.
 
 **Lean:** [`Brocard.Kernel.factorial_kernel`](../lean/Brocard/Arithmetic/FactorialKernel.lean)
 
 ### A5.1 Size of the squarefree kernel
 
-**Plain statement:** For every nonnegative integer \(n\),
-\[
-  |\log D_n - n\log 2| \le 16(\log 2)\sqrt n.
-\]
+**Plain statement:** For every nonnegative integer $n$,
 
-**Proof idea:** At \(n>0\), set \(a=\lfloor\sqrt n\rfloor\),
-\(b=\lfloor\sqrt a\rfloor\), \(k=\lfloor n/2\rfloor\), and \(M=\binom nk\).
-Then \(n!=Mr(k!)^2\), where \(r=1\) for even \(n\) and \(r=k+1\) for
-odd \(n\). Thus \(D_n\) is the squarefree part of \(Mr\).
+$$
+|\log D_n - n\log 2| \le 16(\log 2)\sqrt n.
+$$
 
-For \(p\le b\), the full block \(p^{v_p(M)}\) is at most \(n\) by the
-binomial carry bound. Their product is at most \(n^b\le2^{4a}\), since
-\(n<(b+1)^4\) and \(b+1\le 2^b\). For \(b<p\le a\), we have \(p^4>n\)
-and the product of these blocks is at most \((\prod_{p\le a}p)^4\le2^{8a}\)
-by the elementary primorial bound. Every prime of \(M\) above \(a\)
-occurs just once. Each divides \(rD_n\) even if it also divides \(r\).
+**Proof idea:** At $n>0$, set $a=\lfloor\sqrt n\rfloor$,
+$b=\lfloor\sqrt a\rfloor$, $k=\lfloor n/2\rfloor$, and $M=\binom nk$.
+Then $n!=Mr(k!)^2$, where $r=1$ for even $n$ and $r=k+1$ for
+odd $n$. Thus $D_n$ is the squarefree part of $Mr$.
+
+For $p\le b$, the full block $p^{v_p(M)}$ is at most $n$ by the
+binomial carry bound. Their product is at most $n^b\le2^{4a}$, since
+$n<(b+1)^4$ and $b+1\le 2^b$. For $b<p\le a$, we have $p^4>n$
+and the product of these blocks is at most $(\prod_{p\le a}p)^4\le2^{8a}$
+by the elementary primorial bound. Every prime of $M$ above $a$
+occurs just once. Each divides $rD_n$ even if it also divides $r$.
 Consequently
-\[
-   2^n\le(n+1)M\le(n+1)2^{12a}rD_n,\qquad D_n\le Mr\le 2^n n.
-\]
-Use \(n+1\le2^{2a}\) and take logarithms. The case \(n=0\) is immediate.
+
+$$
+2^n\le(n+1)M\le(n+1)2^{12a}rD_n,\qquad D_n\le Mr\le 2^n n.
+$$
+
+Use $n+1\le2^{2a}$ and take logarithms. The case $n=0$ is immediate.
 This proof is independent of the historical reference L20, whose
 attribution remains unverified here.
 
@@ -114,7 +117,7 @@ attribution remains unverified here.
 
 ### A5.2 Recurrence and repeated kernels
 
-The [kernel recurrence](../lean/Brocard/Arithmetic/FactorialKernel.lean) gives \(D_{n+1}=\operatorname{sf}(D_n(n+1))\). The following classification still needs the consecutive-product theorem in Lean. If D_n = D_m with
+The [kernel recurrence](../lean/Brocard/Arithmetic/FactorialKernel.lean) gives $D_{n+1}=\operatorname{sf}(D_n(n+1))$. The following classification still needs the consecutive-product theorem in Lean. If D_n = D_m with
   m > n, then (n+1)(n+2)⋯m is a square; Erdős–Selfridge (1975, Theorem 1, now read
   for the reviewed A11.5 proof) says a
   product of two or more consecutive integers is never a power, so m = n+1 is a square.
@@ -141,20 +144,22 @@ and y₁ divides Y_n. For the known solutions k = 1, 1, 2 (n = 4, 5, 7).
 
 ### A6.2 Logarithmic bound on the index
 
-**Plain statement:** When \(n\ge1024\) and a positive Pell unit raised
-to the \(k\)-th power has second coordinate \(Y_n\) at \(D_n\),
-\[
-  k \le \frac{\log n-1}{\log 2}+\frac{128\log n}{\sqrt n}.
-\]
+**Plain statement:** When $n\ge1024$ and a positive Pell unit raised
+to the $k$-th power has second coordinate $Y_n$ at $D_n$,
+
+$$
+k \le \frac{\log n-1}{\log 2}+\frac{128\log n}{\sqrt n}.
+$$
+
 The error tends to zero uniformly over all such units.
 
-**Proof idea:** For a positive unit \((x,y)\) we have \(x^2\ge D_n\).
-By A6.7, \(Y_n\ge x^{k-1}\) for \(k\ge1\), so \(D_n^k\le n!\).
-Bound \(\log D_n\) with A5.1 and telescope
-\(\log(n!)\le n(\log n-1)+\log n+1\). Since \(16\sqrt n\le n/2\),
-first deduce \(k\log 2\le3\log n\). Substitute this in the error
-term \(16k\log 2\sqrt n\) to obtain the displayed bound.
-The case \(k=1\) remains possible.
+**Proof idea:** For a positive unit $(x,y)$ we have $x^2\ge D_n$.
+By A6.7, $Y_n\ge x^{k-1}$ for $k\ge1$, so $D_n^k\le n!$.
+Bound $\log D_n$ with A5.1 and telescope
+$\log(n!)\le n(\log n-1)+\log n+1$. Since $16\sqrt n\le n/2$,
+first deduce $k\log 2\le3\log n$. Substitute this in the error
+term $16k\log 2\sqrt n$ to obtain the displayed bound.
+The case $k=1$ remains possible.
 
 **Lean:** [`Brocard.Kernel.pell_index_bound`](../lean/Brocard/Arithmetic/PellIndexBound.lean)
 
@@ -1867,10 +1872,11 @@ The integer-coordinate norm-one Pell group is the one in A6, not the
 maximal-order unit group. For every divisor $d$ of a solution's index $k$,
 take $t$ to be the positive trace coordinate at index $k/d$. Then
 
-$$F=T_d^2-1=A V_d^2=\frac{(\alpha^d-\alpha^{-d})^2}{4}\ge A^d.$$
+$$
+F=T_d^2-1=A V_d^2=\frac{(\alpha^d-\alpha^{-d})^2}{4}\ge A^d.
+$$
 
-The inequality follows from $V_d=\sum_{j=0}^{d-1}\alpha^{d-1-2j}
-\ge \alpha^{d-1}$ and $\alpha>\sqrt A$. The reduction is also an immediate
+The inequality follows from $V_d=\sum_{j=0}^{d-1}\alpha^{d-1-2j} \ge \alpha^{d-1}$ and $\alpha>\sqrt A$. The reduction is also an immediate
 consequence of the multiplication law and Mathlib's
 Pell.IsFundamental.eq_pow_of_nonneg (documentation inspected, not built
 here).
@@ -1878,7 +1884,11 @@ here).
 ### A6.23 Exact odd-block loss for a Pell power
 
 Plain statement: if $F=A V_k^2$ and $t\ge2$, then
-$$O_5(n):=\prod_{\substack{p\ge5\\ e_p\ {\rm odd}}}p^{e_p}\mid A k^2.$$
+
+$$
+O_5(n):=\prod_{\substack{p\ge5\cr e_p\ {\rm odd}}}p^{e_p}\mid A k^2.
+$$
+
 In particular $O_5(n)^k\le k^{2k}F$.
 
 Proof idea: for an odd factorial valuation the prime divides $A$. The
@@ -1949,26 +1959,30 @@ factorial prime blocks $p^{e_p}$ for $p=s$ or $p\equiv\pm1\bmod r$.
 For the quartic case let $B_8^{\rm even}$ include only even exponents in
 the two residue classes. The necessary inequalities from the preceding
 paragraphs are
+
 $$
 B_{q,q}^q\ge F^{q-1},\qquad B_{9,3}^3>F^2,\qquad
 4(B_8^{\rm even})^2>F. \tag{1}
 $$
+
 In the odd-prime case, use $V_q^2\mid B_{q,q}$ and $F=AV_q^2\ge A^q$.
 In particular $q\le n$: $V_q>1$ and each allowed prime is at least $q$
 (the possible number $q-1$ is even and greater than 2).
 Also 2 and 3 are excluded from $V_q$ for $q\ge5$, so their entire
 blocks divide $A$. For $n\ge36$,
+
 $$
 e_2+e_3\ge \lfloor n/2\rfloor+\lfloor n/4\rfloor+\lfloor n/3\rfloor
 \ge 13n/12-3\ge n .
 $$
+
 Thus $A\ge2^n$, and $A^q\le F\le n^n$ gives $q\le\log_2 n$.
 
 **Published inputs.** Ramaré–Rumely, *Primes in arithmetic progressions*,
 Math. Comp. 65 (1996), Theorems 1 and 2, p. 398 (L47),
 https://ramare-olivier.github.io/Maths/rumely.pdf: for $r\le13$ and
 reduced classes, for $x\ge10^{10}$ the absolute error of $\theta(x;r,a)$
-from $x/\varphi(r)$ is at most $.004560\,x/\varphi(r)$; for
+from $x/\varphi(r)$ is at most $.004560\thinspace x/\varphi(r)$; for
 $1\le x\le10^{10}$ it is at most $2.072\sqrt x$.
 Bennett–Martin–O'Bryant–Rechnitzer, *Explicit bounds for primes in
 arithmetic progressions*, Illinois J. Math. 62 (2018), Cor. 1.7
@@ -1987,25 +2001,28 @@ $e_p\le n/(p-1)$; hence $M_{r,s}\le\sum_{\rm allowed,\ p\le n}\log p/(p-1)$.
 Also $\log F\ge n(\ell-1)$ by integrating $\log x$ from 1 to $n$.
 For a prime subset with $\theta(x)\le ax+b\sqrt x$, partial summation,
 dropping $-\theta(m)/m\le0$, gives
+
 $$
 \sum_{m<p\le n}\frac{\log p}{p}
 \le a(1+\ell-\log m)+2b/\sqrt m. \tag{2}
 $$
+
 All logarithms in the analytic arguments are natural.
 
 **Odd primes $5\le q\le13$ and divisor 9.** Take $m=1024$ and use the
-two RR bounds to get $\theta_{\pm}(x)\le 2(201/200)x/\varphi(r)
-+(518/125)\sqrt x$ for all $x\ge1$ ($r=q$ or 9), summing the two
+two RR bounds to get $\theta_{\pm}(x)\le 2(201/200)x/\varphi(r) +(518/125)\sqrt x$ for all $x\ge1$ ($r=q$ or 9), summing the two
 reduced classes. The exceptional primes are below $m$ and counted
 only in the finite prefix. The exact prefix sums
 $S_{r,s}=\sum_{\rm allowed,\ p\le1024}\log p/(p-1)$ are bounded by
 3 for $r=q=5,7,11,13$, and by $7/3$ for $(r,s)=(9,3)$ (A6.25).
 For $p>m$, $1/(p-1)\le(1024/1023)/p$.
 Using (2), $\log m>6$, and the rational inequalities of A6.25 gives
+
 $$
 M_{q,q}<.51\ell+.72,\qquad
 M_{9,3}<7/3+.34(\ell-5)+.27 .
 $$
+
 For $\ell\ge6$ these are strictly less than $.8(\ell-1)$ and
 $(2/3)(\ell-1)$ respectively: check at 6 and compare the slopes.
 This contradicts (1). In particular $n\ge1024$ suffices.
@@ -2023,12 +2040,14 @@ $\theta_{\pm}(x)\le8x/(q-1)$. Use (2) with $m=q^2,b=0$,
 multiply by $q^2/(q^2-1)$, and use $h>2$. The scaled tail is at most
 $(41/5)(\ell-3)$, also if $n<q^2$ when the tail is empty.
 Consequently
+
 $$
 (q-2)(\ell-1)
 <\frac{(q-1)^2}{q}(\ell-1)
 \le (q-1)M_{q,q}
 \le 4q+(41/5)(\ell-3).
 $$
+
 The first and last expressions are in the opposite order for
 $q\ge17,\ell\ge11$: subtract the last from the first to obtain
 $82/5+6(q-17)+(34/5)(\ell-11)+(q-17)(\ell-11)>0$.
@@ -2042,11 +2061,13 @@ and $|E(x)|\le cx/\log x$ for $x\ge X$.
 The exact prefix bound $S_{8,0}<23/10<\frac12\log m-11/10$
 is checked in A6.25 using $\log2>.69$.
 Unlike (2), here keep the main-term endpoint cancellation:
+
 $$
 \sum_{m<p\le n,\ p\equiv\pm1(8)}\frac{\log p}{p}
 =\frac12(\ell-\log m)+\frac{E(n)}n-\frac{E(m)}m
 +\int_m^n E(x)\frac{dx}{x^2}.
 $$
+
 Replacing $1/p$ by $1/(p-1)$ costs at most
 $2\sum_{j>m}\log j/j^2\le2(\log m+1)/m<1/50$, by monotonicity of
 $\log x/x^2$ there. For $m\le n\le X$ the endpoint and integral error
@@ -2054,9 +2075,11 @@ is at most $3\beta/\sqrt m$ (the term $-\beta/\sqrt n$ may be dropped).
 Thus $M_{8,0}<\ell/2-.69$. For $n\ge X$ the endpoint and integral
 error is at most $3\beta/\sqrt m+c/\ell+c\log(\ell/\log X)$.
 Since $\log X>13$, the resulting bound is
+
 $$
 M_{8,0}<\ell/2-.68+c\log(\ell/13). \tag{3}
 $$
+
 For $\ell\le20$ this is less than $\ell/2-.63$.
 
 For $\ell\ge20$ choose $h=\lfloor\ell/4\rfloor$ (a new integer
@@ -2068,11 +2091,13 @@ bands are above $X$ and their primes above $\sqrt n$.
 The odd bands $j=1,3,\dots,2h-1$ have exact valuation $j$.
 Their contribution divided by $n$ to the log of the full split block
 product is at least
+
 $$
 \frac12\sum_{j=1,3,\dots,2h-1}\frac1{j+1}
 -\frac{2ch}{\ell-\log(2h)}
 \ge \frac14 H_h-c\ge\frac14\log(\ell/4)-c .
 $$
+
 Here $H_h\ge\log(h+1)$ and $h+1>\ell/4$; for the error use the
 weaker denominator $\ell/2$. This lower bound is greater than
 $c\log(\ell/13)$, since $\ell/4>\ell/13>1$ and
@@ -2080,11 +2105,12 @@ $(1/4-c)\log(\ell/4)>c$ for $\ell\ge20$.
 These blocks cannot occur in $B_8^{\rm even}$, so subtract them
 from the actual full factorial block mass bounded in (3).
 It follows for every $n\ge1024$ that
+
 $$
 \log B_8^{\rm even}<n(\ell/2-.63).
 $$
-But (1) requires $\log B_8^{\rm even}>\tfrac12\log F-\log2
-\ge n(\ell/2-.5)-\log2$, a contradiction since $.13n>\log2$.
+
+But (1) requires $\log B_8^{\rm even}>\tfrac12\log F-\log2 \ge n(\ell/2-.5)-\log2$, a contradiction since $.13n>\log2$.
 This argument avoids assuming any uniform equidistribution of
 factorial valuations: the growing number of short, exact odd bands
 offsets the integrated Chebyshev error.
@@ -2127,8 +2153,12 @@ The finite claim is computed, not a Lean theorem.
 
 Plain statement: a solution with index divisible by 3 requires
 $e_3\ge3$ and
-$$16M(n)^3<F,\qquad
-M(n)=2^{e_2}3^{r_3}\prod_{\substack{p\ge5\\e_p\ {\rm odd}}}p^{e_p},$$
+
+$$
+16M(n)^3<F,\qquad
+M(n)=2^{e_2}3^{r_3}\prod_{\substack{p\ge5\cr e_p\ {\rm odd}}}p^{e_p},
+$$
+
 where $r_3=1$ for odd $e_3\ge3$ and $r_3=e_3-2$ for even
 $e_3\ge4$.
 
@@ -2163,7 +2193,11 @@ identity $e_p(n!)=j+v_p(j!)$ on each plateau $jp\le n<(j+1)p$,
 accumulating the changes into an integer difference array.
 For $w_p=\lfloor64\log_2p\rfloor$, both compute the conservative
 lower margin
-$$256+3\sum_p v_p(M)w_p-\sum_p e_p(w_p+1).$$
+
+$$
+256+3\sum_p v_p(M)w_p-\sum_p e_p(w_p+1).
+$$
+
 If the margin is nonnegative, $16M^3\ge F$, since the exact
 upper log bound on $F$ uses $w_p+1$. If $e_3<3$, reject separately.
 Both complete runs at 10,000,000 returned zero survivors, so
@@ -2207,7 +2241,7 @@ The implied constants may depend on the fixed $J,\epsilon$.
 Partition the torus into its $2^J$ half-boxes, using
 inclusion-exclusion of the anchored boxes in Theorem 3.
 The parity of $\lfloor n/p^j\rfloor$ equals the indicator of
-$\{x/p^j\}\ge1/2$. The sum of those indicators is odd
+$\lbrace x/p^j\rbrace\ge1/2$. The sum of those indicators is odd
 on exactly half the boxes. For primes inside the chosen
 band Legendre's formula has exactly $J$ terms, so the
 counting function for the odd sum differs from
@@ -2216,10 +2250,12 @@ Outside the band the predicate here is the $J$-term sum,
 not the full factorial valuation; taking differences
 at the endpoints restricts to the band. Partial summation
 with weight $\log p/p$ and the prime number theorem give
-\[
+
+$$
 \sum_{n^a<p\le n^b,\ e_p\ {\rm odd}}\frac{\log p}{p}
 =\tfrac12(b-a)\log n+o(\log n).
-\]
+$$
+
 Replacing $e_p$ by $n/p$ costs at most
 $O(n\sum_{p>n^a}\log p/p^2+\theta(n^b))=o(n\log n)$.
 Hence the logarithmic factorial mass on this band is
@@ -2236,7 +2272,11 @@ By A6.23, $\log A\ge\log O_5-2\log k$ and $A^k\le F$.
 Since $A\ge3$, $k\le\log F/\log3$, so $\log k=o(\log F)$
 uniformly. Therefore along any sequence of solutions
 with $n\to\infty$,
-$$\log A/\log F\ge 1/2-o(1).$$
+
+$$
+\log A/\log F\ge 1/2-o(1).
+$$
+
 In particular it exceeds $1/3$ eventually, contradicting
 $k\ge3$. This proves the claimed eventual restriction
 as a written argument and leaves a finite but ineffective
@@ -3866,7 +3906,7 @@ and no assertion of independence of the prime-unit tests is used.
 
 **Lean:** [`Brocard.OddCapacity.refined_cubic_capacity`](../lean/Brocard/Arithmetic/CubicUnitCube.lean)
 derives the prime-free identity from adjacency, checks the unit tests and proves
-both $u^3\mid C^*\mid C_3$ and $N\le2(C^*)^2$. The unit test at three uses
+both $u^3\mid C^\ast\mid C_3$ and $N\le2(C^\ast)^2$. The unit test at three uses
 an exhaustive kernel proof in $\mathbb Z/9\mathbb Z$. The digit algorithm below
 is separate from this bound.
 

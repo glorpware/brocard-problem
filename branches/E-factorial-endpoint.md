@@ -1,14 +1,18 @@
 # Endpoint bounds for the factorial splitting problem
 
 Use $L=\log n$, $l=\log L$ and
+
 $$
- G(n)=l^2/L^3,\qquad N=n!/4,\quad W=\log N.
+G(n)=l^2/L^3,\qquad N=n!/4,\quad W=\log N.
 $$
+
 Let $ab=N$, $(a,b)=1$ be positive integers. We impose
+
 $$
- |\log a-W/2|\le B n
+|\log a-W/2|\le B n
  \tag{1}
 $$
+
 for a fixed $B\ge0$, and allow removal of odd primes of total
 weight at most $B n$ in statements about the prime sets. Each
 prime $p$ has weight $e_p\log p$ with $e_p=v_p(N)$, and all
@@ -24,9 +28,11 @@ Write $P_a,P_b$ for the remaining odd primes on the two sides.
 cells as in [B8.78–81](B-valuation-support.md), of fraction
 $\alpha$. Thus a cell fixes a reduced class of $p$ modulo $d$
 and $e_p\bmod h$ for fixed $d,h$. After the allowed deletions,
+
 $$
- |S\cap(P_a\cup P_b)|\gg_{S,B} n/L .
+|S\cap(P_a\cup P_b)|\gg_{S,B} n/L .
 $$
+
 If $\alpha>1/2$, put $r=1-1/(2\alpha)$. There exists a fixed
 $c>0$ depending only on $S,B$ such that on **each** side
 $i=a,b$ the remaining primes in $S\cap P_i$ above $c n^r$
@@ -56,9 +62,11 @@ weight of at least $n$ gives the first bound.
 
 For the second part, the full selected tail at $c n^r$ has
 weight
+
 $$
- n\big(L/2-\alpha\log c+\kappa+o(1)\big)
+n\big(L/2-\alpha\log c+\kappa+o(1)\big)
 $$
+
 by B8.81 with its constant $\kappa$, since $0<r<1$ is fixed.
 The opposite side holds at most $W/2+Bn$ before any deletions.
 By Stirling, $W/n=L-1+o(1)$. Choose $c$ so small that
@@ -71,15 +79,18 @@ loss from deletions. This proves the result on either side.
 from [E3.117](E-rank-endpoint.md). For any fixed selection $S$
 of fraction $\alpha>1/2$, put $v=(2\alpha-1)/(4\alpha-1)$.
 Then
+
 $$
- r(S\cap P_a,S\cap P_b)\gg_{S,B} n^v G(n). \tag{2}
+r(S\cap P_a,S\cap P_b)\gg_{S,B} n^v G(n). \tag{2}
 $$
+
 In particular, for eligible primes ($p\equiv1\bmod4$ or $e_p$
 odd) the rank of the original odd rectangle on $P_a$ against
 eligible primes in $P_b$ is $\gg_B n^{1/4}G(n)$.
 Also, for **any** fixed nonempty selector $S$,
+
 $$
- \max\{r(P_a,S\cap P_b),r(P_b,S\cap P_a)\}
+\max\lbrace r(P_a,S\cap P_b),r(P_b,S\cap P_a)\rbrace
  \gg_{S,B} n^{1/3} G(n). \tag{3}
 $$
 
@@ -99,9 +110,11 @@ the other side supplies at least $n$ selected weight above
 $Y=c n^r$, $r=1-1/(2\alpha)$. Apply [E3.118](E-rank-endpoint.md)
 in the indicated row order, using the count option on the
 first of these sides. The exponent in the exponential is
+
 $$
- \frac{L\log Y}{L+\log Y}=\frac r{1+r}L+O_{S,B}(1),
+\frac{L\log Y}{L+\log Y}=\frac r{1+r}L+O_{S,B}(1),
 $$
+
 giving (2). Enlarging the rows preserves the lower bound
 and $\alpha=3/4$ for the eligible primes. For (3), put the
 more numerous selected primes in the columns and on the other
@@ -116,12 +129,15 @@ and row side $j$. Denote by $R_i$ the remaining primes in $P_i$
 congruent to one modulo four and by $T_i$ those congruent to
 three modulo four with odd $e_p$. Keep (1) and the deletions.
 Fix $0<\lambda<1/2$ and suppose
+
 $$
- |T_i|\le H,\quad n^\lambda\le H\le n^{1-\lambda}.
+|T_i|\le H,\quad n^\lambda\le H\le n^{1-\lambda}.
 $$
+
 With $X=\sqrt{n/(HL)}$ we have uniformly
+
 $$
- r(P_j,R_i)\gg_{\lambda,B}
+r(P_j,R_i)\gg_{\lambda,B}
  \exp\left(\frac{L\log X}{L+\log X}\right)G(n).
  \tag{4}
 $$
@@ -142,11 +158,13 @@ number $\gg_B n/L$ by E3.119. Only $o(n/L)$ are on side $i$,
 so $|P_j|\gg_B n/L$. Put $Y=HL$ and choose a fixed small $c>0$.
 Before any assignments or deletions, the regular primes above
 $cX$ together with the exceptional primes above $Y$ have weight
+
 $$
- n\left(\frac12\log\frac n{cX}+\frac14\log\frac nY
+n\left(\frac12\log\frac n{cX}+\frac14\log\frac nY
          +\kappa_R+\kappa_T+o(1)\right)
  = n\left(L/2-\tfrac12\log c+\kappa_R+\kappa_T+o(1)\right)
 $$
+
 by [B8.81](B-valuation-support.md). Both cutoffs lie between
 $n^{\lambda/4}$ and $n^{1-\lambda/2}$ eventually, uniformly
 in $H$. Side $j$ absorbs at most $W/2+Bn$ and deletions at most

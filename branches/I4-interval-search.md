@@ -48,7 +48,7 @@ At an internal node query any unassigned sign. A leaf must either have no free s
 
 ## Joint distribution with residue conditions
 
-Take $T=n!/4$, $L=\log n$, $M=\log L$, $0<c<1/(2\log 2)$ and $0<a<1/4$. Put $B=\operatorname{lcm}(1,\ldots,\lfloor cLM\rfloor)$. For a uniform ordered coprime split $uv=T$, put $Z=\log(v/u)$. Fix any one unit target modulo $B$ for the residue map $\mathcal R=v-u$ or for the [multiplicative map $\Phi$](A-assignment-lists.md). Both conditions are on the actual assignment of whole blocks.
+Take $T=n!/4$, $L=\log n$, $M=\log L$, $0<c<1/(2\log 2)$ and $0<a<1/4$. Put $B=\operatorname{lcm}(1,\ldots,\lfloor cLM\rfloor)$. For a uniform ordered coprime split $uv=T$, put $Z=\log(v/u)$. Fix any one unit target modulo $B$ for the residue map $\mathcal R=v-u$ or for the [multiplicative map](A-assignment-lists.md) $\Phi$. Both conditions are on the actual assignment of whole blocks.
 
 The radius $h=h_n$ tends to zero with $h\ge\exp(-aL^2/M)$. Results hold uniformly in the target and the real center $z$, with open or closed intervals. See [the full proof](../docs/research/2026-12-11-joint-local.md).
 
@@ -88,7 +88,7 @@ Keep the notation for I4.17–20 but allow **any** $B$ supported on primes at mo
 
 ### I4.22 Controlling repeated prime factors of a conductor
 
-**Plain statement:** The primitive conductor $q$ of an order-$d$ character satisfies $q/\operatorname{rad}(q)\mid2d$. With $2b_0<\rho<1/2$ fixed, the prime supply of C10.48 still holds for all orders between some fixed $k=k(c,\rho)$ and $n^\rho$.
+**Plain statement:** The primitive conductor $q$ of an order $d$ character satisfies $q/\operatorname{rad}(q)\mid2d$. With $2b_0<\rho<1/2$ fixed, the prime supply of C10.48 still holds for all orders between some fixed $k=k(c,\rho)$ and $n^\rho$.
 
 **Proof idea:** At each odd prime power test on the last kernel of reduction using powers of $1+p$. Use 5 for the higher powers of two. The entire product of the nonsquarefree prime powers in the primitive conductor is at most $4n^{2\rho}$. It fits into one extra differencing step of C10.48, leaving the final averaging factor squarefree. The sieve loses only a fixed factor in the number of translates.
 

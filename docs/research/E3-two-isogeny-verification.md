@@ -18,20 +18,21 @@ positive `m`. Every curve in the component considered in the branch note has
 conductor `P_n`. Write `D_max` for the largest absolute minimal discriminant.
 The unconditional deductions from this hypothetical solution give
 
-\[
+$$
 D_{\max}>F^{11/4}/2^{21}\quad\text{if }(m+1)/2\text{ is square},
-\]
-\[
+$$
+
+$$
 D_{\max}>F^{23/8}/2^{35}\quad\text{if }(m+1)/2\text{ is a fourth power}.
-\]
+$$
 
 These lower bounds do not assert that a further solution exists.
 
 Assume, separately, an exponent-seven Szpiro inequality
 
-\[
+$$
 |\Delta_{\min}(C)|\le K\operatorname{cond}(C)^7
-\]
+$$
 
 on the maximizing curves in the relevant subclass, with the same numerical
 constant `K` for all of them. Then the following sufficient constants eliminate
@@ -55,30 +56,30 @@ Use `n!>(n/3)^n` and `P_n<=4^n`, as proved in E3.2. The first follows from
 integrating `log x` and `e<3`; the second follows by the elementary central
 binomial-coefficient induction. The exact integer comparisons
 
-\[
+$$
 10^{55}>3^{11}4^{28}10^{32},\qquad 10^8>2^{21}
-\]
+$$
 
 give `(10^5/3)^(11/4)/4^7>10^8`. Thus, for `n>100000`,
 
-\[
+$$
 \frac{D_{\max}}{P_n^7}
->\frac{10^{8n}}{2^{21}}>10^{800000}.
-\]
+\gt\frac{10^{8n}}{2^{21}}>10^{800000}.
+$$
 
 For fourth powers the exact comparison
 
-\[
+$$
 10^{575}>3^{115}4^{280}10^{351}
-\]
+$$
 
 gives `(10^5/3)^(23/8)/4^7>10^(351/40)`. For `n>=100000`,
 
-\[
+$$
 \frac{D_{\max}}{P_n^7}
->\frac{10^{351n/40}}{2^{35}}
+\gt\frac{10^{351n/40}}{2^{35}}
 \ge\frac{10^{877500}}{2^{35}}>10^{875000},
-\]
+$$
 
 where `10^2500>2^35`. All comparisons are strict, so the non-strict assumed
 Szpiro inequalities produce contradictions. The factor `2^35` cannot simply

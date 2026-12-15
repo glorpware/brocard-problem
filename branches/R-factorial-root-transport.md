@@ -3,7 +3,7 @@
 For $n\ge4$, write $M_n=n!/4$. For a target $N$, its anchor is
 
 $$
-h(N)=\min\{h\ge4:M_h^2\ge M_N\}.
+h(N)=\min\lbrace h\ge4:M_h^2\ge M_N\rbrace.
 $$
 
 A candidate is a **positive** integer $x<M_h$ with
@@ -123,7 +123,7 @@ $$
 t\equiv-j(2x+5)\pmod8.
 $$
 
-The right-hand side specifies the canonical residue in $\{0,\ldots,7\}$.
+The right-hand side specifies the canonical residue in $\lbrace0,\ldots,7\rbrace$.
 
 Proof idea: here $1260\equiv4\pmod8$, so the quadratic term cannot simply
 be discarded. The identity $4t^2\equiv4t\pmod8$ gives the linear
@@ -153,7 +153,7 @@ Proof idea: Wilson's theorem supplies the two prime-step digits. R3.16 covers
 composite steps at least nine, and $6\mid5!/4=30$ handles six. R3.28 supplies
 the exceptional step eight. The unique decomposition $y=x+tM_{s-1}$ proves
 both completeness and absence of duplicates. Induction from roots
-$\{0,2,3,5\}$ modulo six gives the count. The full written assembly passed
+$\lbrace0,2,3,5\rbrace$ modulo six gives the count. The full written assembly passed
 independent hostile review; the individual formal lemmas have their own scope.
 
 ### R3.30 A five-step candidate at target 138

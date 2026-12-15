@@ -17,17 +17,19 @@ The argument uses [zero repulsion and local constructions](2026-12-12-zero-count
 in particular the unconditional C5.92. Here is the precise extra growth
 hypothesis C5.95. For the indicated family and a fixed $\theta\ge0$,
 there is $0<\delta<1/2$ such that, for every $\epsilon>0$,
+
 $$
- |(s-1)\zeta_H(s)|\ll_{\delta,\theta,\epsilon}
- |\Delta_H|^{\,\theta(1-\Re s)_++\epsilon}
- \qquad(|s-1|\le\delta),\qquad (t)_+=\max(t,0).                \tag{1}
+|(s-1)\zeta_H(s)|\ll_{\delta,\theta,\epsilon}
+ |\Delta_H|^{\thinspace\theta(1-\Re s) _ ++\epsilon}
+ \qquad(|s-1|\le\delta),\qquad (t) _ +=\max(t,0).                \tag{1}
 $$
+
 This is **unproved** at the required exponents. Each of the following
 assumptions separately rules out the pair for sufficiently large $n$.
 
 * For cyclic fields of degree $\ell-1$ and degree $\ell$ fields whose
   normal closure has the full affine group on $\ell$ letters,
-  $\ell\in\{3,5,7\}$, take $\theta<1/(8A)$. If neither ratio in §2
+  $\ell\in\lbrace3,5,7\rbrace$, take $\theta<1/(8A)$. If neither ratio in §2
   is a cube, the families with $\ell=3$ and $\theta<1/(4A)$ suffice.
 * For quartic fields containing $\sqrt2$, take $\theta<1/(16A)$.
 
@@ -43,7 +45,7 @@ fields of bounded degrees with $\log|\Delta_H|\ll_A L$. Count repeated
 factors with multiplicity. Suppose $P$ has $d$ factors and $Q$ has
 fewer than $d$. Delete Euler factors at primes of an integer $M$
 with $\log M\ll_A L$, and denote the incomplete products by
-$P^*,Q^*$. Suppose the logarithmic derivatives of these incomplete
+$P^\ast,Q^\ast$. Suppose the logarithmic derivatives of these incomplete
 products have equal Dirichlet coefficients through $n$.
 Suppose also the fields in the two products have no zeta zeros with
 $|s-1|<b/L$ for some fixed $b>0$. For our applications the latter
@@ -53,14 +55,17 @@ may also depend on $b$ and the fixed bounds for the list sizes and
 degrees.
 
 Set
+
 $$
-          D(s)=(s-1)^d(P^*(s)-Q^*(s)).
+D(s)=(s-1)^d(P^\ast(s)-Q^\ast(s)).
 $$
+
 The deletion factors are finite products of $1-p^{-fs}$ for residue
 degrees $f\ge1$. Thus $D$ is holomorphic near the closed disk
 $|s-1|\le1/4$. We first establish
+
 $$
-          \log |D(1)|\ge -O_A(\log L).                         \tag{2}
+\log |D(1)|\ge -O_A(\log L).                         \tag{2}
 $$
 
 For any listed field use (5) and the difference of logarithmic
@@ -69,23 +74,27 @@ For $s=1+u/L$, $0\le u\le1$, the logarithmic derivative of
 $(s-1)\zeta_H(s)$ divided by $L$ is $O_A(1)$. Indeed at $u=1$
 use the Euler bound and then subtract there. The pole cancels, the
 gamma terms are bounded and
+
 $$
- \sum_\rho\left|\frac{1}{u+w_\rho}-\frac{1}{1+w_\rho}\right|
+\sum_\rho\left|\frac{1}{u+w_\rho}-\frac{1}{1+w_\rho}\right|
  \ll_b\sum_\rho |1+w_\rho|^{-2}\ll_A1,\qquad
  w_\rho=L(1-\rho).
 $$
+
 Here $\Re w_\rho\ge0$ and $|w_\rho|\ge b$. Integrating from $u=1$
 to 0, starting at $(s-1)\zeta_H(s)\ge1/L$, gives a residue
 $\gg_A 1/L$. Deletion costs $O_A(\log L)$ in log size at 1 since
 there are $O_A(L)$ excluded primes and their reciprocals sum to
 $O_A(\log L)$ even by comparison with the first integers. Only
-$P^*$ contributes at the center, proving (2).
+$P^\ast$ contributes at the center, proving (2).
 
 Choose a fixed radius $0<\kappa<1/4$, and write $s=1+\kappa e^{it}$.
 On the right semicircle let $u=\Re s-1>0$. We have
+
 $$
- |P^*(s)-Q^*(s)|\ll_A n^{-u}(L+1/u)^C
+|P^\ast(s)-Q^\ast(s)|\ll_A n^{-u}(L+1/u)^C
 $$
+
 for some fixed $C$. Indeed logarithms defined by the absolutely
 convergent Euler series have equal coefficients through $n$, hence
 so do the products by exponentiation. In each series every coefficient
@@ -102,12 +111,14 @@ $O_{A,\kappa}(L^\kappa)$, by summing $j^{-1+\kappa}$ over the first
 $O_A(L)$ integers. Consequently, writing $f_H(s)=(s-1)\zeta_H(s)$ and
 $\mathcal P,\mathcal Q$ for the two multisets, the mean-value
 inequality for $\log|D|$ implies
+
 $$
- \frac1{2\pi}\int_{\cos t\le0}
- \max_{\mathcal U\in\{\mathcal P,\mathcal Q\}}
-       \sum_{H\in\mathcal U}\log|f_H(1+\kappa e^{it})|\,dt
+\frac1{2\pi}\int_{\cos t\le0}
+ \max_{\mathcal U\in\lbrace\mathcal P,\mathcal Q\rbrace}
+       \sum_{H\in\mathcal U}\log|f_H(1+\kappa e^{it})|\thinspace dt
  \ge \frac{\kappa L}{\pi}-O_{A,\kappa}(L^\kappa+\log L).       \tag{3}
 $$
+
 The integral is over one period. The arbitrary fixed radius below
 $1/4$ in this lower bound needs no growth hypothesis.
 
@@ -121,20 +132,22 @@ Any fixed fields have bounded $f_H$ on the circle and need no hypothesis.
 
 Take $x^2=1+n!$, $y^2=1+Rn!$ with positive roots, $K=\mathbb Q(\sqrt R)$,
 and $\gamma_\pm=(y+x\sqrt R)/(\sqrt R\pm1)$. Choose the least
-$\ell\in\{3,5,7\}$ such that neither ratio is an $\ell$th power in
+$\ell\in\lbrace3,5,7\rbrace$ such that neither ratio is an $\ell$-th power in
 $K$, as in [C5.68, §1](2026-12-12-three-exponents.md).
 Set $\tau=\gamma_+\gamma_-$. Use the cyclic field $F$ of degree
 $\ell-1$ and the degree $\ell$ fields $J_\alpha$ from
 [the zero estimates, §§3 and 6](2026-12-12-zero-counts.md),
 with $\alpha=\gamma_+,\gamma_-$ and also $\tau$ if it is not an
-$\ell$th power. Take
+$\ell$-th power. Take
+
 $$
- Q=\zeta_{J_{\gamma_+}}\zeta_{J_{\gamma_-}},\qquad
+Q=\zeta_{J_{\gamma_+}}\zeta_{J_{\gamma_-}},\qquad
  P=\begin{cases}
      \zeta_F\zeta_{J_\tau}\zeta_\mathbb Q&\tau\notin K^{\times\ell},\\
      \zeta_F^2\zeta_\mathbb Q^2&\tau\in K^{\times\ell}.
    \end{cases}
 $$
+
 The coefficient identity (10) of that proof gives the matching through
 $n$ for $M=2\ell R(R-1)$. In the second case the two $U_{\gamma}$
 each contain $-Z_\mathbb Q$ and $U_\tau=Z_F$, explaining both squares.
@@ -142,10 +155,12 @@ The pole orders of $P,Q$ are respectively three or four, and two.
 
 Here and below the precise cost is important. For each of the products
 $P,Q$ the sum of log discriminants is at most
+
 $$
-          (\ell-1)(1+1/\nu)B+O(1),\qquad
+(\ell-1)(1+1/\nu)B+O(1),\qquad
           \nu=1\ \ (\ell=3,5),\quad \nu=3\ \ (\ell=7).           \tag{4}
 $$
+
 This gives $4,8,8$ as the respective coefficients.
 
 For the local discriminant formula see A. V. Sutherland, MIT 18.785
@@ -170,7 +185,7 @@ contribution at 2 and $\ell$ is bounded absolutely for these fields.
   unramified over $p$. Each degree $\ell$ field costs at most
   $(\ell-1)\log p$, since the index divides $\ell$ and ramification
   is tame. The cost is zero unless $\ell\nmid v(\alpha)$ at a place
-  above $p$, by dividing off a local $\ell$th power and using a unit.
+  above $p$, by dividing off a local $\ell$-th power and using a unit.
   This test is independent of the place since conjugation only changes
   the sign of the valuation. For $v(p)=1$ write $a=v(\gamma_+)$,
   $b=v(\gamma_-)$. Then $|a|+|b|\le v_p(R-1)$ by the two denominator
@@ -189,11 +204,13 @@ This gives (4) and the first test by (3).
 Use $T=\mathbb Q(\sqrt2)$, the group $V$ of order at most 16,
 its character $\lambda$ and the quartic fields $H_v=T(\sqrt v)$
 of [C5.63, §§1–3](2026-12-12-cubic-exception.md). Put
+
 $$
- P=\zeta_T^2\prod_{\substack{1\ne v\in V\\\lambda(v)=1}}\zeta_{H_v},
+P=\zeta_T^2\prod_{\substack{1\ne v\in V\cr\lambda(v)=1}}\zeta_{H_v},
  \qquad
  Q=\prod_{\lambda(v)=-1}\zeta_{H_v}.
 $$
+
 Their pole orders differ by one, with $P$ larger. Equation (2) of
 that proof gives the coefficient agreement with $M=2R(R-1)$.
 Here each log discriminant budget is at most $16 B+O(1)$.

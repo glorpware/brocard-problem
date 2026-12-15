@@ -52,7 +52,11 @@ Proof of Theorem 1.1 from Proposition 3.1 ([4, Lemma 1]):
 (4) M:=floor(N^θ), 1/1000<=θ<=1/20.
 
 [p. 6] **Proposition 3.2. (Few solutions with small difference)** Let P in Z[x] have degree r>=2 and coefficient of x^(r-1) zero; s in Z \ {0} fixed. Let ε>0 be sufficiently small, N sufficiently large in terms of P,s,ε, M as in (4), θ<=17-12sqrt(2)-ε. Let β_1,β_2 be positive integer multiples of r with r<=β_1<β_2<=M. Let 𝒩 in [N,2N) be an integer. Then
-$$\sum_{\substack{\mathcal N\le n<\mathcal N+\lfloor N/\log N\rfloor\\N\le n<2N\\sn!=P(x)\\s(n-\beta_i)!=P(x_i),\ i=1,2}}1\ \le\ \frac{N}{M^3\log N}.$$
+
+$$
+\sum_{\substack{\mathcal N\le n<\mathcal N+\lfloor N/\log N\rfloor\cr N\le n<2N\cr sn!=P(x)\cr s(n-\beta_i)!=P(x_i),\ i=1,2}}1\ \le\ \frac{N}{M^3\log N}.
+$$
+
 (3.a) Denote the sum in Proposition 3.2 by S(𝒩,β_1,β_2); denote same sum over all N<=n<2N (without short-interval constraint) by S(β_1,β_2).
 
 Proof of Proposition 3.1 from Proposition 3.2:

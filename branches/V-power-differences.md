@@ -15,7 +15,10 @@ of $3Q$, equivalently of $3B$.
 ### V4.10 The cubic norm identity
 
 **Plain statement:** For integers $u,v$,
-$$4(u^2-uv+v^2)=(u+v)^2+3(u-v)^2.$$
+
+$$
+4(u^2-uv+v^2)=(u+v)^2+3(u-v)^2.
+$$
 
 **Proof idea:** Expand the two squares. Applying the identity to $x,y$
 gives $a^3\le4N$ and reduces either sign to a square test.
@@ -27,12 +30,14 @@ The statement covers the identity alone.
 
 **Plain statement:** Let $n\ge6$, $e_p=v_p(N)$. The possible prime divisors
 of $d$ lie in the column set
+
 $$
-\mathcal C=\{q\le n\text{ prime}:q\equiv1\bmod3,\ e_q\ne2\}
-\ \cup\ \{3:3\mid e_3\}.
+\mathcal C=\lbrace q\le n\text{ prime}:q\equiv1\bmod3,\ e_q\ne2\rbrace
+\ \cup\ \lbrace3:3\mid e_3\rbrace.
 $$
+
 For every prime $p$ in the row set
-$\mathcal R=\{p\le n:p\text{ prime},\ p>2,\ p\equiv2\bmod3,\ 3\nmid e_p\}$
+$\mathcal R=\lbrace p\le n:p\text{ prime},\ p>2,\ p\equiv2\bmod3,\ 3\nmid e_p\rbrace$
 we have $(d/p)=1$, in Legendre symbol notation. If
 $p\equiv1\bmod3$ and $3v_p(a)>e_p$, then $(d/p)=1$ as well.
 Together with the valuation choices below these give a finite exact procedure
@@ -66,7 +71,7 @@ $3i>e$ likewise lies in the second row. In both cases $p\mid A$ and
 $3B\equiv9v^2\not\equiv0\bmod p$, proving the character condition.
 Using the primitive norm here matters when $p\mid g$.
 
-Write $d=\prod_{q\in\mathcal C}q^{z_q}$, with $z_q\in\{0,1\}$. The mandatory
+Write $d=\prod_{q\in\mathcal C}q^{z_q}$, with $z_q\in\lbrace0,1\rbrace$. The mandatory
 conditions give the homogeneous system $Mz=0$ over $\mathbb F_2$ with
 $M_{p,q}=(1-(q/p))/2$. For each kernel vector retain the table entries
 consistent with $v_p(3Q)\bmod2$ and the split-prime tests. Enumerate their
@@ -78,6 +83,7 @@ by V4.10. Thus the final test is sufficient as well as necessary.
 ### V4.2 More mandatory equations than variables asymptotically
 
 **Plain statement:** With $s_3=\sum_{3\nmid j,\ j\ge1}1/(j(j+1))$,
+
 $$
 |\mathcal R|-|\mathcal C|\sim
 \left(\frac{s_3}{2}-\frac5{12}\right)\frac n{\log n},
@@ -93,10 +99,12 @@ Divide by $n/\log n$, take $n\to\infty$ and then $J\to\infty$. The rows
 have coefficient $s_3/2$ and the columns omit just the $j=2$ band from
 the split primes, giving $(1-1/6)/2$. The exceptional primes 2 and 3
 contribute bounded errors. Finally
+
 $$
 1-s_3=\sum_{k\ge1}\frac1{3k(3k+1)}
-<\frac1{12}+\frac19\left(\frac14+\int_2^\infty x^{-2}\,dx\right)=\frac16.
+<\frac1{12}+\frac19\left(\frac14+\int_2^\infty x^{-2}\thinspace dx\right)=\frac16.
 $$
+
 The row count gives no lower bound on rank. Even full column rank
 leaves the vector $z=0$ corresponding to $d=1$.
 
@@ -150,22 +158,28 @@ necessary condition only.
 $I(z)=\prod_{p\equiv2\bmod3}p^{v_p(z)}$ as in
 [E1.9–E1.10](E-geometry.md#e19-the-common-divisor-in-cubic-representations).
 For either sign at $n\ge7{,}000{,}000$,
+
 $$
 \frac{hd}{I(h)^3}>\exp(n/3).
 $$
+
 Along any sequence of representations with $n\to\infty$,
+
 $$
 \liminf\frac1n\log\frac{hd}{I(h)^3}\ \ge\ \frac{\log3}6+\frac14.
 $$
+
 In particular $d=1$ forces $g<G\exp(-n/3)$ in the explicit range.
 
 **Proof idea:** Let $P$ be the product of split primes in $(n/2,n]$.
 They have $e_p=1$ so each divides either $A$ or $d$ by V4.1.
 The inert part $I(C)I(h)^3$ divides $A$ and is coprime to $P$. Thus
 $I(C)I(h)^3 P\mid A d$. Now $A^3\le4Ch^3$, so
+
 $$
-\frac{hd}{I(h)^3}\ge P\,\frac{I(C)}{(4C)^{1/3}}.
+\frac{hd}{I(h)^3}\ge P\thinspace\frac{I(C)}{(4C)^{1/3}}.
 $$
+
 The proof of E1.10 bounds the second factor below by $\exp(n/10)$ in
 the stated range. With $\theta_1$ the logarithmic prime sum in the split
 class, the same [Corollary 1.7](https://arxiv.org/pdf/1802.00085#page=7)
@@ -191,9 +205,11 @@ additional constraints.
 **Proof idea:** Since $3B$ is square, the table in V4.1 at 3 forces
 $3\mid A$ and $v_3(B)=1$. All other prime divisors of $B$ are split
 primes, with even valuation. Set $b'=u-v$. V4.10 gives
+
 $$
- L=2z-b',\qquad R=2z+b',\qquad LR=3(A/3)^2.
+L=2z-b',\qquad R=2z+b',\qquad LR=3(A/3)^2.
 $$
+
 Both factors are positive. A common odd prime would divide $z,b'$
 and hence $A$ by this identity, impossible since $\gcd(A,B)\mid3$
 and $3\nmid z$. If $u,v$ have opposite parity the factors are odd.

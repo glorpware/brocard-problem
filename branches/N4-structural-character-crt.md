@@ -14,37 +14,44 @@ N4.40 is reproducible finite evidence. Lean checks the small-side inequality in 
 
 As before, let $H=n!/4$, $n\ge4$, $e=v_2(H)$, $a_p=v_p(H)$, and
 $B_p=p^{a_p}$ for $p\le n$. A Brown pair has $H=DE$, $D$ odd,
-$E$ even, $\gcd(D,E)=1$, and $D-E=s$ with $s\in\{1,-1\}$.
+$E$ even, $\gcd(D,E)=1$, and $D-E=s$ with $s\in\lbrace1,-1\rbrace$.
 Use the N4.25 first-level signed Legendre equations and optionally the
 necessary mod-4/mod-8 equations, as in N4.31.
 
-Put $O=\{p\le n:p\text{ odd},\ a_p\text{ odd}\}$, $o=|O|$,
-$R=\{p\in O:p\equiv3\bmod4\}$, $r=|R|$. Let $M$ be the square
+Put $O=\lbrace p\le n:p\text{ odd},\ a_p\text{ odd}\rbrace$, $o=|O|$,
+$R=\lbrace p\in O:p\equiv3\bmod4\rbrace$, $r=|R|$. Let $M$ be the square
 matrix of rows and columns indexed by $O$ in the first-level system,
 before the projected even-exponent rows and dyadic rows are added.
 The diagonal is the one from N4.25 and its precise value is irrelevant
 to the following identity. If $i\ne j$ in $O$, then $M_{ij}$ is 1
 when $(p_j/p_i)=-1$ and 0 otherwise. Let $c_i$ indicate membership
 in $R$. Quadratic reciprocity gives
+
 $$
- M+M^{\mathsf T}=cc^{\mathsf T}+\operatorname{diag}(c)
+M+M^{\mathsf T}=cc^{\mathsf T}+\operatorname{diag}(c)
  \qquad\text{over }\mathbb F_2.
 $$
+
 Indeed, the off-diagonal entries sum to $c_i c_j$, and the diagonal
 vanishes. The only potentially nonzero submatrix of the right-hand
 side is $I_r+J_r$, with $J_r$ all ones. Its kernel consists of
 vectors $w$ with $w=(\sum_i w_i)\mathbf1$. It is zero-dimensional
 for even $r$ (including the empty matrix) and one-dimensional for
 odd $r$. Thus
+
 $$
- \operatorname{rank}(M+M^{\mathsf T})=2\lfloor r/2\rfloor,
+\operatorname{rank}(M+M^{\mathsf T})=2\lfloor r/2\rfloor,
  \qquad \operatorname{rank}M\ge\lfloor r/2\rfloor.
  \tag{1}
 $$
+
 The projected matrix of N4.25 contains all the rows of $M$, and
 adding dyadic rows only increases rank. Consequently either version
 of the projected nullity satisfies
-$$q\le o-\lfloor r/2\rfloor.$$
+
+$$
+q\le o-\lfloor r/2\rfloor.
+$$
 
 If $e\ge2$ and the actual mod-4 sign equation is imposed, the
 projection of the homogeneous kernel onto the coordinates $R$ is
@@ -66,12 +73,14 @@ for the full band and half that for its class 3. For fixed $K$
 the remaining prime count is bounded by $\pi(n/(K+1))$.
 Let $n\to\infty$ first and then $K\to\infty$. Since
 $\sum_{k\text{ odd}}1/[k(k+1)]=\log2$, this gives
+
 $$
- o=(\log2+o(1))\pi(n),\quad
+o=(\log2+o(1))\pi(n),\quad
  r=(\tfrac12\log2+o(1))\pi(n),\quad
  q\le(\tfrac34\log2+o(1))\pi(n).
  \tag{2}
 $$
+
 This is a deterministic linear rank bound, not the small-nullity
 theorem needed for a subexponential core enumeration. In particular
 the upper bound $(3/4)\log2\approx0.51986$ on the exponent in $\pi(n)$
@@ -83,10 +92,12 @@ No claim that $q=0$ eventually follows.
 There is an absolute $\delta>0$ such that, for all sufficiently large
 $n$, every nonzero vector $x$ of the projected homogeneous kernel
 satisfies
+
 $$
- d(x):=\prod_{p\in O:x_p=1}p > \frac{\lfloor n^\delta\rfloor}{4}.
+d(x):=\prod_{p\in O:x_p=1}p > \frac{\lfloor n^\delta\rfloor}{4}.
  \tag{3}
 $$
+
 The same bound holds for the product over the symmetric difference of
 the odd-exponent support of any two distinct cores of a given sign.
 This conclusion uses no GRH or random Legendre model.
@@ -110,11 +121,13 @@ Here are the precise consequences needed. For $Q$ sufficiently large,
 the theorem bounds the sum over primitive characters of conductor at
 most $Q$ of the absolute increments over $(x-h,x]$ of the adjusted
 von Mangoldt sums by
+
 $$
- C_1\Delta h\exp(-C_2\log x/\log Q),
+C_1\Delta h\exp(-C_2\log x/\log Q),
  \qquad Q^{A_0}\le x/Q\le h\le x,\quad
  \exp(\sqrt{\log x})\le Q.
 $$
+
 The factor $\Delta$ is 1 in the ordinary case and
 $(1-\rho)\log Q$ if there is an exceptional zero $\rho$ in the
 Landau–Page region; in particular it is bounded by an absolute
@@ -143,12 +156,14 @@ has conductor $d$ if $d\equiv1\bmod4$ and $4d$ otherwise. It is primitive
 nonprincipal, and equals $(d/p)$ at every odd prime not dividing $d$.
 All terminal primes $p\in(n/2,n]$ are coprime to $d$ for large $n$.
 Combining the two estimates gives
+
 $$
- \sum_{n/2<p\le n,\ (d/p)=-1}\log p
+\sum_{n/2<p\le n,\ (d/p)=-1}\log p
  =\tfrac12\left(\sum_{n/2<p\le n}\log p
                   -\sum_{n/2<p\le n}\chi_d(p)\log p\right)
  \ge h/4
 $$
+
 for sufficiently large $n$ (indeed the limiting lower margin from
 the estimates is larger). One may ensure the count is at least
 one quarter of the number of terminal primes by keeping the
@@ -198,27 +213,37 @@ For a given signed quadratic-character core, let $A$ be the fixed
 odd blocks assigned to $D$, and $B$ the fixed blocks assigned to $E$
 (including $2^e$). Thus $ABV=H$, and $A,B,V$ are pairwise coprime.
 Every assignment within this core has the form
-$$D=A u,\quad E=B v,\quad u v=V,\quad \gcd(u,v)=1.$$
+
+$$
+D=A u,\quad E=B v,\quad u v=V,\quad \gcd(u,v)=1.
+$$
+
 The choices of $u$ are exactly the unitary divisors of $V$.
 
 Choose a positive integer $m$ formed from fixed blocks (a divisor
 of $AB$, coprime to $V$). Write $m_A=\gcd(A,m)$,
 $m_B=m/m_A$, so $m_A\mid A$, $m_B\mid B$, and they are coprime.
 Assume
-$$m^2>V. \tag{4}$$
+
+$$
+m^2>V. \tag{4}
+$$
+
 Proof idea: A signed gap congruence determines both cofactor residues.
 The strict threshold makes at least one actual cofactor its canonical
 residue; the unitary-divisor test proves the converse as well.
 
 For a candidate $D-E=s$, or merely $D-E\equiv s\pmod m$, the
 following two residues are uniquely determined:
+
 $$
 \begin{array}{c|cc}
- & \bmod m_A & \bmod m_B\\ \hline
+ & \bmod m_A & \bmod m_B\cr \hline
  u & -s B V & s A^{-1}\\
  v & -s B^{-1} & s A V .
 \end{array} \tag{5}
 $$
+
 At a divisor of $A$, the original congruence reads $-Bv=s$;
 multiply by $u$ and use $uv=V$. At a divisor of $B$ it reads
 $Au=s$, and multiplying by $v$ gives the other residue.
@@ -273,22 +298,28 @@ $V_{\rm ev}=\prod_{p\le n,\ p\ {\rm odd},\ a_p\ {\rm even}}B_p$.
 Then $1\le V\le V_{\rm ev}$. Apply the already derived B8.23
 fixed-band valuation-mass theorem (h=2, d=1; discard prime 2 at
 cost $O(n)$, negligible against $L\sim n\log n$):
+
 $$
- \log V_{\rm ev}=(\tfrac12+o(1))L.
+\log V_{\rm ev}=(\tfrac12+o(1))L.
 $$
+
 Consequently $M=AB=H/V$ satisfies
+
 $$
- \log(M^2/V)=2L-3\log V\ge(\tfrac12+o(1))L>0
+\log(M^2/V)=2L-3\log V\ge(\tfrac12+o(1))L>0
 $$
+
 for all sufficiently large $n$, uniformly over cores and signs.
 This suffices for (4) with $m=M$. More economically, take the
 product of fixed blocks of primes at most $n^\alpha$ for any
 fixed $1/2<\alpha\le1$. It contains all odd-exponent blocks
 in that range, which by B8.23 have mass
 $(\alpha/2+o(1))L$. Thus
+
 $$
- \log(m^2/V)\ge(\alpha-\tfrac12+o(1))L>0.
+\log(m^2/V)\ge(\alpha-\tfrac12+o(1))L>0.
 $$
+
 The least prime prefix of fixed blocks reaching (4) has cutoff
 at most $n^\alpha$ eventually for each such fixed $\alpha$.
 This inherits B8.23's fixed-band hypotheses and does not assert
@@ -303,10 +334,14 @@ For each core use (5) and check the at most two residual assignments.
 Polynomial-time arithmetic in the bit size of $H$ suffices for
 each core (including modular inverses and gcds). Thus there is a
 complete Brocard decision algorithm taking
-$$O^*(2^q)$$
+
+$$
+O^\ast(2^q)
+$$
+
 time for all sufficiently large indices, without the cumulative
 higher lifting nullities or the factor $2^{|F|/2}$.
-$O^*$ suppresses factors polynomial in $n$ and bit lengths.
+$O^\ast$ suppresses factors polynomial in $n$ and bit lengths.
 This remains an exponential parameterized algorithm in general;
 one may switch to the earlier methods if the first projection
 has large nullity. A square-root test is much simpler for deciding

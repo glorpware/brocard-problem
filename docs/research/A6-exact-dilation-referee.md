@@ -44,15 +44,15 @@ The original Theorem 3 proof ended by saying that failed positive-depth compatib
 
 At `n=6`, the positive-depth signature fails, yet
 
-\[
+$$
 161+6\sqrt{720}
-\]
+$$
 
 is a norm-one unit and gives
 
-\[
-80\cdot81=(720/4)\,6^2.
-\]
+$$
+80\cdot81=(720/4)\thinspace6^2.
+$$
 
 Thus a dilation still exists. The corrected final note now says “every coprime dilation” and retains this counterexample in its rejected-extensions section. **The literal overstatement fails; the corrected Theorem 3 passes.**
 
@@ -64,15 +64,15 @@ The original draft also left a quantifier ambiguity in the full valuation theore
 
 The coefficient expansion gives
 
-\[
+$$
 B_a\equiv aA^{a-1}B\pmod F.
-\]
+$$
 
 The norm equation makes `A` invertible modulo `F`. Therefore multiplication by `A^(a-1)` does not alter the gcd with `F`, and
 
-\[
+$$
 \gcd(B_a,F)=\gcd(aB,F).
-\]
+$$
 
 For `g=gcd(B,F)`, dividing both `B` and `F` by `g` gives coprime integers. Consequently the formula `gcd(B_a,F)=g*gcd(a,F/g)` is valid even when `g` and `F/g` share primes. The asserted divisor spectrum and densities follow by counting residues modulo `F/g`. No unwarranted cancellation between `g` and `F/g` occurs.
 
@@ -88,9 +88,9 @@ For odd `p>=5`, the leading term in the coefficient multiplier has valuation one
 
 At `p=3`, `9|n!` for `n>=6` makes the same separation immediate. The isolated case `n=5` is genuinely necessary: its multiplier is
 
-\[
+$$
 \frac{B_3}{3B}=1+160B^2\equiv1+B^2\pmod3.
-\]
+$$
 
 A square modulo three is zero or one, so this expression is never zero. The treatment works for every positive integral norm-one unit in that order, not just its generator.
 
@@ -106,9 +106,9 @@ Thus every prime factor of `h` is at most `n/2`, including `n=4,5`, where only t
 
 At a terminal prime `q`, the reduction
 
-\[
+$$
 y_k\equiv kx^{k-1}y\pmod q
-\]
+$$
 
 is valid because `q|D`. If `q|y`, every coefficient fails the zero target valuation. Otherwise divisibility is equivalent to `q|k`, and the support lemma reduces this to `q|a` for `k=ha`. This proves both necessity and sufficiency of the added test. It requires no assertion about the first positive 3-adic depth at `n=4,5`.
 

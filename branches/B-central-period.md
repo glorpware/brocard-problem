@@ -14,9 +14,11 @@ general quadratic irrationals is needed.
 there is a period $s$ of $\alpha$ with $q_{s-1}=2V$.
 If it exists, this period has length $2j+2$, where $j$ is the
 last index with $q_j^2<V$, and the repeating word is
+
 $$
- A_1,\ldots,A_j,\,2m,\,A_j,\ldots,A_1,\,2A_0
+A_1,\ldots,A_j,\thinspace2m,\thinspace A_j,\ldots,A_1,\thinspace2A_0
 $$
+
 with $m$ given by B8.111. If $U,V$ are coprime this is the
 least period.
 
@@ -33,16 +35,18 @@ force $N-1$ or $N+1$ to be square.
 - [`Brocard.Draft.Middle.period_converse`](../lean/drafts/MiddlePeriod.lean) — A determinant of either sign at the prescribed denominator forces a square.
 - [`Brocard.Draft.Middle.no_shorter_period`](../lean/drafts/MiddlePeriod.lean) — The obstruction to a smaller denominator when U,V are coprime.
 
-**Proof.** Write $S(t)=\left(\begin{smallmatrix}t&1\\1&0\end{smallmatrix}\right)$.
+**Proof.** Write $S(t)=\left(\begin{smallmatrix}t&1\cr1&0\end{smallmatrix}\right)$.
 Matrix action means the fractional linear map, so $S(t)$ acts
 by $x\mapsto t+1/x$. When $4N+1$ is square, use B8.111 with
-$M=S(A_0)\cdots S(A_j)=\left(\begin{smallmatrix}a&b\\z&d\end{smallmatrix}\right)$
+$M=S(A_0)\cdots S(A_j)=\left(\begin{smallmatrix}a&b\cr z&d\end{smallmatrix}\right)$
 and $\mu=aq+rz$. Symmetry and multiplication give
+
 $$
- MS(2m)M^{\mathsf T}=\begin{pmatrix}2U&\mu\\\mu&2V\end{pmatrix},
+MS(2m)M^{\mathsf T}=\begin{pmatrix}2U&\mu\cr\mu&2V\end{pmatrix},
  \qquad
- MS(2m)M^{\mathsf T}S(0)=\begin{pmatrix}\mu&2U\\2V&\mu\end{pmatrix}.
+ MS(2m)M^{\mathsf T}S(0)=\begin{pmatrix}\mu&2U\cr2V&\mu\end{pmatrix}.
 $$
+
 The second matrix fixes $\alpha$. As $S(A_0)S(0)S(A_0)=S(2A_0)$,
 it equals $S(A_0)T S(A_0)^{-1}$ for the product $T$ of the
 displayed word. Thus $T$ fixes $1/(\alpha-A_0)>1$.
@@ -51,9 +55,11 @@ parts really gives this word and the same complete quotient again.
 The two lists from $1$ to $j$ and back are empty if $j=0$.
 
 In general the matrix
+
 $$
- Q=S(A_0)S(A_1)\cdots S(A_s)S(A_0)^{-1}
+Q=S(A_0)S(A_1)\cdots S(A_s)S(A_0)^{-1}
 $$
+
 of any period fixes $\alpha$. Indeed two real numbers with the
 same infinite digits agree, since after a prefix ending at $i$
 they lie between the same two fractions at distance
@@ -61,10 +67,12 @@ $1/(q_i(q_i+q_{i-1}))$. The lower left entry of $Q$ is
 $q_{s-1}$ by the recurrence. Thus the word just produced
 has $q_{2j+1}=2V$. For any period, irrationality and
 $\alpha^2=U/V$ give
+
 $$
- Q=\begin{pmatrix}x&U q_{s-1}/V\\ q_{s-1}&x\end{pmatrix},
+Q=\begin{pmatrix}x&U q_{s-1}/V\cr q_{s-1}&x\end{pmatrix},
  \quad x^2-U q_{s-1}^2/V=(-1)^s.
 $$
+
 If $q_{s-1}=2V$ the sign must be positive by reduction modulo
 four, and $x^2=4N+1$. This denominator is greater than one and
 occurs at most once.

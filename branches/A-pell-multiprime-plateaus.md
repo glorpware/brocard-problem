@@ -27,7 +27,7 @@ data. The pinned Lean toolchain checked the eight auxiliary arithmetic lemmas.
 Write $n!=Ds^2$, where $D>1$ is squarefree and $s>0$. Put
 
 $$
-f_0=\begin{cases}2&D\equiv1\pmod4,\\1&D\equiv2,3\pmod4,\end{cases}
+f_0=\begin{cases}2&D\equiv1\pmod4,\cr1&D\equiv2,3\pmod4,\end{cases}
 \qquad
 \mathcal O_f=\mathbb Z[f\sqrt D]
              =\mathbb Z+f_0f\mathcal O_{\mathbb Q(\sqrt D)}.
@@ -61,7 +61,7 @@ For the finite comparison set
 
 $$
 c=\lceil\sqrt{D+1}\rceil,\qquad
-K=\max\{j\ge0:T_j(c)^2\le n!+1\},
+K=\max\lbrace j\ge0:T_j(c)^2\le n!+1\rbrace,
 $$
 
 where $T_0(c)=1$, $T_1(c)=c$, and
@@ -86,7 +86,7 @@ $\varepsilon^j=X+Y\sqrt D$ with $p\mid Y$. The norm equation makes $X$
 a unit modulo $p$. If $p\nmid m$, binomial expansion gives
 $y_{jm}/Y\equiv mX^{m-1}\pmod p$, so its valuation is zero. At $p=2$,
 doubling gives $y_{2j}=2XY$ and raises the valuation by exactly one.
-For odd $p$, the coefficient in the $p$th power, divided by $Y$, is
+For odd $p$, the coefficient in the $p$-th power, divided by $Y$, is
 
 $$
 pX^{p-1}
@@ -156,7 +156,7 @@ condition would instead be $r_p\nmid k$.
 **Theorem.** From independently certified ranks and depths define
 
 $$
-R=\operatorname{lcm}_{p\in S}r_p,\qquad
+R=\operatorname{lcm} _ {p\in S}r_p,\qquad
 e_p=w_p-b_p+v_p(r_p).
 $$
 
@@ -174,7 +174,7 @@ $$
 When (7) holds, put
 
 $$
-k_{\min}=R\prod_{p\in S}p^{\,e_p-v_p(R)}.
+k_{\min}=R\prod_{p\in S}p^{\thinspace e_p-v_p(R)}.
 \tag{8}
 $$
 
@@ -219,7 +219,7 @@ size of the coefficient remain to be tested.
 ### The two-prime form
 
 For $n\ge8$, write $u=v_2(s)>0$, $v=v_3(s)>0$. Here
-$r_2\in\{1,2\}$ and $r_3\in\{1,2,3\}$. First reject if
+$r_2\in\lbrace1,2\rbrace$ and $r_3\in\lbrace1,2,3\rbrace$. First reject if
 $b_2>u$ or $b_3>v$. If neither inequality holds, the only additional
 compatibility failure in (7) is
 
@@ -324,9 +324,9 @@ by a factor of one or $p$. The Chinese remainder theorem and (4)
 therefore give
 
 $$
-\frac{t_{pf}}{t_f}\in\{1,p\},\qquad
+\frac{t_{pf}}{t_f}\in\lbrace1,p\rbrace,\qquad
 \frac{H(pf)}{H(f)}
-=p\,\frac{t_f}{t_{pf}}\in\{1,p\}.
+=p\thinspace\frac{t_f}{t_{pf}}\in\lbrace1,p\rbrace.
 \tag{14}
 $$
 
@@ -367,7 +367,7 @@ For a single selected prime, this gives a particularly short certificate:
 if $w=v_p(s)>0$ and
 
 $$
-h^+(4Dp^{2(w+1)})=p\,h^+(4Dp^{2w}),
+h^+(4Dp^{2(w+1)})=p\thinspace h^+(4Dp^{2w}),
 \tag{14a}
 $$
 
@@ -416,7 +416,7 @@ index one.
 
 **Proof.** Since $p\mid D$, reduction of the norm equation gives
 $x^2\equiv1\pmod p$. If $p\mid y$, then $r_p=1$.
-Otherwise the coefficient in the $j$th power reduces to
+Otherwise the coefficient in the $j$-th power reduces to
 $jx^{j-1}y$ modulo $p$, because every further odd binomial term
 contains $D$. Thus $r_p=p$. As $\chi_{4D}(p)=0$, (5) and
 (16) force the second case.
@@ -486,7 +486,7 @@ $p^2>6p-1$. The implication
 
 $$
 p^q>2p(q+1)-1
-\ \Longrightarrow\
+\ \Longrightarrow\space
 p^{q+1}>2p(q+2)-1
 $$
 
@@ -520,7 +520,7 @@ members of (23), or that parity of $v_p(n!)$ alone forces the equality.
 At an odd ramified prime, $r_p$ is either one or $p$, so
 
 $$
-H(p)/H(1)\in\{1,p\}.
+H(p)/H(1)\in\lbrace1,p\rbrace.
 \tag{24}
 $$
 
@@ -532,7 +532,7 @@ to infer $H(p)=H(1)$:
 
 For the first condition, the alternative $H(p)=pH(1)$ would make
 $p\mid H(p)$. For the second, it would make $H(p)\ge pG$.
-Both conditions can require counting only the conductor-$p$ order.
+Both conditions can require counting only the conductor $p$ order.
 
 An explicit lower bound comes from genus theory. For the discriminant
 $\delta=4D$, let $\nu$ be the number of its distinct odd prime factors and
@@ -548,7 +548,7 @@ G=
 $$
 
 The genus bound gives $G\mid h^+(\delta)$, hence $G\le H(1)$.
-This is the squarefree-$D$ specialization of Proposition 1 in
+This is the squarefree $D$ specialization of Proposition 1 in
 Kaneko–Sakata–Takeuchi. It supplies the second sufficient condition
 without computing $H(1)$ itself. No inference about the odd part of
 $H(1)$ is made from the genus bound.
@@ -619,6 +619,7 @@ mistaken for a universal initial plateau:
 $$
 n=34,\ p=11:\quad H(1)=384,\quad H(11)=4224=11H(1);
 $$
+
 $$
 n=39,\ p=13:\quad H(1)=128,\quad H(13)=1664=13H(1).
 $$

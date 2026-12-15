@@ -3,7 +3,7 @@
 For a composition $t_1+\cdots+t_s=N$ into positive parts, let
 
 $$
- B=\binom{N}{t_1,\ldots,t_s}=\frac{N!}{\prod_i t_i!}.
+B=\binom{N}{t_1,\ldots,t_s}=\frac{N!}{\prod_i t_i!}.
 $$
 
 This counts words with prescribed letter counts. Write $B_{q,r}=(qr)!/(r!)^q$
@@ -25,7 +25,7 @@ of a putative exponent grows. All logarithms are natural.
 $\log B\ge cN$ and all $d\ge2$, $\gcd(a,d)=1$, as $N\to\infty$,
 
 $$
- \frac{\sum_{p\equiv a\bmod d}v_p(B)\log p}{\log B}
+\frac{\sum_{p\equiv a\bmod d}v_p(B)\log p}{\log B}
  =\frac{1}{\varphi(d)}+o(1).
 $$
 
@@ -33,10 +33,10 @@ The error is additive. In a growing modulus this gives an upper bound
 tending to zero, even when a relative asymptotic fails.
 
 **Proof idea:** Weight each prime by
-$w(p)={\bf1}_{p\equiv a\bmod d}-1/\varphi(d)$. First,
+$w(p)={\bf1} _ {p\equiv a\bmod d}-1/\varphi(d)$. First,
 
 $$
- \Psi_w(x)=\sum_{p^j\le x,\ j\ge1}w(p)\log p=o(x)
+\Psi_w(x)=\sum_{p^j\le x,\ j\ge1}w(p)\log p=o(x)
 $$
 
 uniformly. Prime powers with $j\ge2$ cost at most $\sqrt{x}\log x$.
@@ -50,16 +50,16 @@ Together the cases give uniformity by subsequences.
 [Montgomery–Vaughan as stated in Maynard, p. 2](https://arxiv.org/pdf/1201.1777#page=2)
 
 Put $A(x)=\sum_{p^j\le x} w(p)\log(p)/p^j$ and
-$E(x)=\sum_{p^j\le x} w(p)\log(p)\{x/p^j\}$, with $j\ge1$.
+$E(x)=\sum_{p^j\le x} w(p)\log(p)\lbrace x/p^j\rbrace$, with $j\ge1$.
 Then $E(x)=o(x)$ uniformly. For fixed $0<\eta<1$ the terms through
 $\eta x$ cost $O(\eta x)$ by the unweighted prime number theorem.
-On $(\eta x,x]$ the weight $\{x/u\}$ has bounded total variation depending
+On $(\eta x,x]$ the weight $\lbrace x/u\rbrace$ has bounded total variation depending
 only on $\eta$, so summation by parts gives $o_\eta(x)$. Let $\eta$ tend to
 zero. Also, given $\varepsilon>0$, choose $T$ with $|\Psi_w(u)|\le\varepsilon u$
 and $|E(u)|\le\varepsilon u$ for $u\ge T$. Partial summation gives
 
 $$
- |A(N)-A(t)|\le\varepsilon(2+\log(N/t))\qquad(T\le t\le N).
+|A(N)-A(t)|\le\varepsilon(2+\log(N/t))\qquad(T\le t\le N).
 $$
 
 For $1\le t<T\le N$ the same bound holds with an added $O_T(1)$.
@@ -69,14 +69,14 @@ Subtract the denominator terms. The discrepancy from the desired main term
 in the numerator is exactly
 
 $$
- \sum_i t_i(A(N)-A(t_i))-E(N)+\sum_i E(t_i).
+\sum_i t_i(A(N)-A(t_i))-E(N)+\sum_i E(t_i).
 $$
 
-The entropy sum $H_*=\sum_i t_i\log(N/t_i)$ satisfies
-$H_*\le\log B+N$ by $N!\ge(N/e)^N$ and $t!\le t^t$.
-In particular $\sum_{t_i<T}t_i\le H_*/\log(N/T)$ for $N>T$.
+The entropy sum $H_\ast=\sum_i t_i\log(N/t_i)$ satisfies
+$H_\ast\le\log B+N$ by $N!\ge(N/e)^N$ and $t!\le t^t$.
+In particular $\sum_{t_i<T}t_i\le H_\ast/\log(N/T)$ for $N>T$.
 The discrepancy is therefore bounded in absolute value by
-$\varepsilon(4N+H_*)+O_T(H_*/\log(N/T))$. Divide by $\log B\ge cN$,
+$\varepsilon(4N+H_\ast)+O_T(H_\ast/\log(N/T))$. Divide by $\log B\ge cN$,
 send $N$ to infinity, then let $\varepsilon$ tend to zero. This last step
 handles compositions with an unbounded number of parts.
 
@@ -86,7 +86,7 @@ handles compositions with an unbounded number of parts.
 for every composition with $\log B\ge cN$ and integers $m\ge1,k\ge2$,
 
 - $B-1=m^k$ is impossible.
-- $B+1=m^k$ requires $k\in\{2,4\}$.
+- $B+1=m^k$ requires $k\in\lbrace2,4\rbrace$.
 
 This is unconditional and applies to every $B_{q,r}$ once $qr$ is large.
 Indeed, concatenating $r$ arbitrary permutations of the alphabet shows
@@ -96,7 +96,7 @@ $B_{q,r}\ge(q!)^r\ge2^{(q-1)r}\ge2^{N/2}$.
 and choose $s=\pm1$ with $B=x^\ell-s$. Eventually $x\ge2$. Then
 
 $$
- Q=\frac{x^\ell-s}{x-s}
+Q=\frac{x^\ell-s}{x-s}
  \ge\frac{B}{2(B+1)^{1/\ell}},
  \qquad \log Q\ge\tfrac23\log B-O(1).
 $$
@@ -109,7 +109,7 @@ prime, if present, is at most $N$ because $Q\mid B\mid N!$.
 By V3.1 with $d=\ell$, $a=1$,
 
 $$
- \log Q\le\log N+\left(\frac1{\ell-1}+o(1)\right)\log B,
+\log Q\le\log N+\left(\frac1{\ell-1}+o(1)\right)\log B,
 $$
 
 a contradiction since $1/(\ell-1)\le1/2$.
@@ -132,7 +132,7 @@ fails for arbitrary compositions, since $\binom N1=N$.
 **Plain statement:** For fixed $q\ge2$ as $r\to\infty$,
 
 $$
- \rho_q=\lim\frac{\log\operatorname{rad}(B_{q,r})}{\log B_{q,r}}
+\rho_q=\lim\frac{\log\operatorname{rad}(B_{q,r})}{\log B_{q,r}}
  =\frac{\lambda_q}{\log q},\qquad
  \lambda_q=1-\sum_{j\ge1}\frac1{qj(qj+1)}.
 $$
@@ -162,7 +162,7 @@ For $q\ge8$ use $\rho_q\le1/\log8<1/2$. For $q=3,\ldots,7$ respectively,
 $1000\rho_q$ lies in
 
 $$
- (774,785),\quad(658,663),\quad(585,588),\quad(535,537),\quad(498,500).
+(774,785),\quad(658,663),\quad(585,588),\quad(535,537),\quad(498,500).
 $$
 
 These are rational comparisons. Truncate the sum after ten terms with
@@ -178,7 +178,7 @@ and $N_0$ such that for every $q,r,k$ in the ranges of V3.3 with
 $N=qr\ge N_0$ and every integer $m\ge1$,
 
 $$
- |B_{q,r}-m^k|\ge B_{q,r}^{\delta}.
+|B_{q,r}-m^k|\ge B_{q,r}^{\delta}.
 $$
 
 In particular there are only finitely many solutions with shift $+1$ or
@@ -193,7 +193,7 @@ $N/8$. Merging divides the coefficient by an integer binomial coefficient.
 With final proportions $u_i$, Stirling gives
 
 $$
- \log B\ge N\sum_i u_i\log(1/u_i)-O(\log N)
+\log B\ge N\sum_i u_i\log(1/u_i)-O(\log N)
  \ge N\log8-O(\log N).
 $$
 
@@ -238,7 +238,7 @@ is sharp under the same hypothesis.
 $F_n+1=(n!+1)^2$ and
 
 $$
- \operatorname{rad}(F_n)\le4^n(n!+2)=o(F_n)
+\operatorname{rad}(F_n)\le4^n(n!+2)=o(F_n)
 $$
 
 by the primorial bound in [E1.1](E-geometry.md). This gives an upper limit
@@ -260,7 +260,7 @@ Bhargava factorials or a revised journal statement.
 ### V3.6 Two searches for adjacent squares
 
 Among all 13,889 ordered pairs $q\ge2,r\ge1,qr\le2048$, the complete
-list of $B_{q,r}+\sigma=m^2$ with $\sigma\in\{-1,1\}$ and $m\ge1$ is
+list of $B_{q,r}+\sigma=m^2$ with $\sigma\in\lbrace-1,1\rbrace$ and $m\ge1$ is
 
 | $q$ | $r$ | $\sigma$ | $m$ |
 | ---: | ---: | ---: | ---: |
@@ -291,7 +291,7 @@ $D=|B-m^k|$, $H=\max(B,m^k)$, $g=\gcd(B,m^k)$,
 $P=\operatorname{rad}(B)$ and $a=1/(1+\varepsilon)$. Then
 
 $$
- D\ge\frac{g^{1-a}H^{a-1/k}}{K^aP}.
+D\ge\frac{g^{1-a}H^{a-1/k}}{K^aP}.
 $$
 
 **Proof idea:** As in [E1.2](E-geometry.md), divide

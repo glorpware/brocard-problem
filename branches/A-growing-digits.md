@@ -16,7 +16,7 @@ This is a **precise** connection to digital sums. Put $N=n!/4$ for $n\ge4$, $e_p
 
 ### A7.10 A single asymptotic exclusion for higher powers on either side
 
-**Plain statement:** For every sufficiently large $n$, if $a(a+1)=N$ with $a$ a positive integer then neither $a$ nor $a+1$ can be an exact $h$th power for any integer $h\ge3$.
+**Plain statement:** For every sufficiently large $n$, if $a(a+1)=N$ with $a$ a positive integer then neither $a$ nor $a+1$ can be an exact $h$-th power for any integer $h\ge3$.
 
 **Proof idea:** The two factors are coprime. A power can contain only full blocks with exponent divisible by $h$. By A7.9 these contribute at most one third plus a vanishing fraction, while either factor needs half the logarithmic mass up to a vanishing error. The argument allows $h$ to vary with $n$ and leaves squares open.
 

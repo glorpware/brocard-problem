@@ -2,12 +2,12 @@
 
 ## The finite question
 
-For each integer index $1\le n\le10^6$, integer base $b\in\{2,3\}$ and rational
+For each integer index $1\le n\le10^6$, integer base $b\in\lbrace2,3\rbrace$ and rational
 tolerance $d$, decide the closed event
 
 $$
 E_b(n,d):\quad \exists j\in\mathbb Z_{\ge0},\qquad
-|b^j-n!|\le d\,n!.
+|b^j-n!|\le d\thinspace n!.
 $$
 
 The tolerances, in the order used in every array and digest, are
@@ -151,8 +151,8 @@ $$
 as two integers $\ell_n\le2^{256}\rho_n\le u_n$, starting from
 $\ell_0=u_0=2^{256}$. The step $n-1\to n$ multiplies both integers by $n$,
 which is exact, and then divides by $b$ while the lower integer is at least
-$b\,2^{256}$, rounding the lower integer down and the upper integer up. If
-the upper integer is then still at least $b\,2^{256}$, the enclosure contains
+$b\thinspace2^{256}$, rounding the lower integer down and the upper integer up. If
+the upper integer is then still at least $b\thinspace2^{256}$, the enclosure contains
 a power of $b$ and the exponent $k$ is not determined; the ratio is then
 recomputed from the exact factorial, and the step is recorded.
 
@@ -197,7 +197,7 @@ enclosures cannot settle; every such call is listed in the JSON report.
 The exact oracle compares integers only. For $d=a/c$, it tests
 
 $$
-c\,|b^j-n!|\le a\,n!
+c\thinspace|b^j-n!|\le a\thinspace n!
 $$
 
 at the powers immediately below and above $n!$, found by an integer binary

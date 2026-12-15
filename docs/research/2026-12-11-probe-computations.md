@@ -31,8 +31,8 @@ $N_a=H_a(M)H_a(-M)=(a^2-1)^2-4a^2F$. Use $2\le a<n$.
   Splitting the large prime rows by root gives a kernel containing all algebra
   relations and contained in the norm kernel. At $n=12,13$ the script verifies
   the sign is automatic. At $n=12$, $Q=4$, the four entries at 13 split into
-  $\{3,9\}$ and $\{4,10\}$.
-- For $14\le n\le100$ and $Q\in\{1,2\}$, all **9,570 offsets at 174 inputs**
+  $\lbrace3,9\rbrace$ and $\lbrace4,10\rbrace$.
+- For $14\le n\le100$ and $Q\in\lbrace1,2\rbrace$, all **9,570 offsets at 174 inputs**
   have private witnesses in the norms. Remove every power of primes dividing
   the product of the other norms. Repeat with the product of
   $|(a^2-b^2)(a^2b^2-1)|=|b^2N_a-a^2N_b|$ over $b\ne a$. The second remainder
@@ -54,7 +54,7 @@ Use $t^2-F$ for $1\le t\le T$.
   of the sign and prime rows agree on **1,639,248 subsets at 108 inputs**.
   **12 inputs** have nonempty relations, **36** in total, with maximum
   nullity **3**. Each relation is even and avoids odd valuations above $2T$.
-- For $13\le n\le100$, $Q\in\{1,2\}$ and $T=4n$, all **39,776 positions at
+- For $13\le n\le100$, $Q\in\lbrace1,2\rbrace$ and $T=4n$, all **39,776 positions at
   176 inputs** have private witnesses. One method removes primes through $2T$.
   The other removes every power of each shared prime by repeatedly dividing
   by the greatest common divisor with

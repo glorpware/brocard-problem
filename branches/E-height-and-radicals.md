@@ -2,7 +2,7 @@
 
 Read the [notation for E2.1–11](E-diagonal-descent.md) and the
 [proofs](../docs/research/2026-12-12-quartic-endpoint.md).
-Set $D_r(h)=\operatorname{fr}_r(h(h-1))$ for **any** integer $h\ge2$.
+Set $D_r(h)=\operatorname{fr} _ r(h(h-1))$ for **any** integer $h\ge2$.
 The broad inequality asks for $\log h\le C\log(2D_r(h))+K$ uniformly
 in $h$, allowing $K$ to depend on $C,r$. At a Brown index write
 $L_n=\mathbb Q((a/b)^{1/r})$, $M_n=\mathbb Q(N^{1/r})$, using positive
@@ -37,7 +37,7 @@ The control has coefficients $(N,1)$. Only E2.14 assumes abc.
 
 **Plain statement:** For distinct Brown indices and arbitrary exponents at least two the two positive ratio fields are linearly disjoint and have no isomorphic subfields of degree above one.
 
-**Proof idea:** Traces separate different classes of positive radicals. Each subfield of a degree-$r$ ratio field is its unique radical subfield of that degree, by summing the embeddings fixing it. Even degrees are distinguished by their quadratic subfields. An odd-degree coincidence for $k<n$ forces a power relation on the ratios by a top-prime valuation. A denominator bound gives $b_n>b_k^2/8$, incompatible with Nagura's prime interval and factorial growth for $k\ge100$. For smaller $k$ use $n<2k$ and P3. Trivial intersection of the radical classes gives the product degree.
+**Proof idea:** Traces separate different classes of positive radicals. Each subfield of a degree $r$ ratio field is its unique radical subfield of that degree, by summing the embeddings fixing it. Even degrees are distinguished by their quadratic subfields. An odd-degree coincidence for $k<n$ forces a power relation on the ratios by a top-prime valuation. A denominator bound gives $b_n>b_k^2/8$, incompatible with Nagura's prime interval and factorial growth for $k\ge100$. For smaller $k$ use $n<2k$ and P3. Trivial intersection of the radical classes gives the product degree.
 
 ### E2.17 Comparison with the product field
 

@@ -171,9 +171,9 @@ Theorem 4.5. Statement in Results (4.6); quoted from [BH06], not proved.
 - Assume G_p(i;K) odd for some prime p and odd i, cycle type [f_1,...,f_r]. Let m=min{i | G_p(i;K) odd}; G_p(i;K) even for all odd i<m. [note: proof's minimum lacks the restriction to odd i required in the next step.]
 - (4.b) a(mn)=a(m)a(n) if gcd(m,n)=1 <= Chinese remainder theorem.
 - Ideals of norm p^m are products of prime ideals of norms p^i, i<=m. If a_i counts factors of norm p^i with repetitions, a_1+...+m a_m=m.
-- (4.c) a(p^m) = $\sum_{\substack{a_1+\cdots+ma_m=m\\a_i\ge0}}\prod_{i=1}^m\binom{G_p(i;K)+a_i-1}{a_i}$ <= combinations with repetition.
+- (4.c) a(p^m) = $\sum_{\substack{a_1+\cdots+ma_m=m\cr a_i\ge0}}\prod_{i=1}^m\binom{G_p(i;K)+a_i-1}{a_i}$ <= combinations with repetition.
 - m odd => some odd i has a_i odd in each product; if G_p(i;K) even, binom(G_p(i;K)+a_i-1,a_i) even <= binom(e,o) even for e even, o odd.
-- (4.d) a(p^m) = $\sum_{\substack{a_1+\cdots+(m-1)a_{m-1}=m\\a_i\ge0}}\prod_{i=1}^m\binom{G_p(i;K)+a_i-1}{a_i}$ + G_p(m) = odd <= only term a_m=1 remains odd.
+- (4.d) a(p^m) = $\sum_{\substack{a_1+\cdots+(m-1)a_{m-1}=m\cr a_i\ge0}}\prod_{i=1}^m\binom{G_p(i;K)+a_i-1}{a_i}$ + G_p(m) = odd <= only term a_m=1 remains odd.
 - Π_K(p^m) violates 3.2; p^m-factor does not appear in (p^m,2p^m) => same for every l in (p^m,2p^m). [note: source asserts parity obstruction at p^m; earlier p-power factors must be included, and the interval argument concerns all multiples of p^i, not just p^m.]
 - Bertrand estimate for primes in bt+a: exists c>0 such that x>c gives prime p ≡ a (mod b) in (x,2^(1/m)x).
 - Choose prime ideal p corresponding to C with Np=p^m>max{c^m,(a_n Δ_(F,mod))^m,(a_0 Δ_(F,mod))^m}.

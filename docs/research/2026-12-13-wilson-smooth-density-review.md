@@ -27,7 +27,7 @@ $$
 and, for $1/2\le t\le1$, put
 
 $$
-f(t)=A-(B-t)^2+b\max\{\log(b/t),0\}.
+f(t)=A-(B-t)^2+b\max\lbrace\log(b/t),0\rbrace.
 $$
 
 Both certificates satisfy $1/2<b<1$, $1<B<5/4$, and $B^2<2b$.
@@ -54,7 +54,7 @@ logarithmic term in $f$. For two members $t,u$, the slack is
 $$
 f(t)+f(u)-A+(B-t-u)^2
  =2tu-b(1+L)
-  +b\bigl(\max\{\log(b/t),0\}+\max\{\log(b/u),0\}\bigr).
+  +b\bigl(\max\lbrace\log(b/t),0\rbrace+\max\lbrace\log(b/u),0\rbrace\bigr).
 $$
 
 Replacing the positive-part logarithms with the untruncated logarithms
@@ -85,7 +85,7 @@ multiplicity and put $t_i=\log q_i/\log H$. Then
 
 $$
 U-y=B-\sum_i t_i-E(n)+o(1),\qquad
-E(n)=\sum_{q\le\sqrt H}(v_q(n)-1)_+\frac{\log q}{\log H}.
+E(n)=\sum_{q\le\sqrt H}(v_q(n)-1) _ +\frac{\log q}{\log H}.
 $$
 
 The $o(1)$ is uniform, since $\log n/\log H=2+o(1)$ throughout the
@@ -96,7 +96,7 @@ prime-factor cost by the cost over the entire interval. This gives
 
 $$
 \mathbb E[a(U-y)^2]\ge rA-I+o(1),
-\qquad I=\int_{1/2}^1\frac{f(t)}t\,dt.                       \tag{R2}
+\qquad I=\int_{1/2}^1\frac{f(t)}t\thinspace dt.                       \tag{R2}
 $$
 
 Direct integration, with the logarithmic part supported on $[1/2,b]$,
@@ -114,7 +114,7 @@ $q^a$ has error at most one. For $T$, their total normalized rounding
 error is
 
 $$
-O\!\left(\frac{\pi(H)\log(N+H)}{M\log H}\right)=o(1).
+O\negthinspace\left(\frac{\pi(H)\log(N+H)}{M\log H}\right)=o(1).
 $$
 
 The prime-power main terms beyond the first powers are
@@ -154,15 +154,16 @@ R(n)=V(n)-\tau a(n)-\tau\lambda a(n+1)
 $$
 
 For a cyclically nonconsecutive set, the selected-point identity and
-the disjoint pairs $\{n-1,n\}$ give the second-moment upper bound
+the disjoint pairs $\lbrace n-1,n\rbrace$ give the second-moment upper bound
 
 $$
 \begin{split}
 \mathbb E[a(U-y)^2]\le {}&
 \frac{D}{8(1-\lambda^2)}
 +G r^2 A_0\tau^2+G r^2\tau\\
-&+(1-2y-2\tau Gr)X+r(y^2-1/4)+o(1).                         \tag{R4}
+&+(1-2y-2\tau Gr)X+r(y^2-1/4)+o(1).
 \end{split}
+\tag{R4}
 $$
 
 For $\lambda=0$ the same formula holds for every selected set, without
@@ -348,7 +349,7 @@ Every singleton gives equality in (R1). For each pair, both arguments
 are at most $b$ and their product is $b/2$, so no positive-part
 truncation is lost and $z=1$ in the pair proof. Each pair also gives
 equality. The total large-prime logarithmic weight is
-$\int_{1/2}^1t\,dt/t=1/2$, so the model's small-prime first moment is
+$\int_{1/2}^1t\thinspace dt/t=1/2$, so the model's small-prime first moment is
 exactly $2r-1/2$. Consequently it attains the lower bound (R2) at the
 stated coupled values of $r,b$.
 

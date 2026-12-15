@@ -77,19 +77,19 @@ primes with zero valuation, which avoids a possible false survival test.
 Independent exact integer computations verify the displayed integer `x` and
 the strict inequalities
 
-\[
+$$
 (79!/4)^2<138!/4\le(80!/4)^2,\quad
 0<x<80!/4,\quad137!/4<x(x+1)<138!/4.
-\]
+$$
 
 Both a successive quotient implementation and direct division by the full
 factorial moduli give first death at index 85. The quotient remainders at
 steps `81,82,83,84,85` are respectively `0,0,0,0,34`.
 Direct valuation checks give
 
-\[
+$$
 v_5(x(x+1))=19=v_5(84!),\qquad v_5(85!)=20.
-\]
+$$
 
 Thus the valuation explanation matches the numerical remainder: the
 quotient at index 84 is divisible by 17 but not by five. The witness is a
@@ -110,9 +110,9 @@ For `h>=4`, `L>=1`, `q=h+L` and `P=(h+1)...(h+L)`, the proposed values
 Positivity, `x<M`, and `J<A` follow directly. The claimed anchor-size
 condition is justified by
 
-\[
+$$
 M-A=(3q-1)P-2\ge0,
-\]
+$$
 
 using `q>=5` and `P>=5`. Every prefix of the first `L` multipliers divides
 `P`, and after all those divisions the remaining quotient is precisely `q`.

@@ -12,7 +12,7 @@
 
 ### B8.35 A finite recovery cutoff in the limiting distribution
 
-**Plain statement:** Put $G_n(y)=\prod_{p\le y,\,p\mid A}p^{e_p}$ and let $Y_n$ be the first integer $y\ge1$ with $E<AG_n(y)^2+G_n(y)$, or infinity if none. Then $\Pr(Y_n>y)$ tends to $\Pr(c+\sum_p\lambda_p\sigma_p\ge\sum_{p\le y}\lambda_p(1-\sigma_p))$ for each fixed $y$, strictly between zero and one and tending to zero as $y$ grows.
+**Plain statement:** Put $G_n(y)=\prod_{p\le y,\thinspace p\mid A}p^{e_p}$ and let $Y_n$ be the first integer $y\ge1$ with $E<AG_n(y)^2+G_n(y)$, or infinity if none. Then $\Pr(Y_n>y)$ tends to $\Pr(c+\sum_p\lambda_p\sigma_p\ge\sum_{p\le y}\lambda_p(1-\sigma_p))$ for each fixed $y$, strictly between zero and one and tending to zero as $y$ grows.
 
 **Proof idea:** Divide the inequality by $A$, take logarithms and divide by $n$. The extra correction is at most $(\log2)/n$, so A7.18 applies with no boundary atom. The limiting threshold has bounded variance and divergent mean. Under the strict inequality B8.28 recovers the omitted square for a doubled solution. Failure of the inequality does not reject the solution, as $n=7,y=1$ shows.
 
@@ -24,7 +24,7 @@
 
 ### B8.37 The two decay rates as the tests grow
 
-**Plain statement:** As $y\to\infty$, the negative logarithm of $\Pr(Y_n>y)$ is asymptotic to $4A_*\sqrt y/\log y$ if $\sqrt y=o(Y_0)$, and that of $\Pr(Z_{n,y}>0)$ to $(9/2)A_* y^{1/3}/\log y$ if $y^{1/3}=o(Y_0)$. Each constant uses its own law in [equation (9)](../docs/research/2026-12-11-parity.md), and the rates hold also for the limiting probabilities in B8.35–36.
+**Plain statement:** As $y\to\infty$, the negative logarithm of $\Pr(Y_n>y)$ is asymptotic to $4A_\ast\sqrt y/\log y$ if $\sqrt y=o(Y_0)$, and that of $\Pr(Z_{n,y}>0)$ to $(9/2)A_\ast y^{1/3}/\log y$ if $y^{1/3}=o(Y_0)$. Each constant uses its own law in [equation (9)](../docs/research/2026-12-11-parity.md), and the rates hold also for the limiting probabilities in B8.35–36.
 
 **Proof idea:** For the recovery event the sign becomes $2\sigma_p-1$ on the tested segment. Its mean is $-1$, while the eligibility sign has mean $-1/2$ at odd primes. For a common mean $-b$ tilt the independent law at scale $T/\log T$ with $T$ proportional to $y^{b/(1+b)}$. Computing the derivative and value of the log moment generating function determines both constants. A7.15–19 transfer the result at fixed tolerance, then the tolerance tends to zero. The equivalence is for logarithms of probabilities.
 

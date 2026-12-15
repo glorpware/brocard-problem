@@ -92,7 +92,7 @@ terms survive with coefficients $c_\chi$, then
 $$
 \max_H |f|^2\le M\sum_\chi |c_\chi|^2
 =\frac M{|H|}\sum_{\sigma\in H}|f(\sigma)|^2
-\le M\,\frac{|\operatorname{supp}f|}{|H|}\max_H |f|^2.
+\le M\thinspace\frac{|\operatorname{supp}f|}{|H|}\max_H |f|^2.
 $$
 
 This is Cauchy–Schwarz followed by character orthogonality. Cancel
@@ -162,8 +162,8 @@ at most $r^2$, proving equality.
 since two is invertible. On $U$ we have
 
 $$
-\{\langle X\rangle,\langle X-Y\rangle\}
-=\{\langle Z\rangle,\langle Z-2Y\rangle\}.
+\lbrace\langle X\rangle,\langle X-Y\rangle\rbrace
+=\lbrace\langle Z\rangle,\langle Z-2Y\rangle\rbrace.
 \tag{2}
 $$
 
@@ -185,7 +185,7 @@ on this grid with coefficient vectors modulo $d$ in the basis
 $X,Y$. Restriction of (2) forces
 
 $$
- Z=2X\quad\text{or}\quad Z=2(Y-X).
+Z=2X\quad\text{or}\quad Z=2(Y-X).
 \tag{3}
 $$
 
@@ -247,11 +247,13 @@ these same two orbits there is a *single* character shift on $V$.
 More precisely, for a twist with coordinate characters $(B_1,B_2,B_3)$
 attach the weight $iB_1+jB_2+lB_3$ to a line. A nonzero entry
 requires
+
 $$
 \text{source weight}-\text{target weight}
 =\rho_{\mathcal O,\mathcal O'}
 \tag{4}
 $$
+
 where the shift is constant across the nonzero entries between the
 two orbits, and is zero if $\mathcal O=\mathcal O'$.
 
@@ -294,7 +296,7 @@ contributes zero and permutations merely reorder the lines.
 **The type of $(1,1,-2)$.** Except at $r=9,15,21$, for odd $r\ge5$
 this type contains just the permutations of that triple. Here is
 the check. If $\beta$ has its type then the sextuple
-$(1,1,-2)*(-\beta)$ is primitive, splits into two zero-sum triples,
+$(1,1,-2)\ast(-\beta)$ is primitive, splits into two zero-sum triples,
 and the sum of its residues after every unit multiplication is $3r$.
 Apply [Aoki, Theorem 0.3](https://archive.mpim-bonn.mpg.de/id/eprint/1240/1/preprint_1989_82.pdf).
 Outside the exceptional list, whose odd entries are $3,9,15,21,39$,
@@ -310,7 +312,7 @@ $$
 For $h\ge7$ two entries cannot both equal one. Modulo $h$ the
 three occurrences of $a$ are distinct lifts modulo $3h$, and
 a coincidence at one involving different multipliers in
-$\{1,2,-3,-2\}$ would force $h$ to divide a nonzero difference
+$\lbrace1,2,-3,-2\rbrace$ would force $h$ to divide a nonzero difference
 of size at most five.
 
 The small checks below use the first triple in the type except
@@ -351,7 +353,7 @@ At $15$ the first triples reduce modulo five to permutations of
 $(1,1,3)$ and the scaled second triples to permutations of
 $(0,2,3)$. In each column of the three matches the repeated value
 goes to some $z$ and the remaining entry to $z+2$. Both must be in
-$\{0,2,3\}$, so the pair is $(0,2)$ or $(3,0)$. There are exactly
+$\lbrace0,2,3\rbrace$, so the pair is $(0,2)$ or $(3,0)$. There are exactly
 three zeros altogether, one per target triple. Each column has at
 least one, so all columns use $(3,0)$, leaving no occurrence of two.
 This contradiction finishes the odd-degree proof.
@@ -360,7 +362,7 @@ This contradiction finishes the odd-degree proof.
 
 In this section put $D=D_4(k,n)$, $e_j(p)=v_p(N_j)$ and
 $c_j=(-a_j,b_j,-1)$. By [§5 of the preceding paper](2026-12-12-quartic-endpoint.md),
-$D$ belongs to $\{4,8,16\}$ and is the following minimum. For each
+$D$ belongs to $\lbrace4,8,16\rbrace$ and is the following minimum. For each
 permutation $\pi$ put $v_i=c_{n,i}/c_{k,\pi(i)}$ and form
 $A=v_1/v_3$, $B=v_2/v_3$. Multiply each negative entry by $-4$
 to obtain positive $A',B'$. Take the order of the group generated
@@ -368,11 +370,13 @@ by $A',B'$ modulo rational fourth powers, and minimize over $\pi$.
 
 **The top degree.** Write $[z]$ for the square class of a positive
 rational $z$. Then
+
 $$
 D=16\quad\Longleftrightarrow\quad
-\{[a_n],[b_n],[N_n]\}\cap\{[a_k],[b_k],[N_k]\}=\varnothing.
+\lbrace[a_n],[b_n],[N_n]\rbrace\cap\lbrace[a_k],[b_k],[N_k]\rbrace=\varnothing.
 \tag{5}
 $$
+
 Indeed the order is sixteen for a chosen permutation exactly when
 $[A'],[B']$ are independent. If independent, a relation modulo fourth
 powers first forces both coefficients even, then divisible by four
@@ -397,22 +401,28 @@ There are exactly two odd labels among the three $d_i\bmod4$.
 Attach these labels to $c_{n,i}$ and $c_{k,\pi(i)}$ respectively.
 For an odd prime dividing $N_j$ let $d_j(p)$ be the label of the
 neighbor divisible by $p$. At every odd prime
+
 $$
 e_n(p)d_n(p)\equiv e_k(p)d_k(p)\pmod4,
 \tag{6}
 $$
+
 where a missing factor contributes zero. The dyadic sign corrections
 have disappeared.
 
 Let $P$ be the product of $p^{e_k(p)}$ over odd primes satisfying
+
 $$
 \gcd(4,e_k(p))=\gcd(4,e_n(p))<4.
 $$
+
 Then
+
 $$
 D=4\quad\Longrightarrow\quad P\le b_n+b_k.
 \tag{7}
 $$
+
 For such primes the labels have the same parity by (6), dividing
 by two first when both valuations are twice odd. If at both indices
 both neighbors have odd labels, (6) forces identical odd-prime
@@ -438,18 +448,20 @@ Then (6) forces a neighbor labeled **zero modulo four** at each
 index. Each other neighbor thus has an odd label. Whenever neither
 valuation is divisible by four, (6) forces either two zero labels
 or two odd labels, even if the two gcds above differ. Consequently
+
 $$
 D=4\quad\Longrightarrow\quad
-P^*=\prod_{\substack{p\ {\rm odd}\\4\nmid e_k(p),\ 4\nmid e_n(p)}}
+P^\ast=\prod_{\substack{p\ {\rm odd}\cr4\nmid e_k(p),\ 4\nmid e_n(p)}}
 p^{e_k(p)}\le b_n+b_k
 \tag{8}
 $$
+
 under these two witness conditions. The proof uses the same $x_n-x_k$.
 
 ## 5. All sublinear gaps
 
 **Claim.** Along any sequence of Brown pairs with $n\to\infty$ and
-$h=n-k=o(n)$, eventually $D\in\{8,16\}$. Equivalently, there are
+$h=n-k=o(n)$, eventually $D\in\lbrace8,16\rbrace$. Equivalently, there are
 absolute $\delta>0$ and $n_0$ such that a Brown pair with $D=4$
 and $n\ge n_0$ must have $n-k\ge\delta n$. No numerical values
 are supplied.
@@ -473,17 +485,21 @@ suffices for $\alpha<1/3$.
 
 For $\alpha>0$ use the following joint estimate, proved below.
 For each fixed $0<u<v<\alpha$ and each pair of residues $i,j\bmod4$,
+
 $$
-\frac1L\sum_{\substack{n^u<p\le n^v\\e_n(p)\equiv i\ (4)\\
+\frac1L\sum_{\substack{n^u<p\le n^v\cr e_n(p)\equiv i\ (4)\\
  e_k(p)\equiv j\ (4)}} e_k(p)\log p\longrightarrow\frac{v-u}{16}.
 \tag{9}
 $$
+
 Thus both witnesses of (8) exist and all nine pairs of nonzero
 residues contribute. Letting the band approach $(0,\alpha)$ gives
+
 $$
-\liminf\frac{\log P^*}{L}\ge
+\liminf\frac{\log P^\ast}{L}\ge
 \frac34(1-\alpha)+\frac9{16}\alpha\ge\frac9{16}>\frac12.
 $$
+
 This contradicts (8). The equivalence with a linear gap follows
 by taking a sequence with $n\ge j$ and $h/n<1/j$ if no such
 constants exist.
@@ -497,9 +513,11 @@ $h=o(n)$ alone gives no fixed power saving in $h/n$.
 For a prime in the band, put $x=\log p/\log n$. First remove
 small fixed neighborhoods of the finitely many points in $[u,v]$
 of the forms
+
 $$
 1/i,\quad \alpha/i,\quad (1-\alpha)/i\qquad (i=1,2,\ldots).
 $$
+
 Their total normalized mass can be made arbitrarily small by B8.23
 summed over the residues. On each remaining closed interval
 $I=[a,b]$ of positive length, let $J=\lfloor1/x\rfloor$ and
@@ -509,32 +527,38 @@ $e_n=\sum_{i=1}^J\lfloor n/p^i\rfloor$ and likewise for $k$,
 since $k\sim n$.
 
 With weights $(\log p)/(p\log n)$, the vectors of fractional parts
+
 $$
-\left(\left\{\frac n{4p^i}\right\}_{1\le i\le J},
-      \left\{\frac h{4p^i}\right\}_{1\le i\le M}\right)
+\left(\left\lbrace\frac n{4p^i}\right\rbrace_{1\le i\le J},
+      \left\lbrace\frac h{4p^i}\right\rbrace_{1\le i\le M}\right)
 \tag{10}
 $$
+
 tend in distribution to $(b-a)$ times uniform measure on the
 $(J+M)$-torus. The braces here denote the fractional part in
 each coordinate. To see the consequence, call the two lists $s_i,t_i$.
 Modulo four the residues of $e_n,e_k$ are respectively
+
 $$
 \sum_{i=1}^J\lfloor4s_i\rfloor,\qquad
-\sum_{i=1}^J\lfloor4\{s_i-t_i\}\rfloor,
+\sum_{i=1}^J\lfloor4\lbrace s_i-t_i\rbrace\rfloor,
 $$
+
 where $t_i$ may be taken to be zero for $i>M$ outside a set of
 vanishing mass. Indeed $h/p^i$ tends uniformly to zero there and
 the grid boundaries have limiting measure zero. Conditional on the
-coordinates beyond the first in each list, $s_1$ and $\{s_1-t_1\}$
+coordinates beyond the first in each list, $s_1$ and $\lbrace s_1-t_1\rbrace$
 are independent uniform variables. This gives (9) on $I$, and
 letting the removed lengths go to zero proves the full statement.
 
 **The frequency estimate.** At a fixed nonzero integer frequency
 the phase is
+
 $$
 f(y)=\tfrac14\sum_{i=1}^J (A_i n+B_i h)y^{-i},
 \qquad B_i=0\quad(i>M).
 $$
+
 Only indices with $(A_i,B_i)\ne(0,0)$ matter. If $A_i\ne0$, its
 coefficient has size comparable to $n$ because $h=o(n)$. Otherwise
 its size is comparable to $h$. At $X=n^x$, $x\in I$, the exponents
@@ -550,20 +574,24 @@ differentiations, with the usual powers of $X^{-1}$.
 We spell out the adaptation of the proof of B8.23 to these
 coefficients. Write $\mathrm e(t)=\exp(2\pi\mathrm i t)$. Uniformly
 for $X\le Y\le2X$ in the band, for some $\sigma>0$ we have
+
 $$
 \sum_{X<p\le Y}(\log p)\mathrm e(f(p))\ll Xn^{-\sigma}.
 \tag{11}
 $$
+
 For a sum over a subinterval at scale $W\ge n^{a/4}$, $W\ll n$,
 with phase $g$ satisfying $|g^{(l)}|\asymp S W^{-l}$,
 $n^{\eta/2}\ll S\ll n$, choose a fixed integer $l\ge3$ with
 $la/4>2$. By [Heath-Brown, Theorem 1](https://arxiv.org/pdf/1601.04493#page=3)
 the sum is bounded by a constant times
+
 $$
 W^{1+\epsilon}
 \left((SW^{-l})^{1/(l(l-1))}
 +W^{-1/(l(l-1))}+S^{-2/(l^2(l-1))}\right).
 $$
+
 Here one translates the interval, reversing the sign of the
 phase if necessary. With the derivative bound fixed, all three
 terms of the original estimate are increasing in the length,
@@ -571,14 +599,16 @@ so the ambient scale suffices. This saves a fixed power of $n$
 for sufficiently small fixed $\epsilon>0$.
 
 For completeness let $\Lambda$ be the von Mangoldt function,
-$\mu$ the Möbius function and $*$ Dirichlet convolution. Split
+$\mu$ the Möbius function and $\ast$ Dirichlet convolution. Split
 each function into subscripts $1,2$ at $\lfloor X^{1/3}\rfloor$,
 with subscript one the initial segment. The identities
-$\mu*\log=\Lambda$, $1*\Lambda=\log$ give
+$\mu\ast\log=\Lambda$, $1\ast\Lambda=\log$ give
+
 $$
-\Lambda=\mu_1*\log+\Lambda_1-\mu_1*1*\Lambda_1
-+\mu_2*1*\Lambda_2.
+\Lambda=\mu_1\ast\log+\Lambda_1-\mu_1\ast1\ast\Lambda_1
++\mu_2\ast1\ast\Lambda_2.
 $$
+
 The second term vanishes on the interval. In the first and third,
 group the short factors into $t\le X^{2/3}$ with coefficients bounded
 by $1+\log t$. The inner phase $g(z)=f(tz)$ at $W=X/t$ satisfies
@@ -586,7 +616,7 @@ the derivative condition with $S=R$. Partial summation removes a
 possible $\log z$, and summing $X/t$ with logarithmic losses
 preserves a power saving.
 
-In the last term split the variable $m$ of $\mu_2*1$ into dyadic
+In the last term split the variable $m$ of $\mu_2\ast1$ into dyadic
 ranges $m\asymp W$. The other variable $z$ is at scale $V=X/W$,
 and both scales are $\gg X^{1/3}$. Cauchy–Schwarz in $m$ costs
 a first squared factor $O(W\log^3 X)$, since the coefficients are
@@ -616,7 +646,7 @@ used above. Only fixed bands and frequencies were used.
 ### Removing the gap restriction
 
 In fact at all sufficiently large $n$, **every** Brown pair $k<n$
-has $D\in\{8,16\}$. To see this suppose there were an unbounded
+has $D\in\lbrace8,16\rbrace$. To see this suppose there were an unbounded
 sequence with $D=4$ and pass to a subsequence on which $k/n\to c$.
 The case $c=1$ is settled above. In what follows use weights
 $e_n(p)\log p/L$ throughout, so either neighbor at $n$ has mass
@@ -626,11 +656,13 @@ For $0<c<1$ we will find odd primes with $e_n$ odd and $4\mid e_k$,
 and vice versa. By (6) each index then has one neighbor with label
 zero and one with odd label. All primes with residues
 $(x,y)=(e_n,e_k)\bmod4$ in
+
 $$
-\mathcal B_\sigma=\{(x,y):x\ne0,\ x\ne\sigma y\},
+\mathcal B_\sigma=\lbrace(x,y):x\ne0,\ x\ne\sigma y\rbrace,
 \qquad \sigma=1\ \text{or}\ -1,
 \tag{12}
 $$
+
 must go to the zero-labeled neighbor at $n$, for the sign given
 by the quotient of the two odd labels. It suffices to show that
 **each** of these sets has limiting lower mass greater than $1/2$.
@@ -661,10 +693,12 @@ On bands $x>\beta$ all the $w$ terms vanish in this same sense.
 The single list $n/(4Q_0p^i)$ modulo one is uniform by the
 one-scale frequency estimate. Hence the residue pair is distributed
 as the sum of $J$ independent copies modulo four of
+
 $$
 (\lfloor j/P_0\rfloor,\lfloor j/Q_0\rfloor)\pmod4,
 \quad 0\le j<4P_0Q_0\text{ uniform}.
 $$
+
 Indeed divide the unit interval into $4P_0Q_0$ parts to histogram
 $(\lfloor4Q_0s\rfloor,\lfloor4P_0s\rfloor)\bmod4$.
 
@@ -729,10 +763,12 @@ $(1-5^{-j})9/16$. The bands with $J=1$, $J=2$ and $J\ge3$
 have lengths $1/2,1/6,1/3$. Replacing any part by independent
 uniform residues can only improve these lower bounds. Thus the
 mass is at least
+
 $$
 \frac12\frac9{20}+\frac16\frac{27}{50}
 +\frac13\frac{279}{500}=\frac{501}{1000}>\frac12.
 $$
+
 This concludes the positive-ratio cases.
 
 **Vanishing ratio.** Pass to a subsequence with
@@ -751,12 +787,14 @@ Their mass tends to $3/4$ by B8.23, a final contradiction.
 
 Let $a,b$ be any nonzero elements of a field $K$ of characteristic
 zero, and $N=ab$. Then
+
 $$
 K[X]/(X^4-N)\simeq K[Y]/(Y^4-N/b^2)
 \quad\Longleftrightarrow\quad
 \text{one of }a,-a,b,-b\text{ is a square in }K.
 \tag{13}
 $$
+
 The algebras are compared over $K$, allowing products of fields.
 For sufficiency, if $\pm b=t^2$ use $Y=X/t$. If $\pm a=t^2$
 use $Y=t/X$. Each image generates.
@@ -829,7 +867,7 @@ bounds the number of Brown indices.
   *Illinois Journal of Mathematics* **19**, 292–301, Theorem 1.
   This is the factorial-quotient input to §4 via the preceding paper.
 * D. R. Heath-Brown (2016),
-  [A new $k$-th derivative estimate for exponential sums via Vinogradov's mean value](https://arxiv.org/abs/1601.04493v3),
+  A new $k$-th derivative estimate for exponential sums via Vinogradov's mean value ([paper](https://arxiv.org/abs/1601.04493v3)),
   arXiv preprint, Theorem 1, p. 3.
 * James S. Milne (1986),
   [Jacobian varieties](https://doi.org/10.1007/978-1-4613-8655-1_7),

@@ -9,9 +9,9 @@ registry status. The two exact computations are registered separately.
 Lean checks the algebraic norm identities in A10.72. The only conjectural inputs
 are B3.15 in A10.68–69 and ordinary integer abc in A10.71.
 
-Set \(T=n!+1\), \(F_{n,c}(w)=(w^2-c)^2-T\). A supported modulus has all prime
-divisors at most \(n\), without a bound on their exponents. Throughout the
-local results \(n\ge8\). Write \(v_p\) for the normalized prime valuation,
+Set $T=n!+1$, $F_{n,c}(w)=(w^2-c)^2-T$. A supported modulus has all prime
+divisors at most $n$, without a bound on their exponents. Throughout the
+local results $n\ge8$. Write $v_p$ for the normalized prime valuation,
 and say a shift passes locally if every supported modulus admits a root.
 Such roots may be different for different moduli.
 
@@ -21,18 +21,18 @@ Such roots may be different for different moduli.
 rules determine the first exponent k >= 1 at which F has no root modulo
 p^k, or determine that all powers pass. Put H=c^2-T.
 
-At odd p use \(\chi_p\), the Legendre symbol including zero.
+At odd p use $\chi_p$, the Legendre symbol including zero.
 
-- If either \(\chi_p(c-1)\) or \(\chi_p(c+1)\) equals +1, all powers pass.
+- If either $\chi_p(c-1)$ or $\chi_p(c+1)$ equals +1, all powers pass.
 - If both are -1, the first failure is k=1.
 - Otherwise exactly one is zero and the other is -1. If H=0 all powers
   pass. If H is nonzero let h=v_p(H), U=H/p^h. All powers pass exactly
-  when h is even and \(\chi_p(2cU)=1\). Otherwise the first failure is k=h+1.
+  when h is even and $\chi_p(2cU)=1$. Otherwise the first failure is k=h+1.
 
 At p=2, if c is even, all powers pass exactly for c=0 or 2 modulo 8,
 and the other two even classes first fail at k=4. If c is odd and H=0,
 all pass. Otherwise let h=v_2(H), s=-1 for c=1 modulo 4 and s=+1 for
-c=3 modulo 4. Set \(U\equiv (H/2^h)(c-s)/2\pmod8\) (the second factor
+c=3 modulo 4. Set $U\equiv (H/2^h)(c-s)/2\pmod8$ (the second factor
 is the integer (c-s)/2). Then h>=3 and the first failure is
 
 | Condition | First failing k |
@@ -49,11 +49,13 @@ valuation information. The norm H supplies it without computing r.
 **Proof.** For odd p, T=1 mod p, and simple Hensel lifting gives the two
 roots r and -r in Z_p with r=1 mod p. For p=2, v_2(n!)>=7; the unit-square
 criterion gives a root r=1 mod 4, necessarily with
-\(v_2(r-1)=v_2(n!)-1\ge6\), since v_2(r+1)=1.
+$v_2(r-1)=v_2(n!)-1\ge6$, since v_2(r+1)=1.
 For either p,
-\[
+
+$$
 F=(w^2-(c+r))(w^2-(c-r)),\qquad H=(c+r)(c-r).
-\]
+$$
+
 The two roots of T are the only roots in the integral domain Z_p.
 All finite powers pass iff a p-adic root exists, by compactness:
 the nonempty closed sets of possible w modulo successively higher powers
@@ -92,19 +94,23 @@ an analytic hypothesis. CRT combines the separately passing prime powers.
 ### A10.61 Exact local densities, including singular branches
 
 **Plain statement:** Fix n>=8. For odd primes p define
-\[
+
+$$
 S_p=\chi_p(2)+\chi_p(-2),\quad
 w_p=(p-3+S_p)/4,\quad b_p=(2-S_p)/2.
-\]
+$$
+
 Let d_p(k) be the fraction of all c modulo p^k passing the quartic test.
 Then the density of full p-adic passage is
-\[
+
+$$
 d_p=\frac{3p^2+(2+S_p)p+1}{4p(p+1)}\quad(p\text{ odd}),\qquad d_2=1/3.
-\]
-The prime-test densities are \(d_p(1)=(3p+3-S_p)/(4p)\) for odd p,
-and \(d_2(1)=1\). These numbers are independent of n once p<=n, n>=8.
+$$
+
+The prime-test densities are $d_p(1)=(3p+3-S_p)/(4p)$ for odd p,
+and $d_2(1)=1$. These numbers are independent of n once p<=n, n>=8.
 For fixed n the natural density of integer shifts c passing all supported
-moduli exists and equals \(D(n)=\prod_{p\le n}d_p\).
+moduli exists and equals $D(n)=\prod_{p\le n}d_p$.
 
 **Proof idea:** Count forbidden and singular residue classes first; then
 use the exact distribution of valuations among squares in Z_p.
@@ -120,18 +126,22 @@ singular classes have a nonsquare other target.
 
 The additive Haar measure (unit mass on Z_p) of p-adic squares at odd
 p is
-\[
+
+$$
 s_p=\sum_{j\ge0}\frac{p-1}{2p^{2j+1}}=\frac p{2(p+1)}.
-\]
+$$
+
 In each bad singular class, translation by its chosen root gives all
 of p Z_p uniformly. The square density in that class, in the ambient
-measure, is \(s_p-(p-1)/(2p)=1/(2p(p+1))\).
+measure, is $s_p-(p-1)/(2p)=1/(2p(p+1))$.
 All other classes passing mod p pass in full by simple lifting. Hence
-\[
+
+$$
 d_p=1-(w_p+b_p)/p+b_p/(2p(p+1)).
-\]
+$$
+
 Simplification gives the displayed formula. At 2 the square measure is
-\(\sum_{j\ge0}2^{-2j-3}=1/6\). The two translates by +/-r are disjoint
+$\sum_{j\ge0}2^{-2j-3}=1/6$. The two translates by +/-r are disjoint
 already modulo 4: a difference of squares cannot equal 2 modulo 4.
 The union has measure 1/3.
 
@@ -152,37 +162,47 @@ about factorial roots or a moving c-window.
 ### A10.62 Finite-depth error and prime-only asymptotics
 
 **Plain statement:** For odd p let
-\[
+
+$$
 s_p(k)=p^{-k}+\sum_{j=0}^{\lceil k/2\rceil-1}\frac{p-1}{2p^{2j+1}}.
-\]
-Then \(d_p(k)=d_p+b_p(s_p(k)-s_p)\), with
-\[
+$$
+
+Then $d_p(k)=d_p+b_p(s_p(k)-s_p)$, with
+
+$$
 s_p(k)-s_p=
 \begin{cases}
 \frac{p+2}{2(p+1)}p^{-k},&k\ \text{even},\\
 \frac{2p+1}{2(p+1)}p^{-k},&k\ \text{odd}.
 \end{cases}
-\]
+$$
+
 For p=2, d_2(1)=d_2(2)=1, and for k>=3,
-\[
+
+$$
 d_2(k)=
 \begin{cases}
 1/3+(16/3)2^{-k},&k\ \text{odd},\\
 1/3+(20/3)2^{-k},&k\ \text{even}.
 \end{cases}
-\]
-Put \(D_k(n)=\prod_{p\le n}d_p(k)\). For k>=3 and every n>=8,
-\[
-0\le \log(D_k(n)/D(n))\le36\,2^{-k}.
-\]
+$$
+
+Put $D_k(n)=\prod_{p\le n}d_p(k)$. For k>=3 and every n>=8,
+
+$$
+0\le \log(D_k(n)/D(n))\le36\thinspace2^{-k}.
+$$
+
 In particular a common finite depth approximates full local density
 uniformly in n, although not the exact set (A10.67).
 There exist positive absolute constants C_1,C_2 such that, as n tends to
 infinity,
-\[
+
+$$
 D_1(n)\sim C_1(3/4)^{\pi(n)-1}\log n,\qquad
 D(n)\sim C_2(3/4)^{\pi(n)-1}(\log n)^{-1/3}.
-\]
+$$
+
 Thus D(n)/D_1(n) is asymptotic to a positive constant times
 (log n)^(-4/3), unconditionally.
 
@@ -209,12 +229,14 @@ bounded by all integers j>=3, gives <=4*(3^(-k)+3^(1-k)/(k-1))
 <=16*3^(-k) for k>=2. The asserted bound follows.
 
 Finally,
-\[
+
+$$
 \begin{aligned}
 \log(d_p(1)/(3/4))&=(3-S_p)/(3p)+O(p^{-2}),\\
 \log(d_p/(3/4))&=(S_p-1)/(3p)+O(p^{-2}).
 \end{aligned}
-\]
+$$
+
 The errors are absolutely summable. Mertens' second theorem gives
 sum_{p<=n} 1/p=log log n+B+o(1); the sum of S_p/p converges since
 S_p is the sum of two nonprincipal quadratic characters of modulus 8.
@@ -252,12 +274,12 @@ The computation is unconditional and does not by itself prove A10.60.
 **Plain statement:** Unconditionally, for every n>=16, 1<=u<=n,
 and epsilon in {-1,+1}, put c=u^2+epsilon. Every supported prime power
 passes except possibly those based on an odd prime p dividing u with
-n/3<p<=n and \(\chi_p(2\epsilon)=-1\). At these primes the following
+n/3<p<=n and $\chi_p(2\epsilon)=-1$. At these primes the following
 two bands give the exact decision.
 
 - n/2<p<=n: necessarily u=p. If chi(2epsilon)=-1, first failure is p^2.
 - n/3<p<=n/2: u=jp, j=1 or 2, and r=n-2p. Put
-  \(L=j^2-\epsilon\,r!\pmod p\). If chi(2epsilon)=-1 and L is nonzero
+  $L=j^2-\epsilon\thinspace r!\pmod p$. If chi(2epsilon)=-1 and L is nonzero
   nonsquare, the first failure is p^3. If L is a nonzero square all
   powers pass. If L=0, use H=c^2-T and the odd singular criterion
   of A10.60; v_p(H)>=3 when H is nonzero.
@@ -271,7 +293,7 @@ two bands of factorial valuations can interfere for u<=n.
 
 **Proof.** Put E=v_p(n!), and use r_p=1 mod p with r_p^2=T (at 2
 take r_2=1 mod 4). The primary square target is
-\(u^2-\epsilon(r_p-1)\), and the other is \(u^2+\epsilon(1+r_p)\).
+$u^2-\epsilon(r_p-1)$, and the other is $u^2+\epsilon(1+r_p)$.
 At odd p, v_p(r_p-1)=E. If p does not divide u, or more generally
 E>2v_p(u), the primary target has square leading unit and even valuation.
 For odd p<=n/3 and v_p(u)=1, E>=3. If a=v_p(u)>=2 then n>=p^a,
@@ -287,9 +309,11 @@ The second target is a unit with symbol chi(2epsilon). If it is
 nonsquare, use the primary one. In the first band E=1<2, so the
 primary target has odd valuation 1 and fails at p^2.
 In the second band E=2. Wilson's theorem gives
-\[
+
+$$
 n!/p^2\equiv 2((p-1)!)^2 r!\equiv2r!\pmod p.
-\]
+$$
+
 Indeed the two removed p-multiples contribute 1 and 2, the two complete
 nonzero residue blocks each contribute (p-1)!, and the remaining block
 r!. Since (r_p-1)(r_p+1)=n!, the primary target after division by p^2
@@ -303,11 +327,13 @@ cutoff on that cancellation is assumed in the proof.
 **Plain statement:** Let b_epsilon(n) be the smallest u in [1,n] for
 which c=u^2+epsilon fails a supported prime power, or n+1 if none.
 For each sign, unconditionally,
-\[
+
+$$
 b_\epsilon(n)>n/3,\quad
 \liminf_{n\to\infty} b_\epsilon(n)/n=1/3,\quad
 \limsup_{n\to\infty} b_\epsilon(n)/n\le1/2.
-\]
+$$
+
 Eventually b_epsilon(n) is a prime. In particular no universal
 guarantee of special-shift lifting for u<=alpha*n with alpha>1/3
 can hold for all sufficiently large n.
@@ -405,11 +431,12 @@ are about unbounded u at fixed n, not the finite scan u<=n.
 ### A10.68 Radical-sensitive signed Chebotarev with reduced ramification
 
 **Plain statement:** Assume B3.15. For a nonspecial c with |c|>=2,
-let \(R=\operatorname{rad}_{\rm odd}(c^2-1)\). Let U be the product
+let $R=\operatorname{rad} _ {\rm odd}(c^2-1)$. Let U be the product
 of the odd primes dividing (c-1)(c+1) whose valuations in both
 c-1 and c+1 are even. The empty product is 1. There is an odd
 simultaneous nonresidue witness q for the raw radicands satisfying
-\[
+
+$$
 \sqrt q<
 \begin{cases}
 8\log R+27,&U=1,\ c\text{ even},\\
@@ -417,7 +444,8 @@ simultaneous nonresidue witness q for the raw radicands satisfying
 16\log R+48,&U>1,\ c\text{ even},\\
 16\log R+70,&U>1,\ c\text{ odd}.
 \end{cases}
-\]
+$$
+
 Thus a shift passing the primes <=n forces the same bounds on sqrt n,
 with strict inequality. Uniformly sqrt n <16 log R+70
 <=32 log(|c|+1)+70. This improves the constant 84 of A10.52 and
@@ -474,9 +502,11 @@ and never assumes a sign condition on the auxiliary automorphism.
 2<=|c|<=n^2+1, a shift passes every supported modulus iff
 c=u^2+epsilon with 1<=u<=n, epsilon in {-1,+1}, and all of the
 two-band tests in A10.64 pass. In particular for
-\[
+
+$$
 2\le |c|\le \lfloor n/3\rfloor^2+1
-\]
+$$
+
 the surviving shifts are exactly the special positive shifts.
 The asymptotic constant 1/9 in this last quadratic radius cannot
 be increased to any larger constant uniformly for all large n,
@@ -491,10 +521,12 @@ For |c|<=n^2+1, |c|+1<=(n+1)^2, so a nonspecial witness has
 sqrt q <64 log(n+1)+70. For x>=2^20 put y=sqrt x>=1024.
 Using log(x+1)<=log(2x)=log2+2log y and
 log(y/1024)<=y/1024-1, we get
-\[
+
+$$
 64\log(x+1)+70\le64(21\log2)+y/8-128+70
 < y/8+882.8<y.
-\]
+$$
+
 The final strict inequality holds at y=1024 and persists as y
 increases. Hence q<n for every nonspecial shift in this window.
 Every special shift in the window has u<=n (the next possible
@@ -516,10 +548,12 @@ linear window without GRH.
 
 (ii) Let I be any interval of N consecutive integers and A its
 shifts passing all primes <=n. For real Q with 11<=Q<=n,
-\[
+
+$$
 |A|\le \frac{Q^2+2\pi N}{1+\sum_{p\le Q} w_p/(p-w_p)}
 \le \frac{7(Q^2+2\pi N)}{\pi(Q)-4},
-\]
+$$
+
 where w_2=0, w_p is as in A10.61 and pi(Q) counts primes
 (the unadorned pi in 2*pi*N is the circle constant). In particular,
 if floor(sqrt N)<=n and N is sufficiently large, |A|=O(sqrt N log N).
@@ -578,13 +612,15 @@ epsilon=+/-1 and u^2+epsilon>=2, define A=m+epsilon,
 B=m-epsilon, a=W-u, b=W+u, D=u^2+2epsilon,
 g=gcd(a,b), h=gcd(B,D). Then W>u, A=ab, n!=AB, W^2=B+D,
 g divides 2u, h divides D, and
-\[
+
+$$
 \operatorname{rad}(A)>
  \frac{(b/(gK_\delta))^{1/(1+\delta)}}{\operatorname{rad}(2u)},\qquad
 \operatorname{rad}(B)>
  \frac{(W^2/(hK_\delta))^{1/(1+\delta)}}
  {\operatorname{rad}(D)\operatorname{rad}(W)}.
-\]
+$$
+
 Here D>0 by the stated range. The inequalities impose separate
 necessary lower bounds on the two prime supports of the factorial;
 their radical product is exactly 2 times the primorial through n.
@@ -612,10 +648,12 @@ No number-field abc or unpublished announced statement is used.
 
 **Plain statement:** For integers w,c,r,T with r^2=T, the two
 identities
-\[
+
+$$
 (w^2-c)^2-T=(w^2-(c+r))(w^2-(c-r)),\quad
 c^2-T=(c+r)(c-r)
-\]
+$$
+
 hold.
 
 **Proof idea:** Substitute T=r^2 and expand. This checks only
@@ -630,7 +668,7 @@ The declaration passed the pinned project build and axiom audit.
 
 The exact local criterion now applies without a bound on c, while
 the GRH classification extends to a quadratic window. The upper-band
-frontier is governed by shifted factorial residues \(1-\epsilon r!\)
+frontier is governed by shifted factorial residues $1-\epsilon r!$
 rather than by the ordinary prime witnesses. A uniform theorem on
 these residues in the narrow bands near n/3 could prove
 b_epsilon(n)/n -> 1/3, or disprove that limit. The current finite

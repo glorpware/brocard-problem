@@ -4,21 +4,21 @@
 
 This branch records an unconditional written proof of
 
-\[
-B(X)=\#\{n\in\mathbb Z_{>0}:n\le X,
-n!+1=m^2\text{ for some }m\in\mathbb Z\}
+$$
+B(X)=\operatorname{card}\lbrace n\in\mathbb Z_{>0}:n\le X,
+n!+1=m^2\text{ for some }m\in\mathbb Z\rbrace
 \ll(1+\log X)^3\qquad(X\ge1).
-\]
+$$
 
 It also records a separate extension: for every fixed polynomial
-\(P\in\mathbb Z[x]\) of degree at least two and fixed
-\(s\in\mathbb Z\setminus\{0\}\),
+$P\in\mathbb Z[x]$ of degree at least two and fixed
+$s\in\mathbb Z\setminus\lbrace0\rbrace$,
 
-\[
-\#\{n\in\mathbb Z_{>0}:n\le X,
-P(x)=s n!\text{ for some }x\in\mathbb Z\}
+$$
+\operatorname{card}\lbrace n\in\mathbb Z_{>0}:n\le X,
+P(x)=s n!\text{ for some }x\in\mathbb Z\rbrace
 \ll_{P,s}(1+\log X)^3.
-\]
+$$
 
 These are **`derived` claims** in the project's vocabulary: written
 deductions that passed fresh independent AI hostile review. They are not

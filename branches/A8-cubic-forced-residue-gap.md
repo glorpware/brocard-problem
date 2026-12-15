@@ -23,20 +23,20 @@ factorials and forced residues were not computed.
 
 For `n >= 4`, put
 
-\[
+$$
 N=n!/4,\qquad f(T)=T^6-T^3,\qquad e_p=v_p(N),\qquad
-D=\prod_{\substack{p\equiv2\pmod3\\3\nmid e_p}}p^{e_p}.
-\]
+D=\prod_{\substack{p\equiv2\pmod3\cr3\nmid e_p}}p^{e_p}.
+$$
 
 The product includes complete prime-power blocks and only primes with positive
 valuation. Thus `D` is a unitary divisor of `N`: `gcd(D,N/D)=1`, and
 `gcd(D,3)=1`. A8.57 proves `D>1` for every factorial instance here.
 The signed encoding is
 
-\[
+$$
 t=u\quad\text{for }N=u^3(u^3-1),\qquad
 t=-u\quad\text{for }N=u^3(u^3+1).
-\]
+$$
 
 In both cases `|t| >= 2`. A prime block contributing to `D` cannot divide
 `t^3`, because its exponent is not divisible by three. Its prime is
@@ -47,16 +47,16 @@ In both cases `|t| >= 2`. A prime block contributing to `D` cannot divide
 For `M_k=D^k`, let `0 <= r_k < M_k` be the unique root satisfying
 `r_k=1 mod D` and `f(r_k)=N mod M_k`, and put
 
-\[
+$$
 s_k=\min(r_k,M_k-r_k),\qquad B=(8N/7)^{1/6}.
-\]
+$$
 
 The recurrence and its hypotheses are those of A8.57:
 
-\[
+$$
 r_1=1,\qquad
-r_{k+1}=r_k+D^k\left(\frac{N-f(r_k)}{D^k}\,3^{-1}\bmod D\right).
-\]
+r_{k+1}=r_k+D^k\left(\frac{N-f(r_k)}{D^k}\thinspace3^{-1}\bmod D\right).
+$$
 
 The division is exact before taking the residue. The inverse is modulo `D`.
 The derivative is `3 mod D` on this class, which gives one lift at each step.
@@ -79,11 +79,11 @@ the same congruence permits a nonzero multiple of `D^k` between `f(z)` and
 
 **Published input, source inspected.** For a rational prime `p`,
 
-\[
+$$
 p=x^2+27y^2\text{ for integers }x,y
 \quad\Longleftrightarrow\quad
 p\equiv1\pmod3\text{ and }2\text{ is a cube modulo }p.
-\]
+$$
 
 Source: Stefan Wewers, *Algebraic Number Theory*, university lecture notes,
 Ulm, version 9 February 2014, Corollary 3.5.13 and its proof, printed page 119
@@ -99,16 +99,16 @@ directly, without relying on this input for those selected indices.
 
 **Plain statement:** Let `p>3` be prime, `3 | p-1`, and suppose
 
-\[
+$$
 2^{(p-1)/3}\not\equiv1\pmod p.\tag{W}
-\]
+$$
 
 At `n=p-1`, there is no integer `t` satisfying `4f(t)=n!`, and hence no
 cubic adjacent factor of `N`. Moreover, for the full forced divisor `D`,
 
-\[
+$$
 7s_k^6>8N\qquad\text{whenever }D^k>N.\tag{R}
-\]
+$$
 
 For `n>=22500`, the pre-existing A8.57 bound makes
 `k=ceil(5 log n)` sufficient, with natural logarithm. This bound concerns
@@ -117,9 +117,9 @@ the number of lifts, not the cost of computing integers of factorial size.
 **Proof idea:** Wilson's theorem gives `n! = -1 mod p`. A putative signed solution
 therefore satisfies
 
-\[
+$$
 (2t^3-1)^2=4f(t)+1\equiv0\pmod p.
-\]
+$$
 
 In the field `F_p`, this forces `2t^3=1`, so `t` is nonzero. Raising to
 `(p-1)/3` and using Fermat's theorem gives
@@ -146,22 +146,22 @@ infinitely many such primes.
 
 **Proof idea:** In fact, for any prime `p=1+3q^2`,
 
-\[
+$$
 2\text{ is a cube modulo }p\quad\Longleftrightarrow\quad3\mid q.
-\]
+$$
 
 For the forward implication, A8.63 would give
 `p=x^2+27y^2`. Put `d=3y`. Comparing with `p=1+3q^2`, the exact identity
 
-\[
+$$
 3\big((qx)^2-d^2\big)=p(x^2-1)
-\]
+$$
 
 shows `p | (qx-d)(qx+d)`, since `p != 3`. For either sign, another identity is
 
-\[
+$$
 p^2-3(qx\pm d)^2=(x\mp3qd)^2\ge0.
-\]
+$$
 
 Thus `|qx-d|` and `|qx+d|` are at most `p/sqrt(3)`, strictly below `p`.
 Since a prime divides their product, one is zero. It follows that
@@ -179,42 +179,42 @@ essential both here and in the preceding Wilson argument.
 **Plain statement:** Put `n=3*2^m`, with integer `m>=6`. Then the full
 forced divisor satisfies
 
-\[
+$$
 2^{n-4}\mid D,\qquad D^{m+1}>N.\tag{H}
-\]
+$$
 
 If additionally `p=n+1` is prime and (W) holds, the size inequality fails
 at depth `m+1` and every later depth. If `m=2h` is even, primality alone
 supplies (W) by A8.65. In particular,
 
-\[
+$$
 n=3\cdot4^h,\quad h\ge3,\quad n+1\text{ prime}
 \quad\Longrightarrow\quad
-7s_{2h+1}^{\,6}>8N.
-\]
+7s_{2h+1}^{\thinspace6}>8N.
+$$
 
 **Proof idea:** Directly summing the binary Legendre terms,
 
-\[
+$$
 v_2(n!)=3(2^m-1)+1=n-2,\qquad v_2(N)=n-4\equiv2\pmod3.
-\]
+$$
 
 Thus the complete block `2^(n-4)` contributes to `D`. Arithmetic-geometric
 mean applied to `1,...,n`, and then `7^6=117649<131072=2^17`, gives
 
-\[
+$$
 N<n!\le\left(\frac{n+1}{2}\right)^n
 \le(7\cdot2^{m-2})^n
 <2^{n(m+5/6)}.
-\]
+$$
 
 For `m=6`, `2^(m-1)>=4(m+1)` reads `32>=28`; induction preserves the
 inequality for every larger `m`. Consequently
 
-\[
+$$
 n/6=2^{m-1}\ge4(m+1),\qquad
 n(m+5/6)\le(n-4)(m+1),
-\]
+$$
 
 which proves (H). All comparisons can alternatively be raised to the sixth
 power to use integer exponents only. The rejection now follows from A8.64
@@ -223,10 +223,10 @@ and A8.57's finite converse. No prime-distribution estimate is used in (H).
 **Exact coverage inside the requested gap.** One explicit subfamily lying
 wholly between the two A8 bounds is
 
-\[
-\mathcal F_0=\{\,3\cdot4^h:13\le h\le9500,
-\quad3\cdot4^h+1\text{ is prime}\,\}.
-\]
+$$
+\mathcal F_0=\lbrace\thinspace3\cdot4^h:13\le h\le9500,
+\quad3\cdot4^h+1\text{ is prime}\thinspace\rbrace.
+$$
 
 Indeed `3*4^13=201326592>10^8`, while `log 3<2` and `log 2<7/10` give
 `log(3*4^h)<13302<13500` at `h<=9500`. The theorem covers every member
@@ -263,16 +263,16 @@ inconclusive; they are not solutions or failures of the theorem.
 
 For a concrete example beyond the old reported search, take
 
-\[
+$$
 n=3\cdot2^{66}=221360928884514619392,\quad
 p=221360928884514619393.
-\]
+$$
 
 The Proth witness is `5`, and the exact nontrivial cubic-character value is
 
-\[
+$$
 2^{(p-1)/3}\bmod p=110680464429372407808.
-\]
+$$
 
 The forced-residue guarantee is `k=67`. The largest selected even-exponent
 example is `n=3*2^3912`, with guarantee `k=3913`.
@@ -289,10 +289,10 @@ This also shows why the equality is a certificate, not a probable-prime test.
 implements repeated squaring and Euclid's algorithm with GMP integers. It
 uses the full Lucas criterion and the exact factorization `p-1=2^m*3`:
 
-\[
+$$
 b^{p-1}=1\pmod p,\qquad
 \gcd(b^{(p-1)/2}-1,p)=\gcd(b^{(p-1)/3}-1,p)=1.
-\]
+$$
 
 For each prime divisor `ell` of `p`, these conditions force the order of
 `b mod ell` to be all of `p-1`, so `p-1 | ell-1` and `ell>=p`. Thus `p`
@@ -318,9 +318,9 @@ size interval does not turn a passing size test into an exact decision.
 
 **Proof idea:** Because `D` is unitary, the second lift digit
 
-\[
+$$
 j=((N/D)3^{-1}\bmod D)
-\]
+$$
 
 is a unit modulo `D`. Thus `1<=j<=D-1`, and
 `r_2=1+Dj` gives `s_2>=D-1`. This merely recovers the forced-linear-factor
@@ -329,9 +329,9 @@ Any stronger shallow bound must use more arithmetic than unitarity alone.
 
 **Arbitrarily many depths, positive representative.** For `K>=3`, put
 
-\[
+$$
 a=3+2^{K-2},\qquad N=26\cdot3^a=2\cdot13\cdot3^a.
-\]
+$$
 
 Here the full forced divisor is `D=2`. Each complete prime exponent
 (`1,1,a`) is nonzero modulo three. If `|t|>=2` and `f(t)=N`, a prime
@@ -342,9 +342,9 @@ dividing `|t|` must have total exponent `3v_p(t)` in `N`, because
 
 **Arbitrarily many depths, negative representative.** For `K>=2`, put
 
-\[
+$$
 a=3+2^{2K-2},\qquad N=28\cdot3^a=2^2\cdot7\cdot3^a.
-\]
+$$
 
 The full forced divisor is `D=4`. The same prime-exponent argument excludes
 solutions, but `N=f(-3)=756 mod 4^K`. As `-3=1 mod 4`, the forced root is
@@ -356,10 +356,10 @@ assertion that a single nonsolution stays at distance three at all depths.
 **A unique small representative just below the exact-decision threshold.**
 Consider
 
-\[
+$$
 N=16777972=4\cdot4194493,\quad D=4,\quad k=12,\quad
 M=16777216=N-756.
-\]
+$$
 
 The odd factor is prime and `1 mod 3`; exact trial division is retained in
 the independent verifier. The forced root is `r=M-3`, so the nearest

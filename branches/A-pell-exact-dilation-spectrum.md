@@ -26,9 +26,9 @@ computation. No human review is claimed.
 **Plain statement:** For any positive nonsquare integer `F` and integers
 `A,B>0` with `A²-FB²=1`, the coefficient of its `a`th power satisfies
 
-\[
+$$
 \gcd(B_a,F)=\gcd(aB,F)\qquad(a\ge1).
-\]
+$$
 
 Writing `g=gcd(B,F)` and `F'=F/g`, the attainable gcds are exactly `g*d`
 for `d|F'`; the exponents giving each value have density `phi(F'/d)/F'`.
@@ -54,9 +54,9 @@ Brocard itself requires `B=1`. Coprimality alone allows `B>1`.
 **Plain statement:** If `n>=5`, `F=n!`, and `A,B>0` satisfy
 `A²-FB²=1`, then for every prime `p<=n` and every `a>=1`,
 
-\[
+$$
 v_p(B_a)=v_p(B)+v_p(a).
-\]
+$$
 
 Thus the possible internal valuation vectors are exactly the vectors
 coordinatewise above `(v_p(B):p<=n)`. The unit need not be fundamental
@@ -82,9 +82,9 @@ positive-depth signature of A6.48 holds for every `p|s` and no prime
 `n/2<q<=n` divides the fundamental base-order coefficient `y`.
 Equivalently, with `H(f)=h⁺(4Df²)`, it exists exactly when
 
-\[
+$$
 H(ps)=H(s)\quad\text{for every prime }p\le n.
-\]
+$$
 
 Each ratio is either one or `p`. At a terminal prime the smaller test
 `H(q)=q H(1)` is equivalent to `q|y` and excludes all coprime dilations,
@@ -118,10 +118,10 @@ or Lake executable was available, so no new `formalized` status is used.
 target-order generator `A+B sqrt(F)`. For every positive `n`-smooth
 integer `d` (every prime divisor at most `n`),
 
-\[
+$$
 t_{sd}=h\frac{d}{\gcd(d,B)},\qquad
 \frac{H(sd)}{H(s)}=\gcd(d,B).
-\]
+$$
 
 Consequently, if every immediate equality `H(ps)=H(s)` holds at
 `p<=n`, then `H(sd)=H(s)` for every such `d`. Deeper extensions within
@@ -148,10 +148,10 @@ smallest multiplier is 4301, so flatness does not imply a Brown solution.
 **Plain statement:** In the compatible case all coprime dilations have
 one ordered factorial-block assignment, and
 
-\[
+$$
 r_a\equiv r_1\pmod{F/2},\qquad B_a\equiv aB\pmod F
 \quad\text{when }\gcd(a,F)=1.
-\]
+$$
 
 Their multipliers attain every invertible residue modulo `F`. The next
 permitted target-order exponent after one is the first prime `q>n`,

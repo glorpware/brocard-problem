@@ -18,13 +18,13 @@ The [height-dependent argument](../docs/research/2026-12-11-probe-rank.md) gives
 
 ### R1.44 A short list of small products
 
-**Plain statement:** Suppose $\log m\le C_0 nL$ with $C_0$ fixed. For any fixed $A>0$, there are at most $n^{o(1)}$ relations of size at most $c\sqrt n\,M/L$ on offsets $2\le a\le n^A$, for a sufficiently small $c=c(A,C_0)>0$.
+**Plain statement:** Suppose $\log m\le C_0 nL$ with $C_0$ fixed. For any fixed $A>0$, there are at most $n^{o(1)}$ relations of size at most $c\sqrt n\thinspace M/L$ on offsets $2\le a\le n^A$, for a sufficiently small $c=c(A,C_0)>0$.
 
 **Proof idea:** Choose the side $m\pm1$ which receives more of the weight at primes up to $L$. Group the small relations according to their signs on these primes, with fewer than any fixed power of $n$ groups eventually. Within a group, average the characters and square. The small primes contribute order $nM$, whereas each distinct pair has a small difference whose bias is less than half that contribution. Only $O(L/M)$ members per group are possible.
 
 ### R1.45 Near independence at Brown height
 
-**Plain statement:** If $\log m\le C_0 nL$ for fixed $C_0$, the squareclass rank of $H_2,\ldots,H_{n-1}$ is $n-2-O_{C_0}(\sqrt n\,L/M)$. In particular this holds at every Brown root.
+**Plain statement:** If $\log m\le C_0 nL$ for fixed $C_0$, the squareclass rank of $H_2,\ldots,H_{n-1}$ is $n-2-O_{C_0}(\sqrt n\thinspace L/M)$. In particular this holds at every Brown root.
 
 **Proof idea:** The basis from R1.42 gives disjoint supports. At the cutoff of R1.44 the number of small basis supports is negligible. There are at most $n$ divided by that cutoff larger supports. This counts singleton squares as well as products.
 
@@ -36,7 +36,7 @@ The [height-dependent argument](../docs/research/2026-12-11-probe-rank.md) gives
 
 ### R1.47 A square test at infinity
 
-**Plain statement:** Let $I$ be a nonempty even set of $k$ distinct offsets from 2 through $n$ whose product is a square. If it is a relation, then $m\le(32n^2 W)^k$ with $W=8\operatorname{lcm}_{a\in I}a$, even without factorial divisibility.
+**Plain statement:** Let $I$ be a nonempty even set of $k$ distinct offsets from 2 through $n$ whose product is a square. If it is a relation, then $m\le(32n^2 W)^k$ with $W=8\operatorname{lcm} _ {a\in I}a$, even without factorial divisibility.
 
 **Proof idea:** Expand the square root of the product at infinity. Its polynomial part has bounded denominator since the leading coefficient is square. Beyond the stated height the first omitted terms are too small to separate two distinct multiples of the reciprocal denominator. Exact equality would produce an integer root of a nonzero polynomial whose coefficients are too small. The [proof and controls](../docs/research/2026-12-11-runge.md) explain why repeated or unrestricted offsets would fail.
 

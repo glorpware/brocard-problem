@@ -28,19 +28,19 @@ the project's additional standing hypotheses is needed.
 
 Let `D,F,Z,B,J,y` be integers satisfying
 
-\[
+$$
 D>0,\quad F=y^2,\quad B>0,\quad J>0,\quad Z>0,
 \quad D^2F=Z^2-B,\quad (Z-J)^2<D^2F.
-\]
+$$
 
 After replacing `y` by its nonnegative root, set `j=Z-Dy`. The upper identity
 and `B>0` give `Dy<Z`. If `Z>=J`, the strict lower bound and `Z-J>=0`
 give `Z-J<Dy`. If `Z<J`, the inequality `j<=Z<J` follows directly from
 `Dy>=0`. Consequently
 
-\[
+$$
 1\le j<J,\qquad D\mid Z-j,\qquad 2jZ-j^2=B.
-\]
+$$
 
 The residue condition is necessary: replacing the condition by `j=0` when
 `Z` is divisible by `D` would be incorrect. Strictness at the upper endpoint

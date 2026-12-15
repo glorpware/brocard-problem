@@ -60,39 +60,47 @@ Since $U\le T$ and $T=2+o(1)$ on the set, we have
 $X\ge2r-1/2+o(1)=7/20+o(1)$.
 
 Use $\lambda=2/5$, $D=1+\lambda^2$ and
+
 $$
- V(n)=\sum_{d\ge0}(-\lambda)^d Z(n-d),\qquad
+V(n)=\sum_{d\ge0}(-\lambda)^d Z(n-d),\qquad
  R(n)=V(n)-a(n)-\lambda a(n+1)+(1+\lambda)r .
 $$
+
 Then $V(n)+\lambda V(n-1)=Z(n)$, and (4) gives
 $\mathbb E V^2=1/(8(1-\lambda^2))+o(1)$ by absolute convergence.
 Expanding the square using $a(n)a(n+1)=0$ yields
+
 $$
- \mathbb E R^2=\frac1{8(1-\lambda^2)}
+\mathbb E R^2=\frac1{8(1-\lambda^2)}
    +r(D-(1+\lambda)^2r)-2X+r+o(1).
 $$
+
 At a selected $n$ we have $R(n)+\lambda R(n-1)=U(n)-u+o(1)$, with
-$u=1/2+D-(1+\lambda)^2r=827/1000$. The pairs $\{n-1,n\}$ are disjoint.
+$u=1/2+D-(1+\lambda)^2r=827/1000$. The pairs $\lbrace n-1,n\rbrace$ are disjoint.
 Cauchy–Schwarz therefore bounds $\mathbb E[a(U-u)^2]\le D\mathbb E R^2+o(1)$.
 For $y=2/3$, expanding at $u$ gives
+
 $$
- \mathbb E[a(U-y)^2]\le
+\mathbb E[a(U-y)^2]\le
  D\left(\frac1{8(1-\lambda^2)}+r(D-(1+\lambda)^2r)-2X+r\right)
  +2(u-y)X+r(y^2-u^2)+o(1)
  \le\frac{63711761}{2520000000}+o(1)<\frac{26}{1000}
 $$
+
 eventually, using $X\ge7/20+o(1)$ since its coefficient is negative.
 
 For the reverse inequality let $t_q=\log q/\log H$ for primes $q$.
 Take $b=17/20$ and $A=(2-y-b)^2=841/3600$.
 Let $k$ count the prime factors in $(\sqrt H,H]$ with multiplicity.
 On each selected integer,
+
 $$
- (U-y)^2\ \ge\ (2-k)A
- -\sum_{\sqrt H<q\le H}v_q(n)\big[A-(2-y-t_q)^2\big]_+
+(U-y)^2\ \ge\ (2-k)A
+ -\sum_{\sqrt H<q\le H}v_q(n)\big[A-(2-y-t_q)^2\big] _ +
  -O(E(n)+\eta_N),
 $$
-where $E(n)=\sum_{q\le\sqrt H}(v_q(n)-1)_+t_q$ and
+
+where $E(n)=\sum_{q\le\sqrt H}(v_q(n)-1) _ +t_q$ and
 $\eta_N=\sup_{N<n\le N+H}|\log n/\log H-2|=o(1)$.
 Indeed for $k=0$ use $(2-y)^2\ge2A$. For $k=1$ the first two
 terms on the right give $\min(A,(2-y-t_q)^2)$ for the single prime.
@@ -102,17 +110,21 @@ and boundedness. For $k\ge2$ the proposed lower bound is nonpositive.
 We have $\mathbb E E(n)=o(1)$ by the same prime-power estimate as for $T$.
 Averaging and bounding both prime costs over the entire interval, the
 prime number theorem and partial summation give
+
 $$
- \mathbb E[a(U-y)^2]\ge
- (2r-\log2)A-\int_b^1\frac{A-(2-y-t)^2}{t}\,dt+o(1).
+\mathbb E[a(U-y)^2]\ge
+ (2r-\log2)A-\int_b^1\frac{A-(2-y-t)^2}{t}\thinspace dt+o(1).
 $$
+
 Indeed $t_q>1/2$ bounds the unweighted prime-power and rounding errors
 by twice their weighted counterparts. The first-power sums over
 $q$ have measure $dt/t$ in the limit.
 The integral is
+
 $$
- (A-(2-y)^2)\log(20/17)+2(2-y)(1-b)-(1-b^2)/2.
+(A-(2-y)^2)\log(20/17)+2(2-y)(1-b)-(1-b^2)/2.
 $$
+
 Using $\log2<694/1000$ and $\log(20/17)>1625/10000$ gives a lower
 bound $62689/2400000+o(1)>26/1000$ eventually, a contradiction.
 For the log inequalities use
@@ -146,14 +158,15 @@ nonconsecutive representative estimate in §1 supersedes this.
 In fact the total number of smooth integers on any interval as in §3.1
 is at most $(4/9+o(1))M$ even without requiring nonconsecutiveness.
 To see this take a subset of smooth integers of limiting density
-$r=4/9$ by thinning if necessary. Write $a$ for its indicator, $X=\mathbb
-E(aU)\ge2r-1/2+o(1)$ and $y=2/3$. Then by Cauchy–Schwarz on the complement
+$r=4/9$ by thinning if necessary. Write $a$ for its indicator, $X=\mathbb E(aU)\ge2r-1/2+o(1)$ and $y=2/3$. Then by Cauchy–Schwarz on the complement
 and (4),
+
 $$
- \mathbb E[a(U-y)^2]\le
+\mathbb E[a(U-y)^2]\le
  3/8-\frac{(1/2-X)^2}{1-r}-2yX+ry^2+o(1)
  \le 103/3240+o(1).
 $$
+
 The quadratic decreases for $X\ge2r-1/2$. The lower estimate from
 §1, which uses only smoothness, with exactly the same
 $y,b,A$ and log bounds, is $2281303/64800000+o(1)$, strictly larger.
@@ -189,9 +202,11 @@ the exceptional primes are sparse by the fixed sieve.
 
 Average over $N<n\le N+H$. Use $T$ of §3.1 and for fixed
 $0<t<(1+\delta)/2$ put
+
 $$
- P=H^t,\qquad U(n)=\sum_{q\le P,\ q\mid n}\frac{\log q}{\log H}
+P=H^t,\qquad U(n)=\sum_{q\le P,\ q\mid n}\frac{\log q}{\log H}
 $$
+
 over primes. The identical first moment proof gives $\mathbb E T=1+o(1)$,
 $\mathbb E U=t+o(1)$, and smoothness gives
 $\mathbb E(aT)=\beta\theta+o(1)$.
@@ -203,19 +218,22 @@ $\sqrt{s(1+P^2\log H/H)}$. Write
 $\overline U(n)=D^{-1}\sum_{d=1}^D U(n+d)$.
 Shifting $a$ by $d$ changes at most $2m d$ positions. Since $U$ is
 bounded on the enlarged interval by $\log(N+H+D)/\log H=O(1)$,
+
 $$
- |\mathbb E(aU)-\mathbb E(a\overline U)|\ll mD/H=o(1).
+|\mathbb E(aU)-\mathbb E(a\overline U)|\ll mD/H=o(1).
 $$
 
 For completeness the needed large-sieve estimate follows by geometric
 sums. Write $e(x)=\exp(2\pi i x)$,
 $F(x)=D^{-1}\sum_{d=1}^D e(dx)$ and $w_q=\log q/\log H$.
 Expand each divisibility indicator by roots of unity to get
+
 $$
- \overline U(n)-\sum_{q\le P}w_q/q
+\overline U(n)-\sum_{q\le P}w_q/q
  =\sum_{q\le P}\sum_{h=1}^{q-1}b_{h/q}e(nh/q),\qquad
  b_{h/q}=(w_q/q)F(h/q).
 $$
+
 For each prime $q$, orthogonality gives
 $\sum_{h=1}^{q-1}|F(h/q)|^2\le q/D$ since for each $d\le D$
 at most $1+D/q$ choices of $d'$ satisfy $d'\equiv d\bmod q$,
@@ -225,15 +243,17 @@ by $w_q\le1$ and the first moment main sum.
 
 These distinct reduced frequencies have circular separation at least
 $P^{-2}$. Off-diagonal geometric sums satisfy
-$|\mathbb E e(n(x-y))|\le1/(2H\|x-y\|)$, with $\|\cdot\|$ distance
+$|\mathbb E e(n(x-y))|\le1/(2H\Vert x-y\Vert)$, with $\Vert\cdot\Vert$ distance
 to the nearest integer. From each $x$, ordering the other frequencies
 on each side around the circle bounds the sum of these estimates by
 $O(P^2\log H/H)$ by harmonic summation. Expanding the mean square and
 using $2|b_x b_y|\le|b_x|^2+|b_y|^2$ gives
+
 $$
- \mathbb E\left|\overline U-\sum_{q\le P}w_q/q\right|^2
+\mathbb E\left|\overline U-\sum_{q\le P}w_q/q\right|^2
  \ll (1+P^2\log H/H)\sum_x|b_x|^2=o(1).
 $$
+
 The main sum tends to $t$, proving the claim by Cauchy–Schwarz.
 
 Now $U\le T$ gives

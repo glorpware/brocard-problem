@@ -18,9 +18,9 @@ A positive integer is **n-smooth** if all its prime divisors are at most n;
 1 is smooth. Throughout, X and Y are positive n-smooth integers with
 |X-Y|=1, n>=4. Write
 
-\[
+$$
 E_n(p)=v_p(n!/4)=v_p(n!)-2\mathbf1_{p=2},\qquad k=\omega(Y).
-\]
+$$
 
 The prescribed prime p divides X and satisfies v_p(X)>=E_n(p). No condition
 is imposed on omega(X), on the height of either member, on the remaining
@@ -54,18 +54,18 @@ note identifies the exact unchanged mathematical content.
 
 **Plain statement:** Put
 
-\[
+$$
 C_k=2^{10k+18}(k+1)^5.
-\]
+$$
 
 If Y=prod(q_j^r_j)>1 with distinct rational primes q_j and positive r_j,
 h=log Y, and p does not divide Y, then
 
-\[
+$$
 v_p(Y^2-1)<C_k\frac{p}{(\log p)^2}
  \left(\prod_{j=1}^k\log q_j\right)
- \max\{\log(8h),\log p\}. \tag{1}
-\]
+ \max\lbrace\log(8h),\log p\rbrace. \tag{1}
+$$
 
 Each of v_p(Y-1) and v_p(Y+1) obeys the same bound. This includes k=1 and
 p=2, and log C_k=O(k) with an absolute implied constant.
@@ -89,23 +89,23 @@ only local bound used here. No Kummer independence hypothesis is needed.
 
 **Plain statement:** Let L=log n, k>=1, and set
 
-\[
+$$
 U=4C_kn^2L^k,\qquad H=2U\log(8U).
-\]
+$$
 
 For every smooth pair as above,
 
-\[
+$$
 \log Y<H,\qquad
-\max\{\log(8\log Y),L\}<2\log(8U). \tag{2}
-\]
+\max\lbrace\log(8\log Y),L\rbrace<2\log(8U). \tag{2}
+$$
 
 If n>=8 and v_p(X)>=E_n(p), necessarily k>=1 and
 
-\[
+$$
 \boxed{n<4C_k\left(\frac p{\log p}\right)^2
  L^k\log(32C_kn^2L^k).} \tag{3}
-\]
+$$
 
 Failure of this strict inequality excludes that proposed n,p,k. Passing it
 does not establish existence.
@@ -114,11 +114,11 @@ does not establish existence.
 Since X>=Y-1>=Y/2>Y/e, putting h=log Y gives log X>h-1. Sum the
 local estimates over all the prime divisors of X, weighted by log ell:
 
-\[
-h-1<C_kL^k\max\{\log(8h),L\}
+$$
+h-1<C_kL^k\max\lbrace\log(8h),L\rbrace
  \sum_{\ell\le n}\frac\ell{\log\ell}
- \le2C_kn^2L^k\max\{\log(8h),L\}. \tag{4}
-\]
+ \le2C_kn^2L^k\max\lbrace\log(8h),L\rbrace. \tag{4}
+$$
 
 The last bound uses log ell>=log2>1/2 and at most n primes, each <=n.
 It also holds when X=1, since then h-1<0. No support bound for X was used.
@@ -127,23 +127,23 @@ If h<n, then h<H immediately. If h>=n, then h>=4,
 max(log(8h),L)=log(8h), and h<2(h-1), so (4) implies
 h<U log(8h). The function t/log(8t) is increasing for t>=n. At t=H,
 
-\[
+$$
 \log(8H)=\log(16U\log(8U))<2\log(8U),
-\]
+$$
 
 because log(8U)<4U for U>=1. Thus H/log(8H)>U, which rules out h>=H.
 This proves both assertions (2), including all small-height cases. Inserting
 (2) in (1) yields
 
-\[
+$$
 v_p(X)<2C_k\frac p{(\log p)^2}L^k\log(32C_kn^2L^k). \tag{5}
-\]
+$$
 
 The factorial depth estimate is uniform, not a fixed-prime limit:
 
-\[
+$$
 E_n(p)\ge\frac n{2p}\quad(n\ge8,\ p\le n). \tag{6}
-\]
+$$
 
 For odd p, floor(n/p)>=n/(2p), since n/p>=1. For p=2 use two floors:
 E_n(2)>=floor(n/2)+floor(n/4)-2>=3n/4-4>=n/4.
@@ -157,32 +157,32 @@ Using v_2(n!) in place of v_2(n!/4) would already lose valid examples at n=4.
 
 **Plain statement:** For all eligible configurations with n>=4,
 
-\[
+$$
 \boxed{k(\log\log n+23)>
  \log n-2\log p-\log\log n-6.} \tag{7}
-\]
+$$
 
 Consequently, for every fixed A>=2, 0<=alpha<1/2 and eta>0, there is an
 effective N(A,alpha,eta) such that n>=N and p<=A*n^alpha imply
 
-\[
+$$
 \boxed{k\ge(1-2\alpha-\eta)\frac{\log n}{\log\log n}.} \tag{8}
-\]
+$$
 
 Uniformity includes the prime, both supports, and all exponents. The factor
 A permits fixed primes at alpha=0. For each fixed K>=1 and epsilon>0,
 eventually there is no eligible pair with k<=K and
 
-\[
+$$
 p\le\frac{\sqrt n}{(\log n)^{(K-1)/2+\varepsilon}}. \tag{9}
-\]
+$$
 
 More precisely, along every unbounded eligible sequence with k<=K,
 
-\[
+$$
 \liminf\frac{p(\log n)^{(K-1)/2}}{\sqrt n}
  \ge\frac1{4\sqrt{C_K}}. \tag{10}
-\]
+$$
 
 **Proof idea:** Since k+1<=2^k,
 log C_k<23k: indeed log C_k<=(15k+18)log2<=33k log2<23k.
@@ -190,9 +190,9 @@ The elementary upper bound log2<25/36 verifies the final strict inequality.
 If L<e, the right side of (7) is negative. If k>L/log L, (7) is
 automatic. In the remaining case L>=e and k<=L/log L,
 
-\[
+$$
 \log(32C_kn^2L^k)<\log32+23k+2L+k\log L<28L.
-\]
+$$
 
 Taking logarithms in (3) gives
 L<k(log L+23)+2log p+log L+log112-2log log p.
@@ -206,11 +206,11 @@ beta=(K-1)/2+epsilon and P=sqrt(n)/L^beta. Eventually P>=4, and
 p/log p<=P/log P for p<=P: t/log t increases for t>e and its values
 at 2 and 4 agree. Division of (3) by n would force
 
-\[
+$$
 1<4C_K L^{K-2\beta}
  \frac{2L+K\log L+\log(32C_K)}{(L/2-\beta\log L)^2}
  =(32C_K+o(1))L^{-2\varepsilon},
-\]
+$$
 
 which is impossible. Keeping (log p)^2 is what saves a full logarithmic
 power in this threshold.
@@ -230,31 +230,31 @@ claimed optimal; T6.4 substantially improves the rank-one case.
 **Plain statement:** Suppose Y=q^r, q<=n prime, and X=Y±1 is n-smooth.
 Define
 
-\[
-D(n)=2+\sum_{\substack{\ell\le n\\\ell\text{ odd prime}}}(\ell-1).
-\]
+$$
+D(n)=2+\sum_{\substack{\ell\le n\cr\ell\text{ odd prime}}}(\ell-1).
+$$
 
 Then r<2D(n)<=2n^2, with no bound on omega(X). If p carries the
 prescribed depth, the following exact integer inequalities are necessary:
 
-\[
+$$
 \boxed{p^{E_n(p)}<2n^{p+1}\ (p\text{ odd}),\qquad
        2^{E_n(2)}<2n^4\ (p=2).} \tag{11}
-\]
+$$
 
 For every unbounded sequence of such rank-one configurations,
 
-\[
+$$
 \boxed{\liminf\frac p{\sqrt n}\ge\frac1{\sqrt2}.} \tag{12}
-\]
+$$
 
 **Proof idea:** X=1 forces q=2,r=1, so first assume X>1. For an odd
 prime ell of X, d=ord_ell(q) divides both ell-1 and 2r. Elementary lifting
 gives v_ell(q^(2r)-1)=v_ell(q^d-1)+v_ell(r), hence
 
-\[
+$$
 \ell^{v_\ell(X)}<q^{\ell-1}\ell^{v_\ell(r)}.
-\]
+$$
 
 At ell=2, q is odd and
 v_2(q^(2r)-1)=v_2(q^2-1)+v_2(r), so
@@ -262,9 +262,9 @@ v_2(q^(2r)-1)=v_2(q^2-1)+v_2(r), so
 expansion for a prime multiplier and for multipliers prime to ell.
 Multiplication over all prime divisors of X gives
 
-\[
+$$
 X<q^{D(n)}\prod_{\ell\mid X}\ell^{v_\ell(r)}\le q^{D(n)}r.
-\]
+$$
 
 Here D(n)>=4. If r>=2D(n), induction gives
 2^{r-D(n)}>=r+1: the starting inequality is 2^D>=2D+1 at D>=4,
@@ -276,9 +276,9 @@ The local estimates with r<2n^2 now give (11).
 The binary inequality excludes p=2 eventually. For odd p, use
 E_n(p)>=floor(n/p) in (11), put L=log n, and obtain
 
-\[
+$$
 n\log p<p(p+1)L+p\log p+p\log2. \tag{13}
-\]
+$$
 
 On a subsequence with bounded p/sqrt(n), its right side is at most
 (p^2+3p)L<=2p^2 L. Thus p^2>n log3/(2L), which together with the

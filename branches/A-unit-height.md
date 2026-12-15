@@ -26,18 +26,22 @@ all the integers $Ke$ in a single interval of length $v-1$.
 
 **Proof.** The two defining congruences give the divisibility by
 $ab=N$ because $a,b$ are coprime. Put $U=|u|$, $V=v$. Directly,
+
 $$
- Kb=u^2-Ve,\qquad Ne=b(Vb-u).
+Kb=u^2-Ve,\qquad Ne=b(Vb-u).
 $$
+
 If $e=0$ then $u=Vb$ forces $V=b=1$ by primitivity and the unit
 condition, impossible. If $e<0$, then $N\le b(u-Vb)\le U^2/(4V)$,
 also impossible. Thus $e\ge1$ and $b<U^2/K$. In particular $U^2>V$.
 Now
+
 $$
- NKe=(u^2-Ve)(Vb-u)\equiv-u^3\pmod V,
+NKe=(u^2-Ve)(Vb-u)\equiv-u^3\pmod V,
  \qquad 0<Ke<\frac{VU^4/K+U^3}{N}\le V/K+1/H.
  \tag{1}
 $$
+
 Therefore $1\le Ke\le V$. As $N$ is a unit modulo $V$, the residue
 determines the product even for $V=1$.
 
@@ -73,25 +77,33 @@ $V=v>0$.
 Assume $N\ge H^4$. Write $t=Ke=Lf$ as in A4.52. Then
 $1\le L<K\le t\le V\le H$ and $f/e=K/L=z>1$.
 Multiplying (1)'s identity by $t$ gives
+
 $$
- Nt^2=Ve(u^2-Ve)^2-ut(u^2-Ve).
+Nt^2=Ve(u^2-Ve)^2-ut(u^2-Ve).
 $$
+
 The same expression with $f$ in place of $e$ has the same value.
 Subtract and divide by $V(e-f)\ne0$ to obtain
+
 $$
- u^4-2u^2V(e+f)+V^2(e^2+ef+f^2)+ut=0. \tag{2}
+u^4-2u^2V(e+f)+V^2(e^2+ef+f^2)+ut=0. \tag{2}
 $$
+
 Put $\alpha=Ve/U^2$ and $p=UV/H^2$. Primitivity gives
 $U\ne V$, so $p\le1-1/H$. From (1),
+
 $$
- \alpha<\frac{p^2}{K^2}+\frac{p}{KH^2}<\frac1{K^2},
+\alpha<\frac{p^2}{K^2}+\frac{p}{KH^2}<\frac1{K^2},
  \qquad \frac{t}{U^3}<\frac{UV/K+1}{N}\le\frac1{H^2}.
 $$
+
 Indeed $p^2+pK/H^2\le p(p+1/H)\le p<1$. After division by $u^4$,
 the left side of (2) is
+
 $$
- 1-2(1+z)\alpha+(1+z+z^2)\alpha^2+t/u^3.
+1-2(1+z)\alpha+(1+z+z^2)\alpha^2+t/u^3.
 $$
+
 For $K\ge3$ it exceeds $1-2(K+1)/K^2-1/H^2\ge0$, impossible.
 
 For $K=2$ we have $L=1$, $f=2e$. Reducing (2) modulo $U$

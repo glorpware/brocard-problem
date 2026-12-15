@@ -10,21 +10,25 @@ There are absolute $\delta>0$ and $C>0$ such that at **every** selected index $i
 
 * An arbitrary positive integer $P=P_i\le i^\delta$.
 * Any set $S=S_i$ of odd primes at most $i$ with
+
 $$
- \sum_{p\in S}\log p\le (P_*(i)-C)\log i,\qquad
- P_*(i)=\frac{\log\log i}{4\log 2}
+\sum_{p\in S}\log p\le (P_\ast(i)-C)\log i,\qquad
+ P_\ast(i)=\frac{\log\log i}{4\log 2}
   -\tfrac12\log_2\log\log i+\log_2\log\log\log i .
 $$
 
 Simultaneously with all the C10.7 conclusions, the splits may be chosen to satisfy
+
 $$
- \begin{split}
+\begin{split}
  b_i-a_i&>1,\qquad b_i-a_i\equiv1\pmod P,\\
- \log\operatorname{sf}(a_i),\ \log\operatorname{sf}(b_i)&\gg i,       \tag{1}\\
+ \log\operatorname{sf}(a_i),\ \log\operatorname{sf}(b_i)&\gg i,       \\
  \chi(b_i)&=1\quad(p\mid a_i),\qquad
  \chi(-a_i)=1\quad(p\mid b_i) \qquad(p\in S).
  \end{split}
+\tag{1}
 $$
+
 In the last line take every character modulo $p$ of 2-power order at most $(\log i)^2$. These are genuine single-prime tests, including the quadratic tests of B5. The squarefree parts are taken modulo squares.
 
 In particular $S$ can contain all odd primes through $c\log i\log\log i$ for any fixed $c<1/(4\log 2)$ by the prime number theorem, with onset depending on the fixed $c$. Then all characters of 2-power order there are included. Also $P$ can be $\operatorname{lcm}(1,\ldots,\lfloor c'\log i\rfloor)$ for small enough fixed $c'>0$, since the logarithm of this least common multiple is $O(c'\log i)$ by the elementary prime estimate of C10.7 and the negligible prime powers. The quantifiers are important. Different prescriptions may give different splits. We do not obtain all quadratic rows up to $i$ or equality $b_i-a_i=1$.
@@ -32,46 +36,58 @@ In particular $S$ can contain all odd primes through $c\log i\log\log i$ for any
 ## A sieve bound for the odd order part
 
 Write $N=100\cdot4^h$, $L=\log N$, $M=\log L$, so $N\le i\le1.01N$. For an interval of length $D$ lying above $z=N^{2/5}$ and a reduced residue class modulo $P$, the number of primes in that class and interval is at most
+
 $$
- \frac{D}{\varphi(P)\log z}+O(z^2(1+\log z)^2).                       \tag{2}
+\frac{D}{\varphi(P)\log z}+O(z^2(1+\log z)^2).                       \tag{2}
 $$
+
 For a proof put
+
 $$
- G=\sum_{m\le z,\ (m,P)=1}\frac{\mu(m)^2}{\varphi(m)},\qquad
+G=\sum_{m\le z,\ (m,P)=1}\frac{\mu(m)^2}{\varphi(m)},\qquad
  y_m=\frac{\mu(m)}{\varphi(m)G}\quad(m\le z,\ (m,P)=1)
 $$
+
 and zero otherwise, where $\mu$ is the Möbius function. Define $\lambda_d=d\sum_{d\mid m}\mu(m/d)y_m$, summing over multiples. Then $\lambda_1=1$ and the support is squarefree $d\le z$ coprime to $P$. For such $d$, $|\lambda_d|\le d/\varphi(d)$ by factoring out $\varphi(d)$ and bounding the remaining sum by $G$. Consequently $\sum_d|\lambda_d|\le\sum_{d\le z}\tau(d)\le z(1+\log z)$, where $\tau$ counts divisors. Majorize the prime indicator by $(\sum_{d\mid n}\lambda_d)^2$. Summing over the interval in the prescribed residue class gives the error in (2) and main term $D/P$ times
+
 $$
- \sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}
+\sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}
    =\sum_r\varphi(r)\left(\sum_{r\mid d}\lambda_d/d\right)^2
    =\sum_r\varphi(r)y_r^2=1/G.
 $$
+
 Here $[d,e]$ denotes least common multiple, and the middle identity is finite Möbius inversion. Finally $G\ge\sum_{m\le z,(m,P)=1}1/m$ by grouping the latter sum according to the product of distinct prime factors and extending their exponents to infinity. The latter sum is at least $(\varphi(P)/P)\sum_{m\le z}1/m$ by separating factors supported at primes of $P$. This proves (2).
 
 Take $\delta<10^{-3}$. In $(.51N,N]$, the primes contained in any subgroup of $(\mathbb Z/P)^\times$ of index at least three number at most
+
 $$
- \frac{.49N}{3\log z}+O(P z^2(1+\log z)^2).
+\frac{.49N}{3\log z}+O(P z^2(1+\log z)^2).
 $$
+
 By the prime number theorem with the [error quoted in sharp-gap (6)](2026-12-11-sharp-gap.md) this leaves $\gg N/L$ primes outside the subgroup, uniformly. The same sieve bound will also ensure separated pairs in a shorter interval.
 
 ## The available correction primes
 
 Suppress the row subscript $i$ and put $v_r=v_r(i!/4)$. Let $K$ be the smallest power of two at least $2L^2$, so $2L^2\le K<4L^2$. Ignore primes of $S$ dividing $P$ in the following group, because the exact congruence will handle them. Put
+
 $$
- A=(\mathbb Z/P)^\times,\qquad
+A=(\mathbb Z/P)^\times,\qquad
  F=\prod_{p\in S,\ p\nmid P}
        (\mathbb Z/p)^\times/\big((\mathbb Z/p)^\times\big)^K,\qquad
  G_0=A\times F .
 $$
+
 For $P=1$ take $A$ trivial. For a prime $r\le i$ outside $S$ and not dividing $P$, let $g_r$ be the image of $r^{v_r}$ in $G_0$. These are precisely the changes to the unit factors of the upper product when a block is moved from lower to upper. We have $\log|G_0|=O(LM)$ and $F$ has exponent dividing $K$.
 
 We construct a set of distinct correction primes $r$ of odd valuation, disjoint from the original C10.7 coarse and fine reserves in $(.51N,N]$. We also exclude all primes in $S$ and those dividing $P$, a total of $O(LM)$ exclusions. Its elements will satisfy
+
 $$
-   \sum_{\text{correction }r} v_r\log r\ll N/L^{20},                 \tag{3}
+\sum_{\text{correction }r} v_r\log r\ll N/L^{20},                 \tag{3}
 $$
+
 and every element of $G_0$ will be a product of some subset of the $g_r$ on this set.
 
-First, each nontrivial homomorphism from $G_0/G_0^2$ to $\{\pm1\}$ lifts to a nonprincipal real character modulo $P\prod_{p\in S,\ p\nmid P}p$ by the Chinese remainder theorem. The primitive character inducing it has conductor dividing this modulus, since one can take a smallest divisor through which the character factors. Its conductor primes are all at most $i$. For $C$ large enough the conductor bound of A5.29 holds, since the base-$i$ logarithm of the modulus is at most $P_*(i)-C+\delta$. Thus after the exclusions there are at least $\exp(L^{.74})$ primes $r\ge\exp(L^{.74})$ of odd valuation with this homomorphism taking value $-1$ on $g_r$. Indeed in (L2a) of localized-cores, for $0\le T\le P_*(i)-C_0$ the lower endpoint is at least $\exp(c_1 L^{3/4})$ for an absolute $c_1>0$, by substitution at the upper endpoint and eventual monotonicity. The lower bound (L2) for the weighted sum on that band is at least $L^{3/4-o(1)}$. Divide by the maximum individual weight. The upper endpoint is $o(N)$ uniformly since $2^{-T} L\to\infty$ uniformly there, so neither original reserve interferes.
+First, each nontrivial homomorphism from $G_0/G_0^2$ to $\lbrace\pm1\rbrace$ lifts to a nonprincipal real character modulo $P\prod_{p\in S,\ p\nmid P}p$ by the Chinese remainder theorem. The primitive character inducing it has conductor dividing this modulus, since one can take a smallest divisor through which the character factors. Its conductor primes are all at most $i$. For $C$ large enough the conductor bound of A5.29 holds, since the base $i$ logarithm of the modulus is at most $P_\ast(i)-C+\delta$. Thus after the exclusions there are at least $\exp(L^{.74})$ primes $r\ge\exp(L^{.74})$ of odd valuation with this homomorphism taking value $-1$ on $g_r$. Indeed in (L2a) of localized-cores, for $0\le T\le P_\ast(i)-C_0$ the lower endpoint is at least $\exp(c_1 L^{3/4})$ for an absolute $c_1>0$, by substitution at the upper endpoint and eventual monotonicity. The lower bound (L2) for the weighted sum on that band is at least $L^{3/4-o(1)}$. Divide by the maximum individual weight. The upper endpoint is $o(N)$ uniformly since $2^{-T} L\to\infty$ uniformly there, so neither original reserve interferes.
 
 Choose $\lceil L^8\rceil$ pairwise disjoint sets of these available odd-valuation primes, each generating $G_0/G_0^2$ under the map $r\mapsto g_r\bmod G_0^2$. This is possible greedily. A proper subspace of the elementary abelian group is detected by some nontrivial homomorphism as above, and one generating set needs at most $\log_2|G_0|=O(LM)$ elements by successive enlargement. The zero space needs none.
 
@@ -89,25 +105,33 @@ As $\log|G_0|=O(LM)$ the sum of these absolute values is $o(1)$, giving strictly
 ## Two forms of balancing that preserve the residues
 
 For the row $i$ use a separate reserve from primes
+
 $$
-                  i/(K+1)<r\le i/K .
+i/(K+1)<r\le i/K .
 $$
+
 They all have $v_r=K$ since $r>\sqrt i$. Thus they are disjoint from the correction sets and the original reserves, and have trivial images in $F$. Exclude primes in $S$ and dividing $P$. Write $D_0=i/(K(K+1))$ for the interval length. By the prime number theorem with arbitrary log power error as in sharp-gap (6), the available primes number $(1+o(1))D_0/L\gg N/L^5$.
 
 Choose $\lfloor N/L^9\rfloor$ disjoint pairs of primes in this interval, equal modulo $P$ and separated by at least $D_0/100$. Such pairs are plentiful. In a maximal pairing all unmatched primes in each residue class lie in an interval of length at most $D_0/100$. Apply (2) on one such interval per class, extending by one at either end if necessary. The unmatched count is at most $D_0/(100\log z)+O(Pz^2(1+\log z)^2+1)$, leaving $\gg D_0/L$ pairs. Place one member on either side. Each orientation has the same local residue effects and its signed logarithmic contribution is of the form $\pm K\log(r/s)$ for $r>s$. The magnitude is bounded above and below by fixed positive constants, using the specified separation and the ratio of the endpoints.
 
 For finer adjustments let $J=\lfloor L/(500M)\rfloor$. For each $\lambda=1/4,2/4,\ldots,J$ choose $\lceil N^{2/5}\rceil$ mutually disjoint groups of further primes in the same interval. In each group the two subproducts $R_1,R_2$ of the underlying primes are equal modulo $P$ and
+
 $$
-                N^{-\lambda}\le\log(R_1/R_2)\le N^{-\lambda+1/16}.
+N^{-\lambda}\le\log(R_1/R_2)\le N^{-\lambda+1/16}.
 $$
+
 Indeed set $u=\lfloor\lambda\rfloor+1$. As in C10.7 there remain $\gg N/L^5$ primes even after the earlier choices, since the fine groups use $O(L^2 N^{2/5})$ primes. There are at least
+
 $$
-        (c_0 N/(u L^5))^u\ge N^{u-.02}
+(c_0 N/(u L^5))^u\ge N^{u-.02}
 $$
+
 distinct products of $u$ such primes for an absolute $c_0>0$ and large $N$, uniformly for $u\le J+1$. Sort them by residue modulo $P$ and by intervals of log length $N^{-\lambda+1/16}$ in $[0,uL]$. Some class contains at least
+
 $$
-        N^{u-\lambda+1/16-.02}/(2uLP)\ge 1+N^{u-\lambda}
+N^{u-\lambda+1/16-.02}/(2uLP)\ge 1+N^{u-\lambda}
 $$
+
 products by the choice of $\delta$. Its extreme products differ by at least $N^{u-\lambda}$ as integers and are at most $N^u$, giving the required logarithmic gap. Cancel common factors, which are units modulo $P$, and use the remaining primes as the next group. Placing one subproduct on each side with exponent $K$ gives either sign of $K\log(R_1/R_2)$ with unchanged local residue effects.
 
 These two forms of balancing affect an arbitrary anchored sign product by at most twice their combined row weight for a change on one row, since the anchor is no larger than the row. The total row weight of these reserves is $O(N/L^6)$, as each prime costs $O(K L)$. Different rows may use different reserves.

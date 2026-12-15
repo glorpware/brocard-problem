@@ -19,7 +19,7 @@ Fix $C\ge1$, $T=\lfloor Cn\rfloor$ and let $D$ be the smallest power of two grea
 
 ### R1.59 Short relations with a common constant square
 
-**Plain statement:** At bounded height, on each column in row $Z$ there are characters $\chi_p$ of the relation space at primes $p\mid Z$ with $\left|\sum_{p\mid Z}v_p(Z)\log p\,\chi_p(I)\right|\ll\sqrt{k L\log Z}$ for each relation $I$ of size $1\le k\le C_1n/L^2$, with $C_1$ fixed.
+**Plain statement:** At bounded height, on each column in row $Z$ there are characters $\chi_p$ of the relation space at primes $p\mid Z$ with $\left|\sum_{p\mid Z}v_p(Z)\log p\thinspace\chi_p(I)\right|\ll\sqrt{k L\log Z}$ for each relation $I$ of size $1\le k\le C_1n/L^2$, with $C_1$ fixed.
 
 **Proof idea:** Write each entry as $d^2+c_x Z$ with the same $d=1$ or $D$. The polynomial approximation of R1.43 can now use denominator $4d^2$ regardless of $k$, allowing a longer truncation. For a negative column multiply the positive product root by $(-1)^{k/2}$ so the local signs multiply correctly even for an odd overlap. The local divisibility of the two integer evaluations then bounds the total weight of each sign class. Omitting the correction fails for the probes at $3,87,2607$ in the first negative column with $m=17$.
 
@@ -103,7 +103,7 @@ The [gap proof](../docs/research/2026-12-11-hankel-gap.md) treats the missing te
 
 **Plain statement:** With the notation of R1.69, one has $r\ll(kT\log(2k))^{1/3}$ uniformly over the sets.
 
-**Proof idea:** Over the two-element field encode the exponents $T\pm t$ in a single polynomial $A$. For $r/2<p\le r$, reduction modulo $z^p-1$ leaves at most $4k/p$ terms by R1.69. Form a determinant of $A(z^{i+j+1})$ of size about $16k/r$. Its leading term comes from a unique set of largest exponents, yet each sparse reduction forces a high power of $z^p-1$ to divide it. Compare the forced degree from distinct primes to the maximum possible degree. The example $t\in\{1,4,7,8\}$ has $r=2$, so a gap cannot simply be ruled out.
+**Proof idea:** Over the two-element field encode the exponents $T\pm t$ in a single polynomial $A$. For $r/2<p\le r$, reduction modulo $z^p-1$ leaves at most $4k/p$ terms by R1.69. Form a determinant of $A(z^{i+j+1})$ of size about $16k/r$. Its leading term comes from a unique set of largest exponents, yet each sparse reduction forces a high power of $z^p-1$ to divide it. Compare the forced degree from distinct primes to the maximum possible degree. The example $t\in\lbrace1,4,7,8\rbrace$ has $r=2$, so a gap cannot simply be ruled out.
 
 ### R1.71 Twice the range at every height
 

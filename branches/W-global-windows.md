@@ -4,7 +4,7 @@ Fix a positive integer $m$. In this note a hit at $i$ means an
 occurrence of a specified **unit** residue of $(i!)^m$ modulo $p^j$,
 where $p$ is prime and $j\ge1$. In particular $0\le i<p$.
 The target can differ between windows and between prime powers.
-Write $I(n,H)=\{n,\ldots,n+H\}$ for nonnegative integers $n,H$.
+Write $I(n,H)=\lbrace n,\ldots,n+H\rbrace$ for nonnegative integers $n,H$.
 
 [W1.5](W-shifted-factorial-independence.md) bounds one prime at one
 fixed width for $m=1$. Here we count over **all** starts for a given
@@ -15,15 +15,18 @@ AI-written arguments are independent of abc and zero hypotheses.
 ### W1.15 When the two block equations have a common complex root
 
 **Plain statement:** For gaps $a,b\ge1$ put $s=a+b$ and
+
 $$
- F(Z)=\left(\prod_{r=0}^{a-1}(Z-r)\right)^m-1,\qquad
+F(Z)=\left(\prod_{r=0}^{a-1}(Z-r)\right)^m-1,\qquad
  G(Z)=\left(\prod_{t=1}^b(Z+t)\right)^m-1.
 $$
+
 The two polynomials have a common complex root exactly when
 $a=b=1$ and $6\mid m$. Otherwise the absolute determinant
 $R_{a,b}$ of multiplication by $G$ on $\mathbb Z[Z]/(F)$ satisfies
+
 $$
- 1\le R_{a,b}\le (s+1)^{m^2ab}.
+1\le R_{a,b}\le (s+1)^{m^2ab}.
 $$
 
 **Proof idea:** A common root and every one of its conjugates must
@@ -55,8 +58,7 @@ $\alpha+1=-\alpha^2$ has order six, proving both directions.
 
 The matrix of multiplication by $Z$ in the power basis is the
 companion matrix of $F$. Triangularizing it over $\mathbb C$ gives
-the determinant in the statement as $\left|\prod_{F(\alpha)=0}
-G(\alpha)\right|$, counting multiplicities. At any root of $F$
+the determinant in the statement as $\left|\prod_{F(\alpha)=0} G(\alpha)\right|$, counting multiplicities. At any root of $F$
 some $|\alpha-r|$ is at most one. Hence $|\alpha+t|\le1+r+t\le s$,
 and $|G(\alpha)|\le s^{mb}+1\le(s+1)^{mb}$. There are $ma$ factors.
 The excluded case is exactly the case of zero determinant.
@@ -66,9 +68,11 @@ The excluded case is exactly the case of zero determinant.
 **Plain statement:** Outside the exception of W1.15 let $e_p(x;a,b)$
 count levels $j\ge1$ at which $x,x+a,x+s$ hit the same unit residue
 modulo $p^j$. Then
+
 $$
- \prod_{x\ge0}\prod_p p^{e_p(x;a,b)}\mid R_{a,b}.              \tag{1}
+\prod_{x\ge0}\prod_p p^{e_p(x;a,b)}\mid R_{a,b}.              \tag{1}
 $$
+
 In particular this product is finite. At the excluded gaps and powers
 there are triples of equal units modulo arbitrarily large primes,
 at unbounded starts.
@@ -121,11 +125,13 @@ $(a,b)=(1,1)$ only if $6\mid m$.
 
 **Plain statement:** For integers $2\le D\le H$ put $w=0$ if $D=H$ and
 $w=\lfloor uH/(D+1)\rfloor$ otherwise. Then
+
 $$
- \prod_{n\ge0}\prod_p p^{\sum_{j\ge1}(k_{p,j}(n,H)-u-w)_+}
- \ \mid\
- C_m(H,D):=\prod_{a+b\le D}^{*}R_{a,b}^{\,H+1-a-b}.            \tag{2}
+\prod_{n\ge0}\prod_p p^{\sum_{j\ge1}(k_{p,j}(n,H)-u-w) _ +}
+ \ \mid\space
+ C_m(H,D):=\prod_{a+b\le D}^{\ast}R_{a,b}^{\thinspace H+1-a-b}.            \tag{2}
 $$
+
 In particular a prime power exceeding
 $(H+1)^{m^2\lfloor H^2/4\rfloor}$ has no unit residue with more
 than $u$ occurrences in any such window.
@@ -162,11 +168,13 @@ hold too. Take $D=H$ and use W1.15.
 ### W1.18 Almost every window has multiplicity at most two or three
 
 **Plain statement:** For integers $N\ge0$ and $2\le D\le H$,
+
 $$
- \sum_{n\ge N}(K_m(n,H)-u-w)_+
+\sum_{n\ge N}(K_m(n,H)-u-w) _ +
  \le \frac{m^2\log(D+1)}{\log(N+3)}
        \sum_{s=2}^D(H+1-s)\binom{s+1}{3}.                     \tag{3}
 $$
+
 For fixed $m$ and $H=o(N^{1/5})$, all but $o(N)$ starts in
 $[N,2N)$ have multiplicity at most $u$, simultaneously for all
 unit residues and prime powers. For $m=1$ the bound is two.
@@ -186,9 +194,11 @@ $p\ge N+3$. Use (2) and the upper bound in W1.15. We may include
 the omitted pair in the **upper estimate** by adding its positive
 weight. The sum of $a(s-a)$ for $1\le a<s$ is $\binom{s+1}3$.
 For $D=H$ two successive sums of binomial coefficients give
+
 $$
- \sum_{s=2}^H (H+1-s)\binom{s+1}{3}=\binom{H+3}5 .
+\sum_{s=2}^H (H+1-s)\binom{s+1}{3}=\binom{H+3}5 .
 $$
+
 Thus the exceptional count is at most
 $m^2\binom{H+3}5\log(H+1)/\log(N+3)$, which is $o(N)$ in
 the stated range. For $H<2$ no three indices are present.
@@ -200,9 +210,11 @@ same result at every start.
 **Plain statement:** For $H\ge2$ write $P_n,L_n$ for the product
 and least common multiple of the $H+1$ terms $(i!)^m+1$ on $I(n,H)$.
 Even the product of **all** corrections satisfies
+
 $$
- \prod_{n\ge0}\frac{P_n}{\gcd(P_n,L_n^u)}\mid C_m(H,H).
+\prod_{n\ge0}\frac{P_n}{\gcd(P_n,L_n^u)}\mid C_m(H,H).
 $$
+
 For fixed $m$ and $H=o(N^{1/5})$ this gives $P_n\mid L_n^u$
 at all but $o(N)$ starts in $[N,2N)$.
 
@@ -217,11 +229,13 @@ by (2), even after charging every window together.
 
 **Proof.** For a prime $p$, let $r_j$ be the number of terms
 divisible by $p^j$ in this window. Put $v=v_p(L_n)$. Then
+
 $$
- v_p\left(P_n/\gcd(P_n,L_n^u)\right)
- =\left(\sum_{j=1}^v(r_j-u)\right)_+
- \le\sum_{j\ge1}(k_{p,j}(n,H)-u)_+ .
+v_p\left(P_n/\gcd(P_n,L_n^u)\right)
+ =\left(\sum_{j=1}^v(r_j-u)\right) _ +
+ \le\sum_{j\ge1}(k_{p,j}(n,H)-u) _ + .
 $$
+
 Apply (2) and then W1.18 with $D=H$. This is a different regime
 from the all-start estimate in [W1.14](W-long-successors.md).
 It bounds shared prime powers. It does not exclude an individual square.

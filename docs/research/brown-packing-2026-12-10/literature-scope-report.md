@@ -12,10 +12,10 @@ Hung M. Bui, Kyle Pratt, Alexandru Zaharescu, *Power savings for counting soluti
 
 Theorem 1.1: for fixed P in Z[X], degree r>=2, and fixed s in Z\{0}, there is C(P,s)>0 such that for every positive integer N,
 
-\[
-\#\{N\le n<2N:s n!=P(x)\text{ for some }x\in\mathbb Z\}
+$$
+\operatorname{card}\lbrace N\le n<2N:s n!=P(x)\text{ for some }x\in\mathbb Z\rbrace
 \le C(P,s)N^{33/34}.
-\]
+$$
 
 It counts indices. The theorem imposes no monicity, squarefreeness, irreducibility, or positivity condition. Remark 1.3 explains sign reductions. Remark 1.4 permits exponent 12 sqrt(2)-16+epsilon for fixed small epsilon>0 and sufficiently large N depending on epsilon. Constants are not uniform in P or s.
 
@@ -34,24 +34,24 @@ P. X. Gallagher, *A larger sieve*, Acta Arith. **18** (1971),77–81, DOI https:
 
 For a set in an interval of length U occupying at most g(q) classes for each prime power q in a finite set S, Theorem1 gives
 
-\[
-\#A\le {\sum_{q\in S}\Lambda(q)-\log U\over
+$$
+\operatorname{card}A\le {\sum_{q\in S}\Lambda(q)-\log U\over
 \sum_{q\in S}\Lambda(q)/g(q)-\log U},
-\]
+$$
 
 provided the denominator is positive. Here Lambda(p^j)=log p, not log(p^j).
 
 For Brown put a=(m-1)/2, a(a+1)=n!/4, T=N!/4, M=log T, w2=v2(T)log2. Choose x in {a,-a-1} with 2^{v2(T)} dividing x. Different n>=2 give different x, since x(x+1)=n!/4. Take every prime power p^j dividing T. Then g(2^j)=1 and g(p^j)=2 for odd p, so
 
-\[
+$$
 \sum\Lambda(q)=M,\qquad \sum\Lambda(q)/g(q)=(M+w_2)/2.
-\]
+$$
 
 The parent's diameter estimate is log U <= (M+E)/2, with E=H log(2N)+4 log2. The function (M-l)/(S-l) is increasing in l when S<M. Gallagher therefore gives exactly
 
-\[
+$$
 K\le (M-E)/(w_2-E),\quad w_2>E.
-\]
+$$
 
 This is the same estimate as the weighted binary Gram/Vandermonde argument. The unaligned denominator would be M/2-log U<=0. Alignment adds w2/2 of order N; H=cN/log N costs only O(cN), while the numerator is O(N log N). This yields O(log N) per short window, O(log^2 N) per dyadic interval, and O((1+log X)^3) cumulatively. This comparison makes no novelty or priority assertion.
 
@@ -63,9 +63,9 @@ Let P in Z[X] have degree d>=2, and fix s in Z\{0}. First suppose P has at least
 
 For each prime p there is an integer C_p>=0, zero outside a finite set depending only on P, such that whenever e>C_p, every z in Z_p with v_p(P(z))>=e is assigned to a root alpha_j in Z_p of P, of multiplicity m_j, and
 
-\[
+$$
 v_p(z-\alpha_j)\ge (e-C_p)/m_j.
-\]
+$$
 
 There are at most d such roots and their multiplicities sum to at most d.
 
@@ -79,23 +79,23 @@ Write C_P=sum_p C_p log p<infinity. This is a loss independent of N. Deleting th
 
 Choose one integer representative x_n for each soluble n in [N,N+H], N>=2. They are distinct, since s n! is distinct for n>=2. Let
 
-\[
+$$
 e_p=v_p(|s|N!),\quad E_p=\max(e_p-C_p,0),\quad
 L=\log(|s|N!).
-\]
+$$
 
 For any subset of k representatives, define V=product_{i<j}(x_i-x_j), a nonzero integer. At each prime with E_p>0, group by the root in the local lemma, with occupancies k_j and multiplicities m_j. A same-root pair has difference valuation at least E_p/m_j. Therefore
 
-\[
+$$
 v_p(V)\ge {E_p\over2}\left(\sum_j{k_j^2\over m_j}-\sum_j{k_j\over m_j}\right)
 \ge {E_p\over2}(k^2/d-k).
-\]
+$$
 
 This uses weighted Cauchy, sum m_j<=d, and sum k_j/m_j<=k. Partitions at different primes need not be independent. If k>=d, summation and sum E_p log p>=L-C_P give
 
-\[
+$$
 \log|V|\ge \tfrac12(k^2/d-k)(L-C_P).
-\]
+$$
 
 Separate k<d before this replacement: the coefficient would be negative, so substitution of the lower bound L-C_P would be invalid. The small-k case is already bounded.
 
@@ -103,51 +103,51 @@ Separate k<d before this replacement: the coefficient would be negative, so subs
 
 Choose a fixed p0 outside the finite bad set and not dividing s. If P has no root modulo p0, there are no solutions with n>=p0. Otherwise partition all K representatives by their at most d local roots at p0 and retain a largest class, of size k>=K/d. Its root multiplicity m is at most d-1 because P has at least two distinct roots. Set
 
-\[
+$$
 w_0=v_{p_0}(N!)\log p_0,\qquad
 \delta=1/m-1/d\ge1/[d(d-1)].
-\]
+$$
 
 At p0 every pair in this class contributes e_{p0}/m. The gain above the generic lower bound is
 
-\[
+$$
 {w_0\over2}\left[\delta k^2+(1-1/m)k\right]
 \ge\tfrac12\delta w_0 k^2.
-\]
+$$
 
 Consequently, for k>=d,
 
-\[
+$$
 \log|V|\ge\tfrac12(k^2/d-k)(L-C_P)+\tfrac12\delta w_0k^2.
-\]
+$$
 
 ### Signed archimedean height and cancellation
 
 For fixed P and s, there exists A_{P,s}>=0 such that every pairwise difference of representatives, including opposite signs, is at most
 
-\[
+$$
 \exp\left(L/d+H\log(2N)/d+A_{P,s}\right)
-\]
+$$
 
 when H<=N. Indeed |P(x)|>=c_P|x|^d outside a bounded interval, so |x|<=C_{P,s}(|s|n!)^{1/d}; include the bounded interval and the factor2 in A. Thus
 
-\[
+$$
 \log|V|\le\tfrac12(k^2-k)\left[L/d+H\log(2N)/d+A_{P,s}\right].
-\]
+$$
 
 Combining and cancelling k^2 L/d gives
 
-\[
+$$
 \delta w_0 k^2\le k(1-1/d)L+(k^2/d-k)C_P
  +(k^2-k)\left[H\log(2N)/d+A_{P,s}\right].
-\]
+$$
 
 Discarding negative linear terms in the safe direction yields
 
-\[
+$$
 k\left[\delta w_0-H\log(2N)/d-C_P/d-A_{P,s}\right]
 \le(1-1/d)L.
-\]
+$$
 
 For sufficiently large N, w0>=floor(N/p0)log p0>=a_P N for a fixed a_P>0. Choosing fixed c_P>0 small enough, H<=c_P N/log(2N) makes the bracket at least a positive multiple of N after absorbing C_P/d+A. Thus k=O_{P,s}(log N), and K<=d k is the same order. If k<d, K<d^2, already bounded. The dyadic covering then gives O_{P,s}((1+log X)^3) indices up to X.
 

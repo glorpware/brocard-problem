@@ -24,16 +24,16 @@ None of these finite results needs abc.
 For each integer `n >= 4`, write `M_n = n!/4`. Given a target `N >= 4`, its anchor
 is the least integer `h >= 4` such that
 
-\[
+$$
 M_h^2\ge M_N.
-\]
+$$
 
 The candidate set is exactly
 
-\[
-\mathcal C_N=\{x\in\mathbb Z:0<x<M_h,\quad
- M_h\mid x(x+1),\quad x(x+1)\le M_N\}.
-\]
+$$
+\mathcal C_N=\lbrace x\in\mathbb Z:0<x<M_h,\quad
+ M_h\mid x(x+1),\quad x(x+1)\le M_N\rbrace.
+$$
 
 Every possible solution `x(x+1)=M_N` belongs to this set. Indeed, if `x>=M_h`,
 then `x(x+1)>=M_h(M_h+1)>M_N`. This also explains why a nonzero lift
@@ -78,10 +78,10 @@ residue one factorial step at a time.
 
 When `k|M_{k-1}`, the old-prime digit is uniquely
 
-\[
+$$
 t\equiv-j(2x+1)\pmod k,\qquad
 j=x(x+1)/M_{k-1}.
-\]
+$$
 
 Here `(2x+1)^2 = 1+4x(x+1)` is congruent to one modulo `k`, so it is its own
 inverse. The lifted root is `x+t M_{k-1}`. At a new prime `k`, the two digits
@@ -123,10 +123,10 @@ with death index zero denoting a final survivor.
 
 At `N=25`, the anchor is `h=16` and
 
-\[
+$$
 x=591349760000,\quad M_{16}=5230697472000,\quad
 \frac{x(x+1)}{M_{16}}=66854284830.
-\]
+$$
 
 Successive divisions by `17,18,19` are exact. The resulting quotient is
 `11498845`, which has remainder five on division by 20. Thus its death delay
@@ -160,16 +160,16 @@ minimum positive root is
 This root's product exceeds `137!/4` but is at most `138!/4`. Both targets have
 anchor 80. Direct integer checks establish
 
-\[
+$$
 M_{79}^2<M_{138}\le M_{80}^2,\quad
 0<x<M_{80},\quad x(x+1)\le M_{138},
-\]
+$$
 
 and
 
-\[
+$$
 M_{84}\mid x(x+1),\qquad M_{85}\nmid x(x+1).
-\]
+$$
 
 Dividing `x(x+1)/M_80` successively by `81,82,83,84` gives remainder zero each
 time. At the next step, division by 85 gives remainder **34**. Therefore the

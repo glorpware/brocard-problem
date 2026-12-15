@@ -5,8 +5,8 @@ December 15, 2026. All quantifiers range over natural numbers, including zero.
 
 $$
 \begin{aligned}
-n!+1=m^2 &\iff (n,m)\in\{(4,5),(5,11),(7,71)\},\\
-\{n : \exists m,\ n!+1=m^2\} &= \{4,5,7\}.
+n!+1=m^2 &\iff (n,m)\in\lbrace(4,5),(5,11),(7,71)\rbrace,\\
+\lbrace n : \exists m,\ n!+1=m^2\rbrace &= \lbrace4,5,7\rbrace.
 \end{aligned}
 $$
 

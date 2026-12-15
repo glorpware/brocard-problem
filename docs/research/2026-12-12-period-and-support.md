@@ -14,9 +14,11 @@ the least totally positive unit greater than one in the maximal
 order of $\mathbb Q(\sqrt D)$. At a solution write
 $m+\sqrt F=\eta^h$ and let $\ell$ be the ordinary period length
 of $\sqrt D$. Then $\ell$ is even and
+
 $$
-       4F < 16^{ht}(n2^{n+1})^{h(\ell+E)/2},                     \tag{1}
+4F < 16^{ht}(n2^{n+1})^{h(\ell+E)/2},                     \tag{1}
 $$
+
 where $t\le\ell/2+1$ and $E\le\ell/9+O(1)$ are explicit cycle
 parameters defined below.
 In particular, at any solution beyond the three known ones:
@@ -30,8 +32,9 @@ These rows use earlier search results precisely to bound $n$ from
 below. No assertion about an effective onset of $h\le2$ enters.
 Using [A6.94](../../ai/A6.94.md) only for the asymptotic assertion,
 any sequence of Brown indices tending to infinity satisfies
+
 $$
-         \ell\ \ge\ \big(9/(10\log2)-o(1)\big)\log n .              \tag{2}
+\ell\ \ge\ \big(9/(10\log2)-o(1)\big)\log n .              \tag{2}
 $$
 
 ### The reduced cycle
@@ -42,10 +45,12 @@ $x_{i+1}=1/(x_i-a_i)$ with $a_i=\lfloor x_i\rfloor$.
 Both $x_i>1$ and $-1<x_i'<0$ hold, where the prime indicates
 quadratic conjugation. This is immediate at zero and follows
 at the next step by taking reciprocals. Write
+
 $$
- x_i=(P_i+\sqrt D)/Q_i,\quad
+x_i=(P_i+\sqrt D)/Q_i,\quad
  P_{i+1}=a_iQ_i-P_i,\quad Q_iQ_{i+1}=D-P_{i+1}^2
 $$
+
 starting at $P_0=a,Q_0=1$. The recurrences follow by
 rationalization. They preserve integer coordinates by reduction
 modulo $Q_i$. Moreover $0<P_i<\sqrt D$ by adding and subtracting
@@ -59,7 +64,7 @@ the digits, since an infinite simple continued fraction determines
 its value.
 
 The product of the digit matrices
-$\left(\begin{smallmatrix}a_i&1\\1&0\end{smallmatrix}\right)$ in
+$\left(\begin{smallmatrix}a_i&1\cr1&0\end{smallmatrix}\right)$ in
 increasing order from 0 to $\ell-1$ takes $(x_0,1)^t$ to
 $\Lambda(x_0,1)^t$ with $\Lambda=\prod x_i>1$, by applying the
 rightmost factor first. Its bottom row shows
@@ -88,55 +93,68 @@ prime $3\bmod4$ cited above if that prime is at least 7. At $n=7$
 this is immediate from $D=35$, and at larger $n$ that prime
 exceeds 3. Count the cyclic gaps between occurrences of $P_i=a$
 by $J,M,G$ for length 1, length 2 and length at least 3. Then
+
 $$
-     J\le2,\qquad J+M+G=t,\qquad z=J+2M+3G\le\ell .
+J\le2,\qquad J+M+G=t,\qquad z=J+2M+3G\le\ell .
 $$
+
 Each gap from $i$ to $i+g$ brings in two boundary denominators
 $Q_i,Q_{i+g-1}$, with repetition for $g=1$. The product of these
 pairs over all gaps is $r^t$ since $Q_{i-1}Q_i=r$ at each occurrence.
 For $g=2$, the product of the pair is
 $D-P_{i+1}^2\ge2a$. For $g\ge3$, use
+
 $$
- \begin{split}
+\begin{split}
  Q_i Q_{i+1} &=r+s_{i+1}(2a-s_{i+1}),\\
  Q_{i+1}&\mid 2a-s_{i+1}-s_{i+2},\qquad
  Q_{i+1}\mid r+s_{i+1}s_{i+2}.
  \end{split}
 $$
+
 The first divisibility follows from the digit recursion and the
 second by subtraction. Since $1\le s_{i+1},s_{i+2}<a$, we obtain
+
 $$
-       a<Q_i(r/s_{i+1}+s_{i+2})
+a<Q_i(r/s_{i+1}+s_{i+2})
                \le Q_i(r+\sqrt a)\sqrt{s_{i+2}} .
 $$
+
 The reverse argument at the other end uses $Q_{i+g-1}$ and
 $\sqrt{s_{i+g-2}}$. These two interior positions can coincide,
 but every position with $s_i>0$ enters with exponent at most one.
 Consequently
+
 $$
-          r^t H\ \ge\ (2a)^M\big(a/(r+\sqrt a)\big)^{2G}.        \tag{3a}
+r^t H\ \ge\ (2a)^M\big(a/(r+\sqrt a)\big)^{2G}.        \tag{3a}
 $$
 
 ### The bounds
 
 Multiplying around the cycle and using the adjacent denominator
 products gives
+
 $$
-          \Lambda^2=\prod_i\frac{\sqrt D+P_i}{\sqrt D-P_i}.
+\Lambda^2=\prod_i\frac{\sqrt D+P_i}{\sqrt D-P_i}.
 $$
+
 Each factor is less than $U/s_i$ for $s_i>0$, and less than
 $U^2/r$ otherwise. Therefore
+
 $$
-        \Lambda^2 < U^\ell (U/r)^t/H.
+\Lambda^2 < U^\ell (U/r)^t/H.
 $$
+
 Write $\psi=t(J+G)/(t+2G)$ and $E=\max(J,\psi)$.
 If $r\le\sqrt a$, use (3a) and $U<4a$ to bound the extra factor
 by $2^M16^G U^J$. If $r\ge\sqrt a$, the bounds $H\ge1$ and
 (3a) give two upper bounds
+
 $$
-            (U/r)^t,\qquad
+(U/r)^t,\qquad
             2^M64^G U^{t-M-2G} r^{2G}.
 $$
+
 Take their weighted geometric mean with weights
 $2G/(t+2G)$ and $t/(t+2G)$. The power of $r$ cancels and the
 power of $U$ is $\psi$. Since $M+6G\le4(t+2G)$, in all cases
@@ -148,10 +166,12 @@ the odd case. Its squarefree part is $D$, so $4D\le n2^{n+1}$
 for $n\ge7$. Using $(m+\sqrt F)^2>4F$ proves (1).
 
 The counts also give the useful scalar identity
+
 $$
- \psi=\frac{z+4J}{9}+
+\psi=\frac{z+4J}{9}+
        \frac{4J^2+2JM-2M^2}{9(t+2G)}.
 $$
+
 The numerator on the right is at most $9J^2/2$ and $t+2G\ge z/2$.
 For $z\le5$, $\psi\le t\le3$. For $z\ge6$,
 $\psi\le(z+8)/9+4/z$, increasing in this range. Thus
@@ -185,17 +205,21 @@ then gives $h\ell\ge(9/(5\log2)-o(1))\log n$, proving (2).
 Put $k=\lfloor n/2\rfloor$, $C=F/(k!)^2=Df^2$. For **each**
 divisor $g\mid f$, enlarge the order at the top of the binomial
 chain by setting
+
 $$
-      d=C/g^2,\qquad t=g k!,\qquad \mathcal O(g)=\mathbb Z[\sqrt d].
+d=C/g^2,\qquad t=g k!,\qquad \mathcal O(g)=\mathbb Z[\sqrt d].
 $$
+
 Suppose $n\ge4$ is Brown and put $\alpha=m+\sqrt F$, $b=(m+1)/2$.
 All statements about powers here concern totally positive units.
 
 * If $b$ is nonsquare, none of these orders contains a square root
   of $\alpha$.
 * If $b=u^2$, put
-  $g_*=\prod_{p\mid u}p^{v_p(f)}$. Then **for every divisor** $g$,
-  $$ \alpha\text{ is a square in }\mathcal O(g)\iff g_*\mid g. \tag{3} $$
+  $g_\ast=\prod_{p\mid u}p^{v_p(f)}$. Then **for every divisor** $g$,
+
+  $$\alpha\text{ is a square in }\mathcal O(g)\iff g_\ast\mid g. \tag{3}$$
+
   In particular the fraction of these orders containing the root
   is $\prod_{p\mid u}(1+v_p(f))^{-1}$.
 
@@ -208,31 +232,35 @@ sufficiency from $d(t/2)^2=u^2(u^2-1)$ since $t$ is even. Each
 prime of $u$ has even valuation in $F$, including 2 if $u$ is even.
 So each such prime is absent from $D$, and removing it from $d$
 costs its **whole** power in $f$. This proves (3) and the count.
-At $n=7$ one gets $C=140$, $f=g_*=2$, $u=6$. The order $g=1$
+At $n=7$ one gets $C=140$, $f=g_\ast=2$, $u=6$. The order $g=1$
 misses the root and $g=2$ has it.
 
 ### The cost in factorial blocks
 
 Let $W_z=\prod_{p\mid z}p^{e_p}$, $e_p=v_p(F)$. In the square case
-take $d_*=C/g_*^2$. Then
+take $d_\ast=C/g_\ast^2$. Then
+
 $$
-  W_D\mid W_{d_*},\qquad W_{d_*}\mid4(u^2-1),\qquad
-  W_{d_*}<2\sqrt F .                                           \tag{4}
+W_D\mid W_{d_\ast},\qquad W_{d_\ast}\mid4(u^2-1),\qquad
+  W_{d_\ast}<2\sqrt F .                                           \tag{4}
 $$
+
 This is also the even case of PRO-03-L10. It follows directly
-from $p\nmid u$ for every $p\mid d_*$ and $F=4u^2(u^2-1)$.
+from $p\nmid u$ for every $p\mid d_\ast$ and $F=4u^2(u^2-1)$.
 Define $L=\log n$, $R=L^{3/4}$ for large $n$.
 By [A7.9](../../ai/A7.9.md) with the $O(L^{-1/4})$ improvement
 in [A7.13](../../ai/A7.13.md) we have
 $\log W_D=\frac12\log F+O(nR)$. By [V1.4](../../ai/V1.4.md)
 we have $\log W_C=(\log2+o(1))\log F$. Consequently
+
 $$
- \log(W_{d_*}/W_D)=O(nR),\qquad
- \sum_{p\mid g_*}e_p\log p=(\log2-1/2+o(1))\log F.             \tag{5}
+\log(W_{d_\ast}/W_D)=O(nR),\qquad
+ \sum_{p\mid g_\ast}e_p\log p=(\log2-1/2+o(1))\log F.             \tag{5}
 $$
+
 The sum concerns the **deleted support**. This follows because
-each prime of $g_*$ is deleted in full. By contrast
-$\log g_*\le\log f=O(\sqrt n)$ since
+each prime of $g_\ast$ is deleted in full. By contrast
+$\log g_\ast\le\log f=O(\sqrt n)$ since
 $c_p=v_p(C)$ counts odd Legendre quotients by
 [V1.9](../../ai/V1.9.md), so $p\mid f$ implies $p\le\sqrt n$,
 $v_p(f)\log p\le L/2$, and $\pi(\sqrt n)=O(\sqrt n/L)$.
@@ -241,24 +269,30 @@ $v_p(f)\log p\le L/2$, and $\pi(\sqrt n)=O(\sqrt n/L)$.
 
 There is an absolute $C_0>0$ such that at every sufficiently large
 solution with $b$ square,
+
 $$
-                   \omega(g_*)\ \ge\ \sqrt n\exp(-C_0 R).       \tag{6}
+\omega(g_\ast)\ \ge\ \sqrt n\exp(-C_0 R).       \tag{6}
 $$
+
 In fact, for fixed $J>1$ look at the moving band
+
 $$
-              I=(\sqrt n e^{-JR},\sqrt n e^{-R}].
+I=(\sqrt n e^{-JR},\sqrt n e^{-R}].
 $$
+
 For large $n$ exactly the first two Legendre quotients are nonzero
 on $I$. We claim
+
 $$
-   \sum_{p\in I,\ c_p=2}e_p\log p
+\sum_{p\in I,\ c_p=2}e_p\log p
                =\big((J-1)/4+o(1)\big)nR.                      \tag{7}
 $$
+
 Here and below the sum is over primes. This is a moving-endpoint
 version of the box argument in [A11.3, §§4–5](A11-block-mass.md).
 For clarity we give the required uniformity. On this band
 $c_p=2$ is the upper-half box in both coordinates
-$\{n/(2p)\}$, $\{n/(2p^2)\}$. For any fixed nonzero integer frequency
+$\lbrace n/(2p)\rbrace$, $\lbrace n/(2p^2)\rbrace$. For any fixed nonzero integer frequency
 pair and cutoff $P$ in the closed band, use
 [J. W. Sander (1992), Theorem 2, printed p. 13, conventions p. 2](https://d-nb.info/1211032906/34#page=13)
 as transcribed in (4) of A11.3. Drop zero coordinates and conjugate
@@ -279,12 +313,12 @@ Replacing $n/p$ by $e_p$ costs $O(n)$ in the sum by A11.3 (13),
 proving (7).
 
 The primes in (7) divide $C$ and miss $D$. Those retained in
-$d_*$ have weight at most $K nR$ by (5), with $K$ independent of
+$d_\ast$ have weight at most $K nR$ by (5), with $K$ independent of
 $J$. Fix $J>4K+5$. The deleted primes then account for at least
 $nR$ for large $n$. Each costs at most $2\sqrt n e^{JR}L$
 since $e_p\le n/(p-1)$. This proves (6), for example with
 $C_0=J+1$. The argument even gives
-$\log g_*\ge (2L/5)\sqrt n\exp(-C_0R)$.
+$\log g_\ast\ge (2L/5)\sqrt n\exp(-C_0R)$.
 
 Finally, by A6.94, at sufficiently large solutions the full
 exponent $h$ is 1 or 2. Hence (3) describes **all**
@@ -308,9 +342,11 @@ $\gcd(B,F)=1$, the necessary seed in PRO-03-L9.
 
 For $n\ge5$, every pair of positive odd integers $i>j$ and
 every internal $p$ satisfy
+
 $$
-             v_p(B_i-B_j)=v_p(i-j).                             \tag{8}
+v_p(B_i-B_j)=v_p(i-j).                             \tag{8}
 $$
+
 In fact,
 $B_i-B_j=2A_{(i+j)/2}B_{(i-j)/2}$ by the norm-one identity,
 $A_r^2\equiv1\bmod F$, and [A6.65](../../ai/A6.65.md)
@@ -343,11 +379,13 @@ to $F$ by A6.65 (including its $n=4$ clause). Choose arbitrarily
 large $j\equiv i$ modulo twice the order of $\beta$ modulo $qN$
 in the ring with basis $1,\sqrt F$. We may take $j$ coprime to
 $F$ by also imposing $j\equiv i\bmod F$. Then
+
 $$
- R=B_j/q\equiv1\bmod N,\qquad
+R=B_j/q\equiv1\bmod N,\qquad
  A_j\equiv A\bmod F,\qquad
- \beta^j=A_j+q\,r!\sqrt{R^2F/(r!)^2}\quad(1\le r\le k).
+ \beta^j=A_j+q\thinspace r!\sqrt{R^2F/(r!)^2}\quad(1\le r\le k).
 $$
+
 Here the trace congruence uses odd $j$, $A^2\equiv1\bmod F$,
 and the coefficient congruence is taken modulo $qN$ before
 dividing. As $j$ increases, $R$ tends to infinity. In each
@@ -382,7 +420,7 @@ multiplier $R$ with $qR=B_j$. Both are 1 modulo $N$ and tend
 to infinity. The same $\beta^j$ generates the totally positive
 units in every row of both chains once $j$ is large, by L9a
 applied twice. Its scalar coordinate is identical, and its two
-row coordinates $q\,r!$ and $r!$ agree modulo $N$. Yet only the
+row coordinates $q\thinspace r!$ and $r!$ agree modulo $N$. Yet only the
 second chain has $1+(qR)^2F=A_j^2$, with $1+R^2F$ nonsquare.
 
 This pinpoints a limitation of finite internal data in fixed-field
@@ -405,17 +443,21 @@ For $n\ge5$, (8) gives $q_s\equiv1\bmod N$. At four use the
 same difference identity with A6.65, whose exceptional valuation
 can only increase the divisibility. For $v\ge d$ put
 $j=i(1+2N)^v$ and form
+
 $$
-   B_j/q_{d-1}\mid\cdots\mid B_j/q_0\mid B_j.
+B_j/q_{d-1}\mid\cdots\mid B_j/q_0\mid B_j.
 $$
+
 Every member is 1 modulo $N$ and the smallest tends to infinity
 as $v$ grows. Use each member as $R$ in turn. The same unit
 $\beta^j$ has row coordinates $q_s r!$ for the proper members,
 and $r!$ for $R=B_j$. All are fundamental already for $v\ge d$.
 Indeed $j=l i_s$ with $l\ge3$, so the binomial expansion gives
+
 $$
-      B_j/q_s\ge l A_{i_s}^{l-1}\ge3(1+Fq_s^2)>q_s k!.
+B_j/q_s\ge l A_{i_s}^{l-1}\ge3(1+Fq_s^2)>q_s k!.
 $$
+
 Thus $4R^2F/(k!)^2>(q_s k!)^2-4$ for each proper member,
 using $F/(k!)^2\ge1$. The last multiplier is even larger and its
 row coordinates smaller. Apply PRO-03-L9a. Only the last

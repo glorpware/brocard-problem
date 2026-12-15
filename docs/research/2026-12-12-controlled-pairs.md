@@ -19,7 +19,7 @@ chain? Two conclusions hold at a **single** such $n$.
   **all** such orders at once.
 
 Two integer calculations agree on both inequalities at every
-$4\le n\le10\,000$. They also check the individual orders in PRO-03
+$4\le n\le10\thinspace000$. They also check the individual orders in PRO-03
 Experiment H through 500 and settle its four remaining implications.
 The computations concern necessary conditions. At least two
 of the actual changes of order in that experiment have index two.
@@ -27,10 +27,12 @@ of the actual changes of order in that experiment have index two.
 ## 1. Divisibility of the integer-coordinate exponent
 
 Write
+
 $$
- F=n!=Ds^2,\qquad k=\lfloor n/2\rfloor,\quad L=k!,\qquad
+F=n!=Ds^2,\qquad k=\lfloor n/2\rfloor,\quad L=k!,\qquad
  C=F/L^2=Df^2,\quad s=fL,\qquad e_p=v_p(F),
 $$
+
 with $D$ squarefree. The integer $C$ is $\binom{2k}k$ for even $n$
 and $(2k+1)\binom{2k}k$ for odd $n$. In either case it is even by
 $\binom{2k}k=2\binom{2k-1}{k-1}$. At a solution $F=m^2-1$ lies
@@ -39,9 +41,11 @@ strictly between consecutive squares, so $D>1$.
 Let $E_d$ be the group of totally positive units in $\mathbb Z[\sqrt d]$.
 For $d=Dc^2$ it consists of the members of $E_D$ with coefficient of
 $\sqrt D$ divisible by $c$. The inverse is the conjugate. Write
+
 $$
- U=m+s\sqrt D=\eta^H,\qquad \eta^j=X_j+Y_j\sqrt D
+U=m+s\sqrt D=\eta^H,\qquad \eta^j=X_j+Y_j\sqrt D
 $$
+
 for the generator $\eta>1$ of $E_D$. Under the solution premise,
 existence of a generator follows by minimizing among the units in
 $(1,U]$. There are finitely many by the bound on their integral traces,
@@ -50,26 +54,30 @@ here use the indicated integer coordinates. The maximal order can be
 larger.
 
 **Exponent bound.** For every prime $q$ and $a\ge1$,
+
 $$
- q^a\mid H\ \Longrightarrow\ 2aq\le n.
+q^a\mid H\ \Longrightarrow\ 2aq\le n.
  \qquad\text{In particular}\qquad H\mid L.                    \tag{1}
 $$
+
 The divisibility follows since $v_q(H)\le\lfloor k/q\rfloor\le v_q(k!)$.
 The elementary proof below makes the local consequences independent
 of a global classification of the possible exponents.
 
 For $a=1$, the case $q=2$ follows from $n\ge4$. For odd $q\mid H$
 write $\eta^{H/q}=x+y\sqrt D$, $A=Dy^2=x^2-1$ and expand
+
 $$
- (x+\sqrt A)^q=m+T_q\sqrt A,\qquad F=AT_q^2,\qquad
+(x+\sqrt A)^q=m+T_q\sqrt A,\qquad F=AT_q^2,\qquad
  T_q\equiv qx^{q-1}\pmod A.                                  \tag{2}
 $$
+
 The positive integer $T_q>1$ is odd. If $x$ is odd only the first
 term of the coefficient is odd, and if $x$ is even only the last is.
 Take a prime $\ell\mid T_q$. Since $\ell^2\mid F$, we have $2\ell\le n$.
 If $\ell\mid A$, (2) forces $\ell=q$. Otherwise $x+T$ in
 $\mathbb F_\ell[T]/(T^2-A)$ has norm one and is nonscalar, but its
-$q$th power is scalar. Its class modulo the two scalar signs has order
+$q$-th power is scalar. Its class modulo the two scalar signs has order
 $q$, which divides $(\ell-(A/\ell))/2\le\ell$. Here $(A/\ell)$ denotes
 the Legendre symbol. To see the group size, the solutions of
 $X^2-AY^2=1$ other than $(-1,0)$ are parametrized by
@@ -79,9 +87,11 @@ Thus $q\le\ell$ in all cases.
 
 For $a\ge2$ suppose $n<2aq$. The first coordinate of $\eta$
 is at least two, so $\eta\ge2+\sqrt3>7/2$ and
+
 $$
- (7/2)^{q^a}<\eta^{q^a}\le U<2\sqrt{F+1}\le(2aq)^{aq}.
+(7/2)^{q^a}<\eta^{q^a}\le U<2\sqrt{F+1}\le(2aq)^{aq}.
 $$
+
 The last inequality uses $F+1\le(2aq)^{2aq-1}$ and $2aq\ge8$.
 In the following three ranges we have
 $(7/2)^{q^{a-1}}\ge(2aq)^a$, a contradiction after raising to $q$.
@@ -105,26 +115,31 @@ exactly the multiples of $\rho(u)$, so $\rho(u)\mid H$ and the return
 at a least common multiple is the least common multiple of the returns.
 For $p\mid s$ put $r_p=\rho(p)$ and $z_p=v_p(Y_{r_p})$. The lifting
 calculation of PRO-03-L4 gives
+
 $$
- v_p(Y_H)=z_p+v_p(H/r_p).
+v_p(Y_H)=z_p+v_p(H/r_p).
 $$
+
 Indeed once $p$ divides the coefficient, the first coordinate is a unit
 modulo $p$. Raising to a power prime to $p$ preserves the valuation
 by the linear term in the binomial expansion. Raising to $p$ gains
 exactly one digit. For odd $p$ all higher terms have larger valuation
 than the linear term, and at two the new coefficient is $2XY$.
 Together with $Y_H=s$ and (1) this gives
+
 $$
- z_p=v_p(f)+v_p(L)-v_p(H)+v_p(r_p)
+z_p=v_p(f)+v_p(L)-v_p(H)+v_p(r_p)
        \ \ge\ v_p(f)+v_p(r_p).                                \tag{3}
 $$
 
 For every $g\mid f$ set $d_g=C/g^2$ and $R(g)=[E_{d_g}:E_C]$.
 By (3), for every $u\mid f$,
+
 $$
- \rho(u)=\rho(\operatorname{rad}u)=\operatorname{lcm}_{p\mid u}r_p,
+\rho(u)=\rho(\operatorname{rad}u)=\operatorname{lcm} _ {p\mid u}r_p,
  \qquad R(g)=\frac{\rho(f)}{\rho(f/g)}.                       \tag{4}
 $$
+
 Here $\operatorname{rad}u$ is the product of its distinct prime divisors
 and an empty least common multiple is one.
 Indeed a return modulo $p$ already returns modulo the full power of
@@ -144,10 +159,12 @@ odd $Y$ gives odd $X$ and $(r_2,z_2)=(2,1)$, again impossible.
 At $3\mid\gcd(f,D)$ the last term can cancel the linear term.
 
 It follows that $R(g)=1$ except precisely when
+
 $$
- 3\mid\gcd(f,D),\quad 3\nmid f/g,\quad r_3=3,\quad
+3\mid\gcd(f,D),\quad 3\nmid f/g,\quad r_3=3,\quad
  3\nmid\rho(f/g).                                             \tag{5}
 $$
+
 In this case $R(g)=3$ by (4). In particular $z_3\ge v_3(f)+1$
 is necessary there. Since $3\nmid Y$ and
 $Y_3=Y(3+4DY^2)$, this also requires $D\equiv6\bmod9$.
@@ -162,9 +179,11 @@ The change from radicand 54 to 6 preserves the primes and has index three.
 
 **Joint changes.** Even without (3), the quotient formula in (4) and
 the least common multiple law give
+
 $$
- \gcd(R(g_1),R(g_2))=R(\gcd(g_1,g_2)).                         \tag{6}
+\gcd(R(g_1),R(g_2))=R(\gcd(g_1,g_2)).                         \tag{6}
 $$
+
 Indeed $\operatorname{lcm}(f/g_1,f/g_2)=f/\gcd(g_1,g_2)$.
 Thus changes at distinct single primes have pairwise coprime indices.
 At a fixed $n$ at most one can have even index, whatever the number
@@ -184,9 +203,11 @@ first equality in (4) needs more than general Pell theory.
 A **controlled pair** consists of $n\ge4$ and an odd prime $p$ with
 $p^2\parallel C$. Put $d=C/p^2$. The scalar return in $E_d$ modulo $p$
 gives
+
 $$
- r=R(p)\mid M_p=\frac{p-(d/p)}2.                              \tag{7}
+r=R(p)\mid M_p=\frac{p-(d/p)}2.                              \tag{7}
 $$
+
 This is the norm-one group count in §1. The map from $E_d$ to that
 group modulo scalars has kernel $E_C$.
 
@@ -203,7 +224,7 @@ rules for using [PRO-03-L7 and L10](2026-12-12-pro-03-binomial-pell.md).
    $p\nmid a$, in particular when $a=1$. At $f=3$ in the same
    $\sqrt2$ example, take $U=(3+2\sqrt2)^6$ and $L=4620$.
    Here $r=2$, $a=3$, $v_3(12)=1$ and $v_3(3L)=2$.
-2. Every prime $q\mid r$ makes $U$ a $q$th power in $E_d$
+2. Every prime $q\mid r$ makes $U$ a $q$-th power in $E_d$
    **for every $a$**. Therefore excluding such powers for all
    $q\mid M_p$ forces $r=1$ without assuming top-order primitivity.
    This alone leaves $a$ undetermined.
@@ -212,30 +233,36 @@ rules for using [PRO-03-L7 and L10](2026-12-12-pro-03-binomial-pell.md).
 
 More generally take $F=dt^2$ with $d$ even. A square root
 $x+y\sqrt d$ of $U$ in $E_d$ gives
+
 $$
- x^2-dy^2=1,\quad x\text{ odd},\quad
+x^2-dy^2=1,\quad x\text{ odd},\quad
  t=2xy,\quad F=\Phi(x),\qquad \Phi(X)=4X^2(X^2-1).
 $$
+
 For each odd prime $\ell\mid x$ we must have $\ell\nmid d$,
 $2v_\ell(x)=e_\ell$ and $(-d/\ell)=1$. Indeed $dy^2\equiv-1\bmod\ell$
 and $x$ is coprime to $x^2-1$. Define
+
 $$
- K(d)=\prod_{\substack{\ell\le n\ \mathrm{odd\ prime}\\
+K(d)=\prod_{\substack{\ell\le n\ \mathrm{odd\ prime}\\
       \ell\nmid d,\ e_\ell\ \mathrm{even},\ (-d/\ell)=1}}\ell^{e_\ell/2}.
 $$
+
 Thus $x\mid K(d)$ and $\Phi(K(d))\ge F$ is necessary by monotonicity on
 the positive integers. For $\ell\nmid d$ in this product, $d$, $D$
 and $F/\ell^{e_\ell}$
 differ modulo $\ell$ only by nonzero square factors. This is precisely
 the odd product $V_n$ of [PRO-04-L6](2026-12-12-pro-04-square-neighbor.md)
 with all primes dividing $d$ removed. In particular
+
 $$
- K(C/p^2)=
+K(C/p^2)=
  \begin{cases}
  K(C)p^{e_p/2},&2\mid M_p,\\
  K(C),&2\nmid M_p .
  \end{cases}                                                 \tag{8}
 $$
+
 Here $e_p$ is even and $(-d/p)=1$ exactly when $p\equiv(d/p)\bmod4$.
 When $r$ is even and $a$ odd the square root in $E_d$ lies outside
 $E_C$, so $p\nmid y$. Then $2xy=pL$ forces the whole factor $p^{e_p/2}$
@@ -243,11 +270,13 @@ into $x$. The **exclusion** by $\Phi(K(d))<F$ needs no assumption on $a$.
 
 Write $W_d=\prod_{\ell\mid d}\ell^{e_\ell}$ over primes.
 Experiment H uses the strict tests
+
 $$
- W_d^2>4F\quad(q=2),\qquad
+W_d^2>4F\quad(q=2),\qquad
  (W_d/q^{\lambda_q})^q>F\quad(q\ge3),\qquad
  \lambda_q=e_q\mathbf1_{q\mid d}.                             \tag{9}
 $$
+
 The square test follows from $W_d\mid4(x^2-1)$ at a square, since
 $F=4x^2(x^2-1)$ and $x$ is coprime to $d$.
 The odd tests follow from (2) as in §4 below. The restricted
@@ -289,11 +318,12 @@ the corresponding Brown configuration.
 ## 4. A simultaneous test for every even radicand
 
 Define
+
 $$
- \begin{aligned}
- P&=\prod_{\substack{\ell\ \mathrm{odd\ prime}\\ e_\ell\ \mathrm{odd}}}
+\begin{aligned}
+ P&=\prod_{\substack{\ell\ \mathrm{odd\ prime}\cr e_\ell\ \mathrm{odd}}}
            \ell^{e_\ell},&
- Q&=\max\big(\{1\}\cup\{\ell^{e_\ell}:\ell\mid P,\ \ell\text{ prime}\}\big),\\
+ Q&=\max\big(\lbrace1\rbrace\cup\lbrace\ell^{e_\ell}:\ell\mid P,\ \ell\text{ prime}\rbrace\big),\\
  B&=2^{e_2}P/Q,&
  V_n&=\prod_{\substack{\ell\le n\ \mathrm{odd\ prime}\\
          e_\ell\ \mathrm{even},\ (-D/\ell)=1}}\ell^{e_\ell/2}.
@@ -301,9 +331,11 @@ $$
 $$
 
 **Sufficient criterion.** At any $n\ge4$, if
+
 $$
-                 B^3>F,\qquad \Phi(V_n)<F,                    \tag{10}
+B^3>F,\qquad \Phi(V_n)<F,                    \tag{10}
 $$
+
 then at a Brown solution $U$ generates $E_d$ for **every** representation
 $F=dt^2$ in positive integers with $d$ even. In particular this covers
 every $g\mid f$ for which $C/g^2$ is even, including every odd $g$.
@@ -346,14 +378,17 @@ List the blocks $\ell^{e_\ell}$ for **odd** primes $\ell\mid C$ with
 $e_\ell$ even in decreasing order $A_1,A_2,\ldots$. Separately list the
 square roots of the blocks on that list with $(-D/\ell)=1$ in
 decreasing order $J_1,J_2,\ldots$. Extend both lists by ones. Then
+
 $$
- \begin{aligned}
+\begin{aligned}
  B_j&=\min_{g,\ q\ \mathrm{odd\ prime}}\frac{W_{d_g}}
                  {q^{e_q\mathbf1_{q\mid d_g}}}
       =\frac{W_C}{(A_1\cdots A_j)\max(Q,A_{j+1})},\\
- K_j&=\max_g K(d_g)=K(C)J_1\cdots J_j.                         \tag{11}
+ K_j&=\max_g K(d_g)=K(C)J_1\cdots J_j.
  \end{aligned}
+\tag{11}
 $$
+
 Every listed prime has positive even valuation in $C$. Deleting
 any subset is possible by taking the full corresponding powers in $f$.
 No other primes can disappear while $d_g$ stays even.
@@ -374,7 +409,7 @@ list is exhausted, (11) gives exactly $B,V_n$ from (10).
 ## 5. Reproduction, controls and scope
 
 The [script](../../scripts/arithmetic/controlled_pairs.py) checks (10)
-for $4\le n\le10\,000$. It separately checks every controlled pair
+for $4\le n\le10\thinspace000$. It separately checks every controlled pair
 through 500. From the repository root with its Python 3.14 environment,
 run the following commands.
 
@@ -456,7 +491,7 @@ is a factorial.
   The sign is in [B8.32](../../ai/B8.32.md),
   [PRO-02-L9](2026-12-12-pro-02-fundamental-unit.md) and PRO-04-L6.
   PRO-04-L9 already reports no odd-parity capacity survivors through
-  $10\,000$. Section 3 uses its sign test inside each particular order.
+  $10\thinspace000$. Section 3 uses its sign test inside each particular order.
   Section 4 pairs that test with a uniform odd-prime inequality.
 * [A6.94](../../ai/A6.94.md) gives an eventual maximal-order exponent
   bound. The [signed exponent argument, §3](2026-12-12-signed-exponents.md)
@@ -481,15 +516,19 @@ do not extend a search range for Brown indices.
 ## 6. A smaller common exponent by looking at the last power
 
 There is a useful sharpening of (1). With exactly its hypotheses,
+
 $$
-        q^a\mid H \quad\Longrightarrow\quad 4q^a-2\le n
+q^a\mid H \quad\Longrightarrow\quad 4q^a-2\le n
         \qquad(q\ {\rm prime},\ a\ge1).                         \tag{12}
 $$
+
 In particular
+
 $$
-     H\ \mid\ J=\operatorname{lcm}\big(1,\ldots,
+H\ \mid\ J=\operatorname{lcm}\big(1,\ldots,
                     \lfloor(n+2)/4\rfloor\big)\ \mid\ L .
 $$
+
 We still use only integer coordinates and no search threshold.
 
 Let $w=\eta^{H/q^a}$ and $w^{q^{a-1}}=x+\sqrt A$,

@@ -19,12 +19,12 @@ Let r>=2, F,L positive integers with F>2, and let
 Take integer exponents 1<=e_i<r, let k=sum e_i be divisible by r, and put
 s=k/r>=1. Then
 
-\[
- \boxed{6F\ge (r^2 L)^s}
+$$
+\boxed{6F\ge (r^2 L)^s}
  \quad\Longrightarrow\quad
  \prod_i (FA_i)^{e_i}\text{ and }\prod_i (1+FA_i)^{e_i}
  \text{ are not both perfect }r\text{-th powers}.                 \tag{1}
-\]
+$$
 
 The old D3.29 bound required F>4(4r^2 L)^k for arbitrary distinct
 divisors. Here the separated ratios allow the exponent s=k/r instead of
@@ -35,10 +35,10 @@ improvement for arbitrary distinct divisors.
 
 Set alpha=e_1/r, c_j=binom(alpha,j), and write
 
-\[
- B(z)=\prod_i(1+z/A_i)^{e_i/r}=\sum_{j\ge0}b_j z^j
+$$
+B(z)=\prod_i(1+z/A_i)^{e_i/r}=\sum_{j\ge0}b_j z^j
       =(1+z)^\alpha \sum_{\ell\ge0}h_\ell z^\ell .
-\]
+$$
 
 All series converge absolutely at |z|<1. Set S=sum_{i>=2}1/A_i.
 The geometric separation gives S<1/(8r), because the list is finite.
@@ -49,19 +49,19 @@ composition term occurring with coefficient at least one.
 
 All c_j are nonzero. For j>=2,
 
-\[
- |c_{j-1}/c_j|=j/(j-1-\alpha)\le 2r,
-\]
+$$
+|c_{j-1}/c_j|=j/(j-1-\alpha)\le 2r,
+$$
 
 since the ratio decreases with j and 1-alpha>=1/r. For j=1,
 |c_0/c_1|=1/alpha<=r. Thus for 1<=l<=j,
 |c_(j-l)|<= (2r)^l |c_j|, including l=j. Convolution gives the
 uniform-in-j strict inequality
 
-\[
- |b_j-c_j|\le |c_j|\sum_{\ell=1}^{j}(2rS)^\ell
+$$
+|b_j-c_j|\le |c_j|\sum_{\ell=1}^{j}(2rS)^\ell
              < |c_j|/3,\qquad j\ge1.                            \tag{2}
-\]
+$$
 
 It follows that sign(b_j)=(-1)^(j-1) for every j>=1, and
 (2/3)|c_j|<|b_j|<(4/3)|c_j|. Since
@@ -91,19 +91,19 @@ integer for every j>=0.
 
 Put D0=(r^2 L)^s, d=D0/a in Z_{>0}, and
 
-\[
- Q(X)=a\sum_{j=0}^s b_j X^{s-j},\qquad
+$$
+Q(X)=a\sum_{j=0}^s b_j X^{s-j},\qquad
  Y=\left(\prod_i(1+FA_i)^{e_i}\right)^{1/r}
     =aF^s B(1/F)>0 .
-\]
+$$
 
 Then dQ(F)=D0 sum_{j=0}^s b_j F^{s-j} is integral, because
 j<=s and (r^2 L)^j divides D0. The sign and upper bound in section
 1.1 give
 
-\[
- 0<d|Y-Q(F)|< D0/(6F)\le1 .                                  \tag{3}
-\]
+$$
+0<d|Y-Q(F)|< D0/(6F)\le1 .                                  \tag{3}
+$$
 
 If the shifted product is an rth power, Y is integral, so
 d(Y-Q(F)) is a nonzero integer of absolute value <1. Contradiction.
@@ -123,9 +123,9 @@ numbers modulo rational rth powers. Let N>=8r and H>=1 be integers,
 and n_1,...,n_t distinct indices in [N,N+H], t>=1. Write
 L=(N+H)!/N!. Assume
 
-\[
-        6N!\ge (r^2 L)^{\lfloor (r-1)t/r\rfloor}.              \tag{4}
-\]
+$$
+6N!\ge (r^2 L)^{\lfloor (r-1)t/r\rfloor}.              \tag{4}
+$$
 
 Then the vectors (1,[n_i!],[n_i!+1]) are independent over F_r.
 A nonzero relation would have representatives 0<=e_i<r, with
@@ -145,9 +145,9 @@ by the prime number theorem. It is not claimed for arbitrary H.
 
 For t=H+1, the rank argument from D3.30 gives
 
-\[
- \sigma_r(N,H)\ge H-\rho_r(N,H),
-\]
+$$
+\sigma_r(N,H)\ge H-\rho_r(N,H),
+$$
 
 where rho_r is the rank of the H successive integer increment
 classes and sigma_r is the rank of the H+1 shifted factorial classes.
@@ -184,15 +184,15 @@ L=v!/(u-1)!, t=4, r=2. We verify 6 (u-1)!>16 L^2.
 Here u>=49, v/u<=(8/7)^2=64/49, H<=15u/49+1,
 log(v/u)<=15/49. The elementary integral bound for u! gives
 
-\[
- \log((u-1)!)\ge (u-1)\log u-u+1,\quad \log L\le H\log v.
-\]
+$$
+\log((u-1)!)\ge (u-1)\log u-u+1,\quad \log L\le H\log v.
+$$
 
 Thus log((u-1)!)-2log L-log(8/3) is at least
 
-\[
- ((19/49)u-3)\log u-u-2(15u/49+1)(15/49)+1-\log(8/3).
-\]
+$$
+((19/49)u-3)\log u-u-2(15u/49+1)(15/49)+1-\log(8/3).
+$$
 
 We use log u>=log49>15/4: log2>=56/81 by the first two
 positive terms of the atanh series, and

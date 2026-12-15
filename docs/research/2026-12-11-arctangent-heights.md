@@ -11,23 +11,22 @@ $O(1+ZX^{-g}\exp(CR))$. Constants can depend on all fixed parameters.
 ## Choices of exponent
 
 * For any $0<c\le1$ one may take
-  $$
-  g=cT\min\{\arctan(\tau/(cT)),\ \pi/2-\tfrac12\arcsin c\}.        \tag{1}
-  $$
+
+  $$g=cT\min\lbrace\arctan(\tau/(cT)),\ \pi/2-\tfrac12\arcsin c\rbrace.        \tag{1}$$
+
   For example at $B=1/2$ and $c=\sqrt3/2$, under the stated zero test this improves the global exponent
   $3/4$ whenever $T>\sqrt3/(2\pi)$. Indeed the first term after multiplication
   by $cT$ increases with $T$ by differentiation, as does the second. At the
   threshold the second equals $1/4$ and the first exceeds it since
   $2\pi/3>\sqrt3$.
 * For any $k>1$ set $r=\min(\tau/T,2)$ and choose
-  $$
-   a\ge\max\left(0,\frac{2k}{k^2-1}-1,\
-         \frac{\pi-4\arctan r+2\arctan(r/k)}r\right).
-  $$
+
+  $$a\ge\max\left(0,\frac{2k}{k^2-1}-1,\space \frac{\pi-4\arctan r+2\arctan(r/k)}r\right).$$
+
   One may take
-  $$
-           g=\frac{\pi T}{a+4-2/k}.                               \tag{2}
-  $$
+
+  $$g=\frac{\pi T}{a+4-2/k}.                               \tag{2}$$
+
   In particular at $B=1/2$, the following rational choices work.
 
   | $T$ | $k$ | $a$ | lower bound for $g$ |
@@ -52,21 +51,25 @@ $O(1+ZX^{-g}\exp(CR))$. Constants can depend on all fixed parameters.
 Here is the form needed to reuse the calculation of [arctangent](2026-12-11-arctangent.md). Let $F_0$
 be holomorphic on the right half-plane, real on the positive axis, analytic
 near zero with $F_0(s)=s-b s^3+O(s^5)$, $b>0$. Require
+
 $$
- \begin{split}
+\begin{split}
  \Re F_0(u+it)&\ge0 &&(u>0),\\
  \Re F_0(u+it)&\ge g &&(u>0,\ u\ge\tau\ \text{or } |t|\ge T),\\
  \Re F_0(u+it)-F_0(u)&\gg u\min(t^2,1) &&(0<u\le u_0,\ t\in\mathbb R)
  \end{split}                                                      \tag{3}
 $$
+
 for a sufficiently small fixed $u_0>0$. In the second line $u>0$ is required
 in both alternatives. Assume $g\le\tau$.
 
 In the notation of [arctangent](2026-12-11-arctangent.md) let $\delta=L^{-1/4}$, and use
+
 $$
- F(s)=\frac{F_0(s+\delta)-F_0(\delta)}{F_0'(\delta)},\qquad
+F(s)=\frac{F_0(s+\delta)-F_0(\delta)}{F_0'(\delta)},\qquad
  D=-L F''(0)/2.
 $$
+
 Then $F'(0)=1$, $D\sim 3b L\delta$, and on $\Re s>-\delta$ the real part
 is bounded below by $-O(\delta)$, improving to $g-O(\delta)$ in the second
 range of (3). These bounds imply the contour bounds for $Q_d(s)$ and (A2).
@@ -82,9 +85,11 @@ and the integration over $I$ apply as written.
 Write $R_j(x,t)=\Re\arctan((x+it)/j)$ for $x,j>0$. By the argument formula
 in [arctangent](2026-12-11-arctangent.md) this is half the argument in $(0,\pi)$ of
 $j^2-x^2-t^2+2ijx$. It increases with $|t|$ and has derivative
+
 $$
- \partial_t R_j(x,t)=\frac{2jxt}{((j-t)^2+x^2)((j+t)^2+x^2)}.     \tag{4}
+\partial_t R_j(x,t)=\frac{2jxt}{((j-t)^2+x^2)((j+t)^2+x^2)}.     \tag{4}
 $$
+
 Take $F_0(s)=cT\arctan(s/(cT))$. At $|t|\ge T$ the real part of the argument's
 input is nonpositive, and $x^2+t^2-c^2T^2\ge2xT\sqrt{1-c^2}$. This gives
 $R_{cT}\ge\pi/2-\tfrac12\arcsin c$, also at $c=1$ by the nonpositive real part.
@@ -95,18 +100,22 @@ $b=1/(3c^2T^2)$, proving (1).
 ## Verification for two arctangents
 
 Put
+
 $$
- f(z)=a z+4\arctan z-2\arctan(z/k),\qquad
+f(z)=a z+4\arctan z-2\arctan(z/k),\qquad
  D_0=a+4-2/k,\qquad F_0(s)=\frac{T}{D_0}f(s/T).
 $$
+
 Here $b=(4-2/k^3)/(3D_0 T^2)>0$. For $z=x+it$ with $x>0$ it suffices to
 consider $t\ge0$. Since $R_1\ge R_k\ge0$ by the argument formula, $\Re f\ge0$.
 
 On $t=1$ the same formula gives
+
 $$
- \Re f(x+i)=\pi+a x+2\arctan(x/2)
+\Re f(x+i)=\pi+a x+2\arctan(x/2)
           -\arctan(x/(k-1))-\arctan(x/(k+1)).
 $$
+
 The concave function $v\mapsto\arctan(xv)$ on $v>0$ lies below its tangent
 at $1/2$. Consequently this expression is at least
 $\pi+a x-x(2k/(k^2-1)-1)/(1+x^2/4)\ge\pi$.

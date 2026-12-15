@@ -47,11 +47,13 @@ among primes, allowing fixed finite changes. Let $\alpha=1-1/(2d)$,
 $\lambda_p=\log p/(p-1)$ and $\gamma$ be Euler's constant. If a
 neighbor avoids all primes of a fixed finite set $S$, the proposed
 minimum number of distinct primes from the union on that side is
+
 $$
- \left(\frac d\alpha
+\left(\frac d\alpha
   \exp\left(\gamma-\alpha+\frac{\sum_{p\in S}\lambda_p}{d}\right)
   -o(1)\right)\frac{n^\alpha}{\log n}.
 $$
+
 The same constant $\kappa$ enters the factorial mass and the harmonic
 sum in (50), so it cancels when the smallest available prime blocks
 are used first. At $d=1$ this recovers [R4.7](../ai/R4.7.md) and

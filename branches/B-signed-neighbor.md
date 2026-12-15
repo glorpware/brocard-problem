@@ -11,14 +11,18 @@ $k\ge0$, starting at $(0,1)$.
 ### B8.128 The exact error and a normalized gap test
 
 **Plain statement:** If $G=0$ then
+
 $$
- b y_k-x_k z=b(-qb)^k. \tag{1}
+b y_k-x_k z=b(-qb)^k. \tag{1}
 $$
+
 For every proposed placement and each $k\ge1$,
+
 $$
- a q^k\mid b y_k-x_k z\quad\Longleftrightarrow\quad q^k\mid G.
+a q^k\mid b y_k-x_k z\quad\Longleftrightarrow\quad q^k\mid G.
  \tag{2}
 $$
+
 In particular, if $|G|<q^k$, this tests $E-D=\sigma$ exactly even
 when $a,q$ share primes.
 
@@ -35,9 +39,11 @@ the gap is invertible at every prime of $q$.
 **Proof.** Write $d_k=b y_k-x_k z$. By the product in B8.126,
 $x_{k+1}=U y_k$, $y_{k+1}=V x_k-y_k$.
 Since $qb^2-b-Uz=aG$, we have
+
 $$
- d_0=b,\qquad d_{k+1}=-qb\,d_k+aG y_k .
+d_0=b,\qquad d_{k+1}=-qb\thinspace d_k+aG y_k .
 $$
+
 This proves (1). In general
 $d_k=b(-qb)^k+aG C_k$ with $C_0=0$ and
 $C_{k+1}=y_k-qb C_k$. Thus $C_{k+1}\equiv(-1)^k\bmod q$.
@@ -57,10 +63,12 @@ $\sigma=k=1$, the test passes but $G=2=q^k$.
 
 **Plain statement:** Define $X_k=Vx_k$, $Y_k=y_k$. These depend
 only on $N$. Given $G=0$ and $s=\sigma E$, they satisfy
+
 $$
- X_0=0,\quad Y_0=1,\quad X_{k+1}=N Y_k,\quad Y_{k+1}=X_k-Y_k,
+X_0=0,\quad Y_0=1,\quad X_{k+1}=N Y_k,\quad Y_{k+1}=X_k-Y_k,
  \qquad sY_k-X_k=s(-s)^k. \tag{3}
 $$
+
 For each prime $p\mid N$, write $e_p=v_p(N)$. Modulo every
 $p^g$ with $1\le g\le(k+1)e_p$, $X_k/Y_k$ gives the unique
 root of $t^2-t=N$ congruent to zero modulo $p$. The other
@@ -81,9 +89,11 @@ The derivative at either residue modulo $p$ is a unit, even at two.
 The coordinates can be computed modulo any chosen modulus by
 [B8.126](B-binary-lift.md), for instance with $V=N,U=1$ when
 $N>1$. In these coordinates the form identity reads
+
 $$
- X_k^2-X_kY_k-NY_k^2=(-N)^{k+1}.
+X_k^2-X_kY_k-NY_k^2=(-N)^{k+1}.
 $$
+
 So $Y_k$ is invertible at every indicated prime and the two
 displayed residues solve the equation independently of the
 existence of a global split. Any root reduces to zero or one
@@ -101,9 +111,11 @@ roots from B8.129 by the Chinese remainder theorem, using the
 zero class for $E$, to obtain $0\le C<M$. If $G=0$, define
 $T$ as the product of the entire prime powers of $M$ at the
 wrong guesses. Then
+
 $$
- T=M/\gcd(M,C-s).
+T=M/\gcd(M,C-s).
 $$
+
 If $|s|\le R$ and $2R T^2<M$, a convergent $u/v$ of $C/M$
 has $v=T$ and $s=C-Mu/v$. At most one integer in $[-R,R]$
 satisfies this strict test, even without knowing $T$ in advance.

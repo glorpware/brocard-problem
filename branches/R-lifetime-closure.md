@@ -13,13 +13,16 @@ than $M_N$. The preceding exhaustive profile through target 290 is unchanged.
 ### R3.38 Eight-step factorial candidate at target 1527
 
 Plain statement: there is a positive $x$ with
+
 $$
 M_{842}^2<M_{1527}\le M_{843}^2,\qquad
 0<x<M_{843},\qquad M_{1526}<x(x+1)<M_{1527},
 $$
+
 $$
 M_{850}\mid x(x+1),\qquad M_{851}\nmid x(x+1).
 $$
+
 In particular $D(1527)\ge8$. This refutes a universal seven-step cap, not
 merely the previously refuted caps of four and five. It does not determine
 the maximum lifetime at target 1527, the first target attaining delay seven
@@ -73,46 +76,58 @@ R3.38 is computed, not formalized.
 
 Plain statement (unconditional, written proof awaiting independent review):
 let $n\ge4$, $M=M_n$, and $H\ge0$ be an integer satisfying
+
 $$
 n-H>\max(n/2,24H!).
 $$
+
 For a nonempty subset $S$ of primes in $[n-H,n]$, let $x_S$ be the
 canonical root of $M\mid x(x+1)$ whose full prime-power blocks for $S$
 divide $x+1$ and whose other blocks divide $x$. Put
 $r(S)=\min(x_S,M-1-x_S)$ and $d=n-\min S$.
 Then
+
 $$
 r(S)\ge\frac M{6n}.
 \tag{1}
 $$
+
 If $d\ge3$ and $d\ne4$, the stronger inequality is
+
 $$
 r(S)\ge\frac M{4d!}.
 \tag{2}
 $$
+
 Both orientations are included. This is a restriction on allocations
 supported on a narrow top-prime window, not on all factorial CRT roots.
 
 Proof idea. Every prime $p$ in the window exceeds $n/2$ and is at
 least 5, so its block in $M$ is exactly $p$. Write $j=n-p$.
 Wilson's theorem gives
+
 $$
 4(M/p)\equiv-j!\pmod p.
 $$
+
 Consequently the negative CRT idempotent has normalized value $c_p/p$
 where $1\le c_p<p$ and $c_p j!\equiv4\pmod p$. Write
 $c_p j!=4+k_p p$, where $k_p\ge0$ (a negative multiple of $p$ is
 impossible since $c_p j!>0$, $p\ge5$). Hence
+
 $$
-x_S/M=\{R+E\},\qquad
+x_S/M=\lbrace R+E\rbrace,\qquad
 R=\sum_{p\in S}k_p/(n-p)!,\qquad
 E=4\sum_{p\in S}\frac1{p(n-p)!}.
 $$
+
 Here braces denote fractional part. Since the offsets are distinct and
 at most $d$, the denominator of $R$ divides $d!$. Moreover
+
 $$
 0<4/(nd!)\le E<12/(n-d)<1/(2d!).
 $$
+
 The last inequalities follow from $\sum_{j\ge0}1/j!<3$ and
 $n-d\ge n-H>24H!\ge24d!$.
 If $d\ge3$ and $d\ne4$, the unique term with offset $d$ has
@@ -124,13 +139,15 @@ an integer in this case.
 Whenever $R$ is not an integer, its fractional part is between
 $1/d!$ and $1-1/d!$. The positive error is smaller than $1/(2d!)$,
 so it cannot wrap past the next integer. Thus
+
 $$
 1/d!\le x_S/M<1-1/(2d!).
 $$
+
 The reflected normalized value is $1-1/M-x_S/M$; because $M>4d!$
 it exceeds $1/(4d!)$. This proves (2), and also (1) in the
 noninteger case since $n>24d!$.
-If $R$ is an integer, necessarily $d\in\{0,1,2,4\}$.
+If $R$ is an integer, necessarily $d\in\lbrace0,1,2,4\rbrace$.
 Then $x_S/M=E\ge4/(nd!)\ge1/(6n)$. Its reflection is at least
 $1/2-1/M\ge1/(6n)$ (indeed $n>24$ and $M\ge n$).
 This proves (1) in all cases. Both residues are positive because $S$
@@ -139,8 +156,7 @@ No abc or independence hypothesis is used.
 
 For every fixed $\epsilon\in(0,1)$, the choice
 $H=\lfloor(1-\epsilon)\log n/\log\log n\rfloor$ meets the size
-condition for all sufficiently large $n$: $\log(H!)\le H\log H
-\le (1-\epsilon)\log n$ eventually. Thus these narrow-window
+condition for all sufficiently large $n$: $\log(H!)\le H\log H \le (1-\epsilon)\log n$ eventually. Thus these narrow-window
 allocations satisfy $\log(M/r(S))/\log n\le1+\log 6/\log n$.
 They cannot establish unbounded lifetimes by the polynomial-deficit
 equivalence R3.35. A successful route must use other allocations; the

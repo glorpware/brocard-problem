@@ -1,14 +1,18 @@
 # The exponents of two ratios and the gaps they control
 
 **Precise connection.** Suppose $n,R$ are integers, $n\ge10^9$, $R\ge n+1$, $N=n!$, $B=\log R$, $x^2=N+1$ and $y^2=RN+1$ with $x,y$ positive integers. Put $K=\mathbb Q(\sqrt R)$,
-$$ \gamma_\pm=(y+x\sqrt R)/(\sqrt R\pm1). $$
+
+$$
+\gamma_\pm=(y+x\sqrt R)/(\sqrt R\pm1).
+$$
+
 At distance $j$ the multiplier $R$ equals $(n+j)!/n!$. Write $A,B_0,C,D,p,q,k,\ell$ for the [four-cell data](C-multiplier-regulator.md) of C5.52, with its second cell renamed $B_0$. For a nonsquare multiplier these ratios have norm one. A global power of either one constrains how whole prime powers can occur in the cells.
 
 The arithmetic tests C5.66–68, C5.72, C5.77 and C5.78 are unconditional. Zeta hypotheses enter only where named. These are independently reviewed AI deductions with no Lean declarations. C5.76 records a computation.
 
 ### C5.66 · Odd powers of each ratio
 
-**Plain statement:** If $B\le\sqrt n/45$, a positive odd integer exponent $m$ with either $\gamma_\pm=w^m$ in $K$ belongs to $\{1,3,5\}$. The seventh- and fifteenth-power exclusions hold up to $B\le1.00001\sqrt n/17$.
+**Plain statement:** If $B\le\sqrt n/45$, a positive odd integer exponent $m$ with either $\gamma_\pm=w^m$ in $K$ belongs to $\lbrace1,3,5\rbrace$. The seventh- and fifteenth-power exclusions hold up to $B\le1.00001\sqrt n/17$.
 
 **Proof idea:** A larger exponent would supply a divisor that is prime at least seven, or 9, 15 or 25. Clear denominators in a reciprocal cyclotomic factor of $w^2$. Its real size gives a large lower bound, but its prime powers must fit in the factorial and the small multiplier. The order of $w^2$ confines almost all those primes to two residue classes. Explicit progression estimates and a separate calculation for modulus nine make the available weight too small. The enlarged range for 7 and 15 is checked in [§1 of the three-exponent proof](../docs/research/2026-12-12-three-exponents.md).
 
@@ -24,7 +28,7 @@ The arithmetic tests C5.66–68, C5.72, C5.77 and C5.78 are unconditional. Zeta 
 
 ### C5.68 · Three possible tests, all of bounded degree
 
-**Plain statement:** In the range $B\le1.00001\sqrt n/17$, a pair forces three Galois fields of degrees $\ell-1,\ell(\ell-1),\ell(\ell-1)$ for some $\ell\in\{3,5,7\}$. At least one must violate the stated smoothed estimate.
+**Plain statement:** In the range $B\le1.00001\sqrt n/17$, a pair forces three Galois fields of degrees $\ell-1,\ell(\ell-1),\ell(\ell-1)$ for some $\ell\in\lbrace3,5,7\rbrace$. At least one must violate the stated smoothed estimate.
 
 **Proof idea:** Try a cube root unless one ratio is already a cube. Try a fifth root next, then a seventh. In the last case one ratio is a cube and the other a fifth power by C5.66, reducing the price of ramification. The group involution conjugating $K$ and inverting roots of unity and the chosen radical is central. Passing to its fixed field halves all three degrees while preserving the splitting condition by the oddness of $\ell$. The sum of the three logarithmic root discriminants is below $c_\ell B+12$, for $c_\ell=13/6,23/10,25/14$ respectively. This is small enough to contradict the three estimates together.
 
@@ -48,9 +52,9 @@ This assumption is about Dedekind zeta functions. The nonabelian fields are not 
 
 ### C5.71 · The fourth-power exception
 
-**Plain statement:** Assume [Dirichlet GRH](../ai/B3.15.md) and $B\le\sqrt n/107$. One ratio must be $z^4$ with $z=\sqrt2\,v$, $v\in K$ of norm $1/2$. Every prime congruent to 3 or 5 modulo eight then occurs to even exponent in $R$. At gap three this requires $n+2\equiv0\bmod8$ or $\pm1\bmod16$.
+**Plain statement:** Assume [Dirichlet GRH](../ai/B3.15.md) and $B\le\sqrt n/107$. One ratio must be $z^4$ with $z=\sqrt2\thinspace v$, $v\in K$ of norm $1/2$. Every prime congruent to 3 or 5 modulo eight then occurs to even exponent in $R$. At gap three this requires $n+2\equiv0\bmod8$ or $\pm1\bmod16$.
 
-**Proof idea:** The [quadratic splitting argument](C-small-field-tests.md) over the smaller cyclotomic base forces a norm-one square root in $K$ for exactly one ratio. The full base leaves only a fourth root outside $K$, since otherwise the fields would all be abelian and the smoothed estimates would apply. Its norm gives the valuation test. The reduced traces require $q$ square, $k$ a fourth power and $\sqrt q\,D+\sqrt k$ square for the plus sign. For the minus sign use $p,\ell,C$ instead. For each fixed gap the forbidden residue classes of exact valuation one give density zero by the Chinese remainder theorem.
+**Proof idea:** The [quadratic splitting argument](C-small-field-tests.md) over the smaller cyclotomic base forces a norm-one square root in $K$ for exactly one ratio. The full base leaves only a fourth root outside $K$, since otherwise the fields would all be abelian and the smoothed estimates would apply. Its norm gives the valuation test. The reduced traces require $q$ square, $k$ a fourth power and $\sqrt q\thinspace D+\sqrt k$ square for the plus sign. For the minus sign use $p,\ell,C$ instead. For each fixed gap the forbidden residue classes of exact valuation one give density zero by the Chinese remainder theorem.
 
 [Details](../docs/research/2026-12-12-dirichlet-gap.md).
 

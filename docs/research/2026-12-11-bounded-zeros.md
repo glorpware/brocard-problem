@@ -7,13 +7,15 @@ where a modulus is small. Actual Brown indices already satisfy the much smaller 
 ## Statement
 
 Let $X$ be large, $L=\log X$, $R=L^{3/4}$. For $X\le n<2X$, write
-$n!=D_n s_n^2$ with $D_n$ squarefree. Let $W'_n$ be the product of the full odd-prime powers
+$n!=D_n s_n^2$ with $D_n$ squarefree. Let $W' _ n$ be the product of the full odd-prime powers
 of $n!$ at primes $p$ with $p\mid D_n$ or $(-D_n/p)=-1$. Fix $C_0\ge0$. Call $n$
 exceptional when
+
 $$
- \log W'_n\le \tfrac12\log(n!)+C_0 nR.
+\log W' _ n\le \tfrac12\log(n!)+C_0 nR.
 $$
-This includes every $n$ with $4W'_n(W'_n+1)\le n!$, hence every Brown index with
+
+This includes every $n$ with $4W' _ n(W' _ n+1)\le n!$, hence every Brown index with
 square upper neighbor $(m+1)/2=t^2$ by [B5.20](../../branches/B-order-descent.md).
 
 Fix $1/2\le B<1$ and write $\tau=1-B$. For $u<v$ with $D_u\ne D_v$ use the
@@ -26,9 +28,9 @@ There are constants $C,K>0$ depending only on $C_0,B$ for which the following
 hold for all sufficiently large $X$.
 
 1. For $\sqrt{\tau(1-\tau)}\le T\le\sqrt L$ put
-   $$
-     g=\frac{\tau T^2}{T^2+\tau^2},\qquad H=X^g e^{-CR}.
-   $$
+
+   $$g=\frac{\tau T^2}{T^2+\tau^2},\qquad H=X^g e^{-CR}.$$
+
    Among any three exceptional indices of distinct factorial squareclasses with
    largest minus smallest at most $H$, some pair fails the test at height $T$.
    Consequently if all relevant pairs pass, there are at most three exceptional
@@ -56,10 +58,12 @@ At an odd prime not dividing $v!/u!$, the character is $(\frac{v!/u!}{p})$.
 
 Write $e_p(n)=v_p(n!)$, $U_p(n)=n!/p^{e_p(n)}$ and $w_p=\log p/p$.
 As in B5.38, equation (2) of the exceptional-pairs note, every exceptional index obeys
+
 $$
- \sum_{\substack{3\le p\le n,\ 2\mid e_p(n)\\(-U_p(n)/p)=-1}}
+\sum_{\substack{3\le p\le n,\ 2\mid e_p(n)\cr(-U_p(n)/p)=-1}}
  w_p\le A R                                                       \tag{1}
 $$
+
 for a constant $A=A(C_0)$. Indeed A7.13 gives logarithmic mass
 $\frac12\log(n!)+O(nR)$ at the odd-valuation odd primes. At even valuations
 $(-U_p(n)/p)=(-D_n/p)$. Replacing $e_p(n)\log p/n$ by $w_p$ in a sum costs
@@ -67,10 +71,12 @@ $O(1)$ from first-floor errors and the convergent higher-power contribution.
 
 Choose a fixed $J>12A+10$, and consider the interval of logarithms
 $I=[L-JR,L-R]$ of length $V=(J-1)R$. Then uniformly for these $n$,
+
 $$
- \sum_{\log p\in I} w_p=V+O(1),\qquad
+\sum_{\log p\in I} w_p=V+O(1),\qquad
  \sum_{\log p\in I,\ 2\mid e_p(n)}w_p=V/2+O(1).                   \tag{2}
 $$
+
 The first follows from $\sum_{p\le x}\log p/p=\log x+O(1)$ as in B5.38.
 The second follows from A7.13's parity estimate and the same weight transfer.
 The band is above its lower cutoff and below $n/(\log n)^D$ for every fixed $D$,
@@ -80,19 +86,25 @@ Suppose two or three indices lie between $u$ and $v$, with $v-u\le\sqrt X$.
 The primes of the band dividing $v!/u!$ have weight at most
 $(v-u)\log(2X)e^{JR}/X=o(1)$. At all other primes of the band, the exponents
 agree at all these indices, and for each two $i<j$ of distinct classes,
+
 $$
- \chi_{ij}(p)=z_i(p)z_j(p),\qquad z_i(p)=(-U_p(i)/p)\in\{-1,1\}.
+\chi_{ij}(p)=z_i(p)z_j(p),\qquad z_i(p)=(-U_p(i)/p)\in\lbrace-1,1\rbrace.
 $$
+
 For two exceptional indices of distinct classes, putting
-$I_u=\{x\in I:\lfloor ue^{-x}\rfloor\ \text{is even}\}$, we thus have
+$I_u=\lbrace x\in I:\lfloor ue^{-x}\rfloor\ \text{is even}\rbrace$, we thus have
+
 $$
- \sum_{\log p\in I_u} w_p\chi_{uv}(p)\ge V/2-4AR+O(1).             \tag{3}
+\sum_{\log p\in I_u} w_p\chi_{uv}(p)\ge V/2-4AR+O(1).             \tag{3}
 $$
+
 For three exceptional indices of distinct classes we have the stronger unmasked
 statement
+
 $$
- \sum_{\log p\in I} w_p\sum_{i<j}\chi_{ij}(p)\ge V-12AR+O(1).       \tag{4}
+\sum_{\log p\in I} w_p\sum_{i<j}\chi_{ij}(p)\ge V-12AR+O(1).       \tag{4}
 $$
+
 Indeed $z_1z_2+z_1z_3+z_2z_3\ge-1$ for any three signs. On the common even
 rows outside the three bad sets in (1), the sum is $3$. The omitted crossing
 primes cost $o(1)$ even if charged at the trivial bound of $3$ in absolute value.
@@ -104,41 +116,49 @@ Write $G_D(y)=(4\pi D)^{-1/2}e^{-y^2/(4D)}$ with $D>0$ a smoothing parameter.
 Let $\chi$ be a primitive nonprincipal quadratic character of conductor $q$ passing
 the zero test at $T>0$. For $d>D$, put $\lambda=d-D$, $M=2+T+D^{-1}$.
 With an absolute constant $C_1$ we have the one-sided bound
+
 $$
- \sum_{m\ge1}\frac{\chi(m)\Lambda(m)}m G_D(\log m-d)
+\sum_{m\ge1}\frac{\chi(m)\Lambda(m)}m G_D(\log m-d)
  \le C_1M^2\left[
     \log(qM)\big(e^{-\tau d+D\tau^2}+e^{-DT^2}\big)
     +e^{-\lambda}\right].                                         \tag{5}
 $$
+
 Here $\Lambda$ is the von Mangoldt function. We give details since real zeros
 could prevent using a two-sided estimate.
 
 Set
+
 $$
- w(x)=e^{-D/4}\left[G_D(x-\lambda)+G_D(x+\lambda)\right],\qquad
+w(x)=e^{-D/4}\left[G_D(x-\lambda)+G_D(x+\lambda)\right],\qquad
  P(z)=e^{D(z^2-1/4)}(e^{\lambda z}+e^{-\lambda z}).
 $$
-The bilateral transform $\int w(x)e^{zx}\,dx$ is $P(z)$ by Gaussian integration.
+
+The bilateral transform $\int w(x)e^{zx}\thinspace dx$ is $P(z)$ by Gaussian integration.
 By [MV, Theorem 12.13, (12.20)–(12.22)], with $F(y)=2\pi w(-2\pi y)$,
+
 $$
- 2\sum_{m\ge1}\frac{\chi(m)\Lambda(m)}{\sqrt m}w(\log m)
+2\sum_{m\ge1}\frac{\chi(m)\Lambda(m)}{\sqrt m}w(\log m)
  =w(0)\log q-\sum_\rho P(\rho-1/2)
-  +O\!\left(e^{-D/4}(D^{-1/2}+D^{-1})\right).                    \tag{6}
+  +O\negthinspace\left(e^{-D/4}(D^{-1/2}+D^{-1})\right).                    \tag{6}
 $$
+
 The test and its derivative have Gaussian tails, so the exponential integrability
 and variation hypotheses hold for each choice of parameters. It is smooth, even,
 and continuous at zero. The nonprincipal character contributes no pole terms.
 The remaining gamma terms are bounded by absolute constants times
-$\|w\|_\infty+\|w'\|_\infty$ since the integral kernel in (12.22) decays
+$\Vert w\Vert_\infty+\Vert w'\Vert_\infty$ since the integral kernel in (12.22) decays
 exponentially at infinity and has a simple singularity at zero. These two norms
 are $O(e^{-D/4}D^{-1/2})$ and $O(e^{-D/4}D^{-1})$ respectively.
 
 Multiply (6) by $e^{-\lambda/2}$. The left side becomes twice the sum in (5)
 plus the reflected expression
+
 $$
- 2e^{-\lambda}\sum_{m\ge1}\frac{\chi(m)\Lambda(m)}m
+2e^{-\lambda}\sum_{m\ge1}\frac{\chi(m)\Lambda(m)}m
              G_D(\log m+\lambda-D).
 $$
+
 The latter is $O(e^{-\lambda}(1+D^{-1/2}))$, since the positive weights
 $\Lambda(m)/m$ have uniformly bounded sum on every unit interval of logarithms
 by the Chebyshev bound [PNT]. Summing a Gaussian's supremum over such intervals
@@ -147,9 +167,11 @@ costs $O(1+D^{-1/2})$ by monotonicity on each side.
 Real zeros contribute nonpositively on the right, since $P$ is positive on the
 real axis. For every other zero put $s=1/2-|\Re\rho-1/2|$ and $t=\Im\rho$.
 Then
+
 $$
- e^{-\lambda/2}|P(\rho-1/2)|\le 2\exp(-sd+Ds^2-Dt^2).
+e^{-\lambda/2}|P(\rho-1/2)|\le 2\exp(-sd+Ds^2-Dt^2).
 $$
+
 The exponent decreases for $0\le s\le1/2$. For $|t|\le T$ we have $s\ge\tau$,
 and for $|t|>T$ use $s\ge0$. The normalized conductor and error terms contain
 $e^{-d/2+D/4}\le e^{-\tau d+D\tau^2}$ as well.
@@ -166,20 +188,24 @@ This proves (5).
 ## 3. Broad tests require only bounded heights
 
 Take the parameters in part 1 of the statement and set
+
 $$
- \theta=\frac{\tau}{T^2+\tau^2},\qquad D=\theta(L-2JR).
+\theta=\frac{\tau}{T^2+\tau^2},\qquad D=\theta(L-2JR).
 $$
+
 We have $0<\theta\le1$, $D\gg_B1$, $M^2=O_B(L)$ and $\lambda\ge JR$ on $d\in I$.
 For each of our three characters
 $\log(qM)\ll L X^g e^{-CR}$. Also
+
 $$
- -\tau d+D\tau^2\le -gL+\tau JR,\qquad
+-\tau d+D\tau^2\le -gL+\tau JR,\qquad
  -DT^2=-gL+2gJR.
 $$
+
 Hence if every pair passes, the right side of (5) tends to zero uniformly
 for $d\in I$, taking $C=20J$ throughout. Integrating gives an upper bound $o(R)$.
 
-For any interval of logarithms $I$, replacing $\int_I G_D(x-d)\,dd$ by
+For any interval of logarithms $I$, replacing $\int_I G_D(x-d)\thinspace dd$ by
 $\mathbf1_I(x)$ costs $O(1+\sqrt D)$ after summing against $\Lambda(m)/m$
 at $x=\log m$. Indeed the absolute error is bounded by the Gaussian tail
 beyond the distance to the closer endpoint, hence by a constant times the sum
@@ -206,9 +232,11 @@ the remaining Gaussian over unit log intervals. For distances at most
 $L\sqrt D$ from an endpoint $a$, the integer count is
 $O(1+e^a L\sqrt D)$ and each weight $\Lambda(m)/m$ is $O(Le^{-a})$.
 Thus all these neighborhoods together cost at most
+
 $$
- O\left(e^{JR}\left(L e^{JR}/X+L^2\sqrt D\right)\right)=o(1).
+O\left(e^{JR}\left(L e^{JR}/X+L^2\sqrt D\right)\right)=o(1).
 $$
+
 This also covers integers exactly on boundaries. Removing proper prime powers
 as before gives $\sum_{\log p\in I_u}w_p\chi_{uv}(p)\le o(R)$,
 contradicting (3).
@@ -220,7 +248,7 @@ pair by square spacing. Thus at most two classes allow at most three indices,
 and a single class allows at most two. Splitting any interval into pieces of
 the asserted diameters proves the two counting bounds. The duplicate exception
 cannot be ignored in the argument. For example $15!$ and $16!$ have the same
-class and $W'_{15}=W'_{16}$ because multiplying by $16$ leaves all odd-prime
+class and $W' _ {15}=W' _ {16}$ because multiplying by $16$ leaves all odd-prime
 exponents and the squareclass unchanged. This illustrates the degeneracy only.
 
 ## Inputs checked

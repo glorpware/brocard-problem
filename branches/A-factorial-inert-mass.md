@@ -1,16 +1,20 @@
 # A5 · How large must the squarefree parts be?
 
 Write $F=n!$, $N=F/4$, $L=\log n$ and $M=\log L$. A split here is $ab=N$ with positive coprime $a,b$. The squarefree part $\operatorname{sf}(z)$ is the product of primes with odd exponent in $z$. The notation $(u/p)$ means the Legendre symbol. In this branch a split passes the **quadratic rows** when, for each odd $p$ with $v_p(F)$ odd,
+
 $$
- p\mid a\Rightarrow (b/p)=1,\qquad
+p\mid a\Rightarrow (b/p)=1,\qquad
  p\mid b\Rightarrow (-a/p)=1 .
 $$
+
 For $b=a+1$ these follow immediately. They are a subset of the tests in [B5.6](B-modular.md). All conclusions are unconditional. They strengthen the unreviewed polynomial target A5.4. The stronger lower bound on discriminants in [N4.68](N-factorial-norm-sieve.md) assumes Dirichlet GRH.
 
 The connection with quadratic fields is **precise**. For a primitive quadratic character $\chi$, put
+
 $$
- I_n(\chi)=\sum_{\substack{p\le n,\ p\ {\rm odd}\\v_p(F)\ {\rm odd}\\\chi(p)=-1}}\frac{\log p}p.
+I_n(\chi)=\sum_{\substack{p\le n,\ p\ {\rm odd}\cr v_p(F)\ {\rm odd}\cr\chi(p)=-1}}\frac{\log p}p.
 $$
+
 This measures obstructions to representing $F$ as an ideal norm, even without principality. A split passing the rows has $I_n=0$ for the characters of $\mathbb Q(\sqrt{-\operatorname{sf}(a)})$ and, unless $b$ is square, $\mathbb Q(\sqrt{\operatorname{sf}(b)})$. The bounds below are for each sufficiently large $n$. No numerical starting point is obtained.
 
 Full proofs are in [the signed Euler product](../docs/research/2026-12-11-positive-jumps.md), [dilation before differencing](../docs/research/2026-12-11-dilated-difference.md), [the growing bound](../docs/research/2026-12-11-rough-cores.md) and [the distance between assignments](../docs/research/2026-12-11-row-distance.md).

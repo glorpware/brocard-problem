@@ -10,9 +10,9 @@ Let `a,b` be positive integers with `b=a+1`, let `H=log b`, and suppose every pr
 of `ab` is at most `N` and `omega(ab)<=5`. In the factorial-depth application,
 `n<=N`,
 
-\[
- U=v_2(n!)-2,\qquad V=v_3(n!),\qquad 2^U3^V\mid ab.
-\]
+$$
+U=v_2(n!)-2,\qquad V=v_3(n!),\qquad 2^U3^V\mid ab.
+$$
 
 When both prescribed depths divide the same member, the first unresolved
 five-prime arrangement has that member `X=2^i 3^j t^k` and the other member
@@ -25,10 +25,10 @@ Theorem 9.4, real-field case, of Bugeaud--Mignotte--Siksek gives, for the
 nonzero expression `Lambda=product(alpha_i^e_i)-1` in a real number field of
 degree `D`,
 
-\[
- \log|\Lambda|>
- -1.4\,30^{s+3}s^{9/2}D^2(1+\log D)(1+\log B)\prod_i A_i,
-\]
+$$
+\log|\Lambda|>
+ -1.4\thinspace30^{s+3}s^{9/2}D^2(1+\log D)(1+\log B)\prod_i A_i,
+$$
 
 with `B=max |e_i|` and `A_i>=max(D h(alpha_i),|log alpha_i|,0.16)`.
 Here take the field to be `Q`, the bases to be the primes of `ab`, and
@@ -37,10 +37,10 @@ Here take the field to be `Q`, the bases to be the primes of `ab`, and
 `Lambda` is nonzero. Both 2 and 3 occur in the factorial-depth range used by
 the sieve. Padding the increasing bound up to five primes gives
 
-\[
- H<A_N\{1+\log(H/\log2)\},\qquad
- A_N=1.4\,30^8 5^{9/2}(\log2)(\log3)(\log N)^3.                 \tag{1}
-\]
+$$
+H<A_N\lbrace1+\log(H/\log2)\rbrace,\qquad
+ A_N=1.4\thinspace30^8 5^{9/2}(\log2)(\log3)(\log N)^3.                 \tag{1}
+$$
 
 The function `h/(1+log(h/log 2))` is increasing for `h>log 2`; its derivative
 has the sign of `log(h/log 2)`. Therefore it suffices to disprove (1) at one
@@ -49,22 +49,22 @@ height to obtain an upper bound for all larger heights.
 **Exponent box for `N=10000`.** Every prime exponent of either member is
 strictly below
 
-\[
- E=2^{66}=73786976294838206464.                                 \tag{2}
-\]
+$$
+E=2^{66}=73786976294838206464.                                 \tag{2}
+$$
 
 Indeed, set `H_0=E log 2`. Use the rational enclosures
 
-\[
- 0.693<\log2<0.694,\quad \log3<1.099,\quad
+$$
+0.693<\log2<0.694,\quad \log3<1.099,\quad
  \log10000<9.211,\quad \sqrt5<2.237.
-\]
+$$
 
 They give `A_10000<765458384814710307` and
 
-\[
- A_{10000}(1+66\log2)<0.712 E\log2.
-\]
+$$
+A_{10000}(1+66\log2)<0.712 E\log2.
+$$
 
 For the displayed margin one may even replace 66 by 67 and use only the
 rational endpoints. The increasing function proves `H<H_0`, hence
@@ -95,9 +95,9 @@ Matveev's original proof was not rechecked.
 **Written deduction:** in the five-prime same-side arrangement just defined,
 every index satisfies
 
-\[
-                         n<10^6.                              \tag{3}
-\]
+$$
+n<10^6.                              \tag{3}
+$$
 
 This does not settle the arrangement with `X=2^i3^j` and three prime factors
 in `Y`, and does not give a practical bound for arbitrary support.
@@ -110,18 +110,18 @@ increasing height ratio from Section 1 at `n/2`. The elementary inequality
 `2.8(log2)(log3)(1+log(n/(2log2)))/log n<3` then gives the
 [existing T1.13 support bound](../../branches/T-depth-sparse.md#t113-the-total-support-and-its-allocation-between-the-neighbours)
 
-\[
- n<3\,30^{s+3}s^{9/2}(\log n)^{s-1},\qquad s\le5.
-\]
+$$
+n<3\thinspace30^{s+3}s^{9/2}(\log n)^{s-1},\qquad s\le5.
+$$
 
 The increasing ratio `n/(log n)^4`, and evaluation at `10^23` using
 `log(10^23)<53`, yield `n<10^23`. Equation (1) with `log n<53` then gives
 `H<exp(51)`. An entirely rational check is
 
-\[
- A_{\exp(53)}(1+51+0.367)<7636362588586241213242
+$$
+A_{\exp(53)}(1+51+0.367)<7636362588586241213242
  <(2.718)^{51}<\exp(51),
-\]
+$$
 
 where `-log(log 2)<0.367`. The notation `A_exp(53)` means substitute 53
 for the logarithm in (1).
@@ -132,9 +132,9 @@ Let `d=gcd(u,v)`, `u_0=u/d`, `v_0=v/d`, and `W=r^(u_0)s^(v_0)`. Thus
 `Y=W^d` and `gcd(u_0,v_0)=1`. Since `W^2` is 1 modulo 24, elementary
 valuation lifting gives, for `p=2,3`,
 
-\[
- v_p(Y^2-1)=v_p(W^2-1)+v_p(d).                                 \tag{4}
-\]
+$$
+v_p(Y^2-1)=v_p(W^2-1)+v_p(d).                                 \tag{4}
+$$
 
 Here `d<H<exp(51)`, hence `v_2(d)<74` and `v_3(d)<47`.
 
@@ -156,10 +156,10 @@ multiplicatively independent, as is checked directly at the distinct primes
 2,3-adic unit times `W^2-1`, with a possible minus sign. For example the
 third row gives
 
-\[
- (r/s)^{2v_0}-r^{2(u_0+v_0)}
+$$
+(r/s)^{2v_0}-r^{2(u_0+v_0)}
  =-r^{2v_0}s^{-2v_0}(W^2-1).
-\]
+$$
 
 This addresses both the greatest-common-divisor condition in Theorem 2
 and the asymmetric condition preceding Theorem 1 in the source. It avoids
@@ -174,19 +174,19 @@ since both bases are 1 modulo 4. The source's smaller, multiplicatively
 independent constant is `c_2(15)=18`. Set `L=log n` and
 `log A_1=log A_2=2L`. The exponent parameter satisfies
 
-\[
- b'=\frac{b_1+b_2}{2L}
+$$
+b'=\frac{b_1+b_2}{2L}
  \le\frac{u_0+v_0}{L}
  \le\frac{H}{L\log5}\le\frac{H}{(\log5)^2}.
-\]
+$$
 
 The theorem now gives
 
-\[
- v_{24}(W^2-1)\le
+$$
+v_{24}(W^2-1)\le
  \frac{72L^2}{(\log24)^4}
- \max\{\log b'+\log\log24+0.64,15\log24\}^{2}.                 \tag{5}
-\]
+ \max\lbrace\log b'+\log\log24+0.64,15\log24\rbrace^{2}.                 \tag{5}
+$$
 
 We may assume `n>=100000`, since smaller indices already satisfy (3).
 As `H<exp(51)`, `log(log5)>0.475`, `log(log24)<1.157`, and
@@ -196,23 +196,23 @@ its coefficient of `L^2` is below 1910.
 For the lower bound, `X` is divisible by 4. Exactly one of `Y-1,Y+1`
 has binary valuation 1 and the other equals `X`. Therefore
 
-\[
- v_2(Y^2-1)\ge n-\frac{L}{\log2}-2,\qquad
+$$
+v_2(Y^2-1)\ge n-\frac{L}{\log2}-2,\qquad
  v_3(Y^2-1)\ge\frac n2-1-\frac{L}{\log3}.
-\]
+$$
 
 Apply (4), divide the binary valuation by 3, and take the integer part.
 Both places give the common, deliberately weakened lower bound
 
-\[
- v_{24}(W^2-1)\ge \frac n3-\frac{L}{\log2}-80.                 \tag{6}
-\]
+$$
+v_{24}(W^2-1)\ge \frac n3-\frac{L}{\log2}-80.                 \tag{6}
+$$
 
 Combining (5)--(6) gives
 
-\[
- n<5730L^2+\frac{3L}{\log2}+240.
-\]
+$$
+n<5730L^2+\frac{3L}{\log2}+240.
+$$
 
 At `n=1300000`, use `L<14.08` and `log2>0.693`: the right side is
 less than 1136253. Each term divided by `n` decreases thereafter. Thus
@@ -224,9 +224,9 @@ Equation (1) now gives `H<exp(47)`; even the larger substitution
 Consequently the maximum in (5) is below 48. Its coefficient is below
 1630, and
 
-\[
- n<4890L^2+\frac{3L}{\log2}+240.
-\]
+$$
+n<4890L^2+\frac{3L}{\log2}+240.
+$$
 
 At `n=1000000`, using `L<13.816`, the right side is below 933713.
 Monotonicity proves (3).
@@ -251,26 +251,26 @@ change above is our deduction, not a statement attributed to that paper.
 The following is a separate, conditional deduction. Assume exactly E1.43 at
 `j=0`: for coprime positive `A+B=C`,
 
-\[
- C\le K_0\operatorname{rad}(ABC)^2,
+$$
+C\le K_0\operatorname{rad}(ABC)^2,
  \qquad K_0=2^{2^{2^{90}}}.
-\]
+$$
 
 This remains the project's announced hypothesis with no published proof.
 Let `a,b=a+1` be `n`-smooth, and let a member `Z=r^u s^v` have exactly two
 distinct prime factors. If `p` is any prime in `{2,3,5}` which divides the
 other member to depth at least `v_p(n!/4)`, then
 
-\[
- n<1.2\cdot10^{36}.                                          \tag{7}
-\]
+$$
+n<1.2\cdot10^{36}.                                          \tag{7}
+$$
 
 If the 2- and 3-depths divide opposite members and `Z` contains one of 2,3
 as a base, then
 
-\[
- n<1.3\cdot10^{34}.                                          \tag{8}
-\]
+$$
+n<1.3\cdot10^{34}.                                          \tag{8}
+$$
 
 No restriction on the number of primes in the other member is needed.
 
@@ -278,19 +278,19 @@ No restriction on the number of primes in the other member is needed.
 exponents `2u,2v`, and `g<=p-1`, Theorem 2.1 of Chim gives an upper bound
 for `v_p(Z^2-1)`. Write
 
-\[
- F_p=\frac{Z_p\log p}{2}+4.85,\quad
+$$
+F_p=\frac{Z_p\log p}{2}+4.85,\quad
  Q_p=\frac{C_p p(p-1)F_p}{(\log p)^3},
-\]
+$$
 
 with `(C_2,Z_2)=(4250,4)`, `(C_3,Z_3)=(4650,3)`, and
 `(C_5,Z_5)=(3300,3/2)`. If `L_i>=max(log r_i,log p)` and
 `b'=2u/L_2+2v/L_1`, its consequence is
 
-\[
- (p-1)v_p(Z^2-1)<Q_p L_1L_2
- \max\{\log b'+\log\log p,1000\log p,180F_p\log p\}.          \tag{9}
-\]
+$$
+(p-1)v_p(Z^2-1)<Q_p L_1L_2
+ \max\lbrace\log b'+\log\log p,1000\log p,180F_p\log p\rbrace.          \tag{9}
+$$
 
 Outward rational evaluation gives `Q_p<160000` for all three primes;
 for split allocations, `Q_p log3<176000` for `p=2,3`.
@@ -301,9 +301,9 @@ second base preserves its logarithmic height and its zero `p`-valuation.
 **Proof of the conditional cutoffs.** Put `T=2^90`, `M=2^T`, `L=log n`.
 The elementary primorial bound `product_(q<=n) q<=4^n` gives
 
-\[
- H\le M\log2+4n\log2.
-\]
+$$
+H\le M\log2+4n\log2.
+$$
 
 For completeness, the primorial inequality follows by induction: at odd
 `n=2k+1`, the primes in `(k+1,2k+1]` divide `binom(2k+1,k)<2^(2k)`;
@@ -315,9 +315,9 @@ Since `L_i>=log2`, `b'<6H`. If `n<M`, then `H<4M`, so the maximum in (9)
 is below `0.694T`. If `n>=M`, then `H<4n` and the maximum is below `L+4`.
 For `n>=100000`, Legendre's digit formula gives
 
-\[
- (p-1)v_p(n!/4)>0.999n\quad(p=2,3,5).
-\]
+$$
+(p-1)v_p(n!/4)>0.999n\quad(p=2,3,5).
+$$
 
 For the generic bound take `L_1=L_2=L`. In the first range, necessarily
 `0.999n<160000(0.694T)L^2`. At `n=1.2*10^36`, use `L<83.1`; the ratio
@@ -346,11 +346,11 @@ and worse than the older estimate for the modest exponent box of Section 1.
 The displayed inequalities can be reproduced using rational arithmetic.
 The small logarithm enclosures follow, for example, from
 
-\[
- \log x=2\sum_{j=0}^{k-1}\frac{z^{2j+1}}{2j+1}+R_k,
+$$
+\log x=2\sum_{j=0}^{k-1}\frac{z^{2j+1}}{2j+1}+R_k,
  \quad z=\frac{x-1}{x+1},\quad
  0<R_k<\frac{2z^{2k+1}}{(2k+1)(1-z^2)}\quad(x>1).
-\]
+$$
 
 Range reduction to `[1,2]` makes these checks short. Likewise the positive
 Taylor series bounds `e>2.718`; the square comparison gives `sqrt5<2.237`.

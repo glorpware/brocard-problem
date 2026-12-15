@@ -12,7 +12,7 @@ of Wilson primes.
 Let `n >= 4`, let `p > n` be an odd prime, and set
 
 $$
- F_n=n!+1,\qquad k=p-1-n,\qquad
+F_n=n!+1,\qquad k=p-1-n,\qquad
  T_{p,k}=\prod_{j=1}^{k}(p-j),\qquad
  W_p=\frac{(p-1)!+1}{p}.
 $$
@@ -21,13 +21,13 @@ The empty product is one. Wilson's theorem makes `W_p` an integer; every
 factor of `T` is prime to `p`. Define
 
 $$
- D_{p,k}=T_{p,k}-1+pW_p.
+D_{p,k}=T_{p,k}-1+pW_p.
 $$
 
 **Exact transport identity.**
 
 $$
- T_{p,k}F_n=D_{p,k},\qquad
+T_{p,k}F_n=D_{p,k},\qquad
  T_{p,k}^{2}F_n=T_{p,k}D_{p,k}.
 \tag{1}
 $$
@@ -36,7 +36,7 @@ Indeed `n! T = (p-1)! = p W_p - 1`. Thus the change of variable preserves
 all `p`-adic valuations and all quadratic residue questions for `r>=1`:
 
 $$
- v_p(F_n)=v_p(D_{p,k}),\qquad
+v_p(F_n)=v_p(D_{p,k}),\qquad
  F_n\text{ square modulo }p^r
  \iff T_{p,k}D_{p,k}\text{ square modulo }p^r.
 \tag{2}
@@ -51,7 +51,7 @@ matters for leading-unit tests at higher precision.
 Write `v = v_p(D)` and `u=D/p^v`. For every integer `r>=1`,
 
 $$
- F_n\text{ is a square modulo }p^r
+F_n\text{ is a square modulo }p^r
  \iff
  \left[v\ge r\right]
  \ \text{or}\quad
@@ -113,7 +113,7 @@ invariant.
 Put
 
 $$
- A_k=(-1)^k k!,\qquad
+A_k=(-1)^k k!,\qquad
  E_j(k)=\sum_{1\le i_1<\cdots<i_j\le k}\frac{1}{i_1\cdots i_j},
  \quad E_0(k)=1.
 $$
@@ -122,14 +122,14 @@ Use `E_j(k)=0` when `j>k`. These are rational numbers with denominators prime to
 `k<p`. In the localization of the integers at `p`,
 
 $$
- T_{p,k}=A_k\prod_{j=1}^k(1-p/j)
+T_{p,k}=A_k\prod_{j=1}^k(1-p/j)
        =A_k\sum_{j=0}^k(-p)^j E_j(k),
 $$
 
 and therefore the exact finite identity is
 
 $$
- D_{p,k}
+D_{p,k}
  =(A_k-1)+p\bigl(W_p-A_k H_k\bigr)
    +p^2 A_k E_2(k)-p^3 A_k E_3(k)+\cdots,
 \tag{4}
@@ -146,7 +146,7 @@ this is equivalent to `A_k=1 (mod p)`. At such a prime the first digit after
 the zero residue is
 
 $$
- \frac{D_{p,k}}p
+\frac{D_{p,k}}p
  \equiv W_p+\frac{A_k-1}{p}-H_k\pmod p.
 \tag{5}
 $$
@@ -160,7 +160,7 @@ with (3), supplies subsequent decisions.
 At `k=0`, equations (1) and (4) become the exact identity
 
 $$
- F_{p-1}=pW_p.
+F_{p-1}=pW_p.
 $$
 
 Thus the prime test always accepts at this offset, the depth-two test
@@ -181,7 +181,7 @@ There is also a uniform, index-dependent statement. If `k>=1` and a
 higher-power test gives a rejection that was absent modulo `p`, then
 
 $$
- \begin{cases}
+\begin{cases}
   k!\ge n+k, & k\text{ odd},\\
   k!\ge n+k+2, & k\text{ even}.
  \end{cases}
@@ -196,7 +196,7 @@ Define `b(n)=min { k>=1 : k!>=n+k }`. Then all new non-Wilson witnesses
 have `k>=b(n)`. Stirling's formula gives
 
 $$
- b(n)\sim\frac{\log n}{\log\log n}.
+b(n)\sim\frac{\log n}{\log\log n}.
 $$
 
 In particular, if `K(n)=o(log n/log log n)`, then for all sufficiently
@@ -215,7 +215,7 @@ which at least one prime `p=n+1+k` with `1<=k<=H` accepts modulo `p` but
 rejects modulo some higher power. Denote this number by `C(X,H)`. Then
 
 $$
- C(X,H)\le \frac{\sum_{k=1}^H\log |A_k-1|}{\log(X+1)}
+C(X,H)\le \frac{\sum_{k=1}^H\log |A_k-1|}{\log(X+1)}
  \le\frac{H\log 2+\tfrac12H(H+1)\log H}{\log(X+1)}.
 \tag{9}
 $$
@@ -248,7 +248,7 @@ Let `P(X)=pi(2X+1)-pi(X)` and let `W(X)` count the primes in
 **depth-two rejection at some individual prime** is exactly
 
 $$
- P(X)-W(X).
+P(X)-W(X).
 \tag{10}
 $$
 
@@ -278,9 +278,9 @@ At each such `q` the class `-d` is also forbidden. The Chinese remainder
 theorem and the prime number theorem in fixed arithmetic progressions give
 
 $$
- \limsup_{X\to\infty}
- \frac{\#\{X<p\le 2X+1:p,\ p+d\text{ prime}\}}{P(X)}
- \le\prod_{\substack{q\le Y\\q\nmid 2d\\q\text{ prime}}}
+\limsup_{X\to\infty}
+ \frac{\operatorname{card}\lbrace X<p\le 2X+1:p,\ p+d\text{ prime}\rbrace}{P(X)}
+ \le\prod_{\substack{q\le Y\cr q\nmid 2d\cr q\text{ prime}}}
  \left(1-\frac{1}{q-1}\right).
 $$
 
@@ -305,7 +305,7 @@ The relation `n+k=p-1` preserves parity. If `k` is odd, then
 `A_k-1=-(k!+1)`, so
 
 $$
- p\mid n!+1\iff p\mid k!+1.
+p\mid n!+1\iff p\mid k!+1.
 \tag{7}
 $$
 
@@ -315,7 +315,7 @@ At an even `k`, the corresponding right-hand condition is
 For odd `k` with `p² | k!+1`, equation (5) specializes to
 
 $$
- \frac{n!+1}{p}\equiv W_p-H_k\pmod p.
+\frac{n!+1}{p}\equiv W_p-H_k\pmod p.
 \tag{8}
 $$
 

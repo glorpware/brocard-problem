@@ -239,7 +239,7 @@ The depth-profile reduction identifies the exact weighted target:
 
 $$
 \forall\delta>0:\quad
-\sum_{\substack{5\le p\le x\\\lambda_p-1\ge p^\delta}}
+\sum_{\substack{5\le p\le x\cr\lambda_p-1\ge p^\delta}}
 \frac{\log p}{p}=o(\log x).
 $$
 

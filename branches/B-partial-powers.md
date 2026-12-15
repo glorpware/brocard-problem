@@ -12,9 +12,11 @@ changes the boundary constant.
 $V>1$ and $\sigma=E-D=\pm1$. Set $z=\gcd(D,V)$, $q=V/z$,
 $a=E/q$, $b=\sigma a$. For every $k\ge1$, with $r_0=0$ and
 $r_{j+1}=V r_j^2-U$,
+
 $$
- V^k\mid z^k(b-r_k z).
+V^k\mid z^k(b-r_k z).
 $$
+
 Even if $\gcd(U,V)>1$, the reduced signed fraction $b/z$ is
 recoverable by B8.99 when $z\le Z$, $|b|\le H$ and
 $V^k>2HZ^{2k+1}$.
@@ -51,9 +53,11 @@ divisibility at shared primes is asserted.
 
 In particular let $R=\lfloor\sqrt N\rfloor+1$. For an actual
 split $a=Ez/V\le RZ/V$. Thus
+
 $$
- (V/Z^2)^{k+1}>2R \tag{1}
+(V/Z^2)^{k+1}>2R \tag{1}
 $$
+
 suffices with $H=\lfloor RZ/V\rfloor$, just as in B8.118.
 If that floor vanishes there is no split satisfying the bounds.
 
@@ -70,8 +74,9 @@ Choose $V=\prod_i p_i^{f_i}$ with integers $0\le f_i\le e_i$.
 Let $Z$ be the largest product of at most $K$ of these chosen
 powers, for an integer $K$ with $0\le2K\le L$.
 Writing $T(s)=\sum_{i>s}w_i$, one has
+
 $$
- T(2K)-\sum_{i=1}^{2K}\log p_i
+T(2K)-\sum_{i=1}^{2K}\log p_i
  \le \max_{(f_i)} \log(V/Z^2)\le T(2K). \tag{2}
 $$
 
@@ -99,13 +104,15 @@ The construction uses only integer comparisons.
 
 **Plain statement:** For the powers in B8.122 and any integer
 $0\le K\le L$,
+
 $$
- \max_{(f_i)} V/Z^2 =
+\max_{(f_i)} V/Z^2 =
  \max_{P\in\mathcal P} P^{-2K}
  \prod_{i=1}^L \max_{0\le j\le e_i}
        \min(p_i^j,P^2/p_i^j),\qquad
- \mathcal P=\{1\}\cup\{p_i^j:1\le j\le e_i,\ 1\le i\le L\}.
+ \mathcal P=\lbrace1\rbrace\cup\lbrace p_i^j:1\le j\le e_i,\ 1\le i\le L\rbrace.
 $$
+
 For a maximizing $P$, any maximizing choices in the inner problems
 give an optimal divisor.
 
@@ -120,10 +127,12 @@ the threshold fixed makes the choices at different primes independent.
 - [`Brocard.Draft.Support.optimizer_dominates`](../lean/drafts/SupportOptimize.lean) — Comparison using the competitor's cut, given local and outer maximization.
 
 **Proof.** Write $x_i=p_i^{f_i}$. Then for any $P\ge1$,
+
 $$
- Z\le P^K\prod_i\max(1,x_i/P),
+Z\le P^K\prod_i\max(1,x_i/P),
 $$
-with equality at the $K$th largest $x_i$ if $K>0$ and at the
+
+with equality at the $K$-th largest $x_i$ if $K>0$ and at the
 largest element of $\mathcal P$ for $K=0$. Ties do not matter.
 Since $x_i/\max(1,x_i/P)^2=\min(x_i,P^2/x_i)$, maximizing over
 the finite set of thresholds gives exactly $V/Z^2$. Interchange
@@ -137,10 +146,12 @@ are needed.
 **Plain statement:** Use the selected blocks of B8.115, with
 $n^\eta\le y=o(n)$ and $K\sim\rho y/\log y$. Over all
 partial powers in B8.122 the best value is
+
 $$
- \max\frac{\log(V/Z^2)}n
+\max\frac{\log(V/Z^2)}n
  =\rho\log(n/y)+\kappa-\rho\log2+o(1). \tag{3}
 $$
+
 The explicit cap in B8.122 attains this up to $o(1)$, and
 $\log Z/n=\rho/2+o(1)$ for that cap.
 
@@ -161,10 +172,12 @@ $j=\lfloor\delta K\rfloor$ and sandwich $w_{2K}$ between
 the means of the next $j$ weights and the $j$ weights up to
 and including rank $2K$. Thus $Kw_{2K}/n$ has lower and
 upper limits bounded respectively below and above by
+
 $$
- \rho\delta^{-1}\log(1+\delta/2),\qquad
+\rho\delta^{-1}\log(1+\delta/2),\qquad
  -\rho\delta^{-1}\log(1-\delta/2).
 $$
+
 Let $\delta$ tend to zero. The largest $K$ capped weights have
 sum between $K(w_{2K}-\log n)$ and $K w_{2K}$. This proves
 the claim about $Z$.
@@ -195,11 +208,13 @@ the threshold for the leading count coefficient doubles.
 
 **Proof.** At $K\sim c n^b/\log n$ take $y=(bc/\rho)n^b$.
 Then (3) gives for the best choice of partial powers
+
 $$
- \frac1n\log\frac{(V/Z^2)^{k+1}}{2R}
+\frac1n\log\frac{(V/Z^2)^{k+1}}{2R}
  =(k+1)\left(\kappa-\rho\log(2bc/\rho)\right)+\tfrac12+o(1)
  =(k+1)\rho\log(2C_k/c)+o(1).
 $$
+
 As in [B8.119](B-optimal-cutoff.md), enlarge or decrease the budget
 to a strict intermediate envelope, rounded to integers. In the
 first case use the cap for the enlarged budget and B8.121.
@@ -211,9 +226,11 @@ products.
 
 For the [nine cells](B-valuation-support.md) in B8.84, $\rho=9/16$.
 At one lift $b=5/9$ and the partial-power threshold is
+
 $$
- 2C_1=\frac{81}{160}
+2C_1=\frac{81}{160}
     \exp\left(\gamma-\frac{\pi}{6}-\frac{\log 2}{3}+\frac49\right),
 $$
+
 using the value of $\kappa$ in [JVR §9](../docs/research/web-joint-valuation-residue-support.md). As in the original
 reconstruction, a surviving pair must be tested for exact adjacency.

@@ -9,10 +9,10 @@ auxiliary Lean lemmas recorded elsewhere on this research branch.
 
 For integers $1\le A<B$, put
 
-\[
- Q_J(z)=\prod_{j=1}^{J}(1-jz),\qquad
+$$
+Q_J(z)=\prod_{j=1}^{J}(1-jz),\qquad
  f_J(z)=Q_J(z)^{-1/2},\qquad f_0(z)=1.
-\]
+$$
 
 The square roots here are the analytic branches equal to 1 at zero. They are
 analytic and nonzero on $|z|<1/B$, and positive on $0\le z<1/B$.
@@ -22,10 +22,10 @@ tests the independence of their entire derivative table. The determinant
 needed in the polynomial-factorial argument is different: it is a
 three-column determinant formed **after choosing** three polynomials
 
-\[
- P_0,P_1,P_2\in\mathbf Q[z],\qquad
+$$
+P_0,P_1,P_2\in\mathbf Q[z],\qquad
  R=P_0+P_1f_A+P_2f_B.
-\]
+$$
 
 Nonvanishing of the first determinant does not imply nonvanishing of the
 second at a particular point. Section 6 gives a counterexample at every
@@ -34,18 +34,18 @@ is that $R$ vanishes to high order at zero.
 
 **Primary-source audit.** Bui–Pratt–Zaharescu use
 
-\[
- T=2Q_M,\quad
+$$
+T=2Q_M,\quad
  P_i^{[k]}=\left(T\left(\frac{d}{dz}+\frac{f_i'}{f_i}\right)\right)^kP_i,
- \quad \Delta_M=\det(P_i^{[k]})_{0\le k,i\le2},
-\]
+ \quad \Delta_M=\det(P_i^{[k]}) _ {0\le k,i\le2},
+$$
 
 where $M\ge B$, $f_1=f_A,f_2=f_B$ in this three-column notation.
 A regular point here means $Q_M(\alpha)\ne0$; one uses local analytic
 branches there. Their Lemma 5.4 proves
 $\Delta_M\not\equiv0$ if every $P_i\not\equiv0$; Lemma 5.6 recovers
 rank through derivative order $a+2$, with
-$a=\operatorname{ord}_{\alpha}\Delta_M$. Section 7 bounds some such
+$a=\operatorname{ord} _ {\alpha}\Delta_M$. Section 7 bounds some such
 order by distributing the polynomial's degree over many evaluation points.
 Section 8(1) explicitly proposes improving the exponent using explicit
 Padé polynomials, better coefficient information, or stronger Siegel lemmas.
@@ -63,42 +63,42 @@ below are proved directly, rather than attributed to that source.
 Assume all three $P_i$ are nonzero. Let $d_i=\deg P_i$, and let $d$
 be a common upper bound for their degrees. Define
 
-\[
- h_0=P_0,\qquad h_1=P_1f_A,\qquad h_2=P_2f_B,
-\]
+$$
+h_0=P_0,\qquad h_1=P_1f_A,\qquad h_2=P_2f_B,
+$$
 
 and use the Wronskian convention
 
-\[
- W(h_0,h_1,h_2)
- =\det\bigl(h_i^{(k)}\bigr)_{0\le k,i\le2}.
-\]
+$$
+W(h_0,h_1,h_2)
+ =\det\bigl(h_i^{(k)}\bigr) _ {0\le k,i\le2}.
+$$
 
 Set $Q=Q_B$. Then
 
-\[
- \boxed{\quad N(z)=\frac{Q(z)^2}{f_A(z)f_B(z)}
+$$
+\boxed{\quad N(z)=\frac{Q(z)^2}{f_A(z)f_B(z)}
  W(h_0,h_1,h_2)(z)\quad}
-\]
+$$
 
 is a nonzero polynomial in $\mathbf Q[z]$, with
 
-\[
- \deg N\le d_0+d_1+d_2+2B-3\le3d+2B-3. \tag{1}
-\]
+$$
+\deg N\le d_0+d_1+d_2+2B-3\le3d+2B-3. \tag{1}
+$$
 
 If the $P_i$ have integer coefficients, then
 $\mathcal N=8N\in\mathbf Z[z]$. For the minimal choice $T=2Q_B$,
 
-\[
- \Delta_B=Q_B\mathcal N. \tag{2}
-\]
+$$
+\Delta_B=Q_B\mathcal N. \tag{2}
+$$
 
 For $T=2Q_M$ with any integer $M\ge B$, the precise extra factors are
 
-\[
- \Delta_M=Q_B\left(\frac{Q_M}{Q_B}\right)^3\mathcal N. \tag{3}
-\]
+$$
+\Delta_M=Q_B\left(\frac{Q_M}{Q_B}\right)^3\mathcal N. \tag{3}
+$$
 
 Thus all the displayed factors outside $\mathcal N$ are supported at
 the already known singularities.
@@ -107,16 +107,16 @@ the already known singularities.
 
 Write $L_i=f_i'/f_i$, so that
 
-\[
- L_0=0,\quad
+$$
+L_0=0,\quad
  L_1=\frac12\sum_{j=1}^{A}\frac{j}{1-jz},\quad
  L_2=\frac12\sum_{j=1}^{B}\frac{j}{1-jz}.
-\]
+$$
 
 Factoring $f_i$ from column $i$ gives the rational determinant
 
-\[
- \frac{W}{f_Af_B}=
+$$
+\frac{W}{f_Af_B}=
  \det\begin{pmatrix}
  P_0&P_1&P_2\\
  P_0'+L_0P_0&P_1'+L_1P_1&P_2'+L_2P_2\\
@@ -124,26 +124,26 @@ Factoring $f_i$ from column $i$ gives the rational determinant
  P_1''+2L_1P_1'+(L_1'+L_1^2)P_1&
  P_2''+2L_2P_2'+(L_2'+L_2^2)P_2
  \end{pmatrix}. \tag{4}
-\]
+$$
 
 Its only possible finite poles are $c_j=1/j$, $1\le j\le B$.
 At such a point put $t=z-c_j$. The residues
-$\rho_i=\operatorname{res}_{c_j}L_i$ belong to
-$\{0,-1/2\}$: specifically, $\rho_0=0$, $\rho_2=-1/2$, and
+$\rho_i=\operatorname{res} _ {c_j}L_i$ belong to
+$\lbrace0,-1/2\rbrace$: specifically, $\rho_0=0$, $\rho_2=-1/2$, and
 $\rho_1=-1/2$ if $j\le A$, otherwise zero.
 
 Row one of (4), with derivative order one, has at most a simple pole, and
 the derivative-order-two row has at most a double pole. Hence the
 determinant has at most a triple pole. Its coefficient of $t^{-3}$ is
 
-\[
- P_0(c_j)P_1(c_j)P_2(c_j)
+$$
+P_0(c_j)P_1(c_j)P_2(c_j)
  \det\begin{pmatrix}
  1&1&1\\
  \rho_0&\rho_1&\rho_2\\
  \rho_0(\rho_0-1)&\rho_1(\rho_1-1)&\rho_2(\rho_2-1)
  \end{pmatrix}.
-\]
+$$
 
 At least two of the three residues coincide, so this coefficient is zero.
 The pole order is therefore at most two at every $c_j$. Multiplication
@@ -184,9 +184,9 @@ $\Delta_B$ is the corresponding row of (4) multiplied by $T^2$,
 plus $T'$ times its derivative-order-one row after that row has been
 multiplied by $T$. Subtracting $T'$ times row one from row two gives
 
-\[
- \Delta_B=T^3\frac{W}{f_Af_B}=8QN.
-\]
+$$
+\Delta_B=T^3\frac{W}{f_Af_B}=8QN.
+$$
 
 The same row operation with $T=2Q_M$ proves (3). If the $P_i$ are
 integral, all entries of the original differential matrix are integral
@@ -199,9 +199,9 @@ coefficients by coefficient recursion. This proves $8N\in\mathbf Z[z]$.
 
 Let
 
-\[
- m=\operatorname{ord}_{z=0}R\ge2.
-\]
+$$
+m=\operatorname{ord} _ {z=0}R\ge2.
+$$
 
 Replacing the first Wronskian column by the sum of all three columns leaves
 the determinant unchanged. Its new first column is
@@ -209,21 +209,21 @@ $R,R',R''$. These entries have orders at least $m,m-1,m-2$,
 respectively, while all other entries are analytic at zero. Since
 $Q(0)=f_A(0)=f_B(0)=1$,
 
-\[
- \operatorname{ord}_0 N\ge m-2. \tag{5}
-\]
+$$
+\operatorname{ord} _ 0 N\ge m-2. \tag{5}
+$$
 
 For integral $P_i$, define
 
-\[
- E(z)=\frac{\mathcal N(z)}{z^{m-2}}\in\mathbf Z[z]\setminus\{0\}.
-\]
+$$
+E(z)=\frac{\mathcal N(z)}{z^{m-2}}\in\mathbf Z[z]\setminus\lbrace0\rbrace.
+$$
 
 Then
 
-\[
- \boxed{\quad \deg E\le3d+2B-1-m.\quad} \tag{6}
-\]
+$$
+\boxed{\quad \deg E\le3d+2B-1-m.\quad} \tag{6}
+$$
 
 One need not know the exact order $m$: if only $m\ge m_0\ge2$ is
 known, divide by $z^{m_0-2}$ and use the same bound with $m_0$.
@@ -231,11 +231,11 @@ known, divide by $z^{m_0-2}$ and use the same bound with $m_0$.
 For distinct nonzero points $\alpha_1,\ldots,\alpha_t$ satisfying
 $Q_M(\alpha_j)\ne0$, equation (3) gives
 
-\[
- \sum_{j=1}^{t}\operatorname{ord}_{\alpha_j}\Delta_M
- =\sum_{j=1}^{t}\operatorname{ord}_{\alpha_j}E
+$$
+\sum_{j=1}^{t}\operatorname{ord} _ {\alpha_j}\Delta_M
+ =\sum_{j=1}^{t}\operatorname{ord} _ {\alpha_j}E
  \le\deg E. \tag{7}
-\]
+$$
 
 In particular, at one of these points the order is at most
 $\lfloor(3d+2B-1-m)/t\rfloor$. The nonzero assumption on each
@@ -243,16 +243,16 @@ $P_i$ remains essential. Section 4 supplies an explicit condition that
 guarantees it.
 
 The rank conclusion can also be proved directly. At a regular point
-$\alpha$, let $a=\operatorname{ord}_\alpha W$, which equals
-$\operatorname{ord}_\alpha\Delta_M$. If the derivative matrix of the
+$\alpha$, let $a=\operatorname{ord} _ \alpha W$, which equals
+$\operatorname{ord} _ \alpha\Delta_M$. If the derivative matrix of the
 $h_i$ through order $a+2$ had rank less than three, a nonzero constant
 combination of its columns would have order at least $a+3$. Replacing
 a column having a nonzero coefficient in that combination would force
 the Wronskian to have order at least $a+1$, a contradiction. Iterates
-of $T\,d/dz$ and ordinary derivatives differ by an invertible triangular
+of $T\thinspace d/dz$ and ordinary derivatives differ by an invertible triangular
 row transformation at $\alpha$, since $T(\alpha)\ne0$. Multiplying
 columns by the nonzero $f_i(\alpha)$ also preserves rank. Therefore
-the matrix $(P_i^{[k]}(\alpha))_{0\le k\le a+2,\,0\le i\le2}$
+the matrix $(P_i^{[k]}(\alpha)) _ {0\le k\le a+2,\thinspace0\le i\le2}$
 has rank three.
 
 ## 4. Maximal-order Padé forms — D3.8
@@ -261,9 +261,9 @@ For every integer $d\ge0$, the $3d+3$ rational coefficients of the
 three polynomials of degree at most $d$ can be chosen, not all zero,
 so that
 
-\[
- \operatorname{ord}_0(P_0+P_1f_A+P_2f_B)\ge3d+2. \tag{8}
-\]
+$$
+\operatorname{ord} _ 0(P_0+P_1f_A+P_2f_B)\ge3d+2. \tag{8}
+$$
 
 Indeed, setting the Taylor coefficients of degrees $0,\ldots,3d+1$
 to zero gives $3d+2$ homogeneous rational linear equations in $3d+3$
@@ -277,23 +277,23 @@ actual order is exactly $3d+2$.
 
 Let
 
-\[
- g(z)=\prod_{j\in S}(1-jz)^{-1/2},
-\]
+$$
+g(z)=\prod_{j\in S}(1-jz)^{-1/2},
+$$
 
 where $S$ is a nonempty finite set of positive integers, and write
 $V(z)=\prod_{j\in S}(1-jz)$. If $U,V_1$ are nonzero polynomials
 of degrees at most $d$, then
 
-\[
- \operatorname{ord}_0(U+V_1g)\le2d+|S|. \tag{9}
-\]
+$$
+\operatorname{ord} _ 0(U+V_1g)\le2d+|S|. \tag{9}
+$$
 
 To prove this, the polynomial
 
-\[
- H=V\left(UV_1'-U'V_1+\frac{g'}g UV_1\right)
-\]
+$$
+H=V\left(UV_1'-U'V_1+\frac{g'}g UV_1\right)
+$$
 
 has degree at most $2d+|S|-1$. It is nonzero: otherwise the
 Wronskian of $U,V_1g$ vanishes identically, making $g$ rational,
@@ -302,10 +302,10 @@ has order $m$, replacing its first Wronskian column shows that
 $H$ has order at least $m-1$, which proves (9). A form with a
 single nonzero component has order at most $d$.
 
-For $P_0+P_1f_A$, use $S=\{1,\ldots,A\}$; for
-$P_0+P_2f_B$, use $S=\{1,\ldots,B\}$; and for
+For $P_0+P_1f_A$, use $S=\lbrace1,\ldots,A\rbrace$; for
+$P_0+P_2f_B$, use $S=\lbrace1,\ldots,B\rbrace$; and for
 $P_1f_A+P_2f_B=f_A(P_1+P_2f_B/f_A)$, use
-$S=\{A+1,\ldots,B\}$. The last prefactor is a unit at zero.
+$S=\lbrace A+1,\ldots,B\rbrace$. The last prefactor is a unit at zero.
 Thus every form with at most two nonzero components has order at most
 $2d+B$.
 
@@ -318,9 +318,9 @@ nonzero, and Sections 2–3 apply.
 For $d\ge B-1$, choose any nonzero solution of (8) and let $m$ be its
 actual order. Its reduced determinant satisfies
 
-\[
- \boxed{\quad \deg E\le2B-3.\quad} \tag{10}
-\]
+$$
+\boxed{\quad \deg E\le2B-3.\quad} \tag{10}
+$$
 
 This gives the following unconditional conclusions for this chosen form:
 
@@ -340,9 +340,9 @@ For a relaxed Padé order $m\ge\lfloor(3-\varepsilon)d\rfloor$ with
 $0<\varepsilon<1$, $m\ge2$ and all three components nonzero, equation (6) gives
 the safe upper bound
 
-\[
- \deg E\le\varepsilon d+2B,
-\]
+$$
+\deg E\le\varepsilon d+2B,
+$$
 
 instead of counting the whole unreduced determinant. With fixed
 $\varepsilon>0$, $d\asymp N$, and $B\le M=N^\theta$, the
@@ -357,14 +357,14 @@ linear-algebra construction illustrates the issue. Put $L=3d+2$, and
 form the Taylor-constraint matrix with $L$ rows and $L+1$ columns.
 Suppose denominators are cleared so all entries have absolute value at
 most $H$, and let its rank be $r\le L$. Choose $r$ independent
-rows and $r+1$ columns with rank $r$. Signed $r$-by-$r$ minors
+rows and $r+1$ columns with rank $r$. Signed $r$ by $r$ minors
 give a nonzero integer kernel vector, extended by zeros to the other
 columns. Independent rows span the row space, so this vector solves all
 the constraints. Hadamard's inequality bounds each chosen coefficient by
 
-\[
- r^{r/2}H^r.
-\]
+$$
+r^{r/2}H^r.
+$$
 
 The coefficient of $z^\ell$ in $f_J$ has denominator dividing
 $4^\ell$: expand each factor using
@@ -374,16 +374,16 @@ $J^\ell\binom{\ell+J-1}{J-1}\le2^J(2J)^\ell$.
 After the uniform denominator clearing $4^{L-1}$, one may therefore
 take
 
-\[
- H=2^B(8B)^{L-1}.
-\]
+$$
+H=2^B(8B)^{L-1}.
+$$
 
 For $d\ge1$, this elementary construction provides only
 
-\[
- \log\max|\text{coefficient}|
+$$
+\log\max|\text{coefficient}|
  =O\bigl(dB+d^2\log(B+1)+d\log(d+1)\bigr). \tag{11}
-\]
+$$
 
 Equation (11) is an **upper bound from a generic construction**, not a
 lower bound and not a proof that every maximal-order form is large.
@@ -398,10 +398,10 @@ Padé height are separate requirements.
 Fix a rational $\alpha$ with $0<\alpha<1/B$, and an integer
 $d\ge2$. Define
 
-\[
- g(z)=\frac{f_B(\alpha)}{f_B(z)}
+$$
+g(z)=\frac{f_B(\alpha)}{f_B(z)}
  =\sqrt{\frac{Q_B(z)}{Q_B(\alpha)}}
-\]
+$$
 
 using the branch with $g(\alpha)=1$, and take $P_2$ to be its
 Taylor polynomial of degree $d$ at $\alpha$. Its coefficients are
@@ -409,24 +409,24 @@ rational: expand the square root of the rational polynomial
 $Q_B(\alpha+t)/Q_B(\alpha)$, whose constant term is 1. Set
 $P_0=P_1=1$. Then
 
-\[
- P_2(z)f_B(z)=f_B(\alpha)+O((z-\alpha)^{d+1}).
-\]
+$$
+P_2(z)f_B(z)=f_B(\alpha)+O((z-\alpha)^{d+1}).
+$$
 
 Consequently
 
-\[
- W(1,f_A,P_2f_B)
+$$
+W(1,f_A,P_2f_B)
  =f_A'(P_2f_B)''-f_A''(P_2f_B)'
  =O((z-\alpha)^{d-1}).
-\]
+$$
 
 The Wronskian is not identically zero by Section 2. For every $M\ge B$
 with $Q_M(\alpha)\ne0$, equation (3) therefore implies
 
-\[
- \operatorname{ord}_\alpha\Delta_M\ge d-1. \tag{12}
-\]
+$$
+\operatorname{ord} _ \alpha\Delta_M\ge d-1. \tag{12}
+$$
 
 Clearing denominators makes all three polynomials integral. Their
 polynomial gcd is constant because $P_0=P_1=1$ before scaling. Hence

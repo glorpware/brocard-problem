@@ -25,9 +25,9 @@ the attainment, radical rigidity, or optimization arguments reviewed here.
 The valuation-rounding error is bounded by a sum over distinct factorial
 primes, independently of the chosen parameter. For fixed k,
 
-\[
+$$
 0\le\gamma\log F-k\log h<k\log R_n=o(\log F)
-\]
+$$
 
 holds uniformly for every real gamma in [0,1]. The strict upper inequality
 also holds at gamma = 0 once n >= 2, because R_n > 1.
@@ -48,19 +48,19 @@ is at most twice the root. These are finite unconditional bounds.
 The actual gcd may exceed h^k. The proof does not silently replace it by the
 prescribed divisor: S = h^k divides g, and the uniform abc lower bound gives
 
-\[
+$$
 0\le \frac{\log g-\log S}{\log F}
 \le k\eta+\frac{k\log(k2^{k-1})}{\log F}
-\]
+$$
 
 for each fixed eta > 0 and all sufficiently large n. Sending n to infinity
 before eta to zero gives the asserted uniform convergence. The finite
 extra-gcd estimate is also algebraically correct: setting G = g/S,
 T = F/S and c = 1-a+1/k leaves
 
-\[
+$$
 G^c\le k2^{k-1}K^aR_n T^{1-a}.
-\]
+$$
 
 This use of H >= F requires a-1/k > 0, supplied by the stated choice
 0 < epsilon < 1 and k >= 2. There is no uniform numerical bound on K.
@@ -75,10 +75,10 @@ of spacing R_n even when gamma = 1.
 
 For the displacement B, direct division by y gives
 
-\[
+$$
 \frac By=\frac{R_n}{y}+\frac{F^{\delta-1}}n
 \le\frac{1}{nR_n}+\frac1n.
-\]
+$$
 
 Thus B/y tends to zero even at delta = 1. The specified floor and ceiling
 produce positive integers t_- and t_+, each congruent to one modulo R_n,
@@ -88,9 +88,9 @@ depend on y being nonintegral.
 
 Since every prime dividing F divides R_n, gcd(F,t_±) = 1. Therefore
 
-\[
+$$
 \gcd(F,h^kt_\pm^k)=h^k.
-\]
+$$
 
 This identity remains valid when h and F/h^k share primes; no omitted
 coprimality condition is needed. Factoring t^k-y^k yields the precise
@@ -114,10 +114,10 @@ Thus each radical deficit in the statement is nonnegative. Adding the
 two capacity logarithms and subtracting the normalized abc lower bound
 gives precisely
 
-\[
+$$
 \log D+\frac1k\log X
 -(1+1/k-a)\log g-a\log H+a\log C+\log R_n.
-\]
+$$
 
 There is no missing factor of k or g. After division by log F, the
 limit superior is bounded for each fixed a; sending a to one gives the
@@ -149,10 +149,10 @@ The normalized abc inequality gives H^b <= A g^b r_n(D).
 The divisibility g r_n(D) | D is exact because g is supported at primes
 at most n and r_n(D) is supported strictly above n. Since 0 < b < 1,
 
-\[
+$$
 F^b\le H^b\le A D^b\operatorname{rad}(D)^{1-b}
 \le A D^{b+(1-b)\rho}.
-\]
+$$
 
 For n >= 2 the logarithmic rearrangement is valid. It gives the claimed
 lower limit by fixing a first and then sending a to one. No assumption

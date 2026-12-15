@@ -17,8 +17,12 @@ J8.26 is finite arithmetic only.
 ## Setup and shell convention
 
 Fix an integer k>=2. Write
-$$F=n!,\quad L=\log F,\quad R=\prod_{p\le n}p,\quad
-D=|m^k-F|,\quad g=\gcd(F,m^k).$$
+
+$$
+F=n!,\quad L=\log F,\quad R=\prod_{p\le n}p,\quad
+D=|m^k-F|,\quad g=\gcd(F,m^k).
+$$
+
 For z>0 let $S_n(z)=\prod_{p\le n}p^{v_p(z)}$,
 $z_{>n}=z/S_n(z)$, and $r_n(z)=\operatorname{rad}(z_{>n})$.
 A rough-squarefree integer means that its part supported on primes
@@ -27,12 +31,20 @@ need not be squarefree. Since $R\le4^n$ and $n=o(L)$,
 full and rough radicals have the same normalized logarithmic limits.
 
 Use the J8.16 admissible parameters
-$$0\le\gamma<1,\quad c=(1-\gamma)/k,\quad
+
+$$
+0\le\gamma<1,\quad c=(1-\gamma)/k,\quad
 1-c\le\delta\le1,\quad \sigma=\delta-1+c,\quad
-A,B\ge0,\quad A+B\le\sigma.$$
+A,B\ge0,\quad A+B\le\sigma.
+$$
+
 In the present continuation define
-$$s=\sigma-A-B,\qquad u=c-A,\qquad
-v=\delta-\gamma-B=(k-1)c+A+s.$$
+
+$$
+s=\sigma-A-B,\qquad u=c-A,\qquad
+v=\delta-\gamma-B=(k-1)c+A+s.
+$$
+
 Here s is the unused multiplicity budget, and u,v are the remaining
 rough-part capacities. In particular $u+v=kc+s$, $0\le s\le c$,
 and if $s>0$ then $u\ge s>0$, $v>0$.
@@ -42,9 +54,13 @@ good-index set $\mathcal G_{p,k}$ of J8.15, where p is an odd prime
 not dividing k and q=2. Thus h^k divides F, $\log h/L\to\gamma/k$,
 $Y=F/h^k$, $y=Y^{1/k}$, $t_0=\lfloor y\rfloor$,
 $T=\lfloor t_0/(4pq nR)\rfloor$, and
-$$Q=q^{1+\lfloor\log_q T^{A/c}\rfloor},\quad
+
+$$
+Q=q^{1+\lfloor\log_q T^{A/c}\rfloor},\quad
 P=p^{1+\lfloor\log_p T^{B/c}\rfloor},\quad
-W=\lfloor T^{s/c}\rfloor,\quad M=QPR.$$
+W=\lfloor T^{s/c}\rfloor,\quad M=QPR.
+$$
+
 The congruences of J8.16 prescribe one class $r\bmod M$:
 $t\equiv Q\bmod qQ$; $t^k\equiv Y+P\bmod pP$
 with a fixed lifted unit root modulo pP; $t\equiv1\bmod\ell$
@@ -55,11 +71,13 @@ where $e_\ell=v_\ell(F)$.
 
 Instead of taking only one representative, take every representative
 in either of the two integer intervals
+
 $$
 I_+=(t_0+MW,t_0+2MW],\qquad
 I_-=(t_0-2MW,t_0-MW].
 \tag{1}
 $$
+
 Each contains exactly W members of the residue class, by its length
 MW, so each signed shell is a sequence of W consecutive terms in
 that progression. The bound $MW\le y/(4n)$ and the fact that
@@ -69,33 +87,49 @@ $t/y\to1$ uniformly. (Bertrand's postulate gives a prime in
 $(n/2,n]$ of valuation one in F and Y, so Y cannot be a kth power.)
 For every candidate set $m=ht$; the exact J8.16 identities hold
 uniformly:
-$$g=h^k d_0,\quad d_0=q^{e_q\bmod k},\quad
-S_n(m)=hQ,\quad S_n(D)=gP.$$
+
+$$
+g=h^k d_0,\quad d_0=q^{e_q\bmod k},\quad
+S_n(m)=hQ,\quad S_n(D)=gP.
+$$
+
 Consequently
-$$U(t):=m_{>n}=t/Q,\qquad
-V(t):=D_{>n}=\frac{|t^k-Y|}{d_0P}.$$
+
+$$
+U(t):=m_{>n}=t/Q,\qquad
+V(t):=D_{>n}=\frac{|t^k-Y|}{d_0P}.
+$$
+
 Both U(t),V(t) are positive integers coprime to R. The normalized
 logs of g,D converge uniformly to gamma,delta, and
+
 $$
 W=F^{s+o(1)},\quad U(t)=F^{u+o(1)},\quad
 V(t)=F^{v+o(1)}.
 \tag{2}
 $$
+
 When s>0, W tends to infinity. The endpoint s=0 is already covered
 at logarithmic scale by J8.17 and is not included in density
 assertions below. The endpoint gamma=1 has only the zero radical
 coordinates and can be handled by J8.4/J8.17.
 
 Write the logarithmic rough radical losses
-$$\lambda_U(t)=\log(U(t)/\operatorname{rad}U(t)),\qquad
-\lambda_V(t)=\log(V(t)/\operatorname{rad}V(t)).$$
+
+$$
+\lambda_U(t)=\log(U(t)/\operatorname{rad}U(t)),\qquad
+\lambda_V(t)=\log(V(t)/\operatorname{rad}V(t)).
+$$
+
 Ordinary abc, with fixed epsilon and its uniform constant, gives from
 J8.5 and J8.16 (the gcd-normalized inequality of J7.1)
+
 $$
 \limsup_{n\to\infty}\ \max_{t\ {\rm in\ shell}}
  \frac{\lambda_U(t)+\lambda_V(t)}{L}\le s.
 \tag{3}
 $$
+
 Indeed the lower bound on the sum of rough radical logs divided by L
 is $(1-\gamma)/(1+\varepsilon)-o(1)$; subtract it from
 $(u+v)+o(1)$ and then let epsilon decrease to zero. This argument
@@ -131,7 +165,11 @@ is a unit there. The base U(t) is a progression of step M/Q,
 also a unit modulo $\ell^2$, so its analogous count is at most
 $W/\ell^2+1$. For any real Z>=1, the union of both kinds of
 exceptions with $n<\ell\le Z$ has size at most
-$$ (k+1)(W/n+Z). \tag{4}$$
+
+$$
+(k+1)(W/n+Z). \tag{4}
+$$
+
 Here $\sum_{\ell>n}\ell^{-2}\le\sum_{j>n}j^{-2}\le1/n$ and
 the number of primes up to Z is at most Z.
 If $Z=F^\eta$ with $0<\eta<s$, (4) is o(W).
@@ -147,20 +185,25 @@ Hence $\max(x,b)=x$ for sufficiently large n and $\log x/L\to u$.
 Granville, *ABC Allows Us to Count Squarefrees*, IMRN 1998 no.19,
 991–1009, Theorem 5, p.994, gives under ordinary abc, for any fixed
 homogeneous squarefree binary form f and fixed epsilon>0,
-$$\operatorname{rad}(f(x,b))\gg_{f,\varepsilon}
-\max(|x|,|b|)^{\deg f-2-\varepsilon}$$
+
+$$
+\operatorname{rad}(f(x,b))\gg_{f,\varepsilon}
+\max(|x|,|b|)^{\deg f-2-\varepsilon}
+$$
+
 on coprime inputs with nonzero value. Apply it to the SINGLE FIXED
 form $f_N(X,Z)=Z\prod_{i=0}^{N-1}(X+iZ)$, of degree N+1,
 whose projective linear factors are distinct. It is important that
 the coefficients of this form depend only on N, not on n or M.
 Since $\log\operatorname{rad}(b)\le\log R=o(L)$ and
-$\operatorname{rad}(f_N(x,b))\le\operatorname{rad}(b)
-\prod_i\operatorname{rad}(x+ib)$, we obtain
+$\operatorname{rad}(f_N(x,b))\le\operatorname{rad}(b) \prod_i\operatorname{rad}(x+ib)$, we obtain
+
 $$
 \sum_{i=0}^{N-1}\lambda_U(t_i)
  \le ((1+\varepsilon)u+o(1))L.
 \tag{5}
 $$
+
 For fixed N and epsilon the error is uniform over all full blocks
 of the shell, since the size estimates are uniform.
 
@@ -195,16 +238,22 @@ Plain statement: Fix s>0. For every fixed $0<\eta<s/2$, a fraction
 $1-o(1)$ of each shell (1) satisfies the following dichotomy:
 U(t) is squarefree, and either V(t) is squarefree, or there is
 exactly one repeated prime $\ell>n$ in V(t), with
-$$v_\ell(V(t))=2,\qquad F^{s-\eta}<\ell\le F^{s+o(1)}.$$
+
+$$
+v_\ell(V(t))=2,\qquad F^{s-\eta}<\ell\le F^{s+o(1)}.
+$$
+
 The o(1) in the upper exponent is uniform. In the second case
 $\lambda_V(t)=\log\ell$. In particular the random normalized
 radical coordinates for uniform t in the shell concentrate in
 distance to the two-point set
+
 $$
-\{(u,v),\ (u,v-s)\}
-=\{(u,v),\ (u,kc-u)\}.
+\lbrace(u,v),\ (u,v-s)\rbrace
+=\lbrace(u,v),\ (u,kc-u)\rbrace.
 \tag{6}
 $$
+
 The second point lies on the previously attained minimal-sum
 face. No limiting probability for the two alternatives is asserted.
 
@@ -232,7 +281,11 @@ density question to a single critical prime-square tail.
 
 Plain statement (unconditional): for all integers Y>=1 and
 nonzero a, the number of pairs of positive integers (t,z) with
-$$t^2-a z^2=Y,\qquad \sqrt Y/2\le t\le3\sqrt Y/2$$
+
+$$
+t^2-a z^2=Y,\qquad \sqrt Y/2\le t\le3\sqrt Y/2
+$$
+
 is at most $6\tau(Y)$, independently of a.
 For positive a, $2\tau(Y)$ suffices.
 
@@ -258,7 +311,11 @@ factorization of IDEALS, not of elements, is used.
 
 Generators of the same ideal differ by a unit. If K is imaginary,
 there are at most six units. If K is real, a>0, then t>=sqrt Y and
-$$\sqrt Y\le\alpha=t+\sqrt{t^2-Y}<3\sqrt Y.$$
+
+$$
+\sqrt Y\le\alpha=t+\sqrt{t^2-Y}<3\sqrt Y.
+$$
+
 Every such alpha is positive with positive conjugate. For two
 distinct such generators ordered by their positive real embeddings,
 their ratio is a positive unit e>1 of norm one.
@@ -288,21 +345,29 @@ side of sqrt Y, in $[\sqrt Y/2,3\sqrt Y/2]$. Here n>=2,
 Y,M are positive n-smooth integers, Q divides both the step M
 and every t, and C is a positive n-smooth common divisor of
 the positive gaps $|t^2-Y|$. Put
-$$U_{\max}=\max_t(t/Q),\quad V_{\max}=\max_t |t^2-Y|/C.$$
+
+$$
+U_{\max}=\max_t(t/Q),\quad V_{\max}=\max_t |t^2-Y|/C.
+$$
+
 The number of positions with a repeated prime greater than n
 in the base quotient or the gap quotient is
+
 $$
 O\left(W/n+\sqrt{U_{\max}}+\tau(Y)V_{\max}^{1/3}\right)
 \tag{7}
 $$
+
 with an absolute constant, when Q is n-smooth (automatic from
 Q|M). More precisely, for any cutoff Z>=1 the base bad count
 is at most $W/n+\lfloor\sqrt{U_{\max}}\rfloor$ and the gap
 bad count is at most
+
 $$
 2W/n+2Z+6\tau(Y)\lfloor V_{\max}/Z^2\rfloor.
 \tag{8}
 $$
+
 All bounds are unconditional; no claim that the quotients
 are themselves n-rough is needed for these finite estimates.
 
@@ -318,7 +383,11 @@ quadratic polynomial has at most two simple roots modulo $\ell$,
 each lifting uniquely modulo $\ell^2$; $\ell\nmid 2YCM$.
 Their union bound is $2W/n+2Z$. For $\ell>\max(n,Z)$
 with $\ell^2$ dividing the gap quotient, put
-$$d=|t^2-Y|/(C\ell^2),\quad 1\le d\le V_{\max}/Z^2.$$
+
+$$
+d=|t^2-Y|/(C\ell^2),\quad 1\le d\le V_{\max}/Z^2.
+$$
+
 With sign $\epsilon_0=1$ above the root and -1 below, the equation is
 $t^2-\epsilon_0 C d\ell^2=Y$. For each d the number of all
 positive solutions (t,z), allowing arbitrary z rather than just
@@ -333,15 +402,16 @@ prime range is empty. Since $\lfloor x\rfloor\ge x/2$ for x>=1,
 Apply (7) to the CRT shells (1) at k=2, with
 $C=d_0P$, $Q$ as constructed. Here $\tau(Y)\le\tau(F)=F^{o(1)}$.
 For example $\tau(N)=O_\varepsilon(N^\varepsilon)$ for every
-epsilon>0: at all sufficiently large primes $p$, $e+1\le2^e
-\le p^{\varepsilon e/2}$; absorb the finitely many remaining
+epsilon>0: at all sufficiently large primes $p$, $e+1\le2^e \le p^{\varepsilon e/2}$; absorb the finitely many remaining
 prime factors into a fixed constant times $N^{\varepsilon/2}$.
 Together with (2) this gives
+
 $$
-\frac{\#\{\text{base or gap rough repeats}\}}W
+\frac{\operatorname{card}\lbrace\text{base or gap rough repeats}\rbrace}W
  \ll 1/n+F^{u/2-s+o(1)}+F^{v/3-s+o(1)}.
 \tag{9}
 $$
+
 If $v<3s$, then $v=c+A+s$ implies $2s>c+A\ge u$.
 Both power terms tend to zero. Thus a fraction $1-o(1)$ of all
 candidates simultaneously have squarefree U and V.
@@ -354,7 +424,11 @@ $r_m\le c,\ r_D\le\delta-\gamma,\ r_m+r_D\ge2c$.
 Choose $A=c-r_m$, $B=\delta-\gamma-r_D$.
 Then $s=r_m+r_D-2c$, $u=r_m$, $v=r_D$.
 The strict condition $v<3s$ is precisely
-$$3r_m+2r_D>6c=3(1-\gamma). \tag{10}$$
+
+$$
+3r_m+2r_D>6c=3(1-\gamma). \tag{10}
+$$
+
 Every point satisfying (10) is attained without abc, on both
 sides, along each fixed good-index set of J8.15.
 The realized points need not lie on the minimal-sum face.
@@ -378,10 +452,12 @@ $H=\lfloor F^\sigma/n\rfloor$, $\sigma=\delta-1+c$.
 In either integer interval $(t_0+H,t_0+2H]$ or
 $(t_0-2H,t_0-H]$, the number of t with $\gcd(t,R)=1$ and both
 t and $|t^2-Y|$ squarefree is
+
 $$
 (1+o(1))H\prod_{p\le n}(1-1/p).
 \tag{11}
 $$
+
 This holds on ALL sufficiently large factorial indices, with no
 abc hypothesis and no local good-index condition. These bases
 $m=ht$ have exact gcd $h^2$, $m^2/F\to1$, $\log D/L\to\delta$,
@@ -402,7 +478,11 @@ eventually, with gap exponent delta uniformly.
 Apply (7) to all H integer t on the chosen side with
 M=Q=C=1, $U_{\max}=F^{c+o(1)}$, $V_{\max}=F^{c+\sigma+o(1)}$.
 This bounds the total positions with repeated primes >n by
-$$O(H/n+F^{c/2+o(1)}+F^{(c+\sigma)/3+o(1)}).$$
+
+$$
+O(H/n+F^{c/2+o(1)}+F^{(c+\sigma)/3+o(1)}).
+$$
+
 Inclusion-exclusion gives $H\prod_{p\le n}(1-1/p)+O(2^{\pi(n)})$
 coprime positions. The product is $\gg n^{-1/2}$ even without
 Mertens' theorem: replace the odd prime factors by all odd
@@ -418,7 +498,11 @@ then squarefree and $\gcd(m,F)=1$. For each sign define
 $S_k^\pm(n)$ as the minimum positive gap of that sign among
 $m\ge1$ with m and D squarefree and $\gcd(m,F)=1$.
 For k=2 the minima exist eventually and
-$$\limsup_n \log S_2^\pm(n)/L\le3/4$$
+
+$$
+\limsup_n \log S_2^\pm(n)/L\le3/4
+$$
+
 unconditionally, by (11) for every fixed delta>3/4.
 Ordinary abc and J8.2 give the additional lower bound
 $\liminf_n\log S_2^\pm(n)/L\ge1/2$.
@@ -435,15 +519,17 @@ on P^1, for algebraic points of degree at most k. For each fixed
 N>=3, fixed distinct integer targets i=0,...,N-1 and epsilon>0,
 there is a constant C and a finite exceptional set of algebraic
 points such that outside that set
+
 $$
 (N-2-\varepsilon)h_{\rm W}(\alpha)
 \le \frac{1}{[K:\mathbb Q]}
-\sum_{i=0}^{N-1}\sum_{\mathfrak p:\operatorname{ord}_{\mathfrak p}
+\sum_{i=0}^{N-1}\sum_{\mathfrak p:\operatorname{ord} _ {\mathfrak p}
 (\alpha-i)>0}\log N\mathfrak p
  +\frac{\log|\operatorname{Disc}K|}{[K:\mathbb Q]}+C,
 \quad K=\mathbb Q(\alpha).
 \tag{12}
 $$
+
 Here $h_{\rm W}$ is the absolute logarithmic Weil height and
 $N\mathfrak p$ denotes absolute ideal norm. The constants and
 exceptional set must be independent of K within the degree bound.
@@ -462,9 +548,13 @@ consequence of the standing ordinary integer abc.
 Under (12), in every positive-width shell (1), a fraction
 $1-o(1)$ of candidates have BOTH U and V squarefree, for every
 fixed degree k. Consequently the entire joint radical region
-$$0\le\gamma\le1,\quad 1-c\le\delta\le1,\quad
+
+$$
+0\le\gamma\le1,\quad 1-c\le\delta\le1,\quad
 0\le r_m\le c,\quad 0\le r_D\le\delta-\gamma,\quad
-r_m+r_D\ge1-\gamma \tag{13}$$
+r_m+r_D\ge1-\gamma \tag{13}
+$$
+
 is attained on both signs (and is necessary by ordinary abc).
 The construction works on every sufficiently large index of
 each fixed local good set of J8.15, with the original J8.17
@@ -489,11 +579,13 @@ $Y_0=\prod_{p\le n}p^{v_p(Y)\bmod k}\le R^{k-1}$.
 Then $K=\mathbb Q(Y_0^{1/k})$. Its field discriminant divides
 the discriminant of the integral power basis of $Y_0^{1/k}$,
 whose absolute value is $k^kY_0^{k-1}$. In particular
+
 $$
 \log|\operatorname{Disc}K|
  \le k\log k+(k-1)^2\log R=o(L).
 \tag{14}
 $$
+
 We do NOT use the possibly much larger discriminant of the
 power basis of theta for this bound.
 
@@ -511,12 +603,14 @@ to the linear factor $X-t_i\bmod p'$, and at most one such
 prime exists, with norm p'. Conversely if p' divides
 $|t_i^k-Y|$, that linear factor and its prime ideal exist.
 Hence, exactly,
+
 $$
-\sum_{\mathfrak p\,|\,p'>n:\operatorname{ord}_{\mathfrak p}
+\sum_{\mathfrak p\thinspace|\thinspace p'>n:\operatorname{ord} _ {\mathfrak p}
 (\alpha-i)>0}\log N\mathfrak p
 =\log r_n(D_i).
 \tag{15}
 $$
+
 The notation in the sum means prime ideals lying above rational
 primes greater than n; the factor h^k in D_i has no such primes.
 For primes above rational primes <=n, even summing all prime
@@ -528,13 +622,15 @@ The key height lower bound needs no archimedean approximation
 or estimate on the fundamental units of the varying fields.
 From $h_{\rm W}(\alpha)=h_{\rm W}(1/\alpha)$ and the nonnegative
 finite-place summands in the height formula,
+
 $$
 k h_{\rm W}(\alpha)
- \ge \sum_{\mathfrak p\,|\,p'>n}
-     \operatorname{ord}_{\mathfrak p}(\theta-t)
+ \ge \sum_{\mathfrak p\thinspace|\thinspace p'>n}
+     \operatorname{ord} _ {\mathfrak p}(\theta-t)
        \log N\mathfrak p
  =\log V(t)=(v+o(1))L. \tag{16}
 $$
+
 At these primes M is a unit, theta-t is integral, and the sum
 with multiplicities is the rough part of its norm. All errors
 in (14)–(16) are uniform in the block. As v>0, the height
@@ -542,15 +638,19 @@ tends uniformly to infinity; the fixed finite exceptional set
 in (12) can therefore be omitted for sufficiently large n.
 
 Apply (12) and multiply by k. Using (14)–(16) gives
+
 $$
 (N-2-\varepsilon)(v+o(1))L
  \le \sum_{i=0}^{N-1}\log r_n(D_i)+o(L).
 $$
+
 Since $\log V(t_i)=(v+o(1))L$, this is
+
 $$
 \sum_{i=0}^{N-1}\lambda_V(t_i)
 \le((2+\varepsilon)v+o(1))L. \tag{17}
 $$
+
 Fix epsilon=1/2 and any $0<\eta<s$.
 A position with a square of a prime greater than $F^\eta$ uses
 at least $\eta L$ of this total loss; thus for each fixed N

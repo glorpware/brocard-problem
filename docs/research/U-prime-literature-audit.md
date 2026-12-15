@@ -127,10 +127,7 @@ the statement is used here.
    [Journal paper](https://math.colgate.edu/~integers/q51/q51.pdf).
    Equation (16), page 5, records the congruence
 
-   $$
-   \binom{p-1}{k}\equiv(-1)^k
-   \left(1-pH_k+\frac{p^2}{2}(H_k^2-H_{k,2})\right)\pmod{p^3},
-   $$
+   $$\binom{p-1}{k}\equiv(-1)^k \left(1-pH_k+\frac{p^2}{2}(H_k^2-H_{k,2})\right)\pmod{p^3},$$
 
    for `k < p`, with `H_k=sum(1/j)` and `H_{k,2}=sum(1/j^2)`.
    Equation (18) gives its reduction modulo `p^2`. The paper credits Lehmer
@@ -170,9 +167,7 @@ the statement is used here.
    [arXiv:1302.3678](https://arxiv.org/pdf/1302.3678#page=1), p. 1,
    state Morley's classical congruence for $p>3$, $h=(p-1)/2$:
 
-   $$
-   (-1)^h\binom{p-1}{h}\equiv 4^{p-1}\pmod{p^3}.
-   $$
+   $$(-1)^h\binom{p-1}{h}\equiv 4^{p-1}\pmod{p^3}.$$
 
    The midpoint note proves the required congruence directly. The
    extra digit of this identity permits a leading-unit test when the
@@ -183,12 +178,7 @@ the statement is used here.
    July 15, 2017, first three displayed congruences. This public mathematical
    answer explicitly records the equivalence
 
-   $$
-   (h!)^2+(-1)^h\equiv0\pmod{p^2}
-   \quad\Longleftrightarrow\quad
-   W_p+2q_p(2)\equiv0\pmod p,
-   \qquad q_p(2)=\frac{2^{p-1}-1}{p}.
-   $$
+   $$(h!)^2+(-1)^h\equiv0\pmod{p^2} \quad\Longleftrightarrow\quad W_p+2q_p(2)\equiv0\pmod p, \qquad q_p(2)=\frac{2^{p-1}-1}{p}.$$
 
    See also [OEIS A277167](https://oeis.org/A277167). The original question
    already lists $3,11,31,47,53$. Neither the combined congruence nor those
@@ -219,7 +209,7 @@ Let `p` be prime, let `I` be an interval of `L >= 1` integer indices contained
 in `[1,p-1]`, and let `a` be nonzero modulo `p`. Write
 
 $$
-Z=\{n\in I:n!\equiv a\pmod p\},\qquad t=|Z|.
+Z=\lbrace n\in I:n!\equiv a\pmod p\rbrace,\qquad t=|Z|.
 $$
 
 For every integer `1 <= D < p`,

@@ -8,10 +8,12 @@ Their distance is also the difference of their radii in
 than divisibility of either central product alone.
 
 For a positive integer $m$ put
+
 $$
- F_m(T)=\prod_{j=0}^{m-1}(T-j(j+1))-1,\qquad
+F_m(T)=\prod_{j=0}^{m-1}(T-j(j+1))-1,\qquad
  D_m=|\operatorname{Res}(F_m,F_m')|.
 $$
+
 The integer $D_m$ is the absolute discriminant, with $D_1=1$.
 These AI arguments need no abc or zeta hypothesis. The related
 mixed-precision discussion in [U3.10](U-correlated-prime-witnesses.md)
@@ -22,9 +24,11 @@ is background. We give the full argument used here.
 **Plain statement:** Suppose $x<y=x+2m\le(p-1)/2$. It suffices that
 $x!\equiv y!$ and $y'!\equiv x'!$ modulo $p^2$, even with different
 residues for the two congruences. Then for $t=(x+m)(x+m+1)$,
+
 $$
- p^2\mid F_m(t),\qquad p\mid F_m'(t).
+p^2\mid F_m(t),\qquad p\mid F_m'(t).
 $$
+
 The reduced values of $t$ are distinct for distinct starts at the same
 gap.
 
@@ -40,9 +44,11 @@ recover a derivative modulo $p$.
 **Proof.** Write $P_d(X)=\prod_{j=1}^d(X+j)$. Pair
 $(x+m-j)(x+m+1+j)=t-j(j+1)$. Thus $P_{2m}(x)-1=F_m(t)$.
 The second start $y'=p-1-x-2m$ gives
+
 $$
- t'=(p-1-x-m)(p-x-m)=t+p(p-2x-2m-1).
+t'=(p-1-x-m)(p-x-m)=t+p(p-2x-2m-1).
 $$
+
 Both starts have factorial prime to $p$, so both polynomial values
 are zero modulo $p^2$. Taylor expansion over the integers gives
 $p^2\mid p(p-x-y-1)F_m'(t)$. Since $0<p-x-y-1<p$, this proves the
@@ -54,10 +60,12 @@ modulo $p$ because the centers lie strictly below $(p-1)/2$.
 
 **Plain statement:** If $s$ starts satisfy U1.22 at gap $2m$ for one
 prime, then
+
 $$
- 2s\le m,\qquad p^{2s}\mid D_m,\qquad
+2s\le m,\qquad p^{2s}\mid D_m,\qquad
  1\le D_m\le m^{2m^2-m}.
 $$
+
 For any such pair, as $p\to\infty$ the gap $2m$ is at least
 $(2\sqrt2-o(1))\sqrt{\log p/\log\log p}$.
 
@@ -75,9 +83,9 @@ value $D_m$. For each of the $s$ integers $t$ just obtained, use
 one of two constructions.
 
 - If $p\nmid F''(t)$ choose $z$ with
-  $F'(t)/p+zF''(t)\equiv0\bmod p$. At $t_*=t+pz$ both $F$ and $F'$
+  $F'(t)/p+zF''(t)\equiv0\bmod p$. At $t_\ast=t+pz$ both $F$ and $F'$
   vanish modulo $p^2$. The row evaluating degree $<m$ representatives
-  at $t_*$ therefore annihilates $M$ modulo $p^2$.
+  at $t_\ast$ therefore annihilates $M$ modulo $p^2$.
 - If $p\mid F''(t)$, both evaluation at $t$ and evaluation of the
   derivative at $t$ annihilate $M$ modulo $p$. Indeed both $F'B$ and
   its derivative vanish there for every polynomial $B$, and reducing
@@ -107,9 +115,10 @@ $\log m\le(\log\log p)/2$. Larger $m$ suffice directly.
 
 **Plain statement:** Suppose the hits of one parity in an interval
 of span $2H$ number $k$. For any integer $J\ge1$,
+
 $$
- (J+1)k\le H+J+1+
- \min\left(\tfrac12\binom{J+2}3,\
+(J+1)k\le H+J+1+
+ \min\left(\tfrac12\binom{J+2}3,\space
  \frac{J(J+1)^2(J+2)}{12}\frac{\log J}{\log p}\right).
 $$
 
@@ -132,9 +141,11 @@ to finish.
 **Plain statement:** For $1\le m\le8$, the absolute discriminants
 $D_m$ have no repeated prime factor above $2m$. The certificate gives
 a factorization and an integer polynomial identity
+
 $$
- A_m F_m+B_m(F_m')^2=D_m
+A_m F_m+B_m(F_m')^2=D_m
 $$
+
 in every case.
 
 **Proof idea:** Compute the Sylvester determinant by fraction-free
@@ -154,7 +165,7 @@ The [script](../scripts/modular/reflected_gap.py) reads the
 methods agree. The second constructs the coefficients by elementary
 symmetric sums and expands by subsets of columns. For the Newton sums
 $s_i$ of the roots of $F_m$, including $s_0=m$, its matrix is
-$(s_{i+j})_{0\le i,j<m}$. Newton's recursion follows by comparing
+$(s_{i+j}) _ {0\le i,j<m}$. Newton's recursion follows by comparing
 coefficients in the formal expansion of $F_m'/F_m$ at infinity.
 
 | $2m$ | Decimal digits of $D_m$ | Primes of multiplicity at least two |
@@ -197,7 +208,7 @@ for the indices to lie below $p$.
 - [`Brocard.Draft.ReflectedGap.endpoint_gap`](../lean/drafts/ReflectedEndpointGap.lean) — The gap under four divisibilities. The same file treats general even gaps and supplies parity via Wilson.
 
 **Proof.** All hits are odd. Indeed Wilson gives
-$-1\equiv(-1)^x x!\,x'!\equiv(-1)^x\bmod p$, including at the
+$-1\equiv(-1)^x x!\thinspace x'!\equiv(-1)^x\bmod p$, including at the
 midpoint. Suppose $y-x=2m\le16$. The hypotheses of U1.22 hold with
 all four residues equal to $-1$. We have $2m<p$, and
 $p^2\mid F_m(t)$ and $p\mid F_m'(t)$. Here is a certificate proof
@@ -206,9 +217,11 @@ satisfy $\deg A_m\le2m-3$ and $\deg B_m\le m-1$, with $A_1=0$.
 Consequently the identity has degree at most $3m-3$. Its verified
 values at $0,\ldots,3m-3$ prove the identity over the integers.
 For example at gap four it is
+
 $$
- -4(T^2-2T-1)+(2T-2)^2=8.
+-4(T^2-2T-1)+(2T-2)^2=8.
 $$
+
 For each proposed prime $q$, the order check works inductively.
 If $g^{q-1}=1\bmod q$ but $g^{(q-1)/\ell}\ne1\bmod q$ for every
 prime $\ell\mid q-1$, the order is $q-1$. All $q-1$ nonzero

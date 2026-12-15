@@ -3,9 +3,9 @@
 All logarithms in this note are natural. A Brown index is a positive integer
 `n` such that `n! + 1` is a square. Write
 
-\[
-B(X)=\#\{1\le n\le X:n!+1=m^2\text{ for some }m\in\mathbb Z\}.
-\]
+$$
+B(X)=\operatorname{card}\lbrace1\le n\le X:n!+1=m^2\text{ for some }m\in\mathbb Z\rbrace.
+$$
 
 The original written deduction passed independent AI review.
 No abc hypothesis, GRH hypothesis, announced theorem, or finite search beyond
@@ -22,16 +22,16 @@ this branch; it does not silently import the unavailable checkpoint.
 
 For integers `N >= 64` and `H >= 0` satisfying
 
-\[
+$$
 H\le\frac{N}{10\log(2N)},
-\]
+$$
 
 the closed interval `[N,N+H]` contains at most `4 log N` Brown indices.
 Consequently
 
-\[
+$$
 \boxed{B(X)\ll (1+\log X)^3\qquad(X\ge1).}
-\]
+$$
 
 The estimate controls how many indices can occur. It supplies no upper bound
 for an individual solution index and does not prove finiteness.
@@ -54,9 +54,9 @@ prime power; disagreement makes it `+1` or `-1` modulo that prime power.
 **Proof.** Choose the positive square root `m_i` of `i!+1` and put
 `a_i=(m_i-1)/2`. This is an integer, since `i!` is divisible by four, and
 
-\[
+$$
 a_i(a_i+1)=i!/4.
-\]
+$$
 
 Both `a_i` and `-a_i-1` solve the same quadratic equation. For every prime
 `p|T`, put `q_p=p^{v_p(T)}`. Since `T|i!/4` and `gcd(x,x+1)=1`, precisely
@@ -64,15 +64,15 @@ one of `q_p|x` and `q_p|x+1` holds. Record it by `s_i(p)=+1` or `-1`.
 For a pair of rows, agreement gives `q_p|(x-y)`, whereas disagreement
 gives `x-y` congruent to `+1` or `-1` modulo `q_p`. These facts prove
 
-\[
+$$
 U=\prod_{s_i(p)=s_j(p)}q_p=\gcd(T,x-y).
-\]
+$$
 
 The complementary calculation proves
 
-\[
+$$
 V=\prod_{s_i(p)\ne s_j(p)}q_p=\gcd(T,x+y+1),\qquad UV=T.
-\]
+$$
 
 If `x=y`, or if `x=-y-1`, their quadratic products are equal, so `i!=j!`.
 Factorial is strictly increasing on indices at least two; this contradicts
@@ -88,9 +88,9 @@ cannot be used. This note always chooses one row per distinct index.
 **Independent squared-gcd calculation.** For `i<j`, set `R=j!/i!>1`.
 For any signed roots `u,v` at these indices,
 
-\[
+$$
 v(v+1)=R u(u+1),\qquad Ru-v=v^2-Ru^2.
-\]
+$$
 
 It follows that `gcd(u,v)^2` divides `Ru-v`. This integer is nonzero:
 if `v=Ru`, the quadratic equation gives `R(R-1)u^2=0`, impossible since
@@ -100,10 +100,10 @@ For each of the four intersections of two assignment partitions, replace
 `x` by either `x` or `-x-1`, and likewise for `y`, to put that intersection
 on the root side. Its product `c` then divides both chosen roots, so
 
-\[
+$$
 c^2\mid Ru-v,\qquad
 c^2\le R|u|+|v|.
-\]
+$$
 
 This checks all four sign combinations. The direct product identity for
 `U` is the more efficient bound for the counting proof.
@@ -117,10 +117,10 @@ totalling `M`, and suppose one coordinate of weight `w` has the same sign
 in every row. If each distinct pair has weighted inner product at most
 `E<w`, then either `K=0` or
 
-\[
+$$
 K\le\frac{M-E}{w-E}=1+\frac{M-w}{w-E}.
 \tag{1}
-\]
+$$
 
 Proof idea: Expand the squared norm of the sum of the rows after scaling
 coordinate `p` by the square root of its weight. The common coordinate
@@ -129,12 +129,12 @@ at most `K(K-1)E`.
 
 **Proof.** Set `z_i(p)=sqrt(w_p)s_i(p)`. The coordinate in question gives
 
-\[
-K^2w\le\Big\|\sum_i z_i\Big\|^2
+$$
+K^2w\le\Big\Vert\sum_i z_i\Big\Vert^2
  =KM+\sum_{i\ne j}\langle z_i,z_j\rangle
  \le KM+K(K-1)E.
 \tag{2}
-\]
+$$
 
 For `K>0`, divide by `K` and rearrange to obtain (1); the divisor `w-E`
 is positive. For `K=0` the assertion is immediate, without division.
@@ -159,29 +159,29 @@ dyadic coordinate supplies a positive packing margin of at least `N/4`.
 
 **Proof.** Fix, for this entire closed window,
 
-\[
+$$
 T=N!/4,\quad M=\log T,\quad D=H\log(2N),\quad
 E=D+4\log2,\quad w_p=v_p(T)\log p.
-\]
+$$
 
 Choose `x_i` from `a_i,-a_i-1` so that `q_2|x_i`. This is possible and
 unique because the two consecutive factors are coprime. Thus every
 dyadic sign is `+1`. Each signed representative obeys
 
-\[
+$$
 |x_i|\le\sqrt{i!/4}+1\le2\sqrt{i!/4}.
-\]
+$$
 
 Since `H<=N` and `i<=N+H`,
 
-\[
+$$
 \frac{i!}{N!}\le(2N)^H=e^D,
 \qquad |x_i-x_j|\le4\sqrt{Te^D}.
-\]
+$$
 
 C5.20 and `x_i!=x_j` give the required bound with its stated constant:
 
-\[
+$$
 \begin{aligned}
 \sum_{p|T}w_p s_i(p)s_j(p)
  &=2\log U-M\\
@@ -189,39 +189,39 @@ C5.20 and `x_i!=x_j` give the required bound with its stated constant:
  &\le D+4\log2=E.
 \end{aligned}
 \tag{3}
-\]
+$$
 
 The size estimate covers negative representatives. Using `x_i<=sqrt(i!/4)`
 without absolute values would not establish (3).
 
 Legendre's formula, with `s_2(N)` the binary digit sum, gives
 
-\[
+$$
 w_2=(N-s_2(N)-2)\log2.
-\]
+$$
 
 Here is a uniform elementary check of the numerical margin. Keeping only
 the first three terms of Legendre's sum and using `log2>2/3`,
 
-\[
+$$
 \begin{aligned}
 w_2&\ge\left(\frac{7N}{8}-5\right)\log2\\
 &\ge\frac{7N}{12}-\frac{10}{3}\ge\frac N2
 \qquad(N\ge64).
 \end{aligned}
-\]
+$$
 
 Also, `log2<1` and the window hypothesis imply
 
-\[
+$$
 E\le N/10+4\log2<N/10+4\le N/4.
-\]
+$$
 
 Thus `w_2-E>=N/4>0`. If the count `K` is positive, C5.21 gives
 
-\[
+$$
 K\le\frac{M-E}{w_2-E}\le\frac{4M}{N}\le4\log N.
-\]
+$$
 
 For `K=0` the conclusion holds directly. No step assumes that the window
 contains two solutions, or any solution at all. Identical sign words need
@@ -236,12 +236,12 @@ At smaller anchors sign words can coincide; at `N=5`, the positive roots
 Plain statement: Unconditionally, `B(X)=O((1+log X)^3)` for real `X>=1`.
 For `X>=64`, an explicit bound is
 
-\[
+$$
 B(X)\le63+
 \sum_{r=6}^{\lfloor\log_2X\rfloor}
 \left(40((r+1)\log2)^2+4(r+1)\log2\right).
 \tag{4}
-\]
+$$
 
 Proof idea: Cover each dyadic interval by consecutive disjoint integer
 blocks, each satisfying C5.22 with its own lower endpoint. There are
@@ -249,34 +249,34 @@ blocks, each satisfying C5.22 with its own lower endpoint. There are
 
 **Proof with actual blocks.** For `A=2^r`, `r>=6`, put
 
-\[
+$$
 h_A=\left\lfloor\frac{A}{10\log(2A)}\right\rfloor,
 \qquad J_A=\left\lceil\frac{A}{h_A+1}\right\rceil.
-\]
+$$
 
 For `j=0,...,J_A-1`, take the integer block
 
-\[
+$$
 [N_j,N_j+H_j],\quad N_j=A+j(h_A+1),\quad
 H_j=\min(h_A,2A-1-N_j).
-\]
+$$
 
 These blocks are nonempty, disjoint, and cover all integers in `[A,2A)`.
 The last block is explicitly shortened, so there is neither a missing
 endpoint nor a double count. The function `t/log(2t)` is increasing for
 `t>=64`; hence
 
-\[
+$$
 0\le H_j\le h_A\le\frac{A}{10\log(2A)}
 \le\frac{N_j}{10\log(2N_j)}.
-\]
+$$
 
 Every block therefore contains at most `4 log N_j<=4 log(2A)` Brown
 indices. Since `h_A+1>A/(10 log(2A))`,
 
-\[
+$$
 J_A\le\frac{A}{h_A+1}+1<10\log(2A)+1.
-\]
+$$
 
 The count on `[A,2A)` is bounded by
 `40(log(2A))^2+4 log(2A)`. The integers below 64 contribute at most 63.

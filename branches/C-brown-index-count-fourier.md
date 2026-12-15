@@ -4,9 +4,9 @@
 
 Let `log` denote the natural logarithm and let
 
-\[
-B(X)=\#\{n\in\mathbb Z_{>0}:n\le X,\ n!+1=m^2\text{ for some }m\in\mathbb Z\}.
-\]
+$$
+B(X)=\operatorname{card}\lbrace n\in\mathbb Z_{>0}:n\le X,\ n!+1=m^2\text{ for some }m\in\mathbb Z\rbrace.
+$$
 
 This investigation starts at the GitHub-verified default-branch commit
 `1b9187c444631a7887f18b80a284ffe490832830`. The checkpoint
@@ -31,18 +31,18 @@ separately in the claim register. No claim of publication priority is made.
 
 For real `X >= 1`,
 
-\[
- B(X)\ll(1+\log X)^3.
+$$
+B(X)\ll(1+\log X)^3.
 \tag{1}
-\]
+$$
 
 A refinement of the same argument gives
 
-\[
+$$
 \limsup_{X\to\infty}\frac{B(X)}{(\log X)^3}
 \le \frac{8}{3(\log 2+\tfrac12\log3)^2}.
 \tag{2}
-\]
+$$
 
 The bound concerns the number of indices, not the number of signed roots. It
 does not prove unconditional finiteness or classify an individual large index.
@@ -66,9 +66,9 @@ factorial equation proves distinctness.
 
 Fix integers `N >= 4`, `0 <= H <= N`, and put
 
-\[
- T=N!/4,\qquad M=\log T,\qquad D=H\log(2N).
-\]
+$$
+T=N!/4,\qquad M=\log T,\qquad D=H\log(2N).
+$$
 
 For every prime `p | T`, define `q_p=p^{v_p(T)}` and `w_p=log(q_p)`.
 Thus the `q_p` are pairwise coprime, their product is `T`, and
@@ -77,9 +77,9 @@ Thus the `q_p` are pairwise coprime, their product is `T`, and
 For a Brown index `i` in the closed interval `[N,N+H]`, choose the positive
 root `m_i` and put `a_i=(m_i-1)/2`. Since `i >= 4`, the root is odd and
 
-\[
- a_i(a_i+1)=i!/4.
-\]
+$$
+a_i(a_i+1)=i!/4.
+$$
 
 Exactly one of `a_i` and `-(a_i+1)` is even. Let `x_i` be that even root.
 Both choices satisfy `x_i(x_i+1)=i!/4`, and the entire `q_2` divides `x_i`:
@@ -96,17 +96,17 @@ assignments modulo `T=30`.
 
 For a pair of distinct indices let
 
-\[
- A_{ij}=\prod_{s_i(p)=s_j(p)}q_p.
-\]
+$$
+A_{ij}=\prod_{s_i(p)=s_j(p)}q_p.
+$$
 
 At an agreeing coordinate both roots are congruent to 0, or both to -1,
 modulo `q_p`. Pairwise coprimality therefore gives
 
-\[
- A_{ij}\mid x_i-x_j,\qquad 1\le A_{ij}\le |x_i-x_j|.
+$$
+A_{ij}\mid x_i-x_j,\qquad 1\le A_{ij}\le |x_i-x_j|.
 \tag{3}
-\]
+$$
 
 In fact `A_ij=gcd(T,x_i-x_j)`: at a disagreeing prime the difference is
 `+1` or `-1` modulo that prime. This argument includes `p=2` without a
@@ -114,26 +114,26 @@ loss of one or two powers after the normalization by 4.
 
 Consequently
 
-\[
- \sum_{p\mid T}w_p s_i(p)s_j(p)
+$$
+\sum_{p\mid T}w_p s_i(p)s_j(p)
  =2\log A_{ij}-M
  \le 2\log|x_i-x_j|-M.
 \tag{4}
-\]
+$$
 
 For either signed representative, `|x_i| <= sqrt(i!/4)+1 <= 2sqrt(i!/4)`.
 Since `i <= N+H <= 2N`,
 
-\[
- i!/4\le T(2N)^H=T e^D.
-\]
+$$
+i!/4\le T(2N)^H=T e^D.
+$$
 
 Thus `|x_i-x_j| <= 4sqrt(T)e^(D/2)`, and (4) gives exactly
 
-\[
- \sum_p w_p s_i(p)s_j(p)\le D+4\log2=:E.
+$$
+\sum_p w_p s_i(p)s_j(p)\le D+4\log2=:E.
 \tag{5}
-\]
+$$
 
 The constant covers negative representatives as well as positive ones. No
 heuristic distribution of prime assignments is involved.
@@ -143,11 +143,11 @@ heuristic distribution of prime assignments is involved.
 Let `i<j`, `R=j!/i!>1`, and independently choose signed roots `u,v` with
 `u(u+1)=i!/4` and `v(v+1)=j!/4`. Then
 
-\[
- Ru-v=v^2-Ru^2,
+$$
+Ru-v=v^2-Ru^2,
  \qquad \gcd(u,v)^2\mid Ru-v.
 \tag{6}
-\]
+$$
 
 If `Ru=v`, substitution gives `R(R-1)u^2=0`, impossible since `R>1`
 and `u(u+1)>0`. Thus the right-hand side of (6) is nonzero, for every
@@ -156,12 +156,12 @@ the same assertion for the four intersections of the two prime-power
 partitions. If `Q_ab` is the product of the baseline blocks assigned to
 the selected factor on both rows, then
 
-\[
- Q_{ab}^2\le |RU-V|\le 4R\sqrt{i!/4},
+$$
+Q_{ab}^2\le |RU-V|\le 4R\sqrt{i!/4},
  \quad
  \log Q_{ab}\le \tfrac14\log(i!/4)+\tfrac12\log R+\log2.
 \tag{7}
-\]
+$$
 
 These are genuine independent intersection restrictions. Summing their
 coarse upper bounds gives `2D+4log2`, not the sharper error `D+4log2`.
@@ -169,14 +169,18 @@ The latter comes from the agreement-product argument (3)-(5). This
 distinction prevents a factor-of-two error in an alternative reconstruction.
 
 **Lean:** [`Brocard.Analytic.signed_window`](../lean/Brocard/Analytic/SignedWindow.lean) checks the assignments and correlations. The same module proves the stronger bound
-\[
-  \left|\sum_p w_p s_i(p)s_j(p)\right| \le H\log(2N)+\log 3
-\]
-for distinct indices and arbitrary orientations. Put \(T_i=i!/4\). The identity
-\[
- (u-v)^2+(u+v+1)^2=2T_i+2T_j+1
-\]
-bounds both diagonals. If \(i<j\), then \(2T_i+1\le T_j\), so either square is at most \(3T_j\le3T(2N)^H\). Taking the log of the agreement product gives the upper bound. Reversing one orientation negates the correlation. See `window_correlation_abs`. This refinement is from the AI-written Lean proof and falls outside the earlier manuscript review.
+
+$$
+\left|\sum_p w_p s_i(p)s_j(p)\right| \le H\log(2N)+\log 3
+$$
+
+for distinct indices and arbitrary orientations. Put $T_i=i!/4$. The identity
+
+$$
+(u-v)^2+(u+v+1)^2=2T_i+2T_j+1
+$$
+
+bounds both diagonals. If $i<j$, then $2T_i+1\le T_j$, so either square is at most $3T_j\le3T(2N)^H$. Taking the log of the agreement product gives the upper bound. Reversing one orientation negates the correlation. See `window_correlation_abs`. This refinement is from the AI-written Lean proof and falls outside the earlier manuscript review.
 
 ### C6.2 Weighted sign packing
 
@@ -191,20 +195,20 @@ upper bound `K M + K(K-1)E`.
 
 Give row `i` the real vector with coordinates `sqrt(w_p)s_i(p)`. Then
 
-\[
- K^2W
+$$
+K^2W
  \le \sum_p w_p\left(\sum_i s_i(p)\right)^2
  = KM+\sum_{i\ne j}\sum_p w_p s_i(p)s_j(p)
  \le KM+K(K-1)E.
 \tag{8}
-\]
+$$
 
 When `K>0`, division by `K` and `W-E` yields
 
-\[
- K\le\frac{M-E}{W-E}.
+$$
+K\le\frac{M-E}{W-E}.
 \tag{9}
-\]
+$$
 
 For `K=0`, do not perform either division by `K` or a subsequent
 cancellation that presupposes nonemptiness. The proof does not require
@@ -228,26 +232,26 @@ admissible integer blocks, including its last possibly shorter block.
 
 Legendre's formula gives
 
-\[
- w_2=(N-s_2(N)-2)\log2.
-\]
+$$
+w_2=(N-s_2(N)-2)\log2.
+$$
 
 Using `s_2(N)<=log_2 N+1`,
 
-\[
- w_2\ge N\log2-\log N-3\log2\ge N/2\quad(N\ge64).
+$$
+w_2\ge N\log2-\log N-3\log2\ge N/2\quad(N\ge64).
 \tag{10}
-\]
+$$
 
 For completeness, the last difference at 64 is `55log2-32>0`, and its
 derivative for real `N>=64` is `log2-1/2-1/N>0`. The elementary bounds
 `2/3<log2<1` suffice for both assertions. Likewise
 
-\[
- E\le N/10+4\log2\le N/4,
+$$
+E\le N/10+4\log2\le N/4,
 \quad M=\log(N!/4)\le N\log N.
 \tag{11}
-\]
+$$
 
 Equations (9)-(11), with `W=w_2`, prove `K<=4log N` for `K>0`; for
 `K=0` it is immediate. In particular the case `H=0` is included. The
@@ -257,19 +261,19 @@ version already proves (1).
 
 Here is a completely specified partition. For each integer `j>=6`, set
 
-\[
- A=2^j,\quad h=\left\lfloor\frac{A}{10\log(2A)}\right\rfloor,
+$$
+A=2^j,\quad h=\left\lfloor\frac{A}{10\log(2A)}\right\rfloor,
  \quad L=h+1,\quad U=\min(2A-1,\lfloor X\rfloor).
-\]
+$$
 
 If `U>=A`, form the disjoint closed blocks
 
-\[
- [A+rL,\ \min(A+(r+1)L-1,U)]
+$$
+[A+rL,\ \min(A+(r+1)L-1,U)]
 \quad
 \left(0\le r<\left\lceil\frac{U-A+1}{L}\right\rceil\right).
 \tag{12}
-\]
+$$
 
 Their number is at most `10log(2A)+1`. Their integer diameters are at
 most `h`; the function `t/log(2t)` increases for `t>=64`, so each
@@ -279,12 +283,12 @@ includes the final short block or singleton and does not double-count
 dyadic endpoints. Taking the trivial bound 63 below 64 gives, for
 `X>=64` and `t=floor(log_2 X)`,
 
-\[
- B(X)\le63+
+$$
+B(X)\le63+
  40(\log2)^2\sum_{k=7}^{t+1}k^2
  +4\log2\sum_{k=7}^{t+1}k.
 \tag{13}
-\]
+$$
 
 Empty sums are zero; for `1<=X<64` use `B(X)<=floor X`. No published
 search interval is needed to justify this explicit bound.
@@ -306,27 +310,27 @@ restriction to `N/(10log(2N))` was needed only for (11).
 After aligning the dyadic sign, partition the rows by their sign at 3.
 Within either class, coordinates 2 and 3 are aligned and have total weight
 
-\[
- W_N=w_2+w_3=cN+O(\log N),\qquad
+$$
+W_N=w_2+w_3=cN+O(\log N),\qquad
  c=\log2+\tfrac12\log3.
 \tag{14}
-\]
+$$
 
 Indeed, `v_p(N!)=(N-s_p(N))/(p-1)` for each fixed prime `p`.
 Also `M<=Nlog N`. Fix any real `0<alpha<c` and take
 
-\[
- H_N=\left\lfloor\frac{\alpha N}{\log(2N)}\right\rfloor.
-\]
+$$
+H_N=\left\lfloor\frac{\alpha N}{\log(2N)}\right\rfloor.
+$$
 
 For all sufficiently large `N`, `H_N<=N`, `E<=alpha N+4log2<W_N`,
 and (9), applied separately to the two classes, gives the uniform bound
 
-\[
- \#\{\text{Brown indices in }[N,N+H_N]\}
+$$
+\operatorname{card}\lbrace\text{Brown indices in }[N,N+H_N]\rbrace
  \le\left(\frac{2}{c-\alpha}+o(1)\right)\log N.
 \tag{15}
-\]
+$$
 
 The error here depends on the anchor `N` alone, and tends to zero uniformly
 for its window. Empty classes cause no difficulty.
@@ -336,12 +340,12 @@ Choose a sufficiently large integer `a_0` and recursively set
 the blocks `[a_r,a_(r+1)-1]` partition all integers from `a_0` onward.
 With `F(t)=(log t)^3/3` and `L=H_N+1`, the mean value theorem gives
 
-\[
- F(N+L)-F(N)
- =\int_N^{N+L}\frac{(\log u)^2}{u}\,du
+$$
+F(N+L)-F(N)
+ =\int_N^{N+L}\frac{(\log u)^2}{u}\thinspace du
  =(\alpha+o(1))\log N.
 \tag{16}
-\]
+$$
 
 Given any positive tolerance, (15)-(16) therefore bound each sufficiently
 late block count by `(2/(alpha(c-alpha))+tolerance)` times its increment
@@ -351,10 +355,10 @@ is `X(1+O(1/log X))`, so replacing `X` by that endpoint changes `F(X)`
 by `O(log X)=o((log X)^3)`. The finitely many initial blocks also vanish
 after division by `(log X)^3`. Consequently
 
-\[
- \limsup_{X\to\infty}\frac{B(X)}{(\log X)^3}
+$$
+\limsup_{X\to\infty}\frac{B(X)}{(\log X)^3}
  \le\frac{2}{3\alpha(c-\alpha)}.
-\]
+$$
 
 Choosing `alpha=c/2` proves (2). This is a constant optimization within
 this packing argument, not a claim of an optimal possible counting theorem.

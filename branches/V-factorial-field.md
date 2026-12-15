@@ -14,7 +14,7 @@ Having square norm does not assert that a principal ideal is a square.
 
 **Plain statement:** For all $n\ge1$ except four, $F_n(Y)$ is irreducible over $\mathbb Q$. In particular $\alpha$ cannot be a square in $K$, even when its norm $n!+1$ is square.
 
-**Proof idea:** A reducible composition would split into the two degree-$n$ factors obtained by opposite square-root choices. Each would have absolute value one at both signs of one. For $n\ge9$ put the roots of $G_n$ within a half of their integer nodes. Evaluating a factor opposite its first chosen sign gives absolute value greater than one by the product bound in §1. Norms and V5.64 settle the smaller cases.
+**Proof idea:** A reducible composition would split into the two degree $n$ factors obtained by opposite square-root choices. Each would have absolute value one at both signs of one. For $n\ge9$ put the roots of $G_n$ within a half of their integer nodes. Evaluating a factor opposite its first chosen sign gives absolute value greater than one by the product bound in §1. Norms and V5.64 settle the smaller cases.
 
 ### V5.66 Repairing the ideal by changing orders
 
@@ -54,13 +54,13 @@ Having square norm does not assert that a principal ideal is a square.
 
 ### V5.72 Counting positive roots of the regular object
 
-**Plain statement:** For any finite group $H$ and integer $t\ge0$, the positive-degree virtual character roots of $1+t r_H$ are genuine. If one exists, all are its distinct twists by $\operatorname{Hom}(H,\{\pm1\})$. An actual set root exists exactly when $1+t|H|=m^2$ with $m>0$ and $m\equiv1\bmod |H|$.
+**Plain statement:** For any finite group $H$ and integer $t\ge0$, the positive-degree virtual character roots of $1+t r_H$ are genuine. If one exists, all are its distinct twists by $\operatorname{Hom}(H,\lbrace\pm1\rbrace)$. An actual set root exists exactly when $1+t|H|=m^2$ with $m>0$ and $m\equiv1\bmod |H|$.
 
 **Proof idea:** Subtract the multiple of the regular character that removes the identity value. The squared norm is below one, so no integral multiplicity was negative. For two roots their product minus $t r_H$ is a degree-one linear character squaring to one. No value vanishes, so twisting acts freely. For sets the nontrivial marks force a singleton and free orbits, with the trivial group immediate.
 
 ### V5.73 A lower bound for primes three modulo four with the opposite sign
 
-**Plain statement:** Set $D=2^{v_2(n!)-1}\prod_{p\le n,\,p\equiv3\bmod4}p^{v_p(n!)}$. Then $\log(D^2/n!)>n/12$ for $n\ge400$ and $>0.202n$ from 10,000. At a Brown index let $B$ contain exactly the full odd powers in $D$ with $m\bmod p$ opposite to the sign of $m\bmod4$. Then $\log B>n/26$ and $>n/10$ in the respective ranges.
+**Plain statement:** Set $D=2^{v_2(n!)-1}\prod_{p\le n,\thinspace p\equiv3\bmod4}p^{v_p(n!)}$. Then $\log(D^2/n!)>n/12$ for $n\ge400$ and $>0.202n$ from 10,000. At a Brown index let $B$ contain exactly the full odd powers in $D$ with $m\bmod p$ opposite to the sign of $m\bmod4$. Then $\log B>n/26$ and $>n/10$ in the respective ranges.
 
 **Proof idea:** Use a multinomial with parts near one half, one third and one sixth to prove $\log\operatorname{lcm}(1,\ldots,n)<1.22n$. Transfer this to the signed valuation sum by the weighted estimates in §2. The residual factor $D/B$ divides the neighbor with the larger two-part. Comparing with $2\sqrt{n!}$ gives the two lower bounds.
 

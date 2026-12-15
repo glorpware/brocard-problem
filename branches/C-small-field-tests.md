@@ -1,7 +1,11 @@
 # Which assumptions on zeta functions separate two squares?
 
 **Precise connection.** For integers $n\ge10^9$ and $R\ge n+1$ put $L=\log n$ and suppose
-$$ x^2=1+n!,\quad y^2=1+R n!,\qquad x,y\in\mathbb Z_{>0}. $$
+
+$$
+x^2=1+n!,\quad y^2=1+R n!,\qquad x,y\in\mathbb Z_{>0}.
+$$
+
 At distance $j$ the multiplier $R$ is $(n+j)!/n!$. Write
 $\gamma_\pm=(y+x\sqrt R)/(\sqrt R\pm1)$ for the two norm-one ratios. In the small ranges below a square $R$ fails immediately by the distance between two squares. For nonsquare $R$ we obtain concrete requirements on how primes split.
 
@@ -19,7 +23,7 @@ Each GRH hypothesis below is open. None of the arguments assumes abc or a proof 
 
 **Plain statement:** If $\log R\le1.00001\sqrt n/(12L)$ a pair forces two cyclic extensions $E_\pm$ of a common field $F$, each of some odd prime degree $\ell\le2L$. Every prime of $F$ of norm at most $n$ outside $\ell(R-1)$ splits completely in at least one of them. The sum of their three logarithmic root discriminants is below $2.67\sqrt n/(12L)$.
 
-**Proof idea:** The quotient of the two ratios has nonintegral trace. Bound the exponents possible for a nonunit by its denominator and those for a unit by its real size. A prime-product estimate gives $\ell$ avoiding both sets. Adjoin the $\ell$th roots of unity and $\sqrt R$ to get $F$, then one $\ell$th root of each ratio separately. At a small prime the two square roots reduce to signs, so one ratio is itself a sign, hence an $\ell$th power. The numerator and denominator norms control both relative discriminants at once.
+**Proof idea:** The quotient of the two ratios has nonintegral trace. Bound the exponents possible for a nonunit by its denominator and those for a unit by its real size. A prime-product estimate gives $\ell$ avoiding both sets. Adjoin the $\ell$-th roots of unity and $\sqrt R$ to get $F$, then one $\ell$-th root of each ratio separately. At a small prime the two square roots reduce to signs, so one ratio is itself a sign, hence an $\ell$-th power. The numerator and denominator norms control both relative discriminants at once.
 
 [Details](../docs/research/2026-12-12-two-radicals.md).
 

@@ -17,15 +17,19 @@ is asserted.
 ## 1. Master height and pattern bound
 
 Fix r>=2, mu>0, t>=2 with t>b=1+1/mu, and choose
-\[
- b<q<t,\quad a=\max(0,(q^2-t)/(2(t-q))),\quad
+
+$$
+b<q<t,\quad a=\max(0,(q^2-t)/(2(t-q))),\quad
  0<\theta<\frac{q-b}{q+b a}.
-\]
+$$
+
 Suppose at every index n in a set S there is a positive integer x
 satisfying
-\[
- |s_0 n!-a_0 x^r|\le C_0 x^{r-1-\mu},
-\]
+
+$$
+|s_0 n!-a_0 x^r|\le C_0 x^{r-1-\mu},
+$$
+
 with fixed positive real constants a_0,s_0,C_0. Only integer x
 is required here; the constants can be real. This includes a fixed
 depressed integer polynomial of degree r with its next nonzero
@@ -41,12 +45,14 @@ and n in [N,2N], put J_i=beta_i-1 and p_i=n^(beta_i/r)x_i,
 p_0=x. If R_i=n!/(n-beta_i)!, then f_{J_i}(1/n)^r=n^beta_i/R_i.
 Since beta_i=o(N), log x=(n/r)log N+O(N) and x_i=x^(1+o(1))
 uniformly. Subtract the two power approximations:
-\[
- |p_i^r-(x f_{J_i}(1/n))^r|
+
+$$
+|p_i^r-(x f_{J_i}(1/n))^r|
  \ll n^{\beta_i}x_i^{r-1-\mu}
-          + f_{J_i}(1/n)^r x^{r-1-\mu}
+          {}+ f_{J_i}(1/n)^r x^{r-1-\mu}
  =x^{r-1-\mu+o(1)}.
-\]
+$$
+
 The exponents in the last expression are valid also when
 r-1-mu is negative, since log x_i/log x->1. Also
 log f_{J_i}(1/n)=O(B^2/N)=o(N) for theta<1.
@@ -57,11 +63,13 @@ All constants depend only on the fixed data.
 For each pattern in a window [L,L+eta N] contained in [N,2N],
 choose d=floor(lambda L/r), m=floor(qd), with lambda chosen
 strictly between
-\[
- \frac{1}{q(1-\theta)-1-a\theta}
+
+$$
+\frac{1}{q(1-\theta)-1-a\theta}
  \quad\text{and}\quad
  \frac{\mu}{1+a\theta}.                              \tag{1}
-\]
+$$
+
 The height hypothesis is precisely the strict inequality making
 this possible. By D3.11,
 log H/(d log N)<=a theta+o(1) uniformly over all B<=N^theta.
@@ -72,10 +80,12 @@ D3.17 (2)–(3) gives KB/d<=t/C_1+o(1) (a cruder degree bound
 td+S_t B suffices). Use D3.17's exact evaluation inequality (5).
 Ignoring the arbitrarily small overheads eta N and t d/C_1,
 its two logarithms divided by log N are bounded by
-\[
- (1+a\theta)d-\mu L/r,\qquad
+
+$$
+(1+a\theta)d-\mu L/r,\qquad
  L/r-(q(1-\theta)-1-a\theta)d .
-\]
+$$
+
 They have strict negative margins by (1). First choose eta>0
 small enough, then C_1 sufficiently large, and finally N sufficiently
 large in the fixed data. The errors E<=x^(-mu+o(1)) are uniform.
@@ -96,13 +106,17 @@ contains t indices of one residue class modulo r, determining
 one of at most M^(t-1) backward-gap patterns. Their endpoints
 are distinct between different blocks. By §1 each pattern has
 O(M) occurrences. Therefore
-\[
- |S\cap I|\ll 1+H/M+M^t.
-\]
+
+$$
+|S\cap I|\ll 1+H/M+M^t.
+$$
+
 Choosing M comparable to min(H^(1/(t+1)),N^theta) gives
-\[
- \boxed{|S\cap I|\ll 1+\max(H^{t/(t+1)}, H N^{-\theta}).} \tag{2}
-\]
+
+$$
+\boxed{|S\cap I|\ll 1+\max(H^{t/(t+1)}, H N^{-\theta}).} \tag{2}
+$$
+
 For H=N, a saving theta is valid whenever theta<=1/(t+1)
 and the height condition is strict. The equality at the
 pattern endpoint is permitted if the height condition has slack.
@@ -117,11 +131,13 @@ Use t=3,4,5 and take any fixed strict theta below the respective
 height ceiling (the five-function endpoint 1/6 has slack).
 For H=N^eta, 0<=eta<=1, and any fixed epsilon>0, we get
 O(N^(E(eta)+epsilon)), where
-\[
- A_3=1-2\sqrt2/3,\quad A_4=1-\sqrt3/2,
-\]
-\[
- E(\eta)=
+
+$$
+A_3=1-2\sqrt2/3,\quad A_4=1-\sqrt3/2,
+$$
+
+$$
+E(\eta)=
  \begin{cases}
  3\eta/4,&0\le\eta\le4A_3,\\
  \eta-A_3,&4A_3\le\eta\le5A_3,\\
@@ -129,7 +145,8 @@ O(N^(E(eta)+epsilon)), where
  \eta-A_4,&5A_4\le\eta\le6A_4,\\
  5\eta/6,&6A_4\le\eta\le1.
  \end{cases}
-\]
+$$
+
 This is the minimum of the three maxima in (2), allowing an
 epsilon for the strict height endpoint. The breakpoints are
 approximately .22876, .28595, .66987, .80385. More functions
@@ -144,19 +161,23 @@ I of length H=o(N), with t=3 and mu=1. Uniformly for M<=H, the
 fixed triple count is O(B log(8B)/log N), *without* an additive 1
 in the bound; if the upper bound is below 1, there is no pattern.
 The same disjoint-block argument gives
-\[
- |S\cap I|\ll 1+H/M+M^3\log(8M)/\log N .
-\]
+
+$$
+|S\cap I|\ll 1+H/M+M^3\log(8M)/\log N .
+$$
+
 For H>=1 choose M between 1 and H (integer rounding changes
 bounds by a factor at most 2), comparable to
 min(H,(H log N/log(8H log N))^(1/4)).
 If the second expression exceeds H, use M=floor(H) and
 H^4 log(8H log N)<=H log N, so the final term is bounded.
 If H=1 the trivial count applies. Otherwise this yields
-\[
- |S\cap I|\ll
+
+$$
+|S\cap I|\ll
  1+H^{3/4}\left(\frac{\log(8H\log N)}{\log N}\right)^{1/4}.
-\]
+$$
+
 The logarithmic cluster exclusion D3.19 gives separately
 O(1+H log log N/log N) by partitioning into intervals of
 length c log N/log log N for fixed c<1/48.
@@ -168,23 +189,29 @@ For polynomial H, use (2), not the subpower formula.
 ## 3. Near-power saving as a function of approximation error (D3.22)
 
 Section 1 applies directly to the set
-\[
- |n!-x^r|\le C x^{r-1-\mu},\quad x\in\mathbb Z_{>0},
-\]
+
+$$
+|n!-x^r|\le C x^{r-1-\mu},\quad x\in\mathbb Z_{>0},
+$$
+
 for fixed C>0 and mu>0. For a fixed integer polynomial with
 a gap of k>=2 degrees from the leading to the next nonzero term
 (after normalization), use mu=k-1. Thus the improvement
 covers equations beyond Brocard's square-plus-one.
 
 For any t>b=1+1/mu, define the ceiling
-\[
- \Theta_t(\mu)=\sup_{b<q<t}\frac{q-b}{q+b\max(0,(q^2-t)/(2(t-q)))}.
-\]
+
+$$
+\Theta_t(\mu)=\sup_{b<q<t}\frac{q-b}{q+b\max(0,(q^2-t)/(2(t-q)))}.
+$$
+
 Every saving theta<Theta_t(mu) with theta<=1/(t+1) is obtainable
 by §1–2. The supremum over q has an explicit maximizing point
-\[
- q_*=\frac{t(b-1)+\sqrt{t(t-1)(b^2-2b+t)}}{t+b-2}.
-\]
+
+$$
+q_\ast=\frac{t(b-1)+\sqrt{t(t-1)(b^2-2b+t)}}{t+b-2}.
+$$
+
 Indeed on q^2<=t the ratio is 1-b/q and increases.
 On q^2>t it is 2(q-b)(t-q)/[(b-2)q^2+2tq-bt].
 Its derivative has sign opposite to
@@ -220,9 +247,11 @@ includes the original shift one; mu=1/2 treats shifts of size
 polynomials, not for Brown pairs (where mu=1).
 
 A simple explicit saving valid for every 0<mu<=1 is
-\[
- \theta=\frac1{\lceil3(1+1/\mu)\rceil+1}.
-\]
+
+$$
+\theta=\frac1{\lceil3(1+1/\mu)\rceil+1}.
+$$
+
 Choose t=ceil(3b), q=3b/2. Then
 a<=3b/4 and the height ratio >=2/(3b+6)>1/(3b+1)>=1/(t+1)
 for b>=2. Thus the pattern endpoint is valid.

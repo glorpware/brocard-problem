@@ -13,10 +13,12 @@ There is no assumption about the number of Brown indices.
 $(i^s,i]$ in a fixed nonempty set of reduced progressions of
 relative size $f$ for one fixed modulus. Put $q=f(1-s)$.
 Fix $0<\beta\le1$. Count the Brown indices where, after orientation,
+
 $$
- \sum_{p\in U_i}\frac{\log p}{p\log i}\sigma_i(p)
+\sum_{p\in U_i}\frac{\log p}{p\log i}\sigma_i(p)
        \ge\beta q-o(1).                                      \tag{1}
 $$
+
 With $z=\beta^2 q/(1-q)$ and $0<c<\min(1,z)$, every sufficiently late
 $[N,(1+c)N]$ contains at most $\lfloor(1-c)/(z-c)\rfloor$ of them.
 
@@ -40,11 +42,13 @@ $O(1/L)$. The proof is the floor estimate in
 [B8.101](B-support-spacing.md). The primes between $N$ and $i$ also
 cost $O(1/L)$, as does shifting the lower cutoff by a bounded factor,
 by the prime number theorem. Thus
+
 $$
- \langle 1,1\rangle=1+O(1/L),\quad
+\langle 1,1\rangle=1+O(1/L),\quad
  \langle 1,\sigma_i\rangle=O(1/L),\quad
  \langle 1,1_{U_N}\rangle=q+o(1).
 $$
+
 The second estimate uses $\log D_i,\log E_i=\tfrac12\log(i!/4)+O(1)$.
 The third follows from [B8.23](B-modular.md) with one valuation class.
 
@@ -54,12 +58,14 @@ the signs agree divides a nonzero difference of signed roots by
 $(1+c)NL/2+O(N)$. Subtracting the disagreement mass gives
 $\langle\sigma_i,\sigma_j\rangle\le c+O(1/L)$.
 Put $F=1_{U_N}-q$ and $V=\sum_i\sigma_i$ over the $k$ counted rows.
-Then $\|F\|^2=q(1-q)+o(1)$ and each projection is at least
+Then $\Vert F\Vert^2=q(1-q)+o(1)$ and each projection is at least
 $\beta q-o(1)$. For $k>0$, Cauchy–Schwarz gives
+
 $$
- k^2(z-o(1))\le\|V\|^2
+k^2(z-o(1))\le\Vert V\Vert^2
    \le k(1+O(1/L))+k(k-1)(c+O(1/L)).
 $$
+
 The errors before multiplication are uniform in the rows. Division
 by $k$ gives the asserted eventual integer bound, including zero when
 $z>1$. This refines the aligned-coordinate argument of
@@ -87,9 +93,11 @@ $i^{-\epsilon+o(1)}$ for every fixed $0<\epsilon<1-s$. The intermediate
 band has mass at most $\epsilon+o(1)$. Let $\epsilon$ decrease to zero.
 Thus (1) holds with $\beta=2\delta-1$. For any allowed $c$, the upper
 limit of the count divided by $\log X$ is at most
+
 $$
- \frac{\lfloor(1-c)/(z-c)\rfloor}{\log(1+c)}.
+\frac{\lfloor(1-c)/(z-c)\rfloor}{\log(1+c)}.
 $$
+
 Indeed, take the base of each next interval to be the first integer
 after the last interval. For $s=0$ enlarge $s$ to any fixed positive
 exponent below one. This proves the bound with no moving-index
@@ -109,11 +117,13 @@ argument.
 **Plain statement:** Take clusters of a fixed number $k\ge1$ of distinct
 counted indices of B8.105, with the smallest index tending to infinity
 and the largest to smallest ratio tending to one. Then
+
 $$
- q\le\exp(-kI(\beta)),\qquad
+q\le\exp(-kI(\beta)),\qquad
  I(\beta)=\tfrac12\big[(1+\beta)\log(1+\beta)
                      +(1-\beta)\log(1-\beta)\big],
 $$
+
 where $0\log0=0$. In particular a common band almost entirely on one
 side must have $q\le2^{-k}$.
 
@@ -146,9 +156,11 @@ asymptotic for the sign distribution.
 infinity and eventually at most $(1-\eta)t$ for some fixed $\eta>0$.
 Replace the count threshold by $i\exp(-H(\log i))/\log i$. The count
 of qualifying indices through $X$ is
+
 $$
- O\left(1+\sum_{j=j_0}^{\lceil\log X\rceil}(j/H(j))^2\right),
+O\left(1+\sum_{j=j_0}^{\lceil\log X\rceil}(j/H(j))^2\right),
 $$
+
 with $j_0$ large enough. In particular $H(t)=t^\alpha$ gives
 $O((\log X)^{3-2\alpha})$ for $0<\alpha<1$.
 
@@ -182,9 +194,11 @@ $\beta q-O(1/L)$ and the squared norm of that indicator is
 $q+O(1/L)$, where $\beta=2\delta-1$. Centering is unnecessary here.
 Use relative interval length $c=\beta^2 q/4$. The pair estimate and
 Cauchy–Schwarz give for $k$ counted rows
+
 $$
-  k^2(\beta^2 q-o(q))\le k(1+O(1/L))+k(k-1)(c+O(1/L)).
+k^2(\beta^2 q-o(q))\le k(1+O(1/L))+k(k-1)(c+O(1/L)).
 $$
+
 Thus $k=O(j/h)$. Start at $\lceil e^j\rceil$ and take the next base
 to be $\lfloor(1+c)N\rfloor+1$. As $c\ge\beta^2 f h/(4(j+1))$,
 at most $O(j/h)$ intervals, trimmed at the upper end, cover all

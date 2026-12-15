@@ -17,13 +17,13 @@ in B5.14 here is 8. For the finite checks below see the
 
 ### B5.50 Exact span without a prime cutoff
 
-**Plain statement:** For each fixed $D>1$ the eligible rows with no upper bound on the prime are equidistributed on the functionals on $W_1$ killing $W_1\cap\{1,2\}$. Every $d\in W_1$ other than 1 and 2 has a rejecting eligible prime below $C(8D)^5$ for an effective absolute $C$.
+**Plain statement:** For each fixed $D>1$ the eligible rows with no upper bound on the prime are equidistributed on the functionals on $W_1$ killing $W_1\cap\lbrace1,2\rbrace$. Every $d\in W_1$ other than 1 and 2 has a rejecting eligible prime below $C(8D)^5$ for an effective absolute $C$.
 
 **Proof idea:** Eligibility is exactly $\chi_p(2)=\chi_p(-D)=1$. Add the characters of a basis modulo the possible class 2. A product representing a relation cannot contain $-D$ by positivity, and removing 2 leaves independent classes. Thus the sign patterns are equally frequent in the reduced classes modulo $8D$. Apply Bennett et al. (2018), Theorem 1.3, at this fixed modulus. A single reduced class giving rejection suffices for [Xylouris (2018), Theorem 1, p. 81](https://doi.org/10.22405/2226-8383-2018-19-3-80-94). The guarantee grows exponentially in $n$ on factorial cores.
 
 ### B5.51 The only factorial indices with a permanently invisible word
 
-**Plain statement:** For $D=\operatorname{sf}(n!)$ with $n\ge1$, the common kernel of all eligible rows on $W_1$ is trivial except at 2 and 10, where it is $\{1,2\}$.
+**Plain statement:** For $D=\operatorname{sf}(n!)$ with $n\ge1$, the common kernel of all eligible rows on $W_1$ is trivial except at 2 and 10, where it is $\lbrace1,2\rbrace$.
 
 **Proof idea:** Use the trivial group at $D=1$. At an odd prime dividing $D$, the word 2 requires that prime to be 1 or 7 modulo 8. For $11\le n<1024$ the chain $11,19,37,67,131,251,499,997$ gives a prime in $(n/2,n]$ violating this. Above that range Ramaré and Rumely (1996), Theorems 1–2, give positive log mass in 3 modulo 8. Up to $10^{10}$ the lower bound is $n/8-2.072(\sqrt n+\sqrt{n/2})$, and from there it is $n/8-0.004560n/2$. Such primes occur to exponent one. Inspecting the initial ten cores concludes the proof by B5.50. At $4,5,7$ the actual words $3,6,14$ first fail at $7,17,17$, so primes above $n$ cannot be used to exclude the solution.
 

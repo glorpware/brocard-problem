@@ -16,14 +16,14 @@ reduction), **analogy**, **speculation**.
 Takeda classifies $X^2-1=\Pi_C(qk)$ in $\mathbb F_q[T]$, with $k\ge0$.
 Here $D_j$ is the product of the monic polynomials of degree $j$, $D_0=1$, and the Carlitz
 factorial of $N=\sum_j a_jq^j$ is $\Pi_C(N)=\prod_jD_j^{a_j}$. Thus the
-last base-$q$ digit of $N$ has no effect. Using $N=qk$ gives one representative
+last base $q$ digit of $N$ has no effect. Using $N=qk$ gives one representative
 for each possible value at $qk,qk+1,\ldots,qk+q-1$.
 
 | Field | Solutions in the normalized index $k$ |
 | --- | --- |
 | Odd characteristic, $q=p^e$ | Only $k=0$ is possible. Then $X^2=2$, which has roots exactly when $p\equiv1,7\pmod 8$ or $e$ is even. |
 | $q=2$ | Only $k=0$, with $X=0$. |
-| $q=2^e$, $e\ge2$ | A solution exists exactly when every base-$q$ digit of $k$ is even. The unique polynomial is $X=1+\sqrt{\Pi_C(qk)}$. |
+| $q=2^e$, $e\ge2$ | A solution exists exactly when every base $q$ digit of $k$ is even. The unique polynomial is $X=1+\sqrt{\Pi_C(qk)}$. |
 
 The characteristic-two mechanism is $(X-1)^2=X^2-1$. For example, take $q=8$
 and $k=2q^j$ for any $j\ge0$. Then $\Pi_C(qk)=D_{j+1}^2$ and $X=D_{j+1}+1$.

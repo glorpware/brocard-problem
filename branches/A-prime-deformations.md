@@ -2,11 +2,11 @@
 
 **Precise link.** Write $N=n!/4=ab$, $1<a<b$, $\gcd(a,b)=1$, $m=a+b$, $R=\operatorname{rad}(N)$ and $d=\pi(n)$. Every Brown solution gives such a split with $b-a=1$. No adjacency is required unless explicitly stated. All logarithms are natural. At each prime $p\le n$ put $e_p=v_p(N)$ and replace $p$ by $G_p(t)=p+\sum_{j\ge1}w_{p,j}t^j$ with integer coefficients. Let $F_x=\prod_{p\mid x}G_p^{e_p}$ for $x=a,b,N$. Preserving the gap through order $k$ means $F_b-F_a=b-a+O(t^{k+1})$ in formal series.
 
-The first derivative is $D_w(x)=x\sum_{p\mid x} e_p w_p/p$ with $w_p=w_{p,1}$. Let $S_x=\sum_{p\mid x} e_p/p$, $g_x=\gcd_{p\mid x}(x e_p/p)$, $L_0=\operatorname{lcm}(g_a,g_b)$ and $M_0=\min(aS_a,bS_b)$. Write $\|\cdot\|$ for the maximum absolute coordinate. [Proofs and sources](../docs/research/2026-12-11-jet.md).
+The first derivative is $D_w(x)=x\sum_{p\mid x} e_p w_p/p$ with $w_p=w_{p,1}$. Let $S_x=\sum_{p\mid x} e_p/p$, $g_x=\gcd_{p\mid x}(x e_p/p)$, $L_0=\operatorname{lcm}(g_a,g_b)$ and $M_0=\min(aS_a,bS_b)$. Write $\Vert\cdot\Vert$ for the maximum absolute coordinate. [Proofs and sources](../docs/research/2026-12-11-jet.md).
 
 ### A12.1 The last minimum of the derivative equation
 
-**Plain statement:** The minimum $\mu$ of $\|w\|$ with $D_w(a)=D_w(b)\ne0$ lies between $L_0/M_0$ and $L_0/M_0+n^2/2$, and $L_0/M_0\ge b/(nR)$. For $n\ge63$ a minimizer has common value $\pm L_0$.
+**Plain statement:** The minimum $\mu$ of $\Vert w\Vert$ with $D_w(a)=D_w(b)\ne0$ lies between $L_0/M_0$ and $L_0/M_0+n^2/2$, and $L_0/M_0\ge b/(nR)$. For $n\ge63$ a minimizer has common value $\pm L_0$.
 
 **Proof idea:** The possible values form $L_0\mathbb Z$ by Bézout on disjoint supports. A real solution uses constant weights separately on each side. Round its difference from an integral solution in a basis of pair relations, controlling the coordinate common to all these relations by the smallest prime of the side. The lower bound exceeds $n^2$ from 63 on, so a larger multiple cannot realize the minimum.
 
@@ -42,7 +42,7 @@ The first derivative is $D_w(x)=x\sum_{p\mid x} e_p w_p/p$ with $w_p=w_{p,1}$. L
 
 ### A12.7 Linear substitutions through order two
 
-**Plain statement:** For $n\ge100000$ with at least twenty primes on each side, the minimum $\mu_2$ of $\|w\|$ for a nonzero linear substitution $G_p=p+w_pt$ preserving the gap through degree two satisfies $\sqrt{b/(nR_1)}\le\mu_2\le n[3(20n^3+1)]^{16}\sqrt b$, where $R_1=\prod_{v_p(e_p)=1}p$. Adjacent splits have the required support.
+**Plain statement:** For $n\ge100000$ with at least twenty primes on each side, the minimum $\mu_2$ of $\Vert w\Vert$ for a nonzero linear substitution $G_p=p+w_pt$ preserving the gap through degree two satisfies $\sqrt{b/(nR_1)}\le\mu_2\le n[3(20n^3+1)]^{16}\sqrt b$, where $R_1=\prod_{v_p(e_p)=1}p$. Adjacent splits have the required support.
 
 **Proof idea:** A nonzero common first derivative already costs more than the lower bound. If it vanishes, the second derivative on each side is a negative sum of squares times the side, and its denominators divide the indicated product. For the upper bound split twenty primes per side into four sets of five. In each, Meyer and Cassels give a bounded zero of an indefinite form encoding zero first derivative and a square for the second. Lagrange's four-square theorem then matches the two quadratic coefficients after clearing common factors.
 
@@ -54,13 +54,13 @@ The first derivative is $D_w(x)=x\sum_{p\mid x} e_p w_p/p$ with $w_p=w_{p,1}$. L
 
 ## Moving the primes while the products stay fixed
 
-For $k\ge2$ let $\mu_k^*$ be the least maximum absolute coefficient of positive degree through $k$ preserving the gap through $k$ with **some prime** moving by order $\lfloor k/2\rfloor$. Higher coefficients are allowed here, unlike A12.7. Write $B_*=\log\log n\cdot\log\log\log n$ and $I=\sum_{r\ge1}\log(2r+1)/(r(r+1))$. See [the typical-cost proof](../docs/research/2026-12-11-typical-jets.md).
+For $k\ge2$ let $\mu_k^\ast$ be the least maximum absolute coefficient of positive degree through $k$ preserving the gap through $k$ with **some prime** moving by order $\lfloor k/2\rfloor$. Higher coefficients are allowed here, unlike A12.7. Write $B_\ast=\log\log n\cdot\log\log\log n$ and $I=\sum_{r\ge1}\log(2r+1)/(r(r+1))$. See [the typical-cost proof](../docs/research/2026-12-11-typical-jets.md).
 
 ### A12.9 A small motion at every index
 
-**Plain statement:** For every sufficiently large $n$, all coprime splits and all $k\ge2$, $\mu_k^*\ll B_*$. The motion may fix both products through $k$.
+**Plain statement:** For every sufficiently large $n$, all coprime splits and all $k\ge2$, $\mu_k^\ast\ll B_\ast$. The motion may fix both products through $k$.
 
-**Proof idea:** Among primes through $z=C B_*$ discard those with a factor of $p-1$ exceeding $z/(\log z)^3$. A short inclusion-exclusion sieve retains almost all these primes and keeps the least common multiple of the remaining $p-1$ small. The factorial valuations therefore admit two equal subset sums on one side. Use the signed relation in the exponents of truncated exponential series to attain the height bound.
+**Proof idea:** Among primes through $z=C B_\ast$ discard those with a factor of $p-1$ exceeding $z/(\log z)^3$. A short inclusion-exclusion sieve retains almost all these primes and keeps the least common multiple of the remaining $p-1$ small. The factorial valuations therefore admit two equal subset sums on one side. Use the signed relation in the exponents of truncated exponential series to attain the height bound.
 
 ### A12.10 Controlling one exact value of a valuation sum
 
@@ -70,7 +70,7 @@ For $k\ge2$ let $\mu_k^*$ be the least maximum absolute coefficient of positive 
 
 ### A12.11 A matching order of magnitude at typical indices
 
-**Plain statement:** For every fixed $0<c<1/(2I)$, at a density-one set of indices $\mu_k^*>cB_*$ for all splits and $k\ge2$. At these indices preserving the gap with coefficients bounded by $cB_*$ fixes both products through $k$ for every $k$.
+**Plain statement:** For every fixed $0<c<1/(2I)$, at a density-one set of indices $\mu_k^\ast>cB_\ast$ for all splits and $k\ge2$. At these indices preserving the gap with coefficients bounded by $cB_\ast$ fixes both products through $k$ for every $k$.
 
 **Proof idea:** Through twice the first movement of any prime, the size and divisibility bounds force both products to remain constant. If that first movement is early, the first two detectable coefficients force $p$ to divide the moving weight unless $p^2\mid e_p$. Large exceptional primes of this kind occur on a density-zero set after a growing cutoff. Count all remaining short vectors and apply A12.10 to the necessary relation. This does not control an arbitrary sparse sequence of Brown indices.
 
@@ -83,15 +83,16 @@ For $k\ge2$ let $\mu_k^*$ be the least maximum absolute coefficient of positive 
 
 ### A12.13 A much longer delay for bounded coefficients
 
-**Plain statement:** Put $b_n=\max\{r:(r+1)!\le2n\}$ and $d_B=\pi(\min(B,n))$. Under A12.4–5 we have $\log(jB)\ge(n\log n-O(n))/(d_B+2b_n)$. For $B=o(\log n)$ this forces $\log j\ge(1/2-o(1))n\log\log n$.
+**Plain statement:** Put $b_n=\max\lbrace r:(r+1)!\le2n\rbrace$ and $d_B=\pi(\min(B,n))$. Under A12.4–5 we have $\log(jB)\ge(n\log n-O(n))/(d_B+2b_n)$. For $B=o(\log n)$ this forces $\log j\ge(1/2-o(1))n\log\log n$.
 
 **Proof idea:** In each side's logarithmic derivative numerator a term of total order $j$ can involve moving primes above $B$ of product at most $2n$, by A12.12. This limits their number to $b_n$ on each side. Count compositions on the remaining support and bound the differentiated coefficient by $nj$. Multiply the two estimates and use the cross divisibility from [the support proof, §2](../docs/research/2026-12-11-fast-flat.md). The bound concerns a common change of the two products and is consistent with the cheap motion of individual primes in A12.9.
 
 ## Only two primes may move
 
-Keep the definition of $\mu_k^*$ but now allow only the primes 2 and 3 to move, and call the resulting minimum $\nu_k$, equal to infinity for an empty set. Denote the base-$b$ digit sum by $s_b(n)$. Let $\theta=\log3/\log4$. Define
+Keep the definition of $\mu_k^\ast$ but now allow only the primes 2 and 3 to move, and call the resulting minimum $\nu_k$, equal to infinity for an empty set. Denote the base $b$ digit sum by $s_b(n)$. Let $\theta=\log3/\log4$. Define
+
 $$
- F(t)=\frac{\log(1+e^t)}{\log2}+\frac{\log(1+e^{-t}+e^{-2t})}{\log3}-1,\qquad
+F(t)=\frac{\log(1+e^t)}{\log2}+\frac{\log(1+e^{-t}+e^{-2t})}{\log3}-1,\qquad
  \sigma=\min_{t\in\mathbb R}F(t).
 $$
 

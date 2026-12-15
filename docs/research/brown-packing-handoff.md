@@ -4,20 +4,20 @@
 
 The research establishes the unconditional written bound
 
-\[
+$$
 B(X)\ll(1+\log X)^3,
 \qquad
 \limsup_{X\to\infty}\frac{B(X)}{(\log X)^3}
 \le\frac{8}{3(\log2+\tfrac12\log3)^2}
 =1.72746226\ldots.
-\]
+$$
 
 The separate polynomial argument gives
 
-\[
-\#\{1\le n\le X:P(x)=s\,n!\text{ for some }x\in\mathbb Z\}
+$$
+\operatorname{card}\lbrace1\le n\le X:P(x)=s\thinspace n!\text{ for some }x\in\mathbb Z\rbrace
 \ll_{P,s}(1+\log X)^3
-\]
+$$
 
 for every fixed `P` in `Z[X]` of degree at least two and every fixed
 nonzero integer `s`. Constants are not uniform in changing polynomials.

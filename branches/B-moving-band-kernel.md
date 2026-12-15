@@ -5,21 +5,25 @@ $b_n=a_n+1$ and $a_n>0$. Give a prime dividing $T_n$ sign
 $\sigma_n(p)=1$ on one side and $-1$ on the other. We can
 interchange the sides independently at every index. All
 logarithms are natural. At a large integer anchor $N$ take
+
 $$
- L=\log N,\qquad z_i=(\sigma_i(p)\sqrt{\log p/p})_{p\le N}
+L=\log N,\qquad z_i=(\sigma_i(p)\sqrt{\log p/p}) _ {p\le N}
  \quad (i\ge N).
 $$
+
 Let $f$ be any test function in
 [C10.2](C-signs-and-approximation.md), and use the notation
 of its [proof](../docs/research/2026-12-11-signed-kernel.md).
 Thus $f$ is real, continuous, piecewise linear and compactly
 supported, with nonzero integral. Set
+
 $$
- B(u)=\int_{\mathbb R} f(v)f(v+u)\,dv,\quad b=B(0),\quad
- S=\int_{\mathbb R}B(u)\,du,\quad
- J\ge\int_{\mathbb R}|u B(u)|\,du,\quad
+B(u)=\int_{\mathbb R} f(v)f(v+u)\thinspace dv,\quad b=B(0),\quad
+ S=\int_{\mathbb R}B(u)\thinspace du,\quad
+ J\ge\int_{\mathbb R}|u B(u)|\thinspace du,\quad
  \rho_f=\frac{S^2}{4bJ}.
 $$
+
 The constant in [C10.3](C-signs-and-approximation.md) allows
 $\rho_f>0.81070175$. These are AI-written extensions of C10.2,
 C10.8 and [B8.108](B-band-bias.md).
@@ -30,14 +34,18 @@ C10.8 and [B8.108](B-band-bias.md).
 $h=o(L)$. Take $0<\Delta=\Delta(N)=o(1)$ such that
 $\Delta L/h\to\infty$. Suppose $K$ distinct Brown indices
 $i\in[N,N(1+\Delta)]$ satisfy
+
 $$
- |\langle z_i,v\rangle|^2\ge (A-o(1))h                         \tag{1}
+|\langle z_i,v\rangle|^2\ge (A-o(1))h                         \tag{1}
 $$
+
 for the same real unit vector $v$, with fixed $A>0$ and
 a uniform error. Then
+
 $$
- K\le (1+o(1))\frac{\Delta L^2}{\rho_f A^2 h^2}.            \tag{2}
+K\le (1+o(1))\frac{\Delta L^2}{\rho_f A^2 h^2}.            \tag{2}
 $$
+
 The vector can be chosen anew in every interval.
 
 **Proof idea:** Reverse orientations and shorten individual rows
@@ -55,11 +63,13 @@ enough for the endpoint errors to disappear.
 
 **Proof.** For $i<j$ in the interval the pair estimates take the
 form
+
 $$
- \|z_i\|^2=L+O(1),\qquad
+\Vert z_i\Vert^2=L+O(1),\qquad
  |\langle z_i,z_j\rangle|
  \le (j-i)\log(N(1+\Delta))/N+O(1).                         \tag{3}
 $$
+
 Indeed [C5.20](../ai/C5.20.md) and the signed-root bound used
 in C10.2 give absolute correlation at factorial weights of
 $i$ at most $\log T_j-\log T_i+4\log2$. Divide by $i$.
@@ -76,20 +86,24 @@ test the Gram matrix of the parts orthogonal to $v$ against
 $B((r-s)/t)$. The sum of the entrywise products is nonnegative
 by integrating a squared norm as in C10.2. Therefore, with
 $G=\Delta\log(N(1+\Delta))$,
+
 $$
- W\sum_{r,s=1}^K B((r-s)/t)
+W\sum_{r,s=1}^K B((r-s)/t)
  \le b K(L+O(1))+
-       2G\sum_{d\ge1}d\,|B(d/t)|+O(Kt).
+       2G\sum_{d\ge1}d\thinspace|B(d/t)|+O(Kt).
 $$
+
 Here $\sum_{r=1}^{K-d}(i_{r+d}-i_r)\le d\Delta N$ by counting
 how often each consecutive gap occurs. The uniform $O(1)$
 in (3) costs $O(Kt)$ since $B$ has compact support.
 
 The Lipschitz Riemann estimates from C10.2 give
+
 $$
- \sum_{r,s=1}^K B((r-s)/t)=KtS+O(K+t^2),\qquad
- 2\sum_{d\ge1}d\,|B(d/t)|\le t^2J+O(t).
+\sum_{r,s=1}^K B((r-s)/t)=KtS+O(K+t^2),\qquad
+ 2\sum_{d\ge1}d\thinspace|B(d/t)|\le t^2J+O(t).
 $$
+
 These hold also when $K$ is smaller than the scaled support.
 With $t=2bL/(WS)\asymp L/h$, the errors $O(KW+Kt)$ are
 $o(KL)$ since $h\to\infty$ and $h=o(L)$. The errors
@@ -101,9 +115,11 @@ Hence $(b-o(1))KL\le(1+o(1))Gt^2J$, giving (2).
 **Plain statement:** Let $h(t)>0$ be eventually nondecreasing,
 $h(t)\to\infty$, $h(t)=o(t)$ and $h(t+1)\sim h(t)$.
 For fixed $u>0$ take the primes
+
 $$
- i\exp(-u h(\log i))<p\le i                               \tag{4}
+i\exp(-u h(\log i))<p\le i                               \tag{4}
 $$
+
 in a fixed union of reduced progressions. In the special
 case $h(t)=\log t$ and $0<u\le1$ allow any fixed selection
 of joint cells (progression and residue of $e_p=v_p(T_i)$)
@@ -112,11 +128,13 @@ and let $d$ be its fraction of all cells, counted equally.
 Write $\mu(P)=\sum_{p\in P}\log p/p$ and
 $\mu_i(P)=\sum_{p\in P}v_p(T_i)\log p/i$.
 Then
+
 $$
- \mu(U_i),\ \mu_i(U_i) = du h(\log i)+O(1)
+\mu(U_i),\ \mu_i(U_i) = du h(\log i)+O(1)
 $$
+
 for each measure separately. In $[N,N(1+\Delta)]$ with $0<\Delta=o(1)$ one
-can use a common $V_N\subseteq\{p:p\le N\}$ with
+can use a common $V_N\subseteq\lbrace p:p\le N\rbrace$ with
 $\mu(U_i\mathbin{\triangle}V_N)=o(h(L))$ uniformly.
 For the joint cells case require $\Delta=(\log L)^2/L$.
 No Brown hypothesis is needed for these mass estimates.
@@ -153,9 +171,11 @@ estimate in B8.101. This also handles the upper endpoints.
 In the joint case set $M=\log L$ and
 $J_0=\lfloor L^u/(3M^2)\rfloor$. For $1\le k\le J_0$ retain
 the stable primes in
+
 $$
-  N(1+\Delta)/(k+1)<p\le N/k .
+N(1+\Delta)/(k+1)<p\le N/k .
 $$
+
 Throughout the interval they have valuation $k$ since
 $p>\sqrt{N(1+\Delta)}$. They are above the cutoff in (4)
 since $k+1<(\log i)^u$. Filter these fixed bands by the
@@ -176,27 +196,33 @@ Applying any selection cannot increase this absolute loss.
 
 **Plain statement:** Use $h$ of B8.149 and a fixed $t_0$ so large
 that $h$ is positive and nondecreasing thereafter. Put
+
 $$
- I_h(X)=\int_{t_0}^{\log X}\frac{t^2}{h(t)^2}\,dt .
+I_h(X)=\int_{t_0}^{\log X}\frac{t^2}{h(t)^2}\thinspace dt .
 $$
+
 Take finitely many disjoint sets $U_{j,i}$ at each index $i$,
 each a band of B8.149 or a difference of nested such bands.
 Use the same $h$ and suppose that
 $\mu_i(U_{j,i})=(d_j+o(1))h(\log i)$ with $d_j>0$.
 Fix real $\beta_j$ not all zero. Count the Brown indices through
 $X$ at which for one choice of orientation, simultaneously,
+
 $$
- \sum_{p\in U_{j,i}}\sigma_i(p)\,\mu_i(\{p\})
+\sum_{p\in U_{j,i}}\sigma_i(p)\thinspace\mu_i(\lbrace p\rbrace)
      \ge (\beta_j d_j-o(1))h(\log i)
 $$
+
 for all $j$ with $\beta_j>0$, with the reversed upper bound
 $(\beta_j d_j+o(1))h(\log i)$ when $\beta_j<0$.
 Errors use fixed envelopes tending to zero.
 The count $K(X)$ satisfies
+
 $$
- \limsup_{X\to\infty}\frac{K(X)}{I_h(X)}
+\limsup_{X\to\infty}\frac{K(X)}{I_h(X)}
  \le\frac1{\rho_f(\sum_j\beta_j^2d_j)^2}.                  \tag{5}
 $$
+
 For $h(t)=\log t$, $I_h(X)\sim(\log X)^3/(3(\log\log X)^2)$.
 
 **Proof idea:** Use one test vector with the specified coefficients
@@ -222,13 +248,15 @@ at $i=N$ with the disjoint $U_{j,N}$.
 Put $D=\sum_j\beta_j^2d_j>0$. Form $v_0$ on primes through
 $N$ with entries $\beta_j\sqrt{\log p/p}$ for $p\in V_{j,N}$
 and zero elsewhere. Since $h(\log i)\sim h(L)$ uniformly,
+
 $$
- \|v_0\|^2=(D+o(1))h(L),\qquad
+\Vert v_0\Vert^2=(D+o(1))h(L),\qquad
  \langle z_i,v_0\rangle\ge (D-o(1))h(L)
 $$
+
 after the indicated orientation. We used B8.101 for the
 uniform $O(1)$ cost of changing the weights on both sign
-sets. Thus (1) holds for $v_0/\|v_0\|$ with $A=D$.
+sets. Thus (1) holds for $v_0/\Vert v_0\Vert$ with $A=D$.
 
 Starting sufficiently late, take successive integer anchors
 $N'=\lfloor N(1+\Delta)\rfloor+1$. The increment of $\log N$
@@ -247,10 +275,12 @@ The equivalence for $h(t)=\log t$ follows by differentiation.
 with $\limsup_{t\to\infty}u h(t)/\log t\le1$, select in
 (4) the primes in each reduced class $r\bmod q$ whose
 exponent lies in a fixed set $\mathcal K_r$ satisfying
+
 $$
- \sum_{\substack{k\le y\\ k\in\mathcal K_r}}\frac1{k+1}
+\sum_{\substack{k\le y\cr k\in\mathcal K_r}}\frac1{k+1}
    =(d_r+o(1))\log y \qquad(y\to\infty).
 $$
+
 Here $q$ is fixed and exponents are positive integers.
 Both masses in B8.149 equal $(d u+o(1))h(\log i)$ with
 $d=\sum_r d_r/\varphi(q)$. With $\Delta=(\log L)^2/L$
@@ -277,9 +307,11 @@ $(\log i)^2$ eventually. This gives the formula for $\mu_i$,
 and B8.101 gives it for $\mu$.
 
 Take $M=\log L$ and
+
 $$
- J_0=\left\lfloor \tfrac13\min(\exp(u h(L)),L/M^2)\right\rfloor .
+J_0=\left\lfloor \tfrac13\min(\exp(u h(L)),L/M^2)\right\rfloor .
 $$
+
 Then $\log J_0=u h(L)+o(h(L))$. If the second cutoff
 wins, $u h(L)\ge M-2\log M$ and $u h(L)\le(1+o(1))M$,
 which proves this also in that case. Retain the unfiltered
@@ -303,12 +335,14 @@ using the whole prime range and exponents in $T_i$.
 Fix $\delta>0$ with
 $\limsup_{t\to\infty}\delta h(t)/\log t\le1$. If $K(X)$
 counts those indices through $X$ with
+
 $$
- F_i\le i\exp(-\delta h(\log i)+o(h(\log i)))/\log i ,
+F_i\le i\exp(-\delta h(\log i)+o(h(\log i)))/\log i ,
  \qquad\text{then}\qquad
  \limsup_{X\to\infty}\frac{K(X)}{I_h(X)}
        \le\frac1{\rho_f(d\delta)^2}.                         \tag{6}
 $$
+
 This uses a fixed error envelope. The bound also holds
 if the condition instead uses the smaller log product
 of **distinct** selected primes, without the denominator
@@ -331,10 +365,12 @@ $h_i=h(L_i)$. Above $i\exp(-u h_i)$ we have
 $e_p\le\exp(u h_i)$ for large $i$ because $p>\sqrt i$.
 The normalized mass contributed there by the sparse side is
 at most
+
 $$
- \frac{\exp(u h_i)}i\,F_i L_i
+\frac{\exp(u h_i)}i\thinspace F_i L_i
  \le \exp(-(\delta-u)h_i+o(h_i))=o(1).
 $$
+
 For the log product version replace $F_i L_i$ by that
 log product and use the corresponding side. By B8.151
 and B8.150 with $\beta=1$ this gives (6) with $u$ in

@@ -5,7 +5,7 @@ Research branch `research/A9-square-cofactor-packing`, started from
 number and structure of **all** positive representations
 
 $$
-  n!=s^2(x^2-1),\qquad s\ge1,\quad x\ge2.
+n!=s^2(x^2-1),\qquad s\ge1,\quad x\ge2.
 $$
 
 This extends the original equation, which is the case $s=1$. The conditional
@@ -23,12 +23,12 @@ one can use $p=2$; for larger $n$, Bertrand's postulate supplies the
 prime. We use the fundamental **integer-coordinate, norm-one** Pell unit
 
 $$
- \alpha=x_1+y_1\sqrt D>1,\qquad
+\alpha=x_1+y_1\sqrt D>1,\qquad
  \alpha^k=x_k+y_k\sqrt D\quad(k\ge1).
 $$
 
 The positive cofactor representations correspond to
-$S(F)=\{k\ge1:y_k\mid Y\}$; write $M(n)=|S(n!)|$.
+$S(F)=\lbrace k\ge1:y_k\mid Y\rbrace$; write $M(n)=|S(n!)|$.
 The condition is divisibility, not merely $y_k\le Y$.
 
 The four registered Lean declarations for A9.13–A9.15 and A9.19 passed the
@@ -40,7 +40,7 @@ pinned project build and axiom audit.
 $Y>0,s>0,x\ge2$, then
 
 $$
- n!=s^2(x^2-1)
+n!=s^2(x^2-1)
  \quad\Longleftrightarrow\quad
  \exists y\in\mathbb Z_{>0}:
  x^2-Dy^2=1,\quad Y=sy.
@@ -66,12 +66,12 @@ coordinate $y_K$. Every cofactor representation is uniquely associated
 with a positive divisor $j\mid K$, with
 
 $$
- x=x_j,\qquad Y=s y_j.
+x=x_j,\qquad Y=s y_j.
 $$
 
 Conversely each positive divisor supplies one representation. Therefore the
 number of representations is $\tau(K)$. This applies at every Brown point
-and places no restriction $K\in\{1,2\}$ on the original index.
+and places no restriction $K\in\lbrace1,2\rbrace$ on the original index.
 
 **Proof idea:** Positive Pell points are unique positive powers of the
 fundamental unit, and A9.9 gives $y_j\mid y_K\iff j\mid K$.
@@ -93,14 +93,14 @@ $y_1=2,y_2=12,y_3=70$, while $y_6=13860\nmid420$.
 
 **Plain statement:** If every positive admissible index satisfies $k\le2$,
 then the admissible set is exactly one of
-$\varnothing,\{1\},\{1,2\}$. In particular $\{2\}$ cannot occur.
+$\varnothing,\lbrace1\rbrace,\lbrace1,2\rbrace$. In particular $\lbrace2\rbrace$ cannot occur.
 
 **Proof idea:** Coordinates at a multiple index are divisible by the
 coordinate at the original index. Thus $y_2\mid Y$ implies $y_1\mid Y$.
 The cap leaves no other positive indices. When both representations occur,
 
 $$
- x_2=2x_1^2-1,\qquad s_1=2x_1s_2,
+x_2=2x_1^2-1,\qquad s_1=2x_1s_2,
  \qquad s_1x_1=s_2x_2+s_2.
 $$
 
@@ -122,7 +122,7 @@ More precisely, fix an abc constant $K_\varepsilon>0$ for a fixed
 $\varepsilon>0$. Uniformly for all $n\ge2$ and all representations,
 
 $$
- x+1<2K_\varepsilon R^{1+\varepsilon},\qquad
+x+1<2K_\varepsilon R^{1+\varepsilon},\qquad
  s>\frac{\sqrt{n!}}{2K_\varepsilon R^{1+\varepsilon}}. \tag{1}
 $$
 
@@ -135,7 +135,7 @@ For the fixed choice $\varepsilon=1/100$, choose any positive integer
 $B\ge K_{1/100}$. The **pointwise sufficient condition**
 
 $$
- \boxed{2^{100}D^{150}\ \ge\ B^{100}R^{101}} \tag{2}
+\boxed{2^{100}D^{150}\ \ge\ B^{100}R^{101}} \tag{2}
 $$
 
 already excludes every index at least three at that particular $n$.
@@ -155,10 +155,9 @@ Ordinary abc supplies no numerical value of $B$.
 
 2. **Use Pell growth.** Since $y_1\ge1$ and
    $x_1>y_1\sqrt D$, one has $\alpha>2\sqrt D$. For $k\ge3$,
-   $$
-     x_k=\frac{\alpha^k+\alpha^{-k}}2>
-     \frac{\alpha^3}2>4D^{3/2}. \tag{3}
-   $$
+
+   $$x_k=\frac{\alpha^k+\alpha^{-k}}2> \frac{\alpha^3}2>4D^{3/2}. \tag{3}$$
+
    Taking positive hundredth roots in (2) gives
    $2D^{3/2}\ge BR^{101/100}$. Equations (1) and (3) contradict each
    other. Equality in (2) is covered because the other inequalities are
@@ -168,16 +167,13 @@ Ordinary abc supplies no numerical value of $B$.
    are needed. For $n>1024$, every prime in
    $(n/(2j),n/(2j-1)]$, $1\le j\le16$, exceeds $\sqrt n$ and
    has odd factorial valuation $2j-1$. Hence
-   $$
-    \log D\ge\sum_{j=1}^{16}
-     [\theta(n/(2j-1))-\theta(n/(2j))]=c n+o(n),
-   $$
+
+   $$\log D\ge\sum_{j=1}^{16} [\theta(n/(2j-1))-\theta(n/(2j))]=c n+o(n),$$
+
    where the prime number theorem is applied to sixteen fixed dilations and
-   $$
-    c=H_{32}-H_{16}=\frac{13981692518567}{20629078984800},\qquad
-    \frac32c-\frac{101}{100}
-      =\frac{18289200427}{2750543864640}>0. \tag{4}
-   $$
+
+   $$c=H_{32}-H_{16}=\frac{13981692518567}{20629078984800},\qquad \frac32c-\frac{101}{100} =\frac{18289200427}{2750543864640}>0. \tag{4}$$
+
    Also $\log R=\theta(n)=n+o(n)$. Thus
    $(3/2)\log D-(101/100)\log R\to+\infty$, eventually exceeding
    $\log B-\log2$, which is (2). This uses no error term from the older
@@ -199,20 +195,20 @@ classification follows from this argument.
 **Plain statement:** For the positive Pell sequence of a nonsquare $D>1$, define
 
 $$
- C_k=\prod_{d\mid k}y_d^{\mu(k/d)}.
+C_k=\prod_{d\mid k}y_d^{\mu(k/d)}.
 $$
 
 These are positive integers. For every finite nonempty divisor-closed set
 $S\subset\mathbb Z_{>0}$,
 
 $$
- \operatorname{lcm}_{k\in S}y_k=\prod_{k\in S}C_k. \tag{5}
+\operatorname{lcm} _ {k\in S}y_k=\prod_{k\in S}C_k. \tag{5}
 $$
 
 In particular, for $S=S(F)$ and $M=|S|\ge1$,
 
 $$
- \sum_{\substack{k\in S\\k>1}}\varphi(k)
+\sum_{\substack{k\in S\cr k>1}}\varphi(k)
  \le\frac{\log(Y/y_1)+(M-1)/(4Dy_1^2)}{\log\alpha}. \tag{6}
 $$
 
@@ -232,7 +228,7 @@ $p^e\mid y_k\iff r_e\mid k$. Also $r_e\mid r_{e+1}$ whenever both
 are defined. Taking valuations and applying Möbius inversion gives
 
 $$
- v_p(C_k)=\#\{e:r_e=k\}\ge0.
+v_p(C_k)=\operatorname{card}\lbrace e:r_e=k\rbrace\ge0.
 $$
 
 For a divisor-closed $S$, the exponents with $r_e\in S$ form an initial
@@ -243,7 +239,7 @@ characterization, with the needed extension proved here.
 For $k>1$, the Binet formula and $\sum_{d\mid k}\mu(k/d)=0$ give
 
 $$
- \log C_k=\varphi(k)\log\alpha+
+\log C_k=\varphi(k)\log\alpha+
      \sum_{d\mid k}\mu(k/d)\log(1-\alpha^{-2d}).
 $$
 
@@ -252,7 +248,7 @@ $-\log(1-q^d)\le q^d/(1-q)$. Summing over all $d\ge1$ bounds the
 absolute error by
 
 $$
- \frac{q}{(1-q)^2}
+\frac{q}{(1-q)^2}
  =\frac1{(\alpha-\alpha^{-1})^2}
  =\frac1{4Dy_1^2}\le\frac1{12}. \tag{7}
 $$
@@ -268,7 +264,7 @@ error terms uniformly. Alternatively, because $\varphi(k)\ge1$, (6)
 immediately implies
 
 $$
- \sum_{k\in S(F)}\varphi(k)
+\sum_{k\in S(F)}\varphi(k)
  \le1+\frac{\log(Y/y_1)}{\log\alpha-1/(4Dy_1^2)}.
 $$
 
@@ -281,7 +277,7 @@ First establish the needed factorial-kernel estimate independently. For a
 fixed positive integer $J$, set
 
 $$
- T_J(n)=\sum_{j=1}^{J}
+T_J(n)=\sum_{j=1}^{J}
  [\theta(n/(2j-1))-\theta(n/(2j))].
 $$
 
@@ -289,7 +285,7 @@ For $n>(2J+1)^2$, the primes in these bands have exact odd factorial
 valuation. Every other odd-valuation prime is at most $n/(2J+1)$. Thus
 
 $$
- T_J(n)\le\log D_n\le T_J(n)+\theta(n/(2J+1)). \tag{8}
+T_J(n)\le\log D_n\le T_J(n)+\theta(n/(2J+1)). \tag{8}
 $$
 
 Apply the PNT with $J$ fixed and then let $J\to\infty$. The lower
@@ -297,7 +293,7 @@ limit is the alternating harmonic series $\log2$, and the difference
 between upper and lower limits is at most $1/(2J+1)$. Hence
 
 $$
- \log D_n\sim n\log2. \tag{9}
+\log D_n\sim n\log2. \tag{9}
 $$
 
 No quantitative error of order $\sqrt n$, or any other unproved error
@@ -306,12 +302,12 @@ $\log Y=(\log(n!)-\log D_n)/2$ and
 $\log\alpha>\log2+\tfrac12\log D_n$, (6) gives
 
 $$
- \sum_{k\in S(n!)}\varphi(k)
+\sum_{k\in S(n!)}\varphi(k)
  \le\left(\frac1{\log2}+o(1)\right)\log n. \tag{10}
 $$
 
 Let $A=\zeta(2)\zeta(3)/\zeta(6)$. Bateman's equation (1.1) states
-$\#\{k\ge1:\varphi(k)\le t\}\sim At$. Sorting all totient values,
+$\operatorname{card}\lbrace k\ge1:\varphi(k)\le t\rbrace\sim At$. Sorting all totient values,
 with repetitions, therefore shows that any set of $M$ distinct indices
 has totient sum at least $(1/(2A)-o(1))M^2$. Explicitly, for each
 $\delta>0$, all but finitely many sorted values are at least
@@ -321,7 +317,7 @@ claim. If $M$ stays bounded, the required conclusion is immediate.
 Combining with (10) proves the unconditional statement
 
 $$
- \boxed{\limsup_{n\to\infty}\frac{M(n)}{\sqrt{\log n}}
+\boxed{\limsup_{n\to\infty}\frac{M(n)}{\sqrt{\log n}}
  \le\sqrt{\frac{2\zeta(2)\zeta(3)}{\zeta(6)\log2}}
  =2.3681287722\ldots.} \tag{11}
 $$
@@ -371,9 +367,9 @@ enumeration through 35. A third method agrees through 50.
   finite rational continued fraction of $r$ by the Euclidean algorithm
   and checks norms directly. Every positive Pell point with $y\le Y$
   obeys
-  $$
-    |x/y-r|<\frac{1/(2\sqrt2)+1/8}{y^2}<\frac1{2y^2}.
-  $$
+
+  $$|x/y-r|<\frac{1/(2\sqrt2)+1/8}{y^2}<\frac1{2y^2}.$$
+
   Also $\gcd(x,y)=1$, so Legendre's convergent criterion guarantees
   that $x/y$ occurs among those rational convergents. This method neither
   searches for a fundamental unit nor generates unit powers.
@@ -388,7 +384,7 @@ against an independent enumeration. All arithmetic is integral; no
 floating-point test decides a solution. The six scientific regression
 tests include exhaustive nonsquare $D<90,Y<60$, the known representations,
 endpoint cases, missing intermediate indices, and the nonprincipal set
-$\{1,2,3\}$.
+$\lbrace1,2,3\rbrace$.
 
 The script is `scripts/arithmetic/square_cofactor_scan.py`; committed JSON
 and reproduction commands are in `docs/evidence/A9-square-cofactor/`.
@@ -411,7 +407,7 @@ kernel-certified implementations of those theorems.
 displayed value. For natural numbers $D,R,B,x$, the three inequalities
 
 $$
- 16D^3<x^2,\qquad
+16D^3<x^2,\qquad
  (x+1)^{100}<(2B)^{100}R^{101},\qquad
  B^{100}R^{101}\le2^{100}D^{150}
 $$

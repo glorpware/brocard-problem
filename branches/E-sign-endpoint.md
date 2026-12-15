@@ -7,10 +7,12 @@ for each sign $D=\pm1$. Thus $\rho_D,w_D$ are the rank and
 nullity of the Cassels–Tate pairing on the full dual Selmer
 space of the curve $C_D:y^2=x(x^2-2Dm x+D^2)$.
 Put
+
 $$
- L=\log n,\quad l=\log L,\quad G=l^2/L^3,\quad P=n/L,\quad
+L=\log n,\quad l=\log L,\quad G=l^2/L^3,\quad P=n/L,\quad
  u=(\log2)/2,\quad z=(1-\log2)/2.
 $$
+
 Write $U,Z$ for the counts of odd primes $3\bmod4$ with
 respectively odd and even **positive** valuation in $n!$.
 They are asymptotic to $uP,zP$.
@@ -20,12 +22,14 @@ They are asymptotic to $uP,zP$.
 **Plain statement:** For any fixed $\epsilon>0$ there is a
 constant $c_\epsilon>0$ such that at every sufficiently large
 Brown index, either both ranks $\rho_D$ are at least
-$c_\epsilon\sqrt n\,G$, or some sign satisfies
+$c_\epsilon\sqrt n\thinspace G$, or some sign satisfies
+
 $$
- \min(\rho_D,w_D)\ge (u-\epsilon)P .
+\min(\rho_D,w_D)\ge (u-\epsilon)P .
 $$
+
 In particular there is a single sign with
-$\rho_D\gg\sqrt n\,G$ and $w_D\ge Z/2+1$. This requires
+$\rho_D\gg\sqrt n\thinspace G$ and $w_D\ge Z/2+1$. This requires
 no hypothesis on character zeros.
 
 **Proof idea:** A small rank forces a small exceptional count
@@ -43,9 +47,9 @@ use the lower bound for the sum of the two radicals.
 **Proof.** Fix $0<d<\min(\epsilon/3,u/2)$. By
 [E3.117](E-rank-endpoint.md), with $x=y=1$ and both densities
 $d$, any rectangle of disjoint sets of odd primes through $n$ of
-sizes at least $dP$ has rank at least $c_\epsilon\sqrt n\,G$
+sizes at least $dP$ has rank at least $c_\epsilon\sqrt n\thinspace G$
 for a suitable positive constant. Suppose at one sign
-$\rho_D<c_\epsilon\sqrt n\,G$. Use $i$ for the column side
+$\rho_D<c_\epsilon\sqrt n\thinspace G$. Use $i$ for the column side
 and $j$ for the row side as in E3.106.
 
 By [E3.96](E-pair-of-signs.md) the exceptional population $t_i$
@@ -54,10 +58,12 @@ where $c_j$ counts the odd prime factors on that side. The count
 $f_i$ of regular columns must be below $dP$, for otherwise twice
 the rank just obtained minus two already exceeds $\rho_D$,
 again by E3.96. It follows that
+
 $$
- c_i\le Z+t_i+f_i\le(z+d+o(1))P,\qquad
+c_i\le Z+t_i+f_i\le(z+d+o(1))P,\qquad
  f_j\ge (1/2-d+o(1))P.
 $$
+
 At the other sign we have $\rho_{-D}\ge t_j-2$ by E3.96 and
 $w_{-D}\ge f_j-c_i-O(1)$ by (3) of E3.105. This gives the
 second alternative since $1/2-z=u$.
@@ -65,7 +71,7 @@ second alternative since $1/2-z=u$.
 Now fix $\epsilon$ with $0<\epsilon<u-z/2$. In the first
 alternative take the larger radical, of dimension at least
 $Z/2+1$ by (4) of E3.105. In the second use the indicated sign
-and $P/(\sqrt n\,G)\to\infty$. The meanings for the elementary
+and $P/(\sqrt n\thinspace G)\to\infty$. The meanings for the elementary
 summand and the four-to-two image are the same as in E3.106.
 The image still includes rational classes.
 
@@ -73,9 +79,11 @@ The image still includes rational classes.
 
 **Plain statement:** For some absolute $c_0>0$ and all sufficiently
 large Brown indices, one can take
+
 $$
- s_++s_-\ge U+c_0 n^{1/3}G
+s_++s_-\ge U+c_0 n^{1/3}G
 $$
+
 in [E3.97](E-pair-of-signs.md). For a possibly smaller absolute
 $c_0>0$, the auxiliary curve of
 [E3.101](E-prime-twist.md) can have an orthogonal elementary
@@ -114,10 +122,12 @@ The two applications need not use the same direction.
 ### E3.124 A lower bound for each sign separately
 
 **Plain statement:** Put
+
 $$
- \beta=2-\sqrt3,\qquad e=\frac2{1+\beta}=1+\frac1{\sqrt3},
+\beta=2-\sqrt3,\qquad e=\frac2{1+\beta}=1+\frac1{\sqrt3},
  \qquad H=n^\beta\frac{l^e}{L^{1+e}} .
 $$
+
 For each sign $D=\pm1$ at every sufficiently large Brown
 index, $\rho_D\gg H$. Each two-primary Tate–Shafarevich group
 has an orthogonal elementary direct summand of dimension
@@ -141,20 +151,26 @@ $\lambda=1/5$, $B=1$ and no deletions. We have
 $n^{1/5}\le H\le n^{4/5}$ eventually. Write
 $r=(1-\beta)/2$, so $r/(1+r)=\beta$ and
 $1/(1+r)^2=2\beta$. The cutoff is
+
 $$
- \log X=r L+\tfrac e2(l-\log l).
+\log X=r L+\tfrac e2(l-\log l).
 $$
+
 Taylor expansion with second derivative $O(1/L)$ for
 $s\mapsto Ls/(L+s)$ on $s\ge0$ gives
+
 $$
- \frac{L\log X}{L+\log X}
+\frac{L\log X}{L+\log X}
  =\beta L+e\beta(l-\log l)+O(l^2/L).
 $$
+
 The rank bound (4) of E3.122 is therefore at least a positive
 constant times
+
 $$
- n^\beta (L/l)^{e\beta}G=H
+n^\beta (L/l)^{e\beta}G=H
 $$
+
 because $e\beta=2-e$. E3.96 gives twice this regular rank
 minus at most two, which suffices. In both cases the bound
 comes from the summand constructed there.

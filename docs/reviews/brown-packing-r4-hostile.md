@@ -65,24 +65,24 @@ does not require distinct sign rows as an additional hypothesis.
 
 The independent identity is also exact. From
 
-\[
+$$
 v(v+1)=Ru(u+1)
-\]
+$$
 
 one gets
 
-\[
+$$
 Ru-v=v^2-Ru^2.
-\]
+$$
 
 Consequently `gcd(u,v)^2` divides `Ru-v`, including signed `u,v`. If
 `Ru=v`, substitution gives `R(R-1)u^2=0`. Here `R>1` and `u` is a
 nonzero root, so this possibility is excluded. The four absolute values
 in the manuscript are respectively
 
-\[
+$$
 F,quad F+R-1,quad J,quad J+R-1,
-\]
+$$
 
 where `F=Ra-b>0` and `J=Ra+b+1`. The positivity proof uses the strictly
 increasing map `t(t+1)` on nonnegative real numbers and is valid. The
@@ -96,15 +96,15 @@ For weighted rows `v_i`, every diagonal inner product is `M`. The aligned
 coordinate contributes exactly `K^2 w` to the squared norm of the row
 sum. The other contributions are squares and are nonnegative. Thus
 
-\[
+$$
 K^2w\le KM+K(K-1)E.
-\]
+$$
 
 For `K>0`, the rearrangement is
 
-\[
+$$
 K(w-E)\le M-E.
-\]
+$$
 
 Division is legitimate because `w-E>0`. For `K=0` the conclusion holds
 because `M >= w > E`; no division by `K` is needed.
@@ -113,9 +113,9 @@ For odd `K`, each unaligned coordinate sum is an odd integer, so its
 square is at least 1. The stronger lower bound is `K^2 w + M-w`.
 For odd `K>1`, subtracting and dividing by `K-1` gives
 
-\[
+$$
 K(w-E)\le M-w,
-\]
+$$
 
 which is the stated refinement. The alternative formula with
 `4 floor(K^2/4)` agrees with the even and odd cases. It can also be
@@ -129,17 +129,17 @@ The normalization at 2 is legitimate for every index in the window,
 because the fixed dyadic block divides exactly one of `a_i,a_i+1`.
 It produces roots which may be negative. The proof correctly uses
 
-\[
+$$
 |x_i|\le a_i+1\le\sqrt{i!/4}+1\le2\sqrt{i!/4}.
-\]
+$$
 
 The last inequality holds already for `i!/4 >= 1`, so the manuscript's
 `i!/4 >= 6` is sufficient. With `D=H log(2N)` and `N+H <= 2N`, this
 yields
 
-\[
-|x_i-x_j|\le4\sqrt{N!/4}\,e^{D/2}.
-\]
+$$
+|x_i-x_j|\le4\sqrt{N!/4}\thinspace e^{D/2}.
+$$
 
 Taking twice the logarithm and subtracting `M=log(N!/4)` leaves
 `E=D+4 log 2`. The negative root has therefore not been assigned the
@@ -168,9 +168,9 @@ gap. The clipped final block has smaller or equal span. The monotonicity
 of `t/log(2t)` on `t >= 64` proves that every anchor meets the same
 window hypothesis. Since
 
-\[
+$$
 L_j>\frac{2^j}{7(j+1)},
-\]
+$$
 
 the block count is at most the integer `7(j+1)`, including the ceiling.
 Every anchor is below `2^{j+1}`, which gives the claimed shell bound
@@ -190,11 +190,11 @@ does not require roots in `Q_p` itself.
 
 The polynomial factorization therefore gives
 
-\[
+$$
 m_\alpha v_p(x-\alpha)
-\ge v_p(n!)-\{v_p(c_d)+dA_p-v_p(s)\}
+\ge v_p(n!)-\lbrace v_p(c_d)+dA_p-v_p(s)\rbrace
 \ge v_p(N!)-C_p.
-\]
+$$
 
 The use of `d A_p`, in place of the slightly smaller
 `(d-m_alpha) A_p`, only weakens the estimate. Applying the ultrametric
@@ -233,21 +233,21 @@ prime valuations and its logarithmic height are legitimate.
 With root counts `k_alpha` and multiplicities `m_alpha`, weighted
 Cauchy–Schwarz gives
 
-\[
+$$
 \sum_\alpha k_\alpha^2/m_\alpha\ge K^2/d,
 \qquad
 \sum_\alpha k_\alpha/m_\alpha\le K.
-\]
+$$
 
 Together these give the manuscript's lower bound for `S_p`. Also
 `0 <= S_p <= binom(K,2)`. The proof correctly handles the potential
 negative-threshold trap by writing
 
-\[
+$$
 v_p(V)\ge t_p S_p-C_p S_p
 \ge t_p\frac{K^2/d-K}{2}-C_p\binom K2,
 \qquad t_p=v_p(N!)\ge0.
-\]
+$$
 
 For comparison, multiplying the lower bound for `S_p` directly by a
 negative threshold would be invalid: with `d=2`, `K=2`, both objects
@@ -257,11 +257,11 @@ manuscript does not make this inference.
 
 At `p_0`, the exact excess over the balanced estimate is
 
-\[
+$$
 \binom K2/m-\frac{K^2/d-K}{2}
 =\frac{K^2(1/m-1/d)+K(1-1/m)}2
 \ge\delta\binom K2.
-\]
+$$
 
 Here `1/m-1/d >= delta>0` and `1-1/m >= 0`. Summation over primes
 therefore gives equation (6), with one error `C_*` per pair. If
@@ -272,11 +272,11 @@ that fixed prime supplies the required positive linear contribution.
 For completeness, the real-height constant can be made explicitly
 dependent only on `P,s`. Write `P=c_d X^d+sum_{r<d}c_r X^r`, and set
 
-\[
+$$
 R=\max\left(1,\frac{2\sum_{r<d}|c_r|}{|c_d|}\right),
 \qquad
 B=\max\left(R,\left(\frac{2|s|}{|c_d|}\right)^{1/d}\right).
-\]
+$$
 
 For `|x|>=R`, leading-term dominance gives
 `|P(x)| >= |c_d||x|^d/2`; smaller `x` are covered by `R`.
@@ -287,9 +287,9 @@ height estimate for positive and negative representatives alike.
 Subtracting the two determinant bounds, and dividing by `K/2` for
 `K>=2`, gives exactly
 
-\[
-(K-1)(\delta w_0-D/d-C_*-A)\le(1-1/d)M.
-\]
+$$
+(K-1)(\delta w_0-D/d-C_\ast-A)\le(1-1/d)M.
+$$
 
 There is no lost factor of 2 or of `K-1` in this cancellation.
 
@@ -303,10 +303,10 @@ threshold. Then `H<=cN/log(2N)` gives `H<=N` and
 `D/d<=delta c_0 N/4`, so the denominator is at least
 `delta c_0 N/2`. For example, a valid window constant is
 
-\[
+$$
 C=d\left(\frac1{\log2}+
 \frac{2(1-1/d)}{\delta c_0}\right).
-\]
+$$
 
 This absorbs the additive 1 in each of at most `d` groups for
 `N>=2`. No constant depends on `N,H,X` after the fixed polynomial and

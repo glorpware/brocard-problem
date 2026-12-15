@@ -34,7 +34,7 @@ separately labelled throughout.
 
 ### B8.42 The omitted integer is a determined endpoint
 
-**Plain statement:** Let $D=\max\{z\ge0:Az^4<C^2,\ z\in\mathbb Z\}$. In the stated capacity mode a solution exists exactly when $D\ge1$ is odd and $C^2=AD^4+D^2$. Then $d=C/t=D$ is a unitary divisor of $V$.
+**Plain statement:** Let $D=\max\lbrace z\ge0:Az^4<C^2,\ z\in\mathbb Z\rbrace$. In the stated capacity mode a solution exists exactly when $D\ge1$ is odd and $C^2=AD^4+D^2$. Then $d=C/t=D$ is a unitary divisor of $V$.
 
 **Proof idea:** Whole half-blocks imply $t\mid C$ and the omitted blocks give $d$ prime to $t$. Substitution gives $C^2=Ad^4+d^2$ strictly between $Ad^4$ and $A(d+1)^4$. Conversely $D^2\mid C^2$ supplies $t=C/D$ with $t^2=AD^2+1$. The oddness preserves the dyadic mode. For example $F=1560000,C=100$ reconstructs odd $t=25$ from even $D=4$ despite the even input capacity.
 
@@ -55,9 +55,11 @@ separately labelled throughout.
 **Proof idea:** Set $X=D^2$ in $AX^2+X-C^2=0$. The unit root modulo $p$ has derivative $-1$ and lifts uniquely. Substitution of $-A^{-1}-C^2$ leaves $AC^4$, divisible by $p^{2e_p}$. The first precision follows by reduction. Unitary selection prevents partial omission of a block larger than $D$. For $F=11145600,C=45$ the first precision at three passes and the second fails.
 
 **Higher precision.** Let $Y=t^2$ and $N=AC^2$. Then $Y^2-Y=N$ and $Y=1+AD^2$. The integer recurrence $b_0=0$, $b_{j+1}=b_j^2-N$ uses only the capacity data. For $j\ge0$ its errors satisfy
+
 $$
 Y-b_{j+1}=Y^{j+2}w_j,\qquad w_j\equiv2^j\pmod Y.
 $$
+
 Indeed $w_0=1$. Factoring the next difference of squares gives $w_{j+1}=w_j(2-Y^{j+1}w_j)$. At each odd $p\mid t$ the error therefore has **exact** valuation $(j+2)e_p$. Substituting $b_1=-AC^2$ gives the second precision above. The extra digits still require a reason why a prime belongs to the central factor.
 
 **Lean:** [`Brocard.Upper.forced_omission`](../lean/Brocard/Modular/ForcedOmission.lean) also proves exact valuations for both congruences and for the error of an integer recurrence at every precision in `higher_precision`.

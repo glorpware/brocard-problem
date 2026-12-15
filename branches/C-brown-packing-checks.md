@@ -9,8 +9,8 @@ search interval.
 Plain statement: Two separately written implementations agree on 2,634
 admissible weighted sign families and 5,268 error choices obtained from all
 subsets of all sign rows with zero through three residual coordinates and
-each positive coordinate weight in \(\{1,2,3\}\). They also agree on the
-nine balanced parity equality constructions for \(K=2,\ldots,10\), and on
+each positive coordinate weight in $\lbrace1,2,3\rbrace$. They also agree on the
+nine balanced parity equality constructions for $K=2,\ldots,10$, and on
 171 rational sharp-cap parameter choices, including zero residual or aligned
 weight. All claimed inequalities in this finite scope hold.
 

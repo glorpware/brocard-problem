@@ -12,7 +12,7 @@ kernel separation, and the general fixed-depth prefix bound.
 Throughout $H=n!/4$, $n\ge4$, $a_p=v_p(H)$, $O$ is the set of
 odd primes with odd $a_p$, $O_1,O_3$ partition $O$ by their residue
 modulo 4, and $e=v_2(H)$. The signed factor assignment is $DE=H$,
-$D$ odd, $E$ even, with target $D-E=s\in\{-1,1\}$.
+$D$ odd, $E$ even, with target $D-E=s\in\lbrace-1,1\rbrace$.
 All deductions are unconditional, but remain heuristic in the
 registry until independent hostile review. No new computation
 is needed for the supplement; the existing full scan remains
@@ -27,25 +27,30 @@ moving-conductor result.
 Fix $0<\epsilon<1/4$. There is an absolute $\delta>0$
 (depending on $\epsilon$) such that, for all sufficiently
 large $n$, put $Q=\lfloor n^\delta\rfloor$, let
-$\mathcal P=(n/2,n]\cap\{\text{primes}\}$, and write
+$\mathcal P=(n/2,n]\cap\lbrace\text{primes}\rbrace$, and write
 $W=\sum_{p\in\mathcal P}\log p$. For every $m=2^k$,
-$k\ge1$, $m\le Q$, put $\mathcal P_m=\{p\in\mathcal P:
-p\equiv1\pmod m\}$ and $W_m=\sum_{p\in\mathcal P_m}\log p$.
+$k\ge1$, $m\le Q$, put $\mathcal P_m=\lbrace p\in\mathcal P: p\equiv1\pmod m\rbrace$ and $W_m=\sum_{p\in\mathcal P_m}\log p$.
 Then uniformly in these $m$,
+
 $$
-|\,\varphi(m)W_m-W\,|\le\epsilon W.             \tag{3}
+|\thinspace\varphi(m)W_m-W\thinspace|\le\epsilon W.             \tag{3}
 $$
+
 For each odd squarefree $d>1$ with
 $\max(4,m)d\le Q$,
+
 $$
 \sum_{p\in\mathcal P_m}\left(\frac d p\right)\log p
        \le \epsilon W/\varphi(m),               \tag{4}
 $$
+
 and therefore
+
 $$
-\sum_{\substack{p\in\mathcal P_m\\(d/p)=-1}}\log p
+\sum_{\substack{p\in\mathcal P_m\cr(d/p)=-1}}\log p
 \ \ge\ \frac{(1-2\epsilon)W}{2\varphi(m)}.       \tag{5}
 $$
+
 For $m=2$ the same conclusion applies to nontrivial signed
 odd squarefree $d\ne1$, with $4|d|\le Q$.
 In particular the nonresidue rows are nonempty; indeed their
@@ -63,18 +68,22 @@ visually checked. It gives an aggregate prime-character error
 bound for all primitive characters of conductor at most $Q$
 when $Q^{6c}\le x$ for absolute $c\ge1$.
 With fixed $\kappa\ge\kappa_0$, the ordinary bound is of size
+
 $$
 x\exp(-\log x/(\kappa\log Q))
        +x(\log x/\log Q)^2/Q.
 $$
+
 The possible exceptional real primitive character has
 $1-\beta<1/(\kappa\log Q)$, its term is corrected by adding
 $x^\beta/\beta$, and the exceptional-case aggregate error
 is bounded, up to a constant, by
+
 $$
-(1-\beta)\log x\,
+(1-\beta)\log x\thinspace
   \big[x\exp(-\log x/\log Q)+x\log x/(Q\log Q)\big].
 $$
+
 We use this theorem, not an asserted new zero-density estimate.
 The original Gallagher 1970 paper's publication record
 [DOI 10.1007/BF01403187](https://doi.org/10.1007/BF01403187)
@@ -93,15 +102,17 @@ Take $\delta$ small first, then $n$ large. The ordinary PNT
 gives $W\sim n/2$. By subtracting the two endpoint
 estimates and taking their aggregate absolute errors,
 we can therefore arrange
+
 $$
 \sum_{\substack{\chi\ {\rm primitive,\ nonprincipal}\\
                  \operatorname{cond}\chi\le Q}}
  |E_\chi|\le\epsilon W, \quad
 \sum_{p\in\mathcal P}\chi(p)\log p
- = -\mathbf1_{\chi=\chi_*}B+E_\chi,              \tag{6}
+ = -\mathbf1_{\chi=\chi_\ast}B+E_\chi,              \tag{6}
 $$
+
 where $B=(n^\beta-(n/2)^\beta)/\beta\ge0$ if the exceptional
-character $\chi_*$ exists; omit the term otherwise.
+character $\chi_\ast$ exists; omit the term otherwise.
 The $\epsilon$ in (6) can be made the one in (3)–(5) by
 the preceding choice of constants. We may also assume
 $Q<n/2$. Primes in $\mathcal P$ then divide none of the
@@ -131,8 +142,7 @@ otherwise. Its odd conductor part is $d$. For $p\in\mathcal P$
 it equals $(d/p)$. To restrict the $\chi_d$ sum to
 $p\equiv1\bmod m$, average the products $\chi_d\psi$ over
 all characters $\psi$ modulo $m$. These products are
-characters modulo $\operatorname{lcm}(|\Delta_d|,m)
-\le\max(4,m)d\le Q$ and none is principal, since the
+characters modulo $\operatorname{lcm}(|\Delta_d|,m) \le\max(4,m)d\le Q$ and none is principal, since the
 odd conductor part $d>1$ cannot cancel against a 2-primary
 character. The induced primitives are distinct: two different
 $\psi$ give different characters on the units of the common
@@ -149,7 +159,7 @@ sum. Apply (3) and (4) to obtain (5).
 **Simultaneous signatures.** Let $S$ be any set of odd primes
 with $\max(4,m)\prod_{q\in S}q\le Q$. The set can depend
 on $n$. For each $p\in\mathcal P_m$ form its signature
-$v(p)=(\lambda_p(q))_{q\in S}\in\mathbf F_2^{|S|}$.
+$v(p)=(\lambda_p(q)) _ {q\in S}\in\mathbf F_2^{|S|}$.
 Every nonzero linear combination of these columns takes
 the value 1 on the weight in (5), so the column matrix has
 full rank and stays full rank if rows of strictly less
@@ -162,18 +172,20 @@ then their 2-primary component identifies $\psi$.
 Hence the aggregate error bound in (6), not a sum of
 separate uniform estimates, applies to this entire family.
 If one twist is exceptional, at most one nonzero vector
-$x_*$ of subsets carries its contribution. Binary Fourier
+$x_\ast$ of subsets carries its contribution. Binary Fourier
 inversion gives, for the weight $W_v$ of signature $v$,
+
 $$
 2^{|S|}W_v =
- W_m - \frac B{\varphi(m)}(-1)^{x_*\cdot v}
-           + E_v,\qquad |E_v|\le\epsilon W/\varphi(m). \tag{7}
+ W_m - \frac B{\varphi(m)}(-1)^{x_\ast\cdot v}
+           {}+ E_v,\qquad |E_v|\le\epsilon W/\varphi(m). \tag{7}
 $$
+
 Omit the exceptional term if no twist in the family is
 exceptional. The principal Fourier coefficient is the
 actual $W_m$, not an approximation. In the nonexceptional
 case all signatures occur, and in the exceptional case
-at least all signatures with $x_*\cdot v=1$ occur.
+at least all signatures with $x_\ast\cdot v=1$ occur.
 For $m=2$ we may also add the $-1$ column, since the signed
 squarefree products give distinct nonprincipal quadratic
 characters except for the empty positive product.
@@ -186,15 +198,17 @@ grows; no assertion that all prime symbols are independent.
 
 At the first stage, let $x,x'$ be the odd-exponent parts of
 two signed projected core assignments with signs $s,s'$. Put
-$d=\prod_{p\in O:x_p\ne x'_p}p$. If the signed cores differ,
+$d=\prod_{p\in O:x_p\ne x' _ p}p$. If the signed cores differ,
 then either their odd-exponent parts or their signs differ:
 with the same sign and projected coordinates the forced
 even coordinates are uniquely reconstructed. For every
 terminal prime outside the support of $x+x'$, subtracting
 the two projected rows gives
+
 $$
 \left(\frac{ss' d}{p}\right)=1.                 \tag{8}
 $$
+
 Indeed the row at $p$ has exponent one and is retained;
 its diagonal term disappears in the difference if that
 coordinate is zero. The off-diagonal coefficients are the
@@ -203,7 +217,11 @@ exactly the character of $ss'$. If $4d\le Q<n/2$, no
 terminal prime belongs to the support, and $ss'd\ne1$ for
 distinct signed cores. Equation (8) contradicts N4.42.
 Thus every pair of distinct signed cores satisfies
-$$4d>Q.                                        \tag{9}$$
+
+$$
+4d>Q.                                        \tag{9}
+$$
+
 In particular every nonzero homogeneous projected kernel word
 has support product $>Q/4$. Decreasing $\delta$ absorbs the
 fixed factor 4, giving a polynomial lower bound $n^{\delta'}$
@@ -234,9 +252,11 @@ For any nonzero homogeneous kernel word in this projected
 system the product $d$ of its supporting primes must be
 a quadratic residue at every such terminal prime. N4.42
 therefore gives
+
 $$
 \boxed{2^k d>Q}\quad(k\ge2).                    \tag{10}
 $$
+
 If $2^k>Q$ the inequality is automatic. Otherwise (10)
 is a uniform obstruction, even for growing $k$ in the
 range permitted by the conductor budget. For fixed $k$
@@ -259,9 +279,11 @@ is determined by a compatible assignment on the other
 odd-exponent coordinates, if one exists. If $S$ is chosen
 among $O_1$, using the self-orthogonal projection from
 N4.36 and rank-nullity gives the slightly sharper
+
 $$
 q_1\le |O_1|-|S|+\lfloor |O_3|/2\rfloor
 $$
+
 when the mod-4 sign row is included ($e\ge2$).
 Indeed the kernel of projection onto $O_3$ embeds into
 the coordinates $O_1\setminus S$ by (9), and the image
@@ -294,8 +316,8 @@ not a bound on the maximal weighted support of a core.
 A self-orthogonal code can contain an all-ones vector.
 Moreover the skew identity by itself cannot force rank
 larger than half the skew rank: in a symplectic basis for
-an alternating form of rank $2h$, take the rank-$h$ upper
-off-diagonal block $\begin{pmatrix}0&I_h\\0&0\end{pmatrix}$
+an alternating form of rank $2h$, take the rank $h$ upper
+off-diagonal block $\begin{pmatrix}0&I_h\cr0&0\end{pmatrix}$
 and zero on the radical, then change basis by congruence.
 This gives a matrix attaining the rank bound for that
 skew form. It need not satisfy the factorial's prescribed
@@ -316,10 +338,12 @@ passed external peer review.
 
 For every fixed integer $h\ge2$, $0\le\alpha\le1$,
 $L=\log H$,
+
 $$
-\sum_{\substack{p\le n^\alpha\\h\mid a_p}}a_p\log p
+\sum_{\substack{p\le n^\alpha\cr h\mid a_p}}a_p\log p
      =(\alpha/h+o(1))L.
 $$
+
 The total mass up to $n^\alpha$ is $(\alpha+o(1))L$.
 The $p=2$ change from $v_2(n!)$ to $a_2$ is already
 allowed by B8.23 and in any case costs only $O(n)$ mass.
@@ -329,20 +353,28 @@ prime prefix. Keep $h,\alpha$ fixed when taking limits.
 At any fixed stage $k\ge1$, set $h=2^k$. All free
 exponents are divisible by $h$. Uniformly for every
 possible free set of that kind,
-$$\log V\le(1/h+o(1))L.$$
+
+$$
+\log V\le(1/h+o(1))L.
+$$
+
 All blocks with exponent not divisible by $h$ are fixed.
 Choose the product $M_\alpha$ of the fixed blocks at primes
 $p\le n^\alpha$, including the 2-block when in the prefix.
 The valuation mass theorem gives
+
 $$
 \log M_\alpha\ge(\alpha(1-1/h)+o(1))L.
 $$
+
 Thus the strict dominance $M_\alpha^2>V$ holds for every
 sufficiently large $n$ (uniform in the cores and free
 sets) whenever
+
 $$
 \boxed{\alpha>\frac1{2(2^k-1)}}.                 \tag{12}
 $$
+
 For the full modulus $M=AB=H/V$ this gives
 $M^2>V$ after even the first quadratic stage:
 $V^3<H^2$ eventually. The logarithmic margin is at
@@ -351,7 +383,7 @@ The prefix cutoff (12) is $\alpha>1/2$ at the first
 stage, $\alpha>1/6$ at the second, and $\alpha>1/14$ at
 the third. These thresholds refer to sufficient
 logarithmic mass, not an effective cutoff or the
-exact smallest prefix. No growing-$k$ claim follows
+exact smallest prefix. No growing $k$ claim follows
 from the fixed-modulus valuation mass theorem.
 
 

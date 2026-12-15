@@ -41,9 +41,9 @@ ordered coprime factorizations, including factors equal to one, uniformly.
 
 The stated orientation
 
-\[
+$$
 X_n=(\log v-\log u)/n
-\]
+$$
 
 agrees with assigning sign `+1` when a block goes to `v`. Reversing the
 orientation would preserve the symmetric distribution, but the text correctly
@@ -59,9 +59,9 @@ redrawn independently at every `n`.
 
 The coefficient square-sum
 
-\[
+$$
 V=\sum_p(\log p/(p-1))^2
-\]
+$$
 
 is finite by comparison with the corresponding sum over all integers.
 Orthogonality gives convergence in `L^2`; the cited independent centered
@@ -97,16 +97,16 @@ without an implicit uniformity assumption about prime distribution. Fix
 `y=C|t|log|t|`, the decreasing coefficient function satisfies
 `|t|a(y)->1/C<pi/2`. Consequently every tail argument lies in the region where
 
-\[
+$$
 |\cos s|\le\exp(-s^2/2).
-\]
+$$
 
 The prime-square tail asymptotic yields
 
-\[
+$$
 \frac{t^2}2\sum_{p>y}a_p^2
 =\left(\frac1{2C}+o(1)\right)|t|.
-\]
+$$
 
 All discarded factors have modulus at most one. Thus the full characteristic
 function is eventually bounded by `exp(-c|t|)` for each fixed `c<pi/4`.
@@ -137,9 +137,9 @@ The fourth-moment identity has a justified infinite-series limit: the fourth
 moment of any finite tail is at most three times its squared tail variance,
 so the partial sums converge in `L^4`. Hence
 
-\[
+$$
 \mathbb E X^4-3(\mathbb E X^2)^2=-2\sum_p a_p^4<0.
-\]
+$$
 
 This rules out a centered Gaussian. Symmetry fixes the mean at zero, so an
 uncentered Gaussian is not an alternative. The persistence of small-prime
@@ -150,12 +150,12 @@ apply a central limit theorem to an array with a vanishing largest weight.
 
 Legendre's identity gives exactly
 
-\[
+$$
 a_p-b_{n,p}
 =\frac{s_p(n)\log p}{n(p-1)}
  +\frac{2\mathbf1_{p=2}\log2}{n}
 \qquad(p\le n).
-\]
+$$
 
 Orthogonality therefore yields I4.6.1, including the coefficient at two and
 the entire omitted-prime tail.
@@ -167,9 +167,9 @@ subdigit integers in `[0,n]`. Concavity of the logarithm places
 bounds proves I4.6.3. As a separate exact sanity check, the reviewer verified
 the equivalent integer inequality
 
-\[
+$$
 p^{s_p(n)}\le(n+1)^{p-1}
-\]
+$$
 
 for all 49,000 pairs `1<=n<=1000`, `2<=p<=50`. This finite check is not the
 proof of the unrestricted inequality.
@@ -195,9 +195,9 @@ integration range introduces no missing limit exchange.
 For the inside contribution, fix `0<eta<1` before taking `n` to infinity.
 On `eta n<=p<=n`, eventually `p^2>n`, and the exact error decomposition is
 
-\[
-\frac{\log p}{n}\{n/p\}+\frac{\log p}{p(p-1)}.
-\]
+$$
+\frac{\log p}{n}\lbrace n/p\rbrace+\frac{\log p}{p(p-1)}.
+$$
 
 The second term and its cross terms are negligible uniformly at this fixed
 `eta`. The scaled prime-counting measures converge to Lebesgue measure;
@@ -210,22 +210,22 @@ at two is `O(log n/n^2)` and does not affect the coefficient.
 
 On each unit interval after the change of variable `t=1/x`, the integral is
 
-\[
+$$
 2-\frac1{k+1}-2k\log(1+1/k).
-\]
+$$
 
 The partial sum through `K` is exactly
 
-\[
+$$
 2K+1-H_{K+1}-2K\log(K+1)+2\log(K!).
-\]
+$$
 
 Stirling and the defining harmonic-number limit for Euler's constant give
 `log(2pi)-gamma-1`. Adding the tail coefficient one proves
 
-\[
+$$
 E_n\sim(\log(2\pi)-\gamma)\frac{\log n}{n}.
-\]
+$$
 
 The stated approximate constant `1.2606614015` is consistent with this
 expression. No finite cutoff follows from this qualitative asymptotic.
@@ -237,9 +237,9 @@ coupling, with no unsupported claim that this coupling is optimal.
 The final version correctly uses the exponential deviation bound already
 established for the common-sign error. The two coupling comparisons give
 
-\[
+$$
 d_K\le Mh+2\exp(-h^2/(2E_n)).
-\]
+$$
 
 For `0<E_n<1`, taking `h=sqrt(2E_n log(1/E_n))` makes the second term exactly
 `2E_n`. The sharp error asymptotic implies
@@ -291,17 +291,17 @@ about whether further Brown pairs exist.
 
 The exact identity
 
-\[
+$$
 |v-u|=2\sqrt{N_n}\sinh(n|X_n|/2)
-\]
+$$
 
 is consistent with the fixed orientation and the absolute value. Hence the
 plateau half-width
 
-\[
+$$
 h_n=(2/n)\operatorname{arsinh}(n/(2\sqrt{N_n}))
 \sim1/\sqrt{N_n}
-\]
+$$
 
 corresponds to the factor-gap bound `|v-u|<=n`. The zero gap is impossible
 for coprime factors of `N_n>1`. If a gap `d` satisfied `2<=d<=n`, one of
@@ -318,10 +318,10 @@ the factor of two in I4.9.1 is correct.
 The branch distinguishes the plateau width from the literal unit-gap
 half-width
 
-\[
+$$
 h_n^{(1)}=(2/n)\operatorname{arsinh}(1/(2\sqrt{N_n}))
 \sim1/(n\sqrt{N_n}).
-\]
+$$
 
 Both windows contain the same atoms by the plateau argument, although the
 widths differ by a factor asymptotic to `n`. For the larger width already,

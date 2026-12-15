@@ -13,21 +13,25 @@ before varying that length.
 ## 1. Statement
 
 For a prime $p>H+4$ and $1\le d\le H$ let $T_d(p)$ mean
+
 $$
-      4u^2(u^2-1)\equiv (p-d)!\pmod p
+4u^2(u^2-1)\equiv (p-d)!\pmod p
                   \quad\text{for some }u\in\mathbb F_p.
 $$
+
 This is necessary at index $p-d$ for a solution with $(m+1)/2$
 square. The tests concern **different indices at one prime**.
 Write $\delta_H$ for the density of primes passing them all.
 For $H\ge5$ let $Q_H$ be the odd primes $q\le H-2$,
 $r=|Q_H|$ and $b$ the number of these primes with $q!+1$ square.
 Then
+
 $$
-  2^{3-2H}\ \le\ \delta_H
+2^{3-2H}\ \le\ \delta_H
              \ \le\ \tfrac{3}{16}(5/8)^{r-b}(1/2)^b
              \ \le\ \tfrac{3}{16}(5/8)^r.                         \tag{1}
 $$
+
 In **any** reduced progression $c\bmod M$ the relative density
 has the upper bound $(5/8)^{r-b}(1/2)^b$ after omitting the
 $q\mid M$ from $Q_H$ and recalculating $r,b$. In particular
@@ -36,16 +40,20 @@ The bound needs no prior estimate on Brown indices.
 
 The following complementary assertion holds on a more restricted
 progression. Retain the offsets
+
 $$
- \mathcal D=\{2\}
-  \ \cup\ \{q+1,q+2:q\in Q_H\}.                                  \tag{2}
+\mathcal D=\lbrace2\rbrace
+  \ \cup\ \lbrace q+1,q+2:q\in Q_H\rbrace.                                  \tag{2}
 $$
+
 Here we use all of $Q_H$, with no deletion for a progression.
 Put $m_d=d-1$, $F_d=m_d!$, $\epsilon_d=(-1)^d$, and
+
 $$
- M_H=16\prod_{\substack{\ell\ {\rm odd\ prime}\\
+M_H=16\prod_{\substack{\ell\ {\rm odd\ prime}\\
       \ell\mid\prod_{d\in\mathcal D} F_d(F_d+\epsilon_d)}}\ell .
 $$
+
 Among primes $p\equiv1\bmod M$ for **any multiple** $M$ of $M_H$,
 the $1+2r$ test bits in (2) are independent fair bits. In this
 progression the ordinary square tests at the same offsets all pass.
@@ -57,9 +65,11 @@ after prescribing the split classes at all their quadratic inputs.
 Wilson gives the target $r_d=\epsilon_d/F_d$. Put
 $a_d=1+r_d,\ b_d=-r_d$. For $d=2$ or $d\ge4$, PRO-02-L14 gives the
 dihedral group of order eight of the splitting field $K_d$ of
+
 $$
-                  4X^4-4X^2-r_d .
+4X^4-4X^2-r_d .
 $$
+
 Specifically the four roots can be written $\pm\alpha,\pm\beta$,
 where $\alpha^2=(1+\sqrt{a_d})/2$, $\beta=\sqrt{b_d}/(2\alpha)$.
 The quotient acting on $\sqrt{a_d},\sqrt{b_d}$ is the full group
@@ -75,10 +85,12 @@ Let $V$ be the span of $[a_d],[b_d]$ for $d\in I$.
 
 **Claim.** The image of the commutator subgroup in the product
 of centers, using $z_d$ as the 1 bit, has dimension
+
 $$
-        \operatorname{rank}\{[a_d]\wedge[b_d]:d\in I\}
+\operatorname{rank}\lbrace[a_d]\wedge[b_d]:d\in I\rbrace
                           \quad\text{in }\bigwedge^2 V.           \tag{3}
 $$
+
 In fact the image equals the column space of the matrix with
 these exterior products as rows in a basis. The restriction
 is injective on the commutator since the added extension is
@@ -93,9 +105,11 @@ generate together with the center. Their commutator is $z_d$.
 The commutator is alternating and bilinear on the quotient because
 all commutators are central. Therefore for restrictions $\sigma,\tau$
 in $V^\vee$ its bit at $d$ is
+
 $$
-     \sigma(a_d)\tau(b_d)+\sigma(b_d)\tau(a_d).
+\sigma(a_d)\tau(b_d)+\sigma(b_d)\tau(a_d).
 $$
+
 Evaluating on pairs of dual basis vectors gives the columns, and
 every commutator is a sum of these columns. This proves (3).
 
@@ -118,16 +132,18 @@ projection is $[2]\wedge[-1]$. It also removes $d=q+1$ when
 $q!+1$ is square, whose row is $[q!]\wedge[-1]$.
 Order the remaining rows by increasing $q$.
 For the pair indexed by $q$ project onto the coordinates
-$\{q,\ell\}$ with $\ell>q+1$. Every earlier row vanishes in this
+$\lbrace q,\ell\rbrace$ with $\ell>q+1$. Every earlier row vanishes in this
 projection. Indeed $b_d$ on an earlier row has no prime divisor
 exceeding $q-1$, even though $a_d$ can have large prime factors.
 
 On both new rows $v_q(b_d)$ is odd, and $b_d$ has no large prime
 divisor in the projection. Thus the projected vectors are exactly
 the parities of the prime exponents of
+
 $$
-      q!+1\quad(d=q+1),\qquad (q+1)!-1\quad(d=q+2)
+q!+1\quad(d=q+1),\qquad (q+1)!-1\quad(d=q+2)
 $$
+
 above $q+1$. All prime factors are in that range, since $q+1$ is
 composite. The second integer is 2 modulo 3 and cannot be square.
 The first row remains only when its integer is nonsquare.
@@ -138,7 +154,7 @@ in this projection. A relation would have to vanish at the
 largest $q$ it used, proving independence modulo $[-1]$.
 The rows removed at the start are themselves independent in the
 original space. A relation using any $[q!]\wedge[-1]$ has an
-uncancelled coordinate $\{q,-1\}$ at its largest such prime.
+uncancelled coordinate $\lbrace q,-1\rbrace$ at its largest such prime.
 The row $[2]\wedge[-1]$ cannot vanish by itself.
 
 It follows that in this family all central sign changes occur
@@ -184,11 +200,13 @@ In a row with $(b_d/p)=1$, either $(a_d/p)=-1$ and the ordinary
 test already fails, or both are $+1$ and only half the central
 choices permit a root. Thus the conditional probability of joint
 success on the pairs is at most
+
 $$
-  2^{-\#\{d\ {\rm in\ pairs}:(b_d/p)=1\}}
-   \prod_{\substack{q\ {\rm retained}\\q!+1\ {\rm square}}}
-                         {\bf1}_{(q!/p)=1}.                      \tag{4}
+2^{-\operatorname{card}\lbrace d\ {\rm in\ pairs}:(b_d/p)=1\rbrace}
+   \prod_{\substack{q\ {\rm retained}\cr q!+1\ {\rm square}}}
+                         {\bf1} _ {(q!/p)=1}.                      \tag{4}
 $$
+
 The extra factor is necessary because $a_{q+1}$ then has class
 $[q!]$. This holds on each nonempty fiber of the abelian data by
 (3), with no assumption that the quadratic inputs are independent.
@@ -236,10 +254,12 @@ One can use **both** rows of a pair. In the fixed-window limiting
 law the number of retained pairs with a failure stochastically
 dominates $\operatorname{Binomial}(r,3/8)$. More precisely if $L$
 counts individual failures in the $2r$ rows, then
+
 $$
-        \mathbb E z^L\le\left(\frac{5+2z+z^2}{8}\right)^r
+\mathbb E z^L\le\left(\frac{5+2z+z^2}{8}\right)^r
                      \quad(0\le z\le1),                         \tag{5}
 $$
+
 where $0^0=1$. Indeed the same independent fair coins can be
 assigned to every row, charging a failure for an unfavorable
 coin at a positive $b_d$ symbol. The joint law of these coins is

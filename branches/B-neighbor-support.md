@@ -12,13 +12,13 @@ P2.1 for $10^9$. The estimates below have no effective asymptotic onset.
 
 ### B8.55 A support bound for either normalized neighbor and both outer factors
 
-**Plain statement:** If $k=\omega(d)$ and $S$ is a set of excluded primes, then $n<\mathrm e\, C_k(S)^r$. Take $r=1$ for $d=a,b$, or $r=2$ for $n\ge100$ and $d=t\pm1$ or its half when exactly divisible by two.
+**Plain statement:** If $k=\omega(d)$ and $S$ is a set of excluded primes, then $n<\mathrm e\thinspace C_k(S)^r$. Take $r=1$ for $d=a,b$, or $r=2$ for $n\ge100$ and $d=t\pm1$ or its half when exactly divisible by two.
 
 **Proof idea:** The digit sum in Legendre's formula saves one in $v_p(d)\le(n-1)/(p-1)$. Choose the smallest allowed primes since $\log p/(p-1)$ decreases. Integrate the concave logarithm on centered unit intervals to get $F>n\sqrt{2n/\mathrm e}(n/\mathrm e)^{n-1}$. On the respective ranges $F\le6d^2$ or $F\le768d^4$, and the prefactor exceeds these constants.
 
 ### B8.56 Strict threshold crossings at four cutoffs
 
-**Plain statement:** The first $k$ with $\mathrm e\,C_k(S)^r>10^9$ for $S=\varnothing,\{2\},\{3\},\{2,3\}$ respectively are $3630,6772,5948,11133$ at $r=1$ and $50,89,78,141$ at $r=2$. All 32 cells in the four-cutoff table are strict on both sides.
+**Plain statement:** The first $k$ with $\mathrm e\thinspace C_k(S)^r>10^9$ for $S=\varnothing,\lbrace2\rbrace,\lbrace3\rbrace,\lbrace2,3\rbrace$ respectively are $3630,6772,5948,11133$ at $r=1$ and $50,89,78,141$ at $r=2$. All 32 cells in the four-cutoff table are strict on both sides.
 
 **Computation:** One method uses a prime sieve and a positive series in a reduced natural logarithm argument. The second uses trial division and repeated squaring with outward rounding for binary logarithms. Both compare consecutive prefix products and check the boundary primes. The largest boundary pair is $117989,117991$.
 

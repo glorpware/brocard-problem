@@ -48,9 +48,11 @@
 ## Recovering more of the diagonal
 
 For the rest of this branch fix $B>0$, $0<\gamma\le1/4$. Count Brown indices satisfying
+
 $$
- S_i\le\exp(B(\log i)^{1-\gamma}).
+S_i\le\exp(B(\log i)^{1-\gamma}).
 $$
+
 Use any $k\le L$ of them in $[N,N+N/L]$, and put $\alpha=C L^{-\gamma}$ for a sufficiently large constant. Let $\mu$ give prime $p\le N$ mass $w_p/L$ and write $U=\sum_i Y_i$, $V=\sum_i s_i$ over the chosen indices. See [the four-index argument](../docs/research/2026-12-11-four-motion.md) for the ratio constraint and [the higher-product argument](../docs/research/2026-12-11-high-motion.md) for general tuple sizes.
 
 ### C10.22 Higher products of the moving signs
@@ -137,7 +139,7 @@ Now choose one factor $A$ at $n-h$ and one $B$ at $n$, both Brown indices, $h\ge
 
 ## Small reciprocal weight after common exceptions
 
-For the next three entries, take $L=\log N$ and a Brown index $i\in[N,N+N/(100L)]$. Write $d_i$ for the squarefree part of either neighbor of $i!/4$, chosen separately at each index, and $W(S)=\sum_{p\in S}\log p/p$. Allow a common exceptional set $\Omega$ of primes through $N$, and write $R_i=\{p\le N:p\mid d_i\}\setminus\Omega$. See [the proof](../docs/research/2026-12-11-diffuse-labels.md).
+For the next three entries, take $L=\log N$ and a Brown index $i\in[N,N+N/(100L)]$. Write $d_i$ for the squarefree part of either neighbor of $i!/4$, chosen separately at each index, and $W(S)=\sum_{p\in S}\log p/p$. Allow a common exceptional set $\Omega$ of primes through $N$, and write $R_i=\lbrace p\le N:p\mid d_i\rbrace\setminus\Omega$. See [the proof](../docs/research/2026-12-11-diffuse-labels.md).
 
 ### C10.34 A common exceptional set and individual sparse errors
 

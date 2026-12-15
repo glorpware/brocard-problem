@@ -49,25 +49,31 @@ The divisibility input is established in V1.5.
 **Plain statement:** Give each prime $p\le n$ weight $e_p\log p/\log F$,
 where $e_p=v_p(F)$. Write $c_p=v_p(B)$. For any fixed subset $S$ of the
 nonnegative integers,
+
 $$
- \lim_{n\to\infty}\frac1{\log F}
+\lim_{n\to\infty}\frac1{\log F}
  \sum_{c_p\in S} e_p\log p
  =\sum_{j\ge1}\frac{1}{j(j+1)2^j}
  \sum_{r\in S\cap[0,j]}\binom jr.
 $$
+
 In particular, for $W=\prod_{p\mid B}p^{e_p}$,
+
 $$
- \log W/\log F\to\log 2,\qquad
+\log W/\log F\to\log 2,\qquad
  \Pr(c_p\text{ odd})\to1/2,\qquad
  \Pr(c_p=2)\to 3/2-2\log2.
 $$
+
 The probability notation refers solely to the indicated finite weights.
 
 **Proof idea:** By Legendre's formula,
+
 $$
- c_p=\sum_{i\ge1}\left(\lfloor n/p^i\rfloor-2\lfloor h/p^i\rfloor\right)
- =\sum_{i\ge1}{\bf1}_{\{n/(2p^i)\}\ge1/2}.
+c_p=\sum_{i\ge1}\left(\lfloor n/p^i\rfloor-2\lfloor h/p^i\rfloor\right)
+ =\sum_{i\ge1}{\bf1} _ {\lbrace n/(2p^i)\rbrace\ge1/2}.
 $$
+
 For even $n$ these are the carries when adding $h+h$ in base $p$.
 For odd $n$ the additional factor $n$ matters. The identity counts odd
 quotients for **both** parities, including primes dividing $n$.
@@ -75,7 +81,7 @@ quotients for **both** parities, including primes dividing $n$.
 Fix $1/(j+1)<a<b<1/j$. On $n^a<p\le n^b$ precisely the first $j$
 quotients can contribute. Use the weighted box equidistribution proved in
 [A11.3, §§4–5](../docs/research/A11-block-mass.md#4-weighted-equidistribution-on-one-fixed-band)
-for the vector $(\{n/(2p^i)\})_{i=1}^j$. The input is
+for the vector $(\lbrace n/(2p^i)\rbrace) _ {i=1}^j$. The input is
 [Sander (1992), Theorem 2, p. 13, conventions p. 2](https://d-nb.info/1211032906/34#page=13).
 The proof there before grouping boxes by XOR works for every fixed union of
 boxes. In detail, each fixed nonzero frequency has a first nonzero entry
@@ -97,10 +103,12 @@ $1/(J+1)+o(1)$. Now send $J$ to infinity. This argument needs no
 equidistribution estimate with a growing dimension.
 
 For $0\le z<1$ the limiting generating function is
+
 $$
- \sum_{j\ge1}\frac{((1+z)/2)^j}{j(j+1)}
+\sum_{j\ge1}\frac{((1+z)/2)^j}{j(j+1)}
  =1+\frac{1-z}{1+z}\log\frac{1-z}{2}.
 $$
+
 Evaluate at zero and extract the quadratic coefficient. Exactly half the
 boxes in every band have odd count. The distinction between the mass
 of all factorial powers supported on $B$ and $\log B=O(n)$ is essential.
@@ -183,11 +191,13 @@ it is a power of two. Write its unique positive norm-one square root as
 $x+y\sqrt D$. Then $F=4x^2Dy^2$ and $s=2xy$.
 All odd-exponent blocks divide $Dy^2$ except for the possible loss of a
 factor 4 at 2, because $x$ is coprime to $Dy^2=x^2-1$. Thus
+
 $$
- W_D/4\le Dy^2<\sqrt F,
+W_D/4\le Dy^2<\sqrt F,
  \qquad
  \sum_{p\nmid D}v_p(y^2)\log p=o(\log F).
 $$
+
 Indeed the latter sum is at most $\log(4Dy^2/W_D)$.
 
 Choose $\max(1/3,1/2-\eta)<a<b<1/2$. Among $n^a<p\le n^b$,
@@ -213,8 +223,9 @@ as $n=7$ demonstrates. No inference to the maximal order follows.
 
 **Plain statement:** For every prime $p$ and integer cutoff $b$ above
 $\lfloor\log_p n\rfloor$ with $n\ge1$,
+
 $$
- v_p(n!)=2v_p(\lfloor n/2\rfloor!)+
+v_p(n!)=2v_p(\lfloor n/2\rfloor!)+
  \sum_{1\le i<b}\big(\lfloor n/p^i\rfloor\bmod 2\big).
 $$
 

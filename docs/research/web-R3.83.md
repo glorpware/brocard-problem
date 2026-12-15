@@ -86,131 +86,155 @@ No new individual Brown index or finite interval is excluded.
 ## 1. The common model
 
 For integers
-\[
- j\ge k+2,\qquad k\ge5,\qquad j\le2k                         \tag{1.1}
-\]
+
+$$
+j\ge k+2,\qquad k\ge5,\qquad j\le2k                         \tag{1.1}
+$$
+
 put
-\[
- M=\frac{j!}{4},\qquad F=(j-1)!,\qquad
- {\cal P}=\{p:k<p\le j,\ p\text{ prime}\},
+
+$$
+M=\frac{j!}{4},\qquad F=(j-1)!,\qquad
+ {\cal P}=\lbrace p:k<p\le j,\ p\text{ prime}\rbrace,
  \qquad Q=\prod_{p\in{\cal P}}p,\qquad U=M/Q.                 \tag{1.2}
-\]
-An empty product is one. Every prime in \({\cal P}\) is odd and exceeds
-\(j/2\), so its factorial exponent is exactly one. These are the new primes.
+$$
+
+An empty product is one. Every prime in ${\cal P}$ is odd and exceeds
+$j/2$, so its factorial exponent is exactly one. These are the new primes.
 Every prime factor of U is at most k, and U contains its complete block
 from M. Define
-\[
- b_p=j-p,\qquad
+
+$$
+b_p=j-p,\qquad
  d=\max_{p\in{\cal P}}b_p\quad({\cal P}\ne\varnothing),
  \qquad d=0\quad({\cal P}=\varnothing),
-\]
-\[
- D=\frac{d!}{\gcd(4,d!)},\qquad
+$$
+
+$$
+D=\frac{d!}{\gcd(4,d!)},\qquad
  c_p=\frac{4D}{b_p!}\frac Qp,\qquad
  A(S)=\sum_{p\in S}c_p,\qquad
- E(S)=\sum_{p\in S}\frac4{p\,b_p!},\quad E_*=E({\cal P}).
+ E(S)=\sum_{p\in S}\frac4{p\thinspace b_p!},\quad E_\ast=E({\cal P}).
                                                                \tag{1.3}
-\]
-Thus \(A(S)=DQE(S)\). All c_p are positive integers. Since every new
+$$
+
+Thus $A(S)=DQE(S)$. All c_p are positive integers. Since every new
 prime is odd, all the offsets have the same parity.
 
-For an odd integer r set \(x=(r-1)/2\). Then
-\[
- j!\mid r^2-1\quad\Longleftrightarrow\quad M\mid x(x+1).
+For an odd integer r set $x=(r-1)/2$. Then
+
+$$
+j!\mid r^2-1\quad\Longleftrightarrow\quad M\mid x(x+1).
                                                                \tag{1.4}
-\]
+$$
+
 Coprimality of x and x+1 makes each full block of M belong entirely to
 one of them. Its pronic residue is respectively 0 or -1.
 
-An oriented prefix is a residue \(a\bmod k!\) satisfying
-\[
- a^2\equiv1\pmod{k!},\qquad
+An oriented prefix is a residue $a\bmod k!$ satisfying
+
+$$
+a^2\equiv1\pmod{k!},\qquad
  a\equiv1\text{ or }-1\pmod{2^{v_2(k!)}}.                   \tag{1.5}
-\]
+$$
+
 The second condition excludes the two exceptional dyadic roots. Exactly
 these prefixes can extend to roots modulo j! in the range (1.1).
 
 For such a prefix let z be the unique residue modulo U whose residue on
 each old block is 0 if the corresponding sign of a is positive and -1 if
-it is negative. At an odd prime use \(a\bmod p\); at two use \(a\bmod4\).
+it is negative. At an odd prime use $a\bmod p$; at two use $a\bmod4$.
 Let
-\[
- 0\le v<U,\qquad vQ\equiv z\pmod U,\qquad \beta=v/U.        \tag{1.6}
-\]
+
+$$
+0\le v<U,\qquad vQ\equiv z\pmod U,\qquad \beta=v/U.        \tag{1.6}
+$$
+
 These quantities depend only on the prefix and the two factorial levels.
 
 ### Lemma 1.1: normalization and dyadic precision
 
-In this model, \(\gcd(D,Q)=1\), \(D\mid U\), and (1.5) is the exact
-liftability condition. Among integers r satisfying \(j!\mid r^2-1\),
+In this model, $\gcd(D,Q)=1$, $D\mid U$, and (1.5) is the exact
+liftability condition. Among integers r satisfying $j!\mid r^2-1$,
 the prescribed old-block pronic assignments are equivalent to the
-oriented prefix condition \(r\equiv a\bmod k!\).
+oriented prefix condition $r\equiv a\bmod k!$.
 
-**Proof.** Every prime factor of D is at most \(d<k\), whereas new
-primes exceed k. Hence \(\gcd(D,Q)=1\). The product of the consecutive
-integers \(d+1,\ldots,j\) has length at least \(k+1\ge6\), so it is
-divisible by four. Consequently \(4D\mid j!\), whence \(D\mid M\)
-and \(D\mid U\).
+**Proof.** Every prime factor of D is at most $d<k$, whereas new
+primes exceed k. Hence $\gcd(D,Q)=1$. The product of the consecutive
+integers $d+1,\ldots,j$ has length at least $k+1\ge6$, so it is
+divisible by four. Consequently $4D\mid j!$, whence $D\mid M$
+and $D\mid U$.
 
 For odd p, the two factors r-1,r+1 have gcd dividing two. Thus
-\(p^e\mid r^2-1\) implies \(r\equiv1\) or \(-1\bmod p^e\).
+$p^e\mid r^2-1$ implies $r\equiv1$ or $-1\bmod p^e$.
 A sign fixes the complete old odd-prime precision at either level.
 
-Put \(B_2=v_2(j!)\), \(e=v_2(k!)\). Since at least two successive factors
-were added, \(B_2\ge e+1\). An odd root modulo \(2^{B_2}\) has one of
+Put $B_2=v_2(j!)$, $e=v_2(k!)$. Since at least two successive factors
+were added, $B_2\ge e+1$. An odd root modulo $2^{B_2}$ has one of
 r-1,r+1 of valuation exactly one and the other of valuation at least
-\(B_2-1\). Its sign modulo four therefore fixes its residue modulo
-\(2^{B_2-1}\), hence modulo \(2^e\). In pronic coordinates it fixes
-the full block \(2^{B_2-2}\) of M. This proves the necessary dyadic
+$B_2-1$. Its sign modulo four therefore fixes its residue modulo
+$2^{B_2-1}$, hence modulo $2^e$. In pronic coordinates it fixes
+the full block $2^{B_2-2}$ of M. This proves the necessary dyadic
 condition and the full prefix implication.
 
 Conversely prescribe 0 or -1 on every old block according to a, and
 choose either value at every new prime. The Chinese remainder theorem
 gives x modulo M. Equation (1.4) gives a root r, and the preceding
-precision argument gives \(r\equiv a\bmod k!\). The inverse of Q in
-(1.6) exists because \(\gcd(Q,U)=1\). \(\square\)
+precision argument gives $r\equiv a\bmod k!$. The inverse of Q in
+(1.6) exists because $\gcd(Q,U)=1$. $\square$
 
-This proof uses the dyadic block of \(j!/4\). It does not retain a
+This proof uses the dyadic block of $j!/4$. It does not retain a
 full block from j! after dividing a signed difference by two.
 
 ## 2. An exact reconstruction theorem
 
-Let c be real and let \(\delta>0\). We seek roots in the interval
-\[
-             c\le\frac{r-1}{2M}<c+\delta.                \tag{2.1}
-\]
-The short positive roots in R3.83 correspond exactly to \(c=0\) and
-\(\delta=2/j\): because F is even and x is integral,
-\[
- 0\le x/M<2/j
+Let c be real and let $\delta>0$. We seek roots in the interval
+
+$$
+c\le\frac{r-1}{2M}<c+\delta.                \tag{2.1}
+$$
+
+The short positive roots in R3.83 correspond exactly to $c=0$ and
+$\delta=2/j$: because F is even and x is integral,
+
+$$
+0\le x/M<2/j
  \quad\Longleftrightarrow\quad 1\le r=2x+1<F.             \tag{2.2}
-\]
+$$
 
 ### Theorem 2.1: one carry, one bulk assignment, at most four candidates
 
 Assume (1.1), fix a liftable prefix a, and suppose
-\[
-                         D(E_*+\delta)<1.              \tag{2.3}
-\]
+
+$$
+D(E_\ast+\delta)<1.              \tag{2.3}
+$$
+
 There is at most one integer u in
-\[
- D\beta-D(c+\delta)<u\le D\beta-Dc+DE_* .                 \tag{2.4}
-\]
+
+$$
+D\beta-D(c+\delta)<u\le D\beta-Dc+DE_\ast .                 \tag{2.4}
+$$
+
 If there is none, the prefix has no root in (2.1).
 
 If u exists, the roots in (2.1) with prefix a are exactly
-\[
- \boxed{\quad r=2X(S,u)+1,\qquad
+
+$$
+\boxed{\quad r=2X(S,u)+1,\qquad
  X(S,u)=vQ+\frac UD\bigl(A(S)-uQ\bigr),\qquad
  S\subseteq{\cal P},\quad}                               \tag{2.5}
-\]
+$$
+
 subject to the two exact conditions
-\[
- A(S)\equiv uQ\pmod D,\qquad
+
+$$
+A(S)\equiv uQ\pmod D,\qquad
  c\le\beta-\frac uD+E(S)<c+\delta.                       \tag{2.6}
-\]
-The subset \(S\cap\{p:b_p\ge3\}\) is uniquely determined if it exists.
-It is recoverable from \(uQ\bmod D\) by the powers of two and three
+$$
+
+The subset $S\cap\lbrace p:b_p\ge3\rbrace$ is uniquely determined if it exists.
+It is recoverable from $uQ\bmod D$ by the powers of two and three
 in Section 3, followed by a full compatibility check modulo D.
 
 The remaining primes have offsets 0, 1 and 2. There are at most two
@@ -218,76 +242,89 @@ of them. Thus (2.5) leaves at most four candidates before the interval
 test, without enumerating the other sign choices.
 
 The congruence in (2.6) is an **old-residue compatibility condition**.
-Every X in (2.5) is already an integer, since \(D\mid U\).
+Every X in (2.5) is already an integer, since $D\mid U$.
 
 **Proof.** Pairing inverse nonzero residues modulo p proves Wilson's
-theorem. Since \(j=p+b_p\), it gives
-\[
- \frac{j!}{p}=(p-1)!(p+1)\cdots(p+b_p)\equiv-b_p!\pmod p,
+theorem. Since $j=p+b_p$, it gives
+
+$$
+\frac{j!}{p}=(p-1)!(p+1)\cdots(p+b_p)\equiv-b_p!\pmod p,
  \qquad
-                    \frac{4M}{p\,b_p!}\equiv-1\pmod p. \tag{2.7}
-\]
-The last expression is an integer: \(p>b_p\), and the factorial
-after removal of p remains divisible by \(b_p!\).
+                    \frac{4M}{p\thinspace b_p!}\equiv-1\pmod p. \tag{2.7}
+$$
+
+The last expression is an integer: $p>b_p$, and the factorial
+after removal of p remains divisible by $b_p!$.
 
 Suppose x comes from a root with the specified prefix. Let S be the
-new primes where \(x\equiv-1\bmod p\), and put
-\[
-               W(S)=ME(S)=\sum_{p\in S}\frac{4M}{p\,b_p!}.
-\]
+new primes where $x\equiv-1\bmod p$, and put
+
+$$
+W(S)=ME(S)=\sum_{p\in S}\frac{4M}{p\thinspace b_p!}.
+$$
+
 At a new prime W has the same residue as x by (2.7).
-Also \(U\mid x-vQ\) and \(DW=UA(S)\). Consequently
-\(D(x-vQ-W)\) is divisible by U and Q, hence by M. For the integer
-\(u=-D(x-vQ-W)/M\) we obtain
-\[
-                     x/M=\beta-u/D+E(S).               \tag{2.8}
-\]
-The interval condition and \(0\le E(S)\le E_*\) give (2.4).
+Also $U\mid x-vQ$ and $DW=UA(S)$. Consequently
+$D(x-vQ-W)$ is divisible by U and Q, hence by M. For the integer
+$u=-D(x-vQ-W)/M$ we obtain
+
+$$
+x/M=\beta-u/D+E(S).               \tag{2.8}
+$$
+
+The interval condition and $0\le E(S)\le E_\ast$ give (2.4).
 Its length is less than one, so u is unique. Multiplying (2.8)
-by M gives (2.5). The old residue \(U\mid x-vQ\) is equivalent
-to \(D\mid A(S)-uQ\).
+by M gives (2.5). The old residue $U\mid x-vQ$ is equivalent
+to $D\mid A(S)-uQ$.
 
 Conversely, choose S satisfying (2.6). The first condition makes
-\(X\equiv z\bmod U\). At a new prime p both vQ and \(uM/D\) vanish.
+$X\equiv z\bmod U$. At a new prime p both vQ and $uM/D$ vanish.
 Equation (2.7) makes X equal to -1 if p is selected and 0 otherwise.
-Thus \(M\mid X(X+1)\). Lemma 1.1 gives the full oriented prefix,
+Thus $M\mid X(X+1)$. Lemma 1.1 gives the full oriented prefix,
 and the second condition gives the exact interval.
-Bulk-sign uniqueness is proved in Section 3. \(\square\)
+Bulk-sign uniqueness is proved in Section 3. $\square$
 
 The possible carry is
-\(\lfloor D\beta-Dc+DE_*\rfloor\); it remains to check the strict
+$\lfloor D\beta-Dc+DE_\ast\rfloor$; it remains to check the strict
 lower endpoint in (2.4). This is an exact rational-interval test when
 c and delta are rational.
 
 ## 3. Why the bulk signs are recoverable
 
 Let
-\[
- {\cal H}=\{p\in{\cal P}:b_p\ge3\},\qquad
+
+$$
+{\cal H}=\lbrace p\in{\cal P}:b_p\ge3\rbrace,\qquad
  {\cal L}={\cal P}\setminus{\cal H},\qquad h=|{\cal H}|.
-\]
+$$
 
 ### Theorem 3.1: injective factorial subset residues
 
 The map
-\[
-       S\subseteq{\cal H}\longmapsto A(S)\bmod D           \tag{3.1}
-\]
+
+$$
+S\subseteq{\cal H}\longmapsto A(S)\bmod D           \tag{3.1}
+$$
+
 is injective. Every coefficient with offset at most two is divisible
 by D. Consequently the exact set of compatible carry residues is
-\[
- {\cal C}=\{Q^{-1}A(S)\bmod D:S\subseteq{\cal H}\},
+
+$$
+{\cal C}=\lbrace Q^{-1}A(S)\bmod D:S\subseteq{\cal H}\rbrace,
  \qquad                         \boxed{|{\cal C}|=2^h}. \tag{3.2}
-\]
-The inverse is in \(\mathbb Z/D\mathbb Z\); for \(D=1\) use the
+$$
+
+The inverse is in $\mathbb Z/D\mathbb Z$; for $D=1$ use the
 one-element residue ring.
 
-**Proof.** Put \(e=v_2(D)\). If \(b_p\ge4\), then
-\[
-          v_2(c_p)=e+2-v_2(b_p!),\qquad 0\le v_2(c_p)<e.
+**Proof.** Put $e=v_2(D)$. If $b_p\ge4$, then
+
+$$
+v_2(c_p)=e+2-v_2(b_p!),\qquad 0\le v_2(c_p)<e.
                                                                \tag{3.3}
-\]
-Here Q/p is odd. The offsets have the same parity, and \(v_2(b!)\)
+$$
+
+Here Q/p is odd. The offsets have the same parity, and $v_2(b!)$
 strictly increases when b increases by at least two. The valuations
 in (3.3) are therefore distinct. Coefficients at offsets at most
 three all have 2-adic valuation at least e.
@@ -296,25 +333,27 @@ If two subsets differ at an offset at least four, their differing
 coefficient of least 2-adic valuation is unique. After division by
 that power of two its signed contribution is odd and every other
 contribution is even. The subsets cannot give the same residue
-modulo \(2^e\). Thus all choices at offsets at least four are fixed.
+modulo $2^e$. Thus all choices at offsets at least four are fixed.
 
-Only offset three can remain in \({\cal H}\). If it occurs, then
-\(f=v_3(D)\ge1\) and
-\[
-                         v_3(c_{j-3})=f-1.             \tag{3.4}
-\]
-Adding or removing it changes the residue modulo \(3^f\).
+Only offset three can remain in ${\cal H}$. If it occurs, then
+$f=v_3(D)\ge1$ and
+
+$$
+v_3(c_{j-3})=f-1.             \tag{3.4}
+$$
+
+Adding or removing it changes the residue modulo $3^f$.
 This proves injectivity. At offsets zero, one and two the
-coefficients are \(4D(Q/p),4D(Q/p),2D(Q/p)\), respectively,
+coefficients are $4D(Q/p),4D(Q/p),2D(Q/p)$, respectively,
 so they vanish modulo D. Multiplication by the unit Q preserves
-distinct residues, proving (3.2). \(\square\)
+distinct residues, proving (3.2). $\square$
 
 For reconstruction, process the offsets at least four in decreasing
 order, so the coefficient valuations increase. The bit at the next
 valuation forces the current choice. Before reading it, the residual
 must be divisible by that power of two; otherwise reject it.
-After the last choice the residual must vanish modulo \(2^{v_2(D)}\).
-The residue modulo \(3^{v_3(D)}\) then fixes offset three if present;
+After the last choice the residual must vanish modulo $2^{v_2(D)}$.
+The residue modulo $3^{v_3(D)}$ then fixes offset three if present;
 insufficient divisibility or the third possible residue gives rejection.
 Finally check the entire residual modulo D. The odd factors other
 than three can still reject; binary and ternary recovery alone do not
@@ -322,14 +361,16 @@ guarantee acceptance.
 
 ### Corollary 3.2: an exact sparse set without a probability model
 
-For \(d\ge4\),
-\[
-       \frac{|{\cal C}|}{D}
+For $d\ge4$,
+
+$$
+\frac{|{\cal C}|}{D}
        =\frac{2^h}{D}
-       \le\frac{4\,2^{\lfloor(d-1)/2\rfloor}}{d!}.        \tag{3.5}
-\]
-At most \(\lfloor(d-1)/2\rfloor\) same-parity offsets from 3 through d
-are available, and \(D=d!/4\).
+       \le\frac{4\thinspace2^{\lfloor(d-1)/2\rfloor}}{d!}.        \tag{3.5}
+$$
+
+At most $\lfloor(d-1)/2\rfloor$ same-parity offsets from 3 through d
+are available, and $D=d!/4$.
 
 This counts possible residues of the small carry modulo D. It does
 not count actual factorial prefixes: their carries have not been
@@ -337,15 +378,17 @@ proved uniformly distributed.
 
 ### Corollary 3.3: the largest selected offset is visible in a valuation
 
-If a compatible subset has a largest offset \(b\ge4\), then
-\[
-                   v_2(u)=v_2(D)+2-v_2(b!).             \tag{3.6}
-\]
-If \(2^{v_2(D)}\mid u\), no offset at least four can be selected.
+If a compatible subset has a largest offset $b\ge4$, then
+
+$$
+v_2(u)=v_2(D)+2-v_2(b!).             \tag{3.6}
+$$
+
+If $2^{v_2(D)}\mid u$, no offset at least four can be selected.
 
 **Proof.** The largest selected offset contributes the unique least
-2-adic valuation. Congruence modulo \(2^{v_2(D)}\) preserves this
-smaller valuation, and Q is odd. \(\square\)
+2-adic valuation. Congruence modulo $2^{v_2(D)}$ preserves this
+smaller valuation, and Q is odd. $\square$
 
 The second assertion includes u=0. The first is only asserted when
 the largest selected offset exists, so it does not assign a valuation
@@ -354,78 +397,93 @@ to zero.
 ### Corollary 3.4: exact compatibility counts and carry periodicity
 
 For a fixed integer u, the full subset congruence
-\[
-                         A(S)\equiv uQ\pmod D
-\]
-has exactly \(2^{|\mathcal L|}\) solutions if \(u\bmod D\in\mathcal C\),
+
+$$
+A(S)\equiv uQ\pmod D
+$$
+
+has exactly $2^{|\mathcal L|}$ solutions if $u\bmod D\in\mathcal C$,
 and no solutions otherwise. These are counts before imposing the
 height interval.
 
 For every subset S and integer u,
-\[
-                  X(S,u+D)=X(S,u)-M.                    \tag{3.7}
-\]
+
+$$
+X(S,u+D)=X(S,u)-M.                    \tag{3.7}
+$$
+
 In particular, the high-offset assignment determined by a compatible
 carry depends only on its residue modulo D. The interval selects the
 absolute integer carry; an oriented prefix alone need not determine
 the high-offset assignment across different height intervals.
 
 **Proof.** Theorem 3.1 makes the map from high-offset subsets to residues
-injective. The definition of \(\mathcal C\) therefore supplies exactly one
+injective. The definition of $\mathcal C$ therefore supplies exactly one
 such subset in the compatible case. Every coefficient at an offset
 zero, one or two is divisible by D, so the low-offset choices are
 independent and unrestricted by this congruence. There are
-\(2^{|\mathcal L|}\) of them. Subtracting the two expressions in (2.5)
-gives \(-(U/D)DQ=-M\), proving (3.7). \(\square\)
+$2^{|\mathcal L|}$ of them. Subtracting the two expressions in (2.5)
+gives $-(U/D)DQ=-M$, proving (3.7). $\square$
 
 ## 4. The original factorial lag guarantees a unique carry
 
 Impose the hypotheses of R3.83:
-\[
- k\ge5,\quad t\ge1,\quad j=k+t+1\ge9,\quad
+
+$$
+k\ge5,\quad t\ge1,\quad j=k+t+1\ge9,\quad
                          k>\frac83t!.                  \tag{4.1}
-\]
-They imply \(j\le2k\) and \(d\le t\).
+$$
+
+They imply $j\le2k$ and $d\le t$.
 
 ### Lemma 4.1: a strict width bound
 
 Under (4.1),
-\[
-                         D(E_*+2/j)<1.                 \tag{4.2}
-\]
+
+$$
+D(E_\ast+2/j)<1.                 \tag{4.2}
+$$
 
 **Proof.** A set of nonnegative offsets of one parity has reciprocal
-factorial sum less than \(8/5\). For even offsets the first two terms
-sum to \(3/2\), and
-\[
- \sum_{\ell\ge4}\frac1{\ell!}
- \le\frac1{24}\sum_{r\ge0}5^{-r}=\frac5{96}.
-\]
-For odd offsets the initial sum is \(1+1/6\), and the same tail suffices.
+factorial sum less than $8/5$. For even offsets the first two terms
+sum to $3/2$, and
 
-If \(d\ge4\), then \(D=d!/4\), every new prime exceeds k, and
-\[
- D(E_*+2/j)
+$$
+\sum_{\ell\ge4}\frac1{\ell!}
+ \le\frac1{24}\sum_{r\ge0}5^{-r}=\frac5{96}.
+$$
+
+For odd offsets the initial sum is $1+1/6$, and the same tail suffices.
+
+If $d\ge4$, then $D=d!/4$, every new prime exceeds k, and
+
+$$
+D(E_\ast+2/j)
  <\frac{d!}{k+1}\left(\frac85+\frac12\right)
  <\frac{63}{80}<1.
-\]
-Here \(d!\le t!<3k/8\).
+$$
 
-If \(d=3\), then \(D=3\), t is at least three, and j is even and at
+Here $d!\le t!<3k/8$.
+
+If $d=3$, then $D=3$, t is at least three, and j is even and at
 least 22. Only offsets one and three are possible. Thus
-\[
- D(E_*+2/j)
+
+$$
+D(E_\ast+2/j)
  \le\frac{12}{j-1}+\frac2{j-3}+\frac6j
  \le\frac47+\frac2{19}+\frac3{11}
  =\frac{1389}{1463}<1.
-\]
-If \(d=2\), then D=1 and
-\[
- E_*+2/j\le6/j+2/(j-2)\le6/9+2/7=20/21<1.
-\]
-If \(d=1\), use \(2/j+4/(j-1)<1\) for \(j\ge9\).
-If \(d=0\), use \(E_*\le4/j\), or \(E_*=0\) if there are no new primes.
-All cases are covered. \(\square\)
+$$
+
+If $d=2$, then D=1 and
+
+$$
+E_\ast+2/j\le6/j+2/(j-2)\le6/9+2/7=20/21<1.
+$$
+
+If $d=1$, use $2/j+4/(j-1)<1$ for $j\ge9$.
+If $d=0$, use $E_\ast\le4/j$, or $E_\ast=0$ if there are no new primes.
+All cases are covered. $\square$
 
 This width proof uses no finite prime enumeration.
 
@@ -434,12 +492,12 @@ This width proof uses no finite prime enumeration.
 Under (4.1), every oriented prefix is treated exactly as follows:
 
 - Reject a nonliftable prefix by (1.5).
-- Form its beta and (2.4) with \(c=0,\delta=2/j\). Reject if there is
+- Form its beta and (2.4) with $c=0,\delta=2/j$. Reject if there is
   no integer in that interval.
 - Check whether the unique carry belongs to the set (3.2). Section 3
   gives the unique bulk assignment if it does.
 - Insert the at most two endpoint-prime choices, retaining exactly the
-  candidates with \(0\le X/M<2/j\).
+  candidates with $0\le X/M<2/j$.
 
 The earlier interval-only necessary test in [R, Section 4, equation (5)]
 does not retain the compatibility condition (3.2). Equations (2.5)--(2.6)
@@ -449,62 +507,74 @@ retain it and give both implications.
 
 ### Theorem 5.1: oriented fibers in any translated short interval
 
-Assume (1.1) and \(D(E_*+2/j)<1\). In any interval
-\[
-             c\le(r-1)/(2M)<c+2/j,                     \tag{5.1}
-\]
+Assume (1.1) and $D(E_\ast+2/j)<1$. In any interval
+
+$$
+c\le(r-1)/(2M)<c+2/j,                     \tag{5.1}
+$$
+
 an oriented prefix has at most two roots. If two occur, j and j-2 are
 both new primes. Every other prime assignment agrees, and the two
 roots have difference
-\[
-                       B=F\frac{j-4}{j-2}.             \tag{5.2}
-\]
+
+$$
+B=F\frac{j-4}{j-2}.             \tag{5.2}
+$$
+
 If either endpoint prime is absent, the fiber has size at most one.
 
 **Proof.** Theorem 2.1 fixes u and every bulk sign. When j is even,
 only offset one is possible among the remaining offsets, and its phase
-increment \(4/(j-1)\) exceeds \(2/j\).
+increment $4/(j-1)$ exceeds $2/j$.
 
 When j is odd, the two possible increments are
-\[
-                         a_0=4/j,\qquad a_2=2/(j-2).
-\]
-Since \(j\ge7\),
-\[
- 0<a_2<a_0<a_0+a_2,\qquad
+
+$$
+a_0=4/j,\qquad a_2=2/(j-2).
+$$
+
+Since $j\ge7$,
+
+$$
+0<a_2<a_0<a_0+a_2,\qquad
  a_2>2/j,\qquad 0<a_0-a_2<2/j.
-\]
-Only the middle two of \(0,a_2,a_0,a_0+a_2\) can lie in one half-open
-interval of length \(2/j\). Both endpoint primes must exist. Their
-exchange changes r by \(2M(a_0-a_2)=B\). \(\square\)
+$$
+
+Only the middle two of $0,a_2,a_0,a_0+a_2$ can lie in one half-open
+interval of length $2/j$. Both endpoint primes must exist. Their
+exchange changes r by $2M(a_0-a_2)=B$. $\square$
 
 More generally, under the hypotheses of Theorem 2.1 the oriented fiber
 is injective if
-\[
-                      \delta\le
+
+$$
+\delta\le
                       \frac{2(j-4)}{j(j-2)}.           \tag{5.3}
-\]
+$$
+
 This is the least possible spacing between distinct remaining phases.
 The half-open interval makes equality safe.
 
 ### Theorem 5.2: R3.83, including identification with the negative prefix
 
-Under (4.1), there are at most two short roots \(1\le r<F\) reducing
-to a fixed residue up to sign modulo k!. For a pair \(s<r\), put
-\[
-                             P=F\frac j{j-2}.
-\]
+Under (4.1), there are at most two short roots $1\le r<F$ reducing
+to a fixed residue up to sign modulo k!. For a pair $s<r$, put
+
+$$
+P=F\frac j{j-2}.
+$$
+
 The complete list of possible collisions is:
 
-| Prefix relation | Root relation | Required new primes | Residues of \((s,r)\) |
+| Prefix relation | Root relation | Required new primes | Residues of $(s,r)$ |
 | --- | --- | --- | --- |
-| \(r\equiv s\) | \(r-s=B\) | j and j-2 | \((1,-1)\) at j; \((-1,1)\) at j-2 |
-| \(r\equiv-s\) | \(r+s=P\) | j-2 | \((-1,-1)\) at j-2 |
-| \(r\equiv-s\) | \(r+s=B\) | j and j-2 | \((-1,-1)\) at j; \((1,1)\) at j-2 |
+| $r\equiv s$ | $r-s=B$ | j and j-2 | $(1,-1)$ at j; $(-1,1)$ at j-2 |
+| $r\equiv-s$ | $r+s=P$ | j-2 | $(-1,-1)$ at j-2 |
+| $r\equiv-s$ | $r+s=B$ | j and j-2 | $(-1,-1)$ at j; $(1,1)$ at j-2 |
 
 The prefix congruences are modulo k!. Every unlisted block has equal
 signs in the first row and opposite signs in the other two rows.
-“New prime” includes \(p>k\), not merely primality.
+“New prime” includes $p>k$, not merely primality.
 
 This is the prior R3.83 statement with its precise collision data,
 reproved in Section 6. In particular the map to prefixes up to sign
@@ -519,27 +589,31 @@ not been recomputed, and no new finite sharpness check is claimed.
 Suppose r is already a short root.
 
 1. If j and j-2 are new primes,
-   \(r\equiv1\bmod j\), \(r\equiv-1\bmod(j-2)\), and \(r+B<F\),
-   then \(r+B\) is a short root with the same prefix.
+   $r\equiv1\bmod j$, $r\equiv-1\bmod(j-2)$, and $r+B<F$,
+   then $r+B$ is a short root with the same prefix.
    The inverse move has the reversed signs and a positive result.
-2. If j-2 is a new prime, \(r\equiv-1\bmod(j-2)\), and
-   \(0<P-r<F\), then \(P-r\) is a short root with the opposite prefix.
+2. If j-2 is a new prime, $r\equiv-1\bmod(j-2)$, and
+   $0<P-r<F$, then $P-r$ is a short root with the opposite prefix.
    This move does not require j to be prime.
 3. If j and j-2 are new primes,
-   \(r\equiv-1\bmod j\), \(r\equiv1\bmod(j-2)\), and
-   \(0<B-r<F\), then \(B-r\) is a short root with the opposite prefix.
+   $r\equiv-1\bmod j$, $r\equiv1\bmod(j-2)$, and
+   $0<B-r<F$, then $B-r$ is a short root with the opposite prefix.
 
 **Proof.** When j and j-2 are new primes, B retains every full old
 prime-power block of j!, including the dyadic block, and every
 unlisted new prime. Wilson's congruence gives
-\[
-                     B\equiv-2\pmod j,\qquad
+
+$$
+B\equiv-2\pmod j,\qquad
                      B\equiv2\pmod{j-2}.
-\]
-For \(p=j-2\), one also has
-\[
-             P=j!/p\equiv-2\pmod p,
-\]
+$$
+
+For $p=j-2$, one also has
+
+$$
+P=j!/p\equiv-2\pmod p,
+$$
+
 and every other full prime-power block of j! divides P.
 These congruences change precisely the signs described in the three
 moves and preserve all full prime-power square-root conditions.
@@ -549,14 +623,16 @@ conditions give positive short roots.
 The assertions about B retaining old blocks use the requirement that
 j itself is a new prime: then the old valuations of F and j! agree.
 For P this requirement is unnecessary. Both B/2 and P/2 are even,
-while roots are odd, so the two sum moves have no fixed root. \(\square\)
+while roots are odd, so the two sum moves have no fixed root. $\square$
 
-For clarity, writing \(C=2F/(j-2)\) gives
-\[
-                              B=F-C,\qquad P=F+C.
-\]
-The height windows for \(r\mapsto r+B\) and \(r\mapsto P-r\) are
-respectively \(r<C\) and \(r>C\); they are disjoint.
+For clarity, writing $C=2F/(j-2)$ gives
+
+$$
+B=F-C,\qquad P=F+C.
+$$
+
+The height windows for $r\mapsto r+B$ and $r\mapsto P-r$ are
+respectively $r<C$ and $r>C$; they are disjoint.
 
 ## 6. Complete proof audit of the signed transfer
 
@@ -565,112 +641,134 @@ multiplicity. The new reconstruction theorem does not assume them.
 
 ### Lemma 6.1: a small signed fraction has only terminal offsets
 
-Assume (4.1). Let \(w\ne0\) be divisible by all old blocks of M and
-have residue \(0,1\) or -1 at each new prime. Set
-\[
- \xi=w/M,\qquad S=\{p\in{\cal P}:p\nmid w\},\qquad
- w\equiv-\sigma_p\pmod p\quad(p\in S),\quad\sigma_p\in\{-1,1\}.
-\]
-If \(|\xi|\le4/j\), then S is nonempty and
-\[
- \boxed{\quad \xi=4\sum_{p\in S}\frac{\sigma_p}{p\,b_p!},
+Assume (4.1). Let $w\ne0$ be divisible by all old blocks of M and
+have residue $0,1$ or -1 at each new prime. Set
+
+$$
+\xi=w/M,\qquad S=\lbrace p\in{\cal P}:p\nmid w\rbrace,\qquad
+ w\equiv-\sigma_p\pmod p\quad(p\in S),\quad\sigma_p\in\lbrace-1,1\rbrace.
+$$
+
+If $|\xi|\le4/j$, then S is nonempty and
+
+$$
+\boxed{\quad \xi=4\sum_{p\in S}\frac{\sigma_p}{p\thinspace b_p!},
        \qquad \max_{p\in S}b_p\le2.\quad}                \tag{6.1}
-\]
+$$
 
-**Proof.** Since \(0<|\xi|<1\), S cannot be empty. For this proof only,
-write \(Q_S=\prod_{p\in S}p\), \(d_S=\max_{p\in S}b_p\), and
-\(D_S=d_S!/\gcd(4,d_S!)\). The integer \(M/Q_S\) divides w, so
-\(Q_S\xi\) is integral. Wilson's congruence gives
-\[
- Q_S\xi\equiv
+**Proof.** Since $0<|\xi|<1$, S cannot be empty. For this proof only,
+write $Q_S=\prod_{p\in S}p$, $d_S=\max_{p\in S}b_p$, and
+$D_S=d_S!/\gcd(4,d_S!)$. The integer $M/Q_S$ divides w, so
+$Q_S\xi$ is integral. Wilson's congruence gives
+
+$$
+Q_S\xi\equiv
  4\sigma_p(Q_S/p)(b_p!)^{-1}\pmod p.
-\]
-With \(E_\sigma=4\sum_{p\in S}\sigma_p/(p\,b_p!)\), clearing
-denominators and then dividing by \(Q_S\) yields
-\[
-                          D_S(\xi-E_\sigma)\in\mathbb Z. \tag{6.2}
-\]
+$$
 
-We show \(D_S(|\xi|+|E_\sigma|)<1\).
+With $E_\sigma=4\sum_{p\in S}\sigma_p/(p\thinspace b_p!)$, clearing
+denominators and then dividing by $Q_S$ yields
 
-If \(d_S\ge4\), the parity sum from Lemma 4.1 gives
-\[
- D_S(|\xi|+|E_\sigma|)
+$$
+D_S(\xi-E_\sigma)\in\mathbb Z. \tag{6.2}
+$$
+
+We show $D_S(|\xi|+|E_\sigma|)<1$.
+
+If $d_S\ge4$, the parity sum from Lemma 4.1 gives
+
+$$
+D_S(|\xi|+|E_\sigma|)
  <\frac{13d_S!}{5(k+1)}<\frac{39}{40}.
-\]
-If \(d_S=3\), then \(D_S=3\), j is even and \(j\ge22\).
-For \(j\ge28\),
-\[
- |\xi|+|E_\sigma|
+$$
+
+If $d_S=3$, then $D_S=3$, j is even and $j\ge22$.
+For $j\ge28$,
+
+$$
+|\xi|+|E_\sigma|
  \le4/28+4/27+2/75<1/3.
-\]
+$$
+
 For the smaller boundary, the compositeness identities
-\(21=3\cdot7\) and \(25=5^2\) show that the possible offsets one
-and three cannot both occur at even \(22\le j<28\).
+$21=3\cdot7$ and $25=5^2$ show that the possible offsets one
+and three cannot both occur at even $22\le j<28$.
 Since offset three occurs, it is alone, and
-\[
- |\xi|+|E_\sigma|\le4/22+2/57<1/3.
-\]
+
+$$
+|\xi|+|E_\sigma|\le4/22+2/57<1/3.
+$$
+
 These are boundary identities, not a numerical search.
 
-If \(d_S=2\), then D_S=1 and j is odd. For \(j\ge11\),
-\[
- |\xi|+|E_\sigma|\le8/j+2/(j-2)\le94/99<1.
-\]
-At the remaining boundary \(j=9=3^2\), offset zero is absent,
-giving \(4/9+2/7<1\). Finally, if \(d_S\le1\), only one term occurs,
-and \(4/j+4/(j-1)\le17/18<1\).
+If $d_S=2$, then D_S=1 and j is odd. For $j\ge11$,
+
+$$
+|\xi|+|E_\sigma|\le8/j+2/(j-2)\le94/99<1.
+$$
+
+At the remaining boundary $j=9=3^2$, offset zero is absent,
+giving $4/9+2/7<1$. Finally, if $d_S\le1$, only one term occurs,
+and $4/j+4/(j-1)\le17/18<1$.
 
 Equation (6.2) is therefore an integer of absolute value less than
-one, so \(\xi=E_\sigma\). But \(Q_SE_\sigma\) must be integral.
+one, so $\xi=E_\sigma$. But $Q_SE_\sigma$ must be integral.
 It equals
-\[
- \frac4{d_S!}\sum_{p\in S}
+
+$$
+\frac4{d_S!}\sum_{p\in S}
        \sigma_p\frac{Q_S}{p}\frac{d_S!}{b_p!}.           \tag{6.3}
-\]
-If \(d_S\ge4\), the summand with maximal offset is odd and every
-other summand is even, since its offset is at most \(d_S-2\).
-As \(8\mid d_S!\), (6.3) is not an integer. If \(d_S=3\), the
+$$
+
+If $d_S\ge4$, the summand with maximal offset is odd and every
+other summand is even, since its offset is at most $d_S-2$.
+As $8\mid d_S!$, (6.3) is not an integer. If $d_S=3$, the
 maximal-offset summand is a unit modulo three and the only other
 possible summand is divisible by three; again (6.3) is not integral.
-Thus \(d_S\le2\). \(\square\)
+Thus $d_S\le2$. $\square$
 
 ### Proof of Theorem 5.2
 
-For \(s<r\) with the same earlier prefix, take \(w=(r-s)/2\);
-for opposite prefixes, take \(w=(r+s)/2\). Lemma 1.1 shows that
+For $s<r$ with the same earlier prefix, take $w=(r-s)/2$;
+for opposite prefixes, take $w=(r+s)/2$. Lemma 1.1 shows that
 every full old block of M divides w. At a new prime its residue
-is \(0,1\) or -1. The normalized size is respectively
-\[
-                     0<w/M<2/j,\qquad 0<w/M<4/j.
-\]
+is $0,1$ or -1. The normalized size is respectively
+
+$$
+0<w/M<2/j,\qquad 0<w/M<4/j.
+$$
+
 Lemma 6.1 applies.
 
-Offset one alone gives a positive value \(4/(j-1)>4/j\), impossible.
-Offset zero alone gives \(4/j\), also excluded by the strict bounds.
-Offset two alone gives \(2/(j-2)>2/j\); it is possible only for a
-sum, yielding \(r+s=P\).
+Offset one alone gives a positive value $4/(j-1)>4/j$, impossible.
+Offset zero alone gives $4/j$, also excluded by the strict bounds.
+Offset two alone gives $2/(j-2)>2/j$; it is possible only for a
+sum, yielding $r+s=P$.
 
 With offsets zero and two both present, the only positive signed
-sum below \(4/j\) is
-\[
-                           4/j-2/(j-2).
-\]
-This yields \(r-s=B\) or \(r+s=B\). Reading the residues of the
+sum below $4/j$ is
+
+$$
+4/j-2/(j-2).
+$$
+
+This yields $r-s=B$ or $r+s=B$. Reading the residues of the
 halved difference or sum gives exactly the table in Theorem 5.2.
 
 It remains to exclude three roots. A represented prefix a is a unit
-modulo k!, so \(a\not\equiv-a\bmod k!\), because \(k!>2\).
+modulo k!, so $a\not\equiv-a\bmod k!$, because $k!>2$.
 Three roots cannot lie in one orientation: all three positive
-pairwise differences would equal B. If \(u<v\) lie in one orientation
-and z in the other, then \(v-u=B\), while both \(z+u,z+v\) lie in
-\(\{B,P\}\). Their positive difference would be P-B. But for \(j\ge9\),
-\[
-                         0<P-B=\frac{4F}{j-2}<B.
-\]
+pairwise differences would equal B. If $u<v$ lie in one orientation
+and z in the other, then $v-u=B$, while both $z+u,z+v$ lie in
+$\lbrace B,P\rbrace$. Their positive difference would be P-B. But for $j\ge9$,
+
+$$
+0<P-B=\frac{4F}{j-2}<B.
+$$
+
 This is impossible. There are at most two roots. The stated
 injectivity corollaries follow from the same collision list.
-\(\square\)
+$\square$
 
 ## 7. A finite concentration bound, with its quantifiers visible
 
@@ -680,125 +778,148 @@ It does not assume randomness of small factorial representatives.
 
 ### Theorem 7.1: concentration of exact binary residue sums
 
-Write \(e(z)=\exp(2\pi iz)\) and \(\operatorname{sinc}(z)=\sin(z)/z\),
+Write $e(z)=\exp(2\pi iz)$ and $\operatorname{sinc}(z)=\sin(z)/z$,
 with value one at zero. Suppose
-\[
- Y=c_0+\sum_{i=1}^{m}\varepsilon_i u_i/q_i\pmod1,
+
+$$
+Y=c_0+\sum_{i=1}^{m}\varepsilon_i u_i/q_i\pmod1,
  \quad m\ge1,\quad q_i\ge2,\quad \gcd(u_i,q_i)=1,
-\]
-where the bits \(\varepsilon_i\) are independent and uniform on
-\(\{0,1\}\). Put \(\overline q=m^{-1}\sum_iq_i\).
-For a circular interval I of length \(0<\delta\le1\), choose an integer
+$$
+
+where the bits $\varepsilon_i$ are independent and uniform on
+$\lbrace0,1\rbrace$. Put $\overline q=m^{-1}\sum_iq_i$.
+For a circular interval I of length $0<\delta\le1$, choose an integer
 T at least one such that
-\[
-                  2T-1\le\min_iq_i,\qquad T\delta\le1.
-\]
+
+$$
+2T-1\le\min_iq_i,\qquad T\delta\le1.
+$$
+
 Then
-\[
- \boxed{\quad
+
+$$
+\boxed{\quad
  \Pr(Y\in I)\le
- \min\left\{1,\,
+ \min\left\lbrace1,\thinspace
  \frac{1+\overline q\sqrt{2/(\pi m)}}
-      {T\,\operatorname{sinc}^2(\pi T\delta/2)}
-       \right\}.\quad}                                  \tag{7.1}
-\]
+      {T\thinspace\operatorname{sinc}^2(\pi T\delta/2)}
+       \right\rbrace.\quad}                                  \tag{7.1}
+$$
+
 The moduli need not be pairwise coprime in this abstract statement.
 Additional independent bits may be conditioned on first.
 
 **Proof.** Use the nonnegative Fejer polynomial
-\[
- K_T(z)=\frac1T\left|\sum_{\ell=0}^{T-1}e(\ell z)\right|^2
+
+$$
+K_T(z)=\frac1T\left|\sum_{\ell=0}^{T-1}e(\ell z)\right|^2
        =\sum_{|a|<T}(1-|a|/T)e(az).
-\]
-If \(c_I\) is the center of I, membership gives a representative
-\(|z|=|Y-c_I|\le\delta/2\). Concavity of sine on
-\([0,\pi T\delta/2]\), together with \(|\sin(\pi z)|\le\pi|z|\),
+$$
+
+If $c_I$ is the center of I, membership gives a representative
+$|z|=|Y-c_I|\le\delta/2$. Concavity of sine on
+$[0,\pi T\delta/2]$, together with $|\sin(\pi z)|\le\pi|z|$,
 gives
-\[
- K_T(z)=\frac{\sin^2(\pi Tz)}{T\sin^2(\pi z)}
+
+$$
+K_T(z)=\frac{\sin^2(\pi Tz)}{T\sin^2(\pi z)}
        \ge T\operatorname{sinc}^2(\pi T\delta/2).
-\]
+$$
+
 The value at zero follows by continuity.
 
 Independence is exact here:
-\[
- \left|\mathbb E e(aY)\right|
+
+$$
+\left|\mathbb E e(aY)\right|
  =\prod_{i=1}^m|\cos(\pi a u_i/q_i)|
  \le\frac1m\sum_{i=1}^m|\cos(\pi a u_i/q_i)|^m.
-\]
-For each i the residues \(au_i\bmod q_i\), \(|a|<T\), are distinct.
-For \(0\le y<\pi/2\), differentiation gives
-\(\log\cos y\le-y^2/2\), since \(\tan y\ge y\).
+$$
+
+For each i the residues $au_i\bmod q_i$, $|a|<T$, are distinct.
+For $0\le y<\pi/2$, differentiation gives
+$\log\cos y\le-y^2/2$, since $\tan y\ge y$.
 Pairing residues according to their distance from zero and comparing
 a decreasing Gaussian sum with its integral yields
-\[
- \begin{aligned}
+
+$$
+\begin{aligned}
  \sum_{|a|<T}|\cos(\pi a u_i/q_i)|^m
  &\le\sum_{b\bmod q_i}|\cos(\pi b/q_i)|^m\\
  &\le1+2\sum_{h\ge1}
              \exp\left(-\frac{\pi^2m h^2}{2q_i^2}\right)\\
  &\le1+q_i\sqrt{\frac2{\pi m}}.
  \end{aligned}
-\]
+$$
+
 Expanding the expectation of K_T, taking absolute values of its
 Fourier terms, and using its coefficients at most one proves
-\(\mathbb E K_T(Y-c_I)\le1+\overline q\sqrt{2/(\pi m)}\).
-Combine this with the lower bound on I. \(\square\)
+$\mathbb E K_T(Y-c_I)\le1+\overline q\sqrt{2/(\pi m)}$.
+Combine this with the lower bound on I. $\square$
 
 ### Corollary 7.2: a finite bound for short roots and represented prefixes
 
-For \(j\ge9\), put
-\[
- m_j=\pi(j)-\pi(j/2),\qquad
+For $j\ge9$, put
+
+$$
+m_j=\pi(j)-\pi(j/2),\qquad
  \overline p_j=\frac1{m_j}\sum_{j/2<p\le j}p,\qquad
  T_j=\lfloor j/4\rfloor,
-\]
-assuming \(m_j\ge1\). Define
-\[
- {\cal B}_j=
- \min\left\{1,\frac{\pi^2}{8T_j}
-              \left(1+\overline p_j
-                         \sqrt{\frac2{\pi m_j}}\right)\right\}.
-                                                               \tag{7.2}
-\]
-The number of short roots is at most \(2^{\pi(j)}{\cal B}_j\).
-Under (4.1), the proportion of the \(2^{\pi(k)}\) liftable
-oriented prefixes that have a short root is at most
-\[
-                   \min\{1,\,2^{\pi(j)-\pi(k)}{\cal B}_j\}.
-                                                               \tag{7.3}
-\]
+$$
 
-**Proof.** Give every solution of \(M\mid x(x+1)\) modulo M equal
-weight. There are exactly \(2^{\pi(j)}\), independently choosing
-0 or -1 at every prime-power block. At a selected prime \(j/2<p\le j\),
-changing the choice changes \(x/M\bmod1\) by a unit fraction \(u_p/p\).
+assuming $m_j\ge1$. Define
+
+$$
+{\cal B} _ j=
+ \min\left\lbrace1,\frac{\pi^2}{8T_j}
+              \left(1+\overline p_j
+                         \sqrt{\frac2{\pi m_j}}\right)\right\rbrace.
+                                                               \tag{7.2}
+$$
+
+The number of short roots is at most $2^{\pi(j)}{\cal B} _ j$.
+Under (4.1), the proportion of the $2^{\pi(k)}$ liftable
+oriented prefixes that have a short root is at most
+
+$$
+\min\lbrace1,\thinspace2^{\pi(j)-\pi(k)}{\cal B} _ j\rbrace.
+                                                               \tag{7.3}
+$$
+
+**Proof.** Give every solution of $M\mid x(x+1)$ modulo M equal
+weight. There are exactly $2^{\pi(j)}$, independently choosing
+0 or -1 at every prime-power block. At a selected prime $j/2<p\le j$,
+changing the choice changes $x/M\bmod1$ by a unit fraction $u_p/p$.
 Condition on all other blocks and apply Theorem 7.1 with
-\(\delta=2/j\), \(T=T_j\). Its residue condition holds because
-\(2T_j-1<j/2<p\). Also \(\pi T_j/j\le\pi/4\), and concavity of sine
-gives \(\operatorname{sinc}^2(\pi T_j/j)\ge8/\pi^2\).
-This proves (7.2) for any interval of length \(2/j\).
-Short roots give distinct representatives in \([0,2/j)\).
+$\delta=2/j$, $T=T_j$. Its residue condition holds because
+$2T_j-1<j/2<p$. Also $\pi T_j/j\le\pi/4$, and concavity of sine
+gives $\operatorname{sinc}^2(\pi T_j/j)\ge8/\pi^2$.
+This proves (7.2) for any interval of length $2/j$.
+Short roots give distinct representatives in $[0,2/j)$.
 Each represented oriented prefix has at least one such root;
-dividing by \(2^{\pi(k)}\) proves (7.3). \(\square\)
+dividing by $2^{\pi(k)}$ proves (7.3). $\square$
 
 No numerical prime count or asymptotic estimate enters this finite
-bound. The hypothesis \(m_j\ge1\) is explicit.
+bound. The hypothesis $m_j\ge1$ is explicit.
 
 For the asymptotic comparison only, the prime number theorem gives
-\[
-                   m_j\sim\frac{j}{2\log j}.
-\]
+
+$$
+m_j\sim\frac{j}{2\log j}.
+$$
+
 The precise source used is [A, pp. 1 and 3, equations (1), (7), (8)].
-Thus \({\cal B}_j=O(\sqrt{\log j/j})\).
-The bound \(t!=O(j)\), together with
-\(\log(t!)\ge t\log t-t+1\), gives
-\(t=O(\log j/\log\log j)=o(\log j)\). Since
-\(\pi(j)-\pi(k)\le t+1\), (7.3) recovers
-\[
- \text{represented oriented-prefix proportion}
+Thus ${\cal B} _ j=O(\sqrt{\log j/j})$.
+The bound $t!=O(j)$, together with
+$\log(t!)\ge t\log t-t+1$, gives
+$t=O(\log j/\log\log j)=o(\log j)$. Since
+$\pi(j)-\pi(k)\le t+1$, (7.3) recovers
+
+$$
+\text{represented oriented-prefix proportion}
  \le j^{-1/2+o(1)}.                                     \tag{7.4}
-\]
+$$
+
 The order of this asymptotic bound was already in R3.83; the finite
 inequality and bandwidth choice above are a constant refinement.
 
@@ -810,7 +931,7 @@ remain independent factors in the characteristic function. Only the
 genuinely free new-prime choices remain random.
 
 More abstractly, for any prescribed choices in
-\(c_0+\sum\varepsilon_i u_i/q_i\), a translation c_0 can put that
+$c_0+\sum\varepsilon_i u_i/q_i$, a translation c_0 can put that
 particular assignment inside the interval. A uniform concentration
 bound depending only on the moduli therefore cannot force every
 specified translate to be empty. In the factorial model the all-positive
@@ -822,23 +943,25 @@ missing information is the particular old-block phase.
 
 ## 8. Consequence for Brocard and the first unresolved step
 
-For \(n\ge9\), take \(j=n\) and any k satisfying (4.1).
-Such a choice always exists, for example \(t=1,k=n-2\).
+For $n\ge9$, take $j=n$ and any k satisfying (4.1).
+Such a choice always exists, for example $t=1,k=n-2$.
 The short-root hypothesis holds for a Brown root because
-\(\sqrt{n!+1}<(n-1)!\).
+$\sqrt{n!+1}<(n-1)!$.
 
 A hypothetical Brown solution gives
-\[
- x=\frac{m-1}{2}>0,\qquad x(x+1)=M=\frac{n!}{4},\qquad
+
+$$
+x=\frac{m-1}{2}>0,\qquad x(x+1)=M=\frac{n!}{4},\qquad
  \boxed{\frac xM=\frac2{\sqrt{4M+1}+1}<M^{-1/2}.}        \tag{8.1}
-\]
+$$
+
 The exact decoder therefore supplies, for its old prefix, a unique carry
 in (2.4), a uniquely determined bulk assignment in (3.2), and at most
 four terminal completions. One of their exact phases must equal (8.1).
 
 The restriction is stronger and more explicit than keeping just the
 interval containing beta. It still leaves exponentially many possible
-old prefixes. The choice \(t=1\) is valid but can have no bulk offsets;
+old prefixes. The choice $t=1$ is valid but can have no bulk offsets;
 the substantive recovery occurs when offsets at least three exist.
 No conclusion is inferred from an empty or degenerate recovery stage.
 
@@ -847,9 +970,9 @@ No conclusion is inferred from an empty or degenerate recovery stage.
 We have no pointwise theorem forcing the carry from an actual old-block
 prefix outside the allowed set, or forcing its positive decoded phase
 away from the much smaller Brown height (8.1). The short interval
-\(0\le x/M<2/n\) alone is vastly larger.
+$0\le x/M<2/n$ alone is vastly larger.
 
-The exact fraction \(2^h/D\) in (3.5) is not a probability of survival.
+The exact fraction $2^h/D$ in (3.5) is not a probability of survival.
 The averaged prefix estimate (7.4) permits exceptional prefixes.
 The two descriptions cannot be multiplied without a proved joint law.
 
@@ -857,14 +980,14 @@ The two descriptions cannot be multiplied without a proved joint law.
 
 A sufficient unconditional next target is:
 
-> There exist constants \(\eta>0\) and \(N_0\) such that for every
-> \(n\ge N_0\), every nonzero positive phase produced by the exact decoder
-> in the short-root interval is at least \(M^{-1/2+\eta}\), where
-> \(M=n!/4\).
+> There exist constants $\eta>0$ and $N_0$ such that for every
+> $n\ge N_0$, every nonzero positive phase produced by the exact decoder
+> in the short-root interval is at least $M^{-1/2+\eta}$, where
+> $M=n!/4$.
 
 This is a positive-power improvement over the elementary lower bound
-for a nontrivial root of \(M\mid x(x+1)\). A Brown phase is smaller
-than \(M^{-1/2}\), so the target would imply unconditional finiteness.
+for a nontrivial root of $M\mid x(x+1)$. A Brown phase is smaller
+than $M^{-1/2}$, so the target would imply unconditional finiteness.
 No eta, onset or proof is supplied.
 
 The target is stronger than necessary. Its role is to isolate the
@@ -885,9 +1008,9 @@ The proof development explicitly checked the following possible failures.
 
 | Issue | Resolution |
 | --- | --- |
-| Losing a power of two after halving a root | Lemma 1.1 retains exactly the dyadic block of \(j!/4\); it uses the full earlier liftability condition. |
+| Losing a power of two after halving a root | Lemma 1.1 retains exactly the dyadic block of $j!/4$; it uses the full earlier liftability condition. |
 | Treating a cleared rational congruence as an equality | Theorem 2.1 retains an integer carry. The signed lemma eliminates it only after a strict less-than-one bound. |
-| Mistaking integral candidate coordinates for a valid old prefix | \(D\mid A(S)-uQ\) is separately necessary and sufficient for the old residue. |
+| Mistaking integral candidate coordinates for a valid old prefix | $D\mid A(S)-uQ$ is separately necessary and sufficient for the old residue. |
 | Claiming uniqueness gives existence | Binary and ternary recovery can reject, and the full residual modulo D must still vanish. |
 | Forgetting low-offset contributions in the denominator test | Their coefficients are multiples of D. Only their sizes affect the final interval. |
 | Combining the two prefix orientations without checking sums | Theorem 5.2 uses a separate signed-sum proof. The translated theorem concerns one orientation. |
@@ -975,17 +1098,21 @@ experiment, numerical enumeration, or counterexample search is used.
 ### 12.1 Main additions
 
 Write
-\[
- C=\sum_{h\ge0}\frac1{(2h)!}=\cosh 1,\qquad
+
+$$
+C=\sum_{h\ge0}\frac1{(2h)!}=\cosh 1,\qquad
  S_1=\sum_{h\ge0}\frac1{(2h+1)!}=\sinh 1,
-\]
+$$
+
 and define
-\[
- \kappa_o=(C+1/2)/3,\qquad
+
+$$
+\kappa_o=(C+1/2)/3,\qquad
  \kappa_3=(C+1)/3,\qquad
  \kappa_2=C-1/2 .
 \tag{12.1}
-\]
+$$
+
 These are approximately 0.681, 0.848, and 1.043, respectively.
 The exact definitions, not these approximations, enter the proofs.
 
@@ -1050,45 +1177,55 @@ kappa_o>2/3 and (2/3)t!>=t+1. Every new prime is simple.
 Let w be a positive integer divisible by U, the product of the
 full old blocks of M, whose residues at the new primes belong
 to {0,+1,-1}. Put
-\[
- \xi=w/M,\quad
- \mathcal T=\{p\in\mathcal P:p\nmid w\},\quad
- w\equiv-\sigma_p\pmod p,\ \sigma_p\in\{+1,-1\}.
-\]
+
+$$
+\xi=w/M,\quad
+ \mathcal T=\lbrace p\in\mathcal P:p\nmid w\rbrace,\quad
+ w\equiv-\sigma_p\pmod p,\ \sigma_p\in\lbrace+1,-1\rbrace.
+$$
+
 In the following signed-transfer proof only, use the active rather
 than full new-prime set:
-\[
- Q_T=\prod_{p\in\mathcal T}p,\quad
+
+$$
+Q_T=\prod_{p\in\mathcal T}p,\quad
  d=\max_{p\in\mathcal T}(j-p),\quad
  D=d!/\gcd(4,d!),\quad
  E=4\sum_{p\in\mathcal T}\frac{\sigma_p}{p(j-p)!},\quad
  A=DQ_T E.
 \tag{13.1}
-\]
+$$
+
 If 0<xi<4/j, the active set is nonempty; otherwise M divides w.
 All formulas use the active d and D. We never replace an active
 denominator by the full-set denominator when using its parity.
 
 The proof of (6.2) gives the exact integer
-\[
- u=D(E-\xi)\in\mathbb Z,\qquad
+
+$$
+u=D(E-\xi)\in\mathbb Z,\qquad
  A\equiv uQ_T\pmod D,\qquad
  \xi=E-u/D .
 \tag{13.2}
-\]
+$$
+
 Indeed M/Q_T divides w, and Wilson's theorem gives
-\[
- Q_T\xi\equiv4\sigma_p(Q_T/p)((j-p)!)^{-1}\pmod p .
-\]
+
+$$
+Q_T\xi\equiv4\sigma_p(Q_T/p)((j-p)!)^{-1}\pmod p .
+$$
+
 Multiply by D, compare with A, and divide the resulting integer
 divisibility by Q_T. This proves (13.2).
 
 Conversely for any signed active subset and integer u satisfying
 A congruent to u Q_T modulo D, the rational formula
-\[
- w=(M/Q_T)(A-uQ_T)/D
+
+$$
+w=(M/Q_T)(A-uQ_T)/D
 \tag{13.3}
-\]
+$$
+
 is an integer divisible by M/Q_T, and at the active primes its
 residues are exactly -sigma_p, by the same Wilson identity.
 Thus (13.2) retains the exact arithmetic, not just a size bound.
@@ -1096,55 +1233,67 @@ Thus (13.2) retains the exact arithmetic, not just a size bound.
 ### 13.2 The parity gain
 
 Suppose d>=4. Then D=d!/4 is even. In
-\[
- A=\sum_{p\in\mathcal T}\sigma_p
+
+$$
+A=\sum_{p\in\mathcal T}\sigma_p
         \frac{d!}{(j-p)!}\frac{Q_T}{p}
-\]
+$$
+
 the term at the largest offset is odd and every other term is
 even: all offsets have the same parity and so are at most d-2
 unless maximal. As Q_T is odd, (13.2) gives
-\[
-                         \boxed{u\text{ is odd}.}
+
+$$
+\boxed{u\text{ is odd}.}
 \tag{13.4}
-\]
+$$
+
 This is stronger than the nonvanishing of u used in the preceding
 manuscript.
 
 The following elementary estimates will be used:
-\[
- 37/24<C<3/2+5/96,\qquad
+
+$$
+37/24<C<3/2+5/96,\qquad
  7/6<S_1<7/6+1/100 .
 \tag{13.5}
-\]
+$$
+
 For C bound the entire tail starting at 4! by (1/24)/(1-1/5).
 For S_1 bound the entire tail starting at 5! by
 (1/120)/(1-1/6). The strict lower bounds keep the first
 nonzero additional terms. They give
-\[
- 0<C-1<\kappa_o,\qquad
+
+$$
+0<C-1<\kappa_o,\qquad
  S_1-1/2<\kappa_o,\qquad
  \kappa_o<\kappa_3<\kappa_2,\qquad 2/3<\kappa_o.
 \tag{13.6}
-\]
+$$
+
 For example S_1-1/2<203/300<49/72<kappa_o.
 No numerical evaluation of factorial candidates is involved.
 
 Write C_par=C for even d and C_par=S_1 for odd d. With
 0<xi<a/j, where a=2 or 4, (13.1)--(13.2) give
-\[
- |u|<\frac{d!}{k+1}(C_{\rm par}+a/4).
+
+$$
+|u|<\frac{d!}{k+1}(C_{\rm par}+a/4).
 \tag{13.7}
-\]
+$$
+
 For a=2 assume k>=kappa_o t!, and for a=4 assume
 k>=kappa_3 t!. In both cases (13.7) gives |u|<3.
 By (13.4) we obtain u=+1 or -1.
 
 If d<t, then d!<=t!/t and (13.7) improves to |u|<3/t<1,
 since t>=5. This is impossible. Hence
-\[
-                    \boxed{d=t,\quad p_*=k+1\text{ prime}.}
+
+$$
+\boxed{d=t,\quad p_\ast=k+1\text{ prime}.}
 \tag{13.8}
-\]
+$$
+
 In particular the largest possible new offset must actually be
 active. A composite k+1, or odd k, rules out all these nonterminal
 collisions.
@@ -1155,11 +1304,13 @@ Let L be the odd member of {d-1,d}; it is at least 3.
 Every active prime exceeds L. Modulo L, all but the maximal-offset
 term of A vanish, since their factorial ratio contains d(d-1).
 Also L divides D. Cancelling the unit Q_T/p_* gives
-\[
-             u p_*\equiv\sigma_*\pmod L,\qquad
-             p_*\equiv u\sigma_*\in\{+1,-1\}\pmod L .
+
+$$
+u p_\ast\equiv\sigma_\ast\pmod L,\qquad
+             p_\ast\equiv u\sigma_\ast\in\lbrace+1,-1\rbrace\pmod L .
 \tag{13.9}
-\]
+$$
+
 This cancellation does not require L prime.
 
 If d is even, j is odd, L=d-1. There are two possible types:
@@ -1177,24 +1328,30 @@ to neither sign, the collision is impossible.
 For a=2, every type A collision must use the prime j (offset 0);
 every type B collision must use j-2 (offset 2). Indeed if the only
 remaining endpoint is also inactive, then
-\[
- |u|<\frac{d!}{k+1}\left(\frac12+C-\frac32\right)
+
+$$
+|u|<\frac{d!}{k+1}\left(\frac12+C-\frac32\right)
      =\frac{d!}{k+1}(C-1)<1,
-\]
+$$
+
 by (13.6), impossible.
 
 In type B for either a=2 or a=4 under the respective hypotheses,
 u=+1 is impossible: offset 0 is absent and
-\[
- u<D E\le (C-1)d!/(k+1)<1.
-\]
+
+$$
+u<D E\le (C-1)d!/(k+1)<1.
+$$
+
 Thus u=-1 and sigma_*=+1. For a=2 the required sign at offset 2
 is sigma_(j-2)=-1. If not, the negative part of E is bounded
 by the tail with offsets at least 4, and
-\[
- 1=D(\xi-E)<(C-1)d!/(k+1)<1.
+
+$$
+1=D(\xi-E)<(C-1)d!/(k+1)<1.
 \tag{13.10}
-\]
+$$
+
 For type A with a=2, the endpoint sign equals u: if u=+1 a
 positive offset 0 is required, and if u=-1 a negative offset 0
 is required. These follow by bounding the positive or negative
@@ -1202,10 +1359,12 @@ part of E by the same tail if its dominant sign is absent.
 
 If d is odd, j is even. In (13.9) take L=d. For a=2, the
 prime j-1 (offset 1) must be active: otherwise
-\[
- |u|<(S_1-1/2)d!/(k+1)<1 .
+
+$$
+|u|<(S_1-1/2)d!/(k+1)<1 .
 \tag{13.11}
-\]
+$$
+
 Thus any high-offset oriented collision differs at this same
 prime. Also p_* congruent to +1 modulo d would make j-1 composite,
 so such an oriented collision requires p_* congruent to -1 modulo d.
@@ -1216,19 +1375,25 @@ in this wider range.
 
 For even d, the positive carry is excluded in both types,
 since with one endpoint absent
-\[
- DE\le (C-1/2)d!/(k+1)<1.
-\]
+
+$$
+DE\le (C-1/2)d!/(k+1)<1.
+$$
+
 Therefore u=-1. In type A, offset 0 must be active and negative.
 Otherwise
-\[
- 1=D(\xi-E)<(1+C-3/2)d!/(k+1)
+
+$$
+1=D(\xi-E)<(1+C-3/2)d!/(k+1)
               =\kappa_2 d!/(k+1)<1 .
-\]
+$$
+
 For type B a difference (a=2) is now impossible, because
-\[
- 1=D(\xi-E)<(1/2+C-1)d!/(k+1)<1.
-\]
+
+$$
+1=D(\xi-E)<(1/2+C-1)d!/(k+1)<1.
+$$
+
 This uses the exact threshold kappa_2 rather than the preliminary
 constant (1+C)/2. We will also derive the unsigned bound directly
 from the three-root condition in Section 14.
@@ -1240,10 +1405,12 @@ still force u=0, independently of the improved lag constants.
 At d=2 with j>=11 use 8/j+2/(j-2)<=94/99; at j=9
 offset 0 is absent. At d<=1 use 4/j+4/(j-1)<1.
 The possible positive values of xi are
-\[
- \frac{2}{j-2},\qquad \frac4j-\frac2{j-2}.
+
+$$
+\frac{2}{j-2},\qquad \frac4j-\frac2{j-2}.
 \tag{13.12}
-\]
+$$
+
 The first requires only the active prime j-2, with sign +1,
 and is possible for sums but not differences of size <F.
 The second requires both endpoint primes with signs +1 at j,
@@ -1273,10 +1440,12 @@ therefore u=sigma_*. Write a=4/(j-1), b=1/3-2/(3(j-3)).
 With optional offset 1, the expression for xi is
 sigma_1 a - sigma_* b (omit the first term if inactive).
 At j=14, a=4/13,b=3/11, so the possibilities in (0,2/7) are
-\[
- \xi=5/143\quad(\sigma_1=\sigma_*=+1),\qquad
- \xi=3/11\quad(\sigma_*=-1,\ \text{offset 1 inactive}).
-\]
+
+$$
+\xi=5/143\quad(\sigma_1=\sigma_\ast=+1),\qquad
+ \xi=3/11\quad(\sigma_\ast=-1,\ \text{offset 1 inactive}).
+$$
+
 Indeed a-b=5/143, a+b>2/7 and a>b. At j=20,
 a=4/19,b=5/17, so b>4/j, b-a=27/323
 and a+b>4/j; the only allowed xi is 27/323
@@ -1288,14 +1457,16 @@ t=3, hence k=10 or 16. For t>=4,
 k>=kappa_o t!>16 already implies j>=22.
 The corresponding possible positive root differences or sums
 2M xi, in units of F, are
-\[
+
+$$
 \begin{array}{c|c|c}
-j&\text{difference (<F)}&\text{sum (<2F)}\\ \hline
+j&\text{difference (<F)}&\text{sum (<2F)}\cr \hline
 14&35/143&35/143\ \text{or}\ 21/11\\
 20&270/323&270/323 .
 \end{array}
 \tag{13.13}
-\]
+$$
+
 In particular the lone-offset sum at j=14 must not be discarded
 by applying a difference bound to it. This is only a list of
 necessary collision magnitudes, not a finite root-existence test.
@@ -1328,11 +1499,12 @@ size, B or the exceptional difference of (13.13), or no pair
 is possible. Three ordered real numbers cannot have all
 pairwise differences equal to the same positive number. This
 proves
-\[
- \boxed{k\ge\kappa_o t!\quad\Longrightarrow\quad
+
+$$
+\boxed{k\ge\kappa_o t!\quad\Longrightarrow\quad
        \text{at most two roots per oriented prefix in length }F.}
 \tag{14.1}
-\]
+$$
 
 ### 14.2 Positive short roots up to sign
 
@@ -1369,14 +1541,16 @@ j-2 prime, p_* prime, t even, p_* congruent to -1 modulo t-1.
 
 In type B the same-orientation difference has u=-1,
 sigma_*=+1 and sigma_(j-2)=-1 by Section 13.3. Consequently
-\[
+
+$$
 \begin{array}{c|cc}
- &p_*&j-2\\ \hline
+ &p_\ast&j-2\cr \hline
 s&+1&-1\\
 r&-1&+1
 \end{array}
 \tag{14.2}
-\]
+$$
+
 where the entries denote residues of the roots, not carries.
 The terminal sum P must have both roots negative at j-2.
 It must therefore be s+z=P, with z negative at j-2;
@@ -1384,16 +1558,20 @@ at p_* the inactive sum forces z negative there as well.
 The other sum r+z has p_* active, with u=-1, sigma_*=+1,
 and offset 2 inactive. Both offsets 0 and 2 are thus absent
 from that sum. Its carry identity gives
-\[
- 1=D(\xi-E)<(1+C-3/2)t!/(k+1)
+
+$$
+1=D(\xi-E)<(1+C-3/2)t!/(k+1)
            =\kappa_2 t!/(k+1).
 \tag{14.3}
-\]
+$$
+
 In particular
-\[
- \boxed{\text{a triple requires }k+1<\kappa_2 t!.}
+
+$$
+\boxed{\text{a triple requires }k+1<\kappa_2 t!.}
 \tag{14.4}
-\]
+$$
+
 This is a necessary condition; we have not shown that any
 such triple occurs for an actual factorial prefix.
 
@@ -1406,15 +1584,17 @@ As p_* is -1 modulo t-1, (13.9) then forces u=+1.
 Type B never permits this carry, a contradiction.
 
 Combining these arguments yields
-\[
- \boxed{\begin{aligned}
+
+$$
+\boxed{\begin{aligned}
  k\ge\kappa_3 t! &\implies
    \text{at most three positive short roots per unoriented prefix},\\
  k\ge\kappa_2 t! &\implies
    \text{at most two positive short roots per unoriented prefix}.
  \end{aligned}}
 \tag{14.5}
-\]
+$$
+
 More precisely the second bound holds already under
 k>=kappa_3 t! and k+1>=kappa_2 t!.
 The possible three-root configuration satisfies
@@ -1446,10 +1626,12 @@ and periodicity of Corollary 3.4 are unchanged.
 
 Take delta=2/j. For full-set d>=4 the length of (2.4)
 is bounded by
-\[
- D(E_*+2/j)<(C+1/2)d!/(k+1).
+
+$$
+D(E_\ast+2/j)<(C+1/2)d!/(k+1).
 \tag{15.1}
-\]
+$$
+
 For d<=2 the bound of Lemma 4.1 remains <1.
 For d=3 at the small level j=10 only offset 3 is available
 and the length is at most 3(2/10+2/21)<1;
@@ -1478,12 +1660,14 @@ For even d, the absolute negative part of E is bounded
 by 4(C-1/2)/(k+1); for odd d it is bounded by
 4S_1/(k+1). Since S_1>C-1/2 (their difference is
 1/2-exp(-1)>0), either way
-\[
- \frac{2M\xi}{F}=\frac{j\xi}{2}
+
+$$
+\frac{2M\xi}{F}=\frac{j\xi}{2}
  \ge 2j\left(\frac1{d!}-\frac{S_1}{k+1}\right)
- > 2(5/4-S_1)>1/8 .
+ \gt 2(5/4-S_1)>1/8 .
 \tag{15.2}
-\]
+$$
+
 The last strict inequality follows from S_1<7/6+1/100.
 For d<=2 both B/F and P/F exceed 1/8 for j>=9.
 All exceptional magnitudes (13.13) also exceed 1/8.
@@ -1506,17 +1690,21 @@ description of the redundancy that such a strategy must overcome.
 Let M be any positive integer, Q a unitary divisor (a divisor
 coprime to M/Q), U=M/Q, and x an integer with
 M dividing x(x+1), 0<=x<U. Let
-\[
- 0\le v_Q<U,\quad v_Q Q\equiv x\pmod U,\quad
+
+$$
+0\le v_Q<U,\quad v_Q Q\equiv x\pmod U,\quad
  h_Q=(v_Q Q-x)/U,\quad \beta_Q=v_Q/U .
-\]
+$$
+
 Assume U>1 for the prefix interpretation. Then
-\[
- \boxed{0\le h_Q<Q,\qquad
+
+$$
+\boxed{0\le h_Q<Q,\qquad
         h_Q\equiv-x U^{-1}\pmod Q,\qquad
         \beta_Q=x/M+h_Q/Q.}
 \tag{16.1}
-\]
+$$
+
 For Q=1 the residue h_Q is zero. The bounds follow because
 v_Q Q is in [0,M) and x is in [0,U); an integral quotient
 of their difference is nonnegative and less than Q.
@@ -1530,10 +1718,12 @@ of the required height.
 
 For the Wilson tail of the original manuscript, Section 2's
 carry satisfies
-\[
-                         uQ= A(S)+D h_Q .
+
+$$
+uQ= A(S)+D h_Q .
 \tag{16.2}
-\]
+$$
+
 This follows from comparing (2.8) and (16.1). The congruence
 modulo D in the exact decoder is automatic for the u defined
 by (16.2) from a genuine h_Q and its tail signs. Conversely
@@ -1546,12 +1736,14 @@ descriptions, not independent tests.
 For nested removed-block products Q_1=R Q_2 with corresponding
 U_2=R U_1, suppose x<U_1. Because R is coprime to Q_2,
 (16.1) gives
-\[
- h_{Q_1}\equiv R h_{Q_2}\pmod{Q_2},\qquad
+
+$$
+h_{Q_1}\equiv R h_{Q_2}\pmod{Q_2},\qquad
  \beta_{Q_1}-\beta_{Q_2}
        =\frac{h_{Q_1}-R h_{Q_2}}{R Q_2}\in R^{-1}\mathbb Z .
 \tag{16.3}
-\]
+$$
+
 Thus h at the largest Q determines the smaller carries by
 multiplication by R^{-1} and canonical reduction.
 For any nested family containing a largest removed product,
@@ -1585,25 +1777,30 @@ so no external analytic estimate is needed.
 
 Let U>=6 have at least two distinct prime divisors. A proper
 unitary split is U=AB, gcd(A,B)=1, A,B>1. Define
-\[
- \rho(U)=\min\{x\ge1:U\mid x(x+1)\},\qquad
- L(U)=\max_{\substack{AB=U,\ (A,B)=1\\A,B>1}}
+
+$$
+\rho(U)=\min\lbrace x\ge1:U\mid x(x+1)\rbrace,\qquad
+ L(U)=\max_{\substack{AB=U,\ (A,B)=1\cr A,B>1}}
           \text{last canonical CF quotient of }A/B .
 \tag{17.1}
-\]
+$$
+
 The maximum is finite; the set of splits is nonempty.
 Then
-\[
-                       \boxed{L(U)=\left\lfloor
+
+$$
+\boxed{L(U)=\left\lfloor
                                   \frac U{\rho(U)+1}
                                       \right\rfloor .}
 \tag{17.2}
-\]
+$$
+
 In particular
-\[
- \frac{U}{L(U)+1}-1<\rho(U)\le \frac{U}{L(U)}-1.
+
+$$
+\frac{U}{L(U)+1}-1<\rho(U)\le \frac{U}{L(U)}-1.
 \tag{17.3}
-\]
+$$
 
 **Proof.** For a reduced positive noninteger A/B write its
 canonical continued fraction [a_0;...;a_s] with a_s>=2 and
@@ -1618,10 +1815,12 @@ removes the initial zero, flips s parity, and preserves the
 last quotient. Because A,B>1 no integer case is involved.
 
 Choose the even-s orientation. Then s>=2,
-\[
-                 A q+1=B p .
+
+$$
+A q+1=B p .
 \tag{17.4}
-\]
+$$
+
 The penultimate denominator q is strictly less than B/2:
 B=a_s q+q_(s-2), with a_s>=2 and q_(s-2)>=1.
 The two nontrivial CRT roots associated with the unordered
@@ -1637,12 +1836,14 @@ The recurrence also gives A=a_s p+p_(s-2), with
 0<=p_(s-2)<p (for s=2 use p_1=a_1 p_0+1; for s>=4
 use positivity of the earlier numerators).
 Hence the last quotient for the even orientation is
-\[
- a_s=\lfloor A/p\rfloor
+
+$$
+a_s=\lfloor A/p\rfloor
      =\lfloor U/(B p)\rfloor
      =\lfloor U/(x+1)\rfloor.
 \tag{17.5}
-\]
+$$
+
 Maximizing this decreasing function of the smaller root
 over all proper splits proves (17.2). Rearrangement proves
 (17.3), including the strict lower endpoint. QED.
@@ -1650,12 +1851,14 @@ over all proper splits proves (17.2). Rearrangement proves
 For every positive root x of U-divisibility, x>=rho(U),
 and (17.3) gives x+1>U/(L(U)+1).
 The full-modulus exact Brocard test is
-\[
-        \boxed{M=n!/4\text{ is pronic}
-                      \ \Longleftrightarrow\
+
+$$
+\boxed{M=n!/4\text{ is pronic}
+                      \ \Longleftrightarrow\space
                       L(M)\ge\sqrt{M/2}}\qquad(n\ge4).
 \tag{17.6}
-\]
+$$
+
 Indeed if M=rho(rho+1), then L=rho>=sqrt(M/2).
 If the least positive root has multiplier at least two,
 rho+1>sqrt(2M), so L<sqrt(M/2). Conversely multiplier
@@ -1666,19 +1869,23 @@ failure at large n.
 ### 17.2 The penultimate product retains the multiplier
 
 More generally let M=UQ with Q coprime to U. Put
-\[
-                  x_*=(\sqrt{4M+1}-1)/2.
-\]
+
+$$
+x_\ast=(\sqrt{4M+1}-1)/2.
+$$
+
 Assume U>2(x_*+1). If a Brown solution exists, its
 positive pronic root x=x_* is less than U/2 and x+1<U/2.
 Its old split U=AB is proper: A=1 would imply U divides x+1,
 and B=1 would imply U divides x. Orient so A divides x and
 B divides x+1. By the preceding proof it is the even-s
 orientation. The penultimate p/q is exactly
-\[
-             q=x/A,\qquad p=(x+1)/B,\qquad pq=Q.
+
+$$
+q=x/A,\qquad p=(x+1)/B,\qquad pq=Q.
 \tag{17.7}
-\]
+$$
+
 Conversely for ANY proper split in the even-s orientation,
 if its penultimate product is Q, (17.4) gives
 x(x+1)=ABpq=M. The upper-height assumption is needed only
@@ -1689,10 +1896,12 @@ More generally for a positive congruence root in the
 smaller orientation, J=x(x+1)/U=pq is its full multiplier
 relative to U. If M divides x(x+1), then J=Q times its
 multiplier relative to M. The last quotient is
-\[
- a_s=\lfloor U/(x+1)\rfloor=\lfloor x/J\rfloor.
+
+$$
+a_s=\lfloor U/(x+1)\rfloor=\lfloor x/J\rfloor.
 \tag{17.8}
-\]
+$$
+
 Thus at a Brown solution the exact terminal quotient is
 a_s=floor(x_*/Q), independent of the choice of old support
 with that Q. In particular every such prefix must contain
@@ -1702,11 +1911,13 @@ large terminal quotient. When Q is squarefree the two
 penultimate coordinates are squarefree and coprime.
 The exact remainder x-a_s Q is the nonnegative residue of x
 modulo Q; using (17.4) gives
-\[
- U=Q a_s^2+(2r_0+1)a_s+r_0(r_0+1)/Q,\qquad
+
+$$
+U=Q a_s^2+(2r_0+1)a_s+r_0(r_0+1)/Q,\qquad
  r_0=x\bmod Q .
 \tag{17.9}
-\]
+$$
+
 The constant term is integral because Q divides x(x+1).
 Nested removed moduli Q_1=RQ_2 give
 a_(s,1)=floor(a_(s,2)/R) for the Brown terminal quotients.
@@ -1725,28 +1936,34 @@ Also integral comparison gives log M=n log n+O(n).
 Consequently U_n>2(x_*+1) for all sufficiently large n,
 and uniformly for any larger initial-prime cutoff.
 At a Brown solution the terminal quotient in (17.8) is
-\[
-     \left\lfloor x_*/Q_n\right\rfloor
+
+$$
+\left\lfloor x_\ast/Q_n\right\rfloor
        =\sqrt{M}/Q_n+O(1),
  \qquad \log(\sqrt M/Q_n)=\tfrac12 n\log n+O(n).
 \tag{17.10}
-\]
+$$
+
 The equality with the explicit integer uses no asymptotic
 approximation; the last display merely describes its scale.
 
 A sufficient, still unproved, next lemma in Euclidean terms is:
 for some fixed 0<epsilon<1/2 and all sufficiently large n,
-\[
-                       L(U_n)\le U_n^{1/2-\epsilon}.
+
+$$
+L(U_n)\le U_n^{1/2-\epsilon}.
 \tag{17.11}
-\]
+$$
+
 By (17.3), every positive root of M-divisibility would then have
 x+1>U_n/(1+L(U_n))>=U_n^(1/2+epsilon)/2.
 Since U_n=M exp(-O(n)), this implies, for any fixed
 0<eta<epsilon and all sufficiently large n,
-\[
-                             x/M\ge M^{-1/2+\eta}.
-\]
+
+$$
+x/M\ge M^{-1/2+\eta}.
+$$
+
 This is the earlier Section 8 target. Thus (17.11) would
 prove unconditional finiteness, although not classification
 without an effective threshold. It asks for a uniform bound
@@ -1764,22 +1981,26 @@ Fix a proper unitary split U=AB of an old modulus, M=UQ
 with gcd(U,Q)=1. Let z be the canonical integer
 in [0,U) congruent to 0 modulo A and -1 modulo B.
 For y=z+1 reduced modulo U, define two normalized phases
-\[
- \beta_-=\frac{v_-}{U},\quad v_-Q\equiv z\pmod U,\qquad
+
+$$
+\beta_-=\frac{v_-}{U},\quad v_-Q\equiv z\pmod U,\qquad
  \beta_+=\frac{v_+}{U},\quad v_+Q\equiv z+1\pmod U,
  \quad 0\le v_\pm<U .
 \tag{18.1}
-\]
+$$
+
 The first phase is exactly the beta of Section 2, and the
 second tracks x+1, the complementary factor, rather than
 negating an integer and losing one unit. Both have strictly
 positive reduced numerators, and their reduced denominators
 are B and A, respectively. Indeed gcd(v_-,U)=A and
 gcd(v_+,U)=B by CRT and invertibility of Q. Write
-\[
-                 \beta_-=a/B,\qquad \beta_+=b/A
+
+$$
+\beta_-=a/B,\qquad \beta_+=b/A
 \tag{18.2}
-\]
+$$
+
 in lowest terms, with 0<a<B, 0<b<A.
 
 ### 18.1 The exact paired criterion
@@ -1802,12 +2023,14 @@ gcd(h_-,Q)=c and gcd(h_+,Q)=d. These equalities retain full
 exponents and hold also at Q=1, where both gcds are 1.
 Write these two fractions in lowest terms as H_-/d and H_+/c.
 The exact Brown equality gives
-\[
- \boxed{
+
+$$
+\boxed{
  \frac aB-\frac{H_-}{d}=\frac1{B d},\qquad
  \frac bA-\frac{H_+}{c}=\frac1{A c}.}
 \tag{18.3}
-\]
+$$
+
 In particular a d-B H_-=1 and b c-A H_+=1.
 
 For a reduced fraction a/B with B>1, the penultimate
@@ -1828,10 +2051,12 @@ to the other phase to recover c. This proves necessity.
 are d and c, with cd=Q and both indices odd.
 Their penultimate fractions have determinant +1 as in
 (18.3), with integer numerators H_-,H_+. Define
-\[
- x=M(\beta_--H_-/d)=A c,\qquad
+
+$$
+x=M(\beta_--H_-/d)=A c,\qquad
  y=M(\beta_+-H_+/c)=B d .
-\]
+$$
+
 The right expressions are positive integers.
 The first representations and d,c dividing Q imply
 x congruent to z modulo U and y congruent to z+1
@@ -1861,20 +2086,24 @@ denominator is strictly smaller than the penultimate
 denominator, even when the latter equals one: for s=1 use
 q_(-1)=0, for s>=3 use strict growth after q_1.
 By the continued-fraction recurrence,
-\[
- \lambda_-=\lfloor B/d\rfloor
+
+$$
+\lambda_-=\lfloor B/d\rfloor
            =\lfloor (x+1)/d^2\rfloor,\qquad
  \lambda_+=\lfloor A/c\rfloor
            =\lfloor x/c^2\rfloor .
 \tag{18.4}
-\]
+$$
+
 In particular
-\[
- \lambda_-\lambda_+\le U/Q
+
+$$
+\lambda_-\lambda_+\le U/Q
        <(\lambda_-+1)(\lambda_++1),\qquad
  \max(\lambda_-,\lambda_+)\ge\lfloor\sqrt{U/Q}\rfloor .
 \tag{18.5}
-\]
+$$
+
 This supplies a second pointwise necessary condition in the
 actual Wilson phase coordinates. The two large terminal digits
 cannot both be small at a Brown solution. Their product is
@@ -1882,16 +2111,20 @@ controlled by the missing-factor mass, not a random-phase law.
 
 The two phases are not independent. If a_Q is the inverse
 of Q modulo U in [1,U-1] and J=(Q a_Q-1)/U, then
-\[
- \beta_+-\beta_-\equiv a_Q/U=J/Q+1/M\pmod 1 .
+
+$$
+\beta_+-\beta_-\equiv a_Q/U=J/Q+1/M\pmod 1 .
 \tag{18.6}
-\]
+$$
+
 Here 0<=J<Q and J U congruent to -1 modulo Q (Q=1
 gives J=0). At a Brown solution (18.3) and (18.6) imply
-\[
-              H_+/c-H_-/d\equiv J/Q\pmod1 .
+
+$$
+H_+/c-H_-/d\equiv J/Q\pmod1 .
 \tag{18.7}
-\]
+$$
+
 For any given complementary unitary tail split c d=Q,
 this last congruence determines the two reduced rational
 residues H_- mod d and H_+ mod c uniquely: multiply by Q
@@ -2078,11 +2311,13 @@ Use proper complementary unitary splits U=AB as in Section 17.
 Write Lambda(U) for the set of last canonical continued-fraction
 quotients of A/B over all those splits; thus L(U)=max Lambda(U).
 For J>=1 real define
-\[
- g_U(J)=\frac{\sqrt{1+4UJ}-1}{2J},
+
+$$
+g_U(J)=\frac{\sqrt{1+4UJ}-1}{2J},
  \qquad \lambda_U(J)=\lfloor g_U(J)\rfloor .
 \tag{20.1}
-\]
+$$
+
 The function g_U is strictly decreasing: it is the positive
 solution of J g_U(J)^2+g_U(J)=U.
 
@@ -2094,37 +2329,47 @@ from a positive integer multiplier J. Not every such integer
 is attained.
 
 **Theorem.** If an actual terminal digit lambda satisfies
-\[
-                         \lambda^3\ge3U,
+
+$$
+\lambda^3\ge3U,
 \tag{20.2}
-\]
+$$
+
 then its multiplier, its smaller root, and its unordered proper
 split are uniquely determined. In fact
-\[
-                   \boxed{J=\lfloor U/\lambda^2\rfloor.}
+
+$$
+\boxed{J=\lfloor U/\lambda^2\rfloor.}
 \tag{20.3}
-\]
+$$
+
 For the multiplier recovered in this way the two possible ordered
 splits are reciprocals of one another.
 
 **Proof.** Put y=x+1. Since lambda=floor(U/y),
-\[
- U/(\lambda+1)<y\le U/\lambda,\qquad J=y(y-1)/U.
-\]
+
+$$
+U/(\lambda+1)<y\le U/\lambda,\qquad J=y(y-1)/U.
+$$
+
 Here y>=2, lambda<=U/2, and U>=6, so the function y(y-1)
 is strictly increasing on the entire bounding interval. Hence
-\[
- \frac{U}{(\lambda+1)^2}-\frac1{\lambda+1}
+
+$$
+\frac{U}{(\lambda+1)^2}-\frac1{\lambda+1}
       <J\le \frac{U}{\lambda^2}-\frac1{\lambda}.
-\]
+$$
+
 Consequently
-\[
- 0<\frac{U}{\lambda^2}-J
+
+$$
+0<\frac{U}{\lambda^2}-J
    <\frac{U(2\lambda+1)}{\lambda^2(\lambda+1)^2}
        +\frac1{\lambda+1}
    <\frac{2U}{\lambda^3}+\frac1{\lambda+1}
    \le1 ,
-\]
+$$
+
 using (20.2) and lambda>=2. This proves (20.3).
 A given J fixes the unique positive real solution of
 x(x+1)=UJ; if the digit is attained, that solution is an integer.
@@ -2136,33 +2381,39 @@ apart from reciprocal orientation. It does not require an
 estimate of the number of typical split ratios.
 
 A useful separation estimate for any two adjacent multipliers is
-\[
- \begin{split}
+
+$$
+\begin{split}
  g_U(J)-g_U(J+1)
  &>\sqrt U\left(J^{-1/2}-(J+1)^{-1/2}\right)-\frac1{2J}\\
  &\ge \frac{\sqrt U}{2(J+1)^{3/2}}-\frac1{2J},
                          \qquad J\ge1.
  \end{split}
 \tag{20.4}
-\]
+$$
+
 The first inequality uses
 sqrt(U/J)-1/(2J)<g_U(J)<sqrt(U/J);
 the second is the integral of (1/2)t^(-3/2) from J to J+1.
 Taking floors costs strictly less than one in their difference.
 In particular if Q is a positive integer with
-\[
-                         U\ge9(Q+1)^3,
+
+$$
+U\ge9(Q+1)^3,
 \tag{20.5}
-\]
+$$
+
 the integers lambda_U(1),...,lambda_U(Q+1) strictly decrease.
 Monotonicity for the remaining multipliers then gives
-\[
- \boxed{J\ne Q\quad\Longrightarrow\quad
+
+$$
+\boxed{J\ne Q\quad\Longrightarrow\quad
  |\lambda_U(J)-\lambda_U(Q)|
-       >\frac{\sqrt U}{2(Q+1)^{3/2}}-\frac32}
+       \gt\frac{\sqrt U}{2(Q+1)^{3/2}}-\frac32}
                          \qquad(J\in\mathbb N,\ J\ge1).
 \tag{20.6}
-\]
+$$
+
 For J<Q use the adjacent pair Q-1,Q, and for J>Q use Q,Q+1.
 There is no lower adjacent multiplier when Q=1.
 The strict right side is nonnegative under (20.5).
@@ -2172,11 +2423,13 @@ We do not assert optimality of the constants 3 or 9.
 
 **Theorem.** Let U have at least two distinct prime divisors,
 Q>=1 be integral, and assume (20.5). Then
-\[
-             \boxed{UQ=x(x+1)\text{ for some }x\ge1
+
+$$
+\boxed{UQ=x(x+1)\text{ for some }x\ge1
                       \iff \lambda_U(Q)\in\Lambda(U).}
 \tag{20.7}
-\]
+$$
+
 Neither coprimality of U,Q nor A,B>2Q is needed for this
 particular theorem. If the digit occurs, exactly one unordered
 proper unitary split of U attains it.
@@ -2203,12 +2456,14 @@ The exact transfer law follows at once, with its full quantifiers.
 Let U_1 have at least two distinct prime factors, H>=1 integral,
 U_1>=9(H+1)^3, U_2=R U_1 with R>=1 integral, and let
 1<=J<=H, R dividing J. Then
-\[
- \lambda_{U_1}(J)\in\Lambda(U_1)
+
+$$
+\lambda_{U_1}(J)\in\Lambda(U_1)
  \quad\Longleftrightarrow\quad
  \lambda_{U_2}(J/R)\in\Lambda(U_2).
 \tag{20.8}
-\]
+$$
+
 Both conditions are equivalent to the same pronic equation
 x(x+1)=J U_1=(J/R)U_2. This proof uses (20.7) at both
 levels; its size condition is inherited by U_2 and J/R.
@@ -2222,21 +2477,25 @@ Return to M_n=n!/4 and let U_n be the product of complete
 blocks of M_n with primes <=n/2, Q_n=M_n/U_n. For all
 sufficiently large n there are at least two prime factors in U_n,
 and
-\[
- \log Q_n=O(n),\qquad
+
+$$
+\log Q_n=O(n),\qquad
  \log U_n=n\log n+O(n).
-\]
+$$
+
 The elementary argument in Section 17.3 suffices. In particular
 U_n/(Q_n+1)^3 tends to infinity. Thus all sufficiently large
 indices are covered by (20.7), with the explicitly specified
 target
-\[
- \boxed{\displaystyle
+
+$$
+\boxed{\displaystyle
  \ell_n=\left\lfloor
        \frac{\sqrt{n!+1}-1}{2Q_n}\right\rfloor,\qquad
  n\text{ Brown}\iff\ell_n\in\Lambda(U_n).}
 \tag{20.9}
-\]
+$$
+
 The width of the empty digit band around this target
 *for any different multiplier* is at least the positive
 lower bound in (20.6), of order sqrt(U_n)/(Q_n+1)^(3/2).
@@ -2246,21 +2505,25 @@ possible multiplier labels, not a proof that the target is
 arithmetically impossible.
 
 Using the classical PNT already imported in Section 7,
-\[
- \log Q_n=\vartheta(n)-\vartheta(n/2)
+
+$$
+\log Q_n=\vartheta(n)-\vartheta(n/2)
            =n/2+o(n),\qquad
  \log\ell_n=\tfrac12\log U_n-\tfrac14 n+o(n).
 \tag{20.10}
-\]
+$$
+
 Here vartheta(x)=sum_(p<=x) log p; vartheta(x)~x follows
 from the PNT by partial summation. The floor and the -1
 in (20.9) have o(1) logarithmic effect at this scale.
 A sufficient uniform estimate, weaker than (17.11), is
-\[
- \log L(U_n)\le \tfrac12\log U_n-(1/4+\epsilon)n
+
+$$
+\log L(U_n)\le \tfrac12\log U_n-(1/4+\epsilon)n
        \quad\text{eventually, for a fixed }\epsilon>0.
 \tag{20.11}
-\]
+$$
+
 It would force L(U_n)<ell_n eventually.
 The saving in (20.11) is only exponential in n, whereas
 the fixed positive power saving of (17.11) is exponential
@@ -2276,18 +2539,22 @@ that any coprime positive triple a+b=c obeys
 c<=K_epsilon rad(abc)^(1+epsilon).
 For a proper split's root x and J=x(x+1)/U, put R_U=rad(U).
 Applying this hypothesis to 1+x=x+1 gives
-\[
- x+1\le K_\epsilon(R_U J)^{1+\epsilon}
+
+$$
+x+1\le K_\epsilon(R_U J)^{1+\epsilon}
        =K_\epsilon(R_U x(x+1)/U)^{1+\epsilon}.
-\]
+$$
+
 Since x+1<=2x, rearrangement yields
-\[
- x\ge c_\epsilon(U/R_U)^{(1+\epsilon)/(1+2\epsilon)},\qquad
+
+$$
+x\ge c_\epsilon(U/R_U)^{(1+\epsilon)/(1+2\epsilon)},\qquad
  L(U)\le C_\epsilon
       U^{\epsilon/(1+2\epsilon)}
       R_U^{(1+\epsilon)/(1+2\epsilon)} .
 \tag{20.12}
-\]
+$$
+
 The constants depend on the stated abc constants and epsilon.
 For U_n, log R_U=O(n)=o(log U_n), so arbitrarily small
 fixed epsilon gives the claimed conditional subpower bound.
@@ -2302,23 +2569,29 @@ The full penultimate product can also be read in reverse
 using one Euclidean division. Let U,Q obey (20.5), set
 lambda=lambda_U(Q), and note lambda>Q (e.g. by (20.1)).
 Define the integers
-\[
-  b=\lfloor U/\lambda\rfloor-Q\lambda,\qquad
+
+$$
+b=\lfloor U/\lambda\rfloor-Q\lambda,\qquad
   c=U-\lambda\lfloor U/\lambda\rfloor .
 \tag{20.13}
-\]
+$$
+
 Then UQ is pronic if and only if
-\[
-   1\le b\le2Q-1,\quad b\text{ odd},\qquad b^2-4Qc=1.
+
+$$
+1\le b\le2Q-1,\quad b\text{ odd},\qquad b^2-4Qc=1.
 \tag{20.14}
-\]
+$$
+
 Indeed, at a root x, write x=Qlambda+r_0, 0<=r_0<Q.
 Equation (17.9) is
-\[
- U=Q\lambda^2+(2r_0+1)\lambda+c_-,\qquad
+
+$$
+U=Q\lambda^2+(2r_0+1)\lambda+c_-,\qquad
  c_-=\frac{r_0(r_0+1)}Q.
 \tag{20.15}
-\]
+$$
+
 The integer c_- is between 0 and Q-1, hence below lambda.
 Thus b=2r_0+1 and c=c_-, proving necessity.
 Conversely (20.14) gives r_0=(b-1)/2 in [0,Q) and
@@ -2336,21 +2609,27 @@ c of the actual U.
 
 There is a further useful restriction on the smooth part
 of this potentially enormous terminal quotient. Put
-\[
- c_+=\frac{(Q-r_0)(Q-r_0-1)}Q=Q-2r_0-1+c_- .
-\]
+
+$$
+c_+=\frac{(Q-r_0)(Q-r_0-1)}Q=Q-2r_0-1+c_- .
+$$
+
 Evaluating (20.15) modulo lambda and modulo lambda+1 gives
-\[
- \gcd(U,\lambda)=\gcd(c_-,\lambda),\qquad
+
+$$
+\gcd(U,\lambda)=\gcd(c_-,\lambda),\qquad
  \gcd(U,\lambda+1)=\gcd(c_+,\lambda+1).
 \tag{20.16}
-\]
+$$
+
 Both c_-,c_+ are integers in [0,Q-1]. In particular,
-\[
- \lambda\mid U\iff r_0=0,\qquad
+
+$$
+\lambda\mid U\iff r_0=0,\qquad
  \lambda+1\mid U\iff r_0=Q-1.
 \tag{20.17}
-\]
+$$
+
 For Q=1 both endpoints coincide. The implication from
 divisibility uses lambda>Q, so that the corresponding small
 coefficient must be zero. The endpoint factors lambda
@@ -2360,11 +2639,13 @@ U=(lambda+1)(Q(lambda+1)-1).
 
 For an interior residue 0<r_0<Q-1, both coefficients are
 positive, and coprimality of lambda,lambda+1 gives
-\[
- \boxed{\gcd(U,\lambda(\lambda+1))
+
+$$
+\boxed{\gcd(U,\lambda(\lambda+1))
        \le c_-c_+\le Q^2/16.}
 \tag{20.18}
-\]
+$$
+
 The last inequality follows by multiplying
 r_0(Q-r_0)<=Q^2/4 and
 (r_0+1)(Q-r_0-1)<=Q^2/4 and dividing by Q^2.
@@ -2387,22 +2668,28 @@ are odd and exceed k, so their offsets have the same parity.
 Let e be the second-largest active offset if present, and
 e=0 if the active set is a singleton. In particular e<=d-2.
 Set
-\[
- G=\gcd(D,d!/e!),\qquad D=d!/4,\qquad p_*=j-d .
+
+$$
+G=\gcd(D,d!/e!),\qquad D=d!/4,\qquad p_\ast=j-d .
 \tag{21.1}
-\]
+$$
+
 Then
-\[
-                 \boxed{u p_*\equiv\sigma_*\pmod G,\quad
+
+$$
+\boxed{u p_\ast\equiv\sigma_\ast\pmod G,\quad
                          \gcd(u,G)=1.}
 \tag{21.2}
-\]
+$$
+
 To prove this, start with the exact signed congruence (13.2)
-\[
- \sum_{p\in{\cal T}}\sigma_p
+
+$$
+\sum_{p\in{\cal T}}\sigma_p
          \frac{d!}{(j-p)!}\frac{Q_T}{p}
                   \equiv uQ_T\pmod D .
-\]
+$$
+
 Every nonmaximal term vanishes modulo G, by the definition
 of e. Every prime in Q_T exceeds k>d; hence Q_T/p_* is
 a unit modulo G. Cancel it. This proves (21.2).
@@ -2410,17 +2697,21 @@ In particular it is the full modulus G, not just an odd
 divisor of d(d-1), which the carry must invert.
 
 For d>=6,
-\[
-                          d(d-1)\mid G,
+
+$$
+d(d-1)\mid G,
 \tag{21.3}
-\]
+$$
+
 since (d-2)! is divisible by four. More generally, for an
 integer g>=2 with d-g>=4, if all other active offsets are
 at most d-g, then
-\[
-                          (d)_g=d!/(d-g)!\mid G .
+
+$$
+(d) _ g=d!/(d-g)!\mid G .
 \tag{21.4}
-\]
+$$
+
 This applies in particular if no prime lies strictly between
 p_* and p_*+g. The exact congruence remains valid for a
 singleton active set. Moduli smaller than d! are important
@@ -2430,10 +2721,12 @@ invertible.
 If |u|=1, put tau=u sigma_*. Equation (21.2) implies
 p_* congruent to tau modulo G, so every other active prime
 p_*+a (a>0) must satisfy
-\[
-                           \gcd(a+\tau,G)=1.
+
+$$
+\gcd(a+\tau,G)=1.
 \tag{21.5}
-\]
+$$
+
 Otherwise a prime factor of G would divide p_*+a; that
 factor is at most d<k, impossible for a new prime.
 
@@ -2455,13 +2748,15 @@ Also if 3 divides the even integer d>=6, (21.3) gives
 p_* congruent to -1 modulo 3, and j-2 is divisible by
 three. This is impossible. In particular the triple
 described in (14.2) must satisfy the stronger conditions
-\[
- \boxed{\text{triple}\ \Longrightarrow\
-      p_*=k+1,\ p_*+2=k+3\text{ both prime},\
-      t\text{ even},\ 3\nmid t,\
-      p_*\equiv-1\pmod{t(t-1)}\ (t\ge6).}
+
+$$
+\boxed{\text{triple}\ \Longrightarrow\space
+      p_\ast=k+1,\ p_\ast+2=k+3\text{ both prime},\space
+      t\text{ even},\ 3\nmid t,\space
+      p_\ast\equiv-1\pmod{t(t-1)}\ (t\ge6).}
 \tag{21.6}
-\]
+$$
+
 For t=4 use the exact modulus (21.1) instead of the
 last displayed congruence. The earlier terminal-prime signs,
 j composite, j-2 prime, and k+1<kappa_2 t! still apply.
@@ -2503,10 +2798,12 @@ pointwise sieve, and a density result stronger than merely
 discarding anchors where no new prime is present.
 
 Fix a nonnegative integer h. For k>=5 let
-\[
- m=m(k)=\max\{v\in\mathbb N:v!\le k\},\qquad t=m+h.
+
+$$
+m=m(k)=\max\lbrace v\in\mathbb N:v!\le k\rbrace,\qquad t=m+h.
 \tag{22.1}
-\]
+$$
+
 For sufficiently large k depending on h, j=k+s+1 satisfies
 the general model j<=2k for every integer 1<=s<=t.
 In this section the active offset is bounded by s, while
@@ -2528,18 +2825,22 @@ it is not uniform in a growing h.
 ### 22.1 The deterministic necessary residue classes
 
 For a collision with d>=4, oddness and (13.7) give
-\[
- 1\le |u|<(C+1)d!/(k+1)<3d!/(k+1).
+
+$$
+1\le |u|<(C+1)d!/(k+1)<3d!/(k+1).
 \tag{22.2}
-\]
+$$
+
 If d<=m-1, the right side is <3/m, impossible for
 m>=3. Hence
-\[
- m\le d\le m+h,\quad
- p_*=j-d=k+a_*,\quad 1\le a_*\le h+1,\quad
+
+$$
+m\le d\le m+h,\quad
+ p_\ast=j-d=k+a_\ast,\quad 1\le a_\ast\le h+1,\quad
  1\le |u|<3(m+h)^h.
 \tag{22.3}
-\]
+$$
+
 The last inequality uses d!/m!<= (m+h)^h, with empty
 product one for h=0. These estimates do not suppose the
 carry is +/-1.
@@ -2549,12 +2850,14 @@ large m, d-g>=4. Either there is a prime within the
 next g-1 integers after p_*, or all other active offsets
 are at most d-g. In the latter case (21.4) gives the
 modulus L_d=(d)_g and
-\[
-               p_*\equiv\pm u^{-1}\pmod {L_d},
+
+$$
+p_\ast\equiv\pm u^{-1}\pmod {L_d},
                \qquad (u,L_d)=1,\quad
                1\le |u|<3(m+h)^h.
 \tag{22.4}
-\]
+$$
+
 For fixed d, at most 6(m+h)^h reduced residue classes
 can occur: use the positive value |u| and allow both
 signs. Multiple u values may give the same class, which
@@ -2568,11 +2871,13 @@ such collision for any of the lags under consideration.
 
 For the counting conclusion only, use the classical
 Brun--Titchmarsh inequality in the form
-\[
- \pi(Z;L,a)\le\frac{2Z}{\varphi(L)\log(Z/L)}
+
+$$
+\pi(Z;L,a)\le\frac{2Z}{\varphi(L)\log(Z/L)}
        \quad(Z>L,\ (a,L)=1).
 \tag{22.5}
-\]
+$$
+
 A verified statement is [S-BT] below. We also use the
 PNT already used in Section 7 to compare with the eligible
 anchor count. No conjecture on prime pairs or prime gaps
@@ -2588,12 +2893,14 @@ lies in one of exactly prod_(q in P)(q-2) reduced
 classes modulo W. This follows because both p=0 and
 p=-r are forbidden modulo each q, and the two are distinct.
 The CRT and (22.5) give
-\[
- \limsup_{Z\to\infty}
-    \frac{\#\{p\le Z:p,p+r\text{ prime}\}}{Z/\log Z}
+
+$$
+\limsup_{Z\to\infty}
+    \frac{\operatorname{card}\lbrace p\le Z:p,p+r\text{ prime}\rbrace}{Z/\log Z}
  \le 2\prod_{q\in P}\frac{q-2}{q-1}.
 \tag{22.6}
-\]
+$$
+
 The product tends to zero as P grows through the allowed
 primes: the sum of reciprocals of primes diverges.
 For a self-contained proof of this last fact, convergence
@@ -2615,10 +2922,12 @@ at X. Write Z_m=min(floor X,(m+1)!-1)+h+1; every p_*
 in the shell is <=Z_m. The choices of d and a_* in
 (22.3) number at most (h+1)^2. For each d, L_d is
 the product of g consecutive integers, and for fixed h,
-\[
- L_d\asymp_h m^g,\qquad
+
+$$
+L_d\asymp_h m^g,\qquad
  \log(Z_m/L_d)\ge\tfrac12\log Z_m
-\]
+$$
+
 for all sufficiently large m, since Z_m>=m! while
 L_d<= (m+h)^g. These estimates are uniform over the
 truncated shell and over d.
@@ -2628,16 +2937,20 @@ phi(v)>=c_delta v^(1-delta): for all sufficiently large
 primes q, (1-1/q)>=q^(-delta); absorb the finitely many
 exceptions into one positive constant in the product formula
 for phi. Use delta=1/g. We get
-\[
-                    \varphi(L_d)\gg_h m^{g-1}=m^{h+1}.
-\]
+
+$$
+\varphi(L_d)\gg_h m^{g-1}=m^{h+1}.
+$$
+
 Combining the at-most-6(m+h)^h classes in (22.4) with
 (22.5), the number of anchors in the shell satisfying the
 residue-class alternative is
-\[
-                         O_h\left(\frac{Z_m}{m\log Z_m}\right).
+
+$$
+O_h\left(\frac{Z_m}{m\log Z_m}\right).
 \tag{22.7}
-\]
+$$
+
 There is no loss from counting all primes up to Z_m,
 rather than only the primes in the actual shell: it is
 an upper bound. Mapping p_* to k=p_*-a_* adds only the
@@ -2677,9 +2990,11 @@ Outside the exceptional set, d>=4 is impossible for all
 lags in the theorem. For sufficiently large j, d=3 is also
 impossible: D=3, its maximal coefficient is a unit modulo 3,
 whereas
-\[
- |u|<3(4/j+4/(j-1)+2/(3(j-3)))<1\quad(j\ge28).
-\]
+
+$$
+|u|<3(4/j+4/(j-1)+2/(3(j-3)))<1\quad(j\ge28).
+$$
+
 The latter contradiction is exactly the terminal argument
 of Section 13.5; it does not need the former lag condition.
 For d<=2 and j>=28, the same elementary bounds of

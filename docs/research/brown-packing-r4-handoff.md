@@ -160,7 +160,7 @@ are preserved.
 
 The packing theorem constrains several nearby solutions. It has no
 single-index contradiction: for one row, the norm inequality is just
-\(w_2\le\log(N!/4)\). An infinite sequence of sufficiently separated
+$w_2\le\log(N!/4)$. An infinite sequence of sufficiently separated
 indices can satisfy all the counting conclusions. Thus unconditional
 finiteness and the complete list remain open in this branch.
 

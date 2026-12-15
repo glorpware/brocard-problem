@@ -14,9 +14,9 @@ No merge is performed or requested by this deliverable.
 The main theorem is an unconditional, explicit tradeoff. For every `n>=4`,
 put `r=omega(n!+1)` and let `P` be its largest prime divisor. Then
 
-\[
- r>\frac{\log n-\log\log n-\log2}{\log\log P+13}.
-\]
+$$
+r>\frac{\log n-\log\log n-\log2}{\log\log P+13}.
+$$
 
 It includes `r=1`, handled by elementary lifting rather than an invalid
 application of a multi-logarithm estimate. Consequently, if `P<=n^C` for

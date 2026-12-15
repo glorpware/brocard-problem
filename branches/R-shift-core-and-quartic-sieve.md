@@ -11,9 +11,11 @@ notation and proofs are used with their stated evidence status.
 Fix n≥12, F=n!, Q≥1, N=QF+1, and q=q_n the least prime greater than n/3.
 Write L=q−2, I={2,...,L}, and v=L−1. When a positive integer m
 satisfies m²=N, set
-\[
+
+$$
 H_a=a^2+2am+1=D_a z_a^2,\qquad a\in I,
-\]
+$$
+
 with D_a positive and squarefree, z_a a positive integer. The
 uniform local margins and exact gcd result of R1.23 show that
 D_a is n-rough (has no prime divisor ≤n), D_a≡1 mod 8, and
@@ -29,10 +31,12 @@ a,b divides ab−1<L²<n², and their rough gcd is either 1 or
 one such prime, to exponent one. A rough prime cannot divide
 three probes (R1.24). The potential sharing graph Γ(n,Q) on I
 has the unique edge label p>n when
-\[
+
+$$
 ab\equiv1,\quad 4QF\equiv(a-b)^2\pmod p .
 \tag{1}
-\]
+$$
+
 Any actual shared prime gives this edge, but a potential edge
 need not be realized by a specified root. No graph argument here
 assumes that a root exists.
@@ -49,23 +53,27 @@ the 4-core. No numerical threshold is asserted for the latter.
 
 Writing v_k,e_k for the numbers of vertices and edges of the
 k-core, for k=2 at all n≥12, or k=4 at all sufficiently large n,
-\[
- r\ge t-\min\left(
+
+$$
+r\ge t-\min\left(
  \left\lfloor {t\over k+1}\right\rfloor,
  \left\lfloor {v_k\over k+1}\right\rfloor,
  \left\lfloor {e_k\over {k+1\choose 2}}\right\rfloor
  \right).
 \tag{2}
-\]
+$$
+
 The graph core is found by repeatedly removing vertices of
 degree less than k. In particular, if Γ is a forest then r=t.
 Uniformly, r≥ceil(2nu/3) for n≥12; for sufficiently large n,
 r≥ceil(4nu/5), hence
-\[
- r\ge \left({4\over15}(1-6/\pi^2)-o(1)\right)n
+
+$$
+r\ge \left({4\over15}(1-6/\pi^2)-o(1)\right)n
        =(0.10455277\ldots-o(1))n .
 \tag{3}
-\]
+$$
+
 This improves the unconditional constant in R1.24 without
 any conjecture about factorial residues or graph sparsity.
 
@@ -141,17 +149,21 @@ two entries encode (-1/p) and (2/p); the remaining entries
 encode (p/l) for each odd prime l≤n. A sign +1 is encoded
 as 0, a sign −1 as 1. The first two signs together distinguish
 all four odd classes modulo 8. Form the linear map
-\[
- C_\Gamma:\mathbb F_2^{E(\Gamma)}\longrightarrow
+
+$$
+C_\Gamma:\mathbb F_2^{E(\Gamma)}\longrightarrow
  \bigoplus_{a\in I}\mathbb F_2^{\pi(n)+1}
-\]
+$$
+
 by giving an edge {a,b} with label p the column σ_n(p)
 in vertex blocks a and b, and zero in all other blocks.
 Then
-\[
- t-r\le\dim\ker C_\Gamma .
+
+$$
+t-r\le\dim\ker C_\Gamma .
 \tag{4}
-\]
+$$
+
 In particular trivial kernel certifies that all nonsquare
 probes are independent, even for a graph with cycles.
 One can also repeatedly remove any edge that cannot occur
@@ -196,22 +208,28 @@ with, and can strengthen, (2).
 
 **Plain statement.** For each sufficiently large n, give Q
 the uniform distribution on one complete residue period
-\[
- P_n=\prod_{n<p<L^2,\ p\text{ prime}}p .
-\]
+
+$$
+P_n=\prod_{n<p<L^2,\ p\text{ prime}}p .
+$$
+
 Let X_n=|E(Γ(n,Q))|. Then X_n is a sum of independent
 Bernoulli variables, one per prime in the product, with
-\[
- \mathbb E X_n\sim{n\over18\log n},\qquad
+
+$$
+\mathbb E X_n\sim{n\over18\log n},\qquad
  \operatorname{Var} X_n\le\mathbb E X_n.
 \tag{5}
-\]
+$$
+
 The fraction of Q in the period for which Γ(n,Q) contains
 a cycle is
-\[
- O\left(\left({\log\log n\over\log n}\right)^2\right)=o(1).
+
+$$
+O\left(\left({\log\log n\over\log n}\right)^2\right)=o(1).
 \tag{6}
-\]
+$$
+
 In particular the graph is a forest for a proportion tending
 to one of all cofactors in that period. This is an arithmetic
 averaging theorem, not a random-residue hypothesis. It does
@@ -245,11 +263,13 @@ one edge, and contributes a Bernoulli variable with success
 probability M_p/p. These variables depend on distinct
 prime coordinates of Q, independent by CRT. Thus the exact
 generating polynomial for X_n is
-\[
- \mathbb E z^{X_n}=\prod_{n<p<L^2}
+
+$$
+\mathbb E z^{X_n}=\prod_{n<p<L^2}
        (1-M_p/p+(M_p/p)z).
 \tag{7}
-\]
+$$
+
 In particular the mean is sum M_p/p and the variance is
 sum (M_p/p)(1−M_p/p).
 
@@ -272,17 +292,21 @@ a=±1). The incomplete Kloosterman box estimate, equation
 (1) on p. 59 of Chan–Shparlinski, *On the concentration
 of points on modular hyperbolas and exponential curves*,
 gives uniformly for p>n:
-\[
- M_p={v^2\over2p}+O(\sqrt p\,(\log p)^2).
-\]
+
+$$
+M_p={v^2\over2p}+O(\sqrt p\thinspace(\log p)^2).
+$$
+
 Apply this only through Y=n(log n)², which is below
 L² eventually. The sum of weighted errors is bounded even
 by summing over all integers ≤Y:
-\[
- \sum_{p\le Y}p^{-1/2}(\log p)^2
+
+$$
+\sum_{p\le Y}p^{-1/2}(\log p)^2
    =O(\sqrt Y(\log Y)^2)
    =o(n/\log n).
-\]
+$$
+
 For p>Y, each unordered pair contributes to at most one
 such prime, because ab−1<n² and two primes >n have
 product >n². Hence the tail of sum M_p/p is at most
@@ -290,10 +314,12 @@ binom(v,2)/Y=O(n/(log n)²). The PNT and partial summation
 give sum_{p>n} p^(-2)~1/(n log n); the tail above Y is
 O(1/Y) even if summed over all integers, so it is negligible
 after multiplication by v². Thus
-\[
- \sum_{p>n}M_p/p\sim {v^2\over2n\log n}
+
+$$
+\sum_{p>n}M_p/p\sim {v^2\over2n\log n}
                      \sim {n\over18\log n}.
-\]
+$$
+
 The variance inequality in (5) was already proved.
 In particular Chebyshev's inequality gives relative
 concentration X_n/E X_n→1 in probability, as the mean
@@ -307,11 +333,13 @@ p>n dividing ab−1, else 0. There is at most one such p.
 For each fixed vertex and each p>n there is at most one
 possible neighbor (the inverse residue). Therefore its row sum
 satisfies uniformly
-\[
- \sum_b w_{ab}
+
+$$
+\sum_b w_{ab}
  \le \sum_{n<p\le n\log n}1/p+{v\over n\log n}
  =O(\log\log n/\log n)=:\eta_n .
-\]
+$$
+
 The last estimate follows by partial summation from
 pi(x)=O(x/log x). Also every entry is ≤1/n.
 A simple cycle's edges must have distinct labels to
@@ -322,16 +350,20 @@ The expected number of cycles of length k≥3 is bounded
 above by trace(W^k), which counts all ordered closed walks
 with their product weights (thus overcounts simple cycles).
 For each vertex a,
-\[
- (W^k)_{aa}\le {1\over n}\sum_b(W^{k-1})_{ab}
+
+$$
+(W^k) _ {aa}\le {1\over n}\sum_b(W^{k-1}) _ {ab}
               \le{\eta_n^{k-1}\over n}.
-\]
+$$
+
 Summing over k≥3 and over vertices, the probability of
 any cycle is at most
-\[
- {v\over n}{\eta_n^2\over 1-\eta_n}
+
+$$
+{v\over n}{\eta_n^2\over 1-\eta_n}
  =O((\log\log n/\log n)^2)
-\]
+$$
+
 for large n. This proves (6). For the actual graph in a
 fixed root progression the same weights apply; for its
 potential graph replace W by 2W and eta_n by 2eta_n.
@@ -343,16 +375,20 @@ not a claim about one distinguished residue Q=1.
 **Plain statement.** For n≥12, Q≥1 and a∈I, a positive
 integer root m≥2 of m²=QF+1 with H_a an integer square
 exists iff a positive integer t satisfies
-\[
- 4t(t+1)(t+a)(t+a+1)=a^2QF.
+
+$$
+4t(t+1)(t+a)(t+a+1)=a^2QF.
 \tag{8}
-\]
+$$
+
 For any odd prime p not dividing a, (8) is soluble modulo p
 iff the simultaneous equations
-\[
- m^2=QF+1,\qquad z^2=a^2+2am+1
+
+$$
+m^2=QF+1,\qquad z^2=a^2+2am+1
 \tag{9}
-\]
+$$
+
 are soluble modulo p. Thus a prime p>n for which the
 first equation is soluble but the quartic is not proves
 that the corresponding probe is nonsquare for every
@@ -362,14 +398,16 @@ nonresidue exclusion.
 
 For fixed n,Q,a, the set of these auxiliary witness primes
 has the following Dirichlet density:
-\[
- \begin{cases}
+
+$$
+\begin{cases}
  1/8,&QF+1\text{ is not an integer square},\\
  1/4,&QF+1=m^2,\ m>0,\ H_a(m)\text{ is not an integer square},\\
  0\text{ (empty)},&QF+1=m^2,\ m>0,\ H_a(m)\text{ is an integer square}.
  \end{cases}
 \tag{10}
-\]
+$$
+
 The zero case is empty because an integer simultaneous solution
 reduces to one at every prime. This is a qualitative completeness
 result for the auxiliary sieve, not an effective uniform bound
@@ -379,10 +417,12 @@ probe necessary for Brocard's equation.
 **Algebraic proof.** If z²=H_a(m) with m>1 and z>0,
 then z>a+1, and z and a+1 have the same parity.
 Put t=(z−a−1)/2≥1 and U=t(t+a+1). We have
-\[
- (2t+a+1)^2=(a+1)^2+4U,\quad
+
+$$
+(2t+a+1)^2=(a+1)^2+4U,\quad
  2U=a(m-1).
-\]
+$$
+
 Also (t+1)(t+a)=U+a. Multiplying U(U+a)
 by 4 gives a²(m²−1), hence (8).
 Conversely for positive integer t satisfying (8), set

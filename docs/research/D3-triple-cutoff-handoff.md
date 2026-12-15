@@ -10,11 +10,11 @@ Merging is left to the owner. No other branch was modified.
 
 For positive even gaps beta1<beta2 and B=beta2-1,
 
-\[
- n\ge(16B)^{64B}
+$$
+n\ge(16B)^{64B}
  \quad\Longrightarrow\quad
  n,n-\beta_1,n-\beta_2\text{ are not all Brocard indices.}
-\]
+$$
 
 This is an unconditional written proof with two independent AI
 hostile-referee passes. It improves the prior unreviewed exponent-96
@@ -65,9 +65,9 @@ read; their deliverables are mathematically distinct.
 
 The decisive bound is
 
-\[
- 1\le3n^{-31n/20000}+n^{-3n/5000}<1.
-\]
+$$
+1\le3n^{-31n/20000}+n^{-3n/5000}<1.
+$$
 
 It follows from d=floor(343n/1000), delta=ceil(d/(5B)), a uniform
 height estimate log H<(6/25)d log n, the full prefactor exponent

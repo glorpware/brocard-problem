@@ -72,7 +72,7 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 
 ### V1.40 Simultaneous even-order certificates through ten thousand
 
-**Plain statement:** Both inequalities of V1.38 hold at every $4\le n\le10\,000$.
+**Plain statement:** Both inequalities of V1.38 hold at every $4\le n\le10\thinspace000$.
 
 **Computation:** Compute all valuations directly with Legendre sums and independently update them by stripping each successive integer. Compare exact membership and products with direct and complementary inequalities. The nonfactorial square $17+12\sqrt2$ at $F=288$ tests equality and a cube at $6\cdot198^2$ tests the other obstruction. Neither control requires a Brown search.
 

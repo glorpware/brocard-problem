@@ -7,9 +7,9 @@ statements, including secondary restrictions, are in the linked sections
 and [claim index](../INDEX.md). There was no Lean build or human review.
 
 **Precise reduction.** For a set of $k$ indices $j$ in $[N,N+H]$,
-put $W_j=j!(j!+\sigma_j)$ with $\sigma_j\in\{-1,1\}$. The matrix
+put $W_j=j!(j!+\sigma_j)$ with $\sigma_j\in\lbrace-1,1\rbrace$. The matrix
 $V_{p,j}=v_p(W_j)$ has a column for each index. An integral left
-inverse means that if $\prod_j W_j^{e_j}$ is a rational $h$th power,
+inverse means that if $\prod_j W_j^{e_j}$ is a rational $h$-th power,
 then $h$ divides every $e_j$, simultaneously for all $h\ge2$.
 Equivalently the rows span $\mathbb Z^k$. A nontrivial quotient has a
 nontrivial quotient of prime order, so it suffices to test all prime

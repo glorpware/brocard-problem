@@ -13,8 +13,9 @@ or zeta hypotheses.
 $V>1$, $N=UV$. Write $D=Uz/a$, $E=Va/z$ with $a\mid U$,
 $z\mid V$ positive unitary divisors. If $E-D=\sigma=\pm1$,
 then for every $k\ge0$,
+
 $$
- V^k\mid z^k(\sigma a-r_k z),\qquad
+V^k\mid z^k(\sigma a-r_k z),\qquad
  r_0=0,\qquad r_{k+1}=V r_k^2-U. \tag{1}
 $$
 
@@ -30,10 +31,12 @@ the omitted primes without identifying them.
 
 **Proof.** Write $b=\sigma a$, $q=V/z$. Then
 $Vb^2-Uz^2=bz$. With $d_j=b-r_jz$ one gets
+
 $$
- z d_{j+1}=Vd_j(b+r_j z),\qquad
+z d_{j+1}=Vd_j(b+r_j z),\qquad
  d_{j+1}=q d_j(b+r_j z).
 $$
+
 Thus $q^k\mid d_k$ by induction, giving (1) without any
 inversion. In fact $\gcd(b,q)=1$ and for $j\ge1$ the second
 factor $b+r_j z$ is congruent to $2b$ modulo $q$.
@@ -42,9 +45,11 @@ $k v_p(q)$, since $d_0=b$. No exact equality is claimed at two.
 
 The same recurrence tests false assignments. Put
 $G=E-D-\sigma$. Direct substitution gives
+
 $$
- d_{j+1}=q d_j(b+r_j z)-aG.
+d_{j+1}=q d_j(b+r_j z)-aG.
 $$
+
 Since $a$ is prime to $q$, for every $k\ge1$,
 $q^k\mid d_k$ **if and only if** $q^k\mid G$.
 Indeed the first step gives $d_1=qb^2-aG$. Iterating the formula writes
@@ -80,9 +85,11 @@ of $a,z$ and positivity recover both integers and the sign.
 
 To find the slope, reduce $((Rx-y)/M)/x$ to $p/d$ with $d>0$.
 Then $d\le X$, $0<|Rd-Mp|\le Y$ and
+
 $$
- |R/M-p/d|\le Y/(Md)<1/(2d^2).
+|R/M-p/d|\le Y/(Md)<1/(2d^2).
 $$
+
 By the continued fraction criterion cited in the manuscript (§20,
 [R9]), this is a convergent. Inspect convergents with these two bounds
 and reduce $(Rd-Mp)/d$ to recover the signed ratio. Test the original

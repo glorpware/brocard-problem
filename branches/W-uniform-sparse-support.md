@@ -18,10 +18,10 @@ primes exceed `n`. The general smooth-neighbour theorem is being pursued on
 
 All logarithms are natural unless a subscript 2 is displayed. Write
 
-\[
- A=n!+1=\prod_{i=1}^r q_i^{f_i},\qquad
+$$
+A=n!+1=\prod_{i=1}^r q_i^{f_i},\qquad
  a=v_2(n!)=n-s_2(n),\qquad P=\max_i q_i,
-\]
+$$
 
 where the `q_i` are distinct primes and `f_i` are positive integers.
 Here `s_2(n)` is the number of ones in the binary expansion of `n`.
@@ -32,18 +32,18 @@ For `n>=4`, each `q_i>n`, each `f_i<n`, and `a>=n/2`.
 Plain statement: for `r>=2`, rational prime bases `q_i`, integer exponents
 `b_i` not all zero, and `Lambda=product q_i^b_i-1` nonzero, put
 
-\[
- C_r=(16e)^{2r+2}r^{3/2}\log(2r)\log2,
+$$
+C_r=(16e)^{2r+2}r^{3/2}\log(2r)\log2,
  \qquad B=\max(3,|b_1|,\ldots,|b_r|).
-\]
+$$
 
 At a prime `p` for which the bases are units, the inspected published
 estimate gives
 
-\[
- v_p(\Lambda)\le C_r\frac{p}{(\log p)^2}
+$$
+v_p(\Lambda)\le C_r\frac{p}{(\log p)^2}
        \left(\prod_i\log q_i\right)\log B. \tag{1}
-\]
+$$
 
 Proof idea: this is the degree-one specialization of the finite-place bound
 displayed in the proof of Proposition 3.10 of Berczes, Evertse and Gyory,
@@ -67,30 +67,30 @@ in [the source note](../docs/research/side-sparse-support-source-audit.md).
 
 Plain statement: for `n>=4` and `r>=2`, define
 
-\[
- K_r=\frac{2C_r}{(\log2)^2},\qquad
+$$
+K_r=\frac{2C_r}{(\log2)^2},\qquad
  B_f=\max(3,f_1,\ldots,f_r).
-\]
+$$
 
 Then
 
-\[
- \boxed{\quad
+$$
+\boxed{\quad
  \prod_i\log q_i\ \ge\ \frac{a}{K_r\log B_f}
  \ \ge\ \frac{a}{K_r\log n}.
  \quad} \tag{2}
-\]
+$$
 
 Consequently
 
-\[
- \boxed{\quad
+$$
+\boxed{\quad
  P\ge\exp\left(\left(\frac{a}{K_r\log n}\right)^{1/r}\right),
  \qquad
  \log\operatorname{rad}(A)\ge
  r\left(\frac{a}{K_r\log n}\right)^{1/r}.
  \quad} \tag{3}
-\]
+$$
 
 Proof idea: a prime dividing both `n!` and `n!+1` would divide one, so
 each `q_i>n`. The elementary bound `n!+1<n^n` implies
@@ -104,9 +104,9 @@ The first two terms of Legendre's sum already show
 
 For every fixed integer `r>=2`, (3) gives the effective bound
 
-\[
- P\ge\exp\left((2K_r)^{-1/r}(n/\log n)^{1/r}\right). \tag{4}
-\]
+$$
+P\ge\exp\left((2K_r)^{-1/r}(n/\log n)^{1/r}\right). \tag{4}
+$$
 
 The explicit `K_r` must remain present if `r` varies. Treating its implied
 constant as independent of `r` would not be justified.
@@ -115,18 +115,18 @@ constant as independent of `r` would not be justified.
 
 Plain statement: for every `n>=4`, with no restriction on `r>=1`,
 
-\[
- \boxed{\quad
+$$
+\boxed{\quad
  r>\frac{\log n-\log\log n-\log2}{\log\log P+13}.
  \quad} \tag{5}
-\]
+$$
 
 In particular, for fixed `C>1`, at every index with `P<=n^C`,
 
-\[
- r>\frac{\log n-\log\log n-\log2}
+$$
+r>\frac{\log n-\log\log n-\log2}
  {\log\log n+\log C+13}. \tag{6}
-\]
+$$
 
 Along any unbounded sequence of such indices this is
 `r >= (1-o(1)) log n/log log n`. More generally, if
@@ -138,20 +138,20 @@ unbounded sequence is not asserted.
 Proof idea: first establish `K_r<exp(13r)` uniformly for `r>=2`.
 Indeed
 
-\[
- \log K_r=(2r+2)(4\log2+1)+\tfrac32\log r
+$$
+\log K_r=(2r+2)(4\log2+1)+\tfrac32\log r
        +\log\log(2r)+\log(2/\log2).
-\]
+$$
 
 Use `2r+2<=3r`, `log2<7/10`, `log(2r)<=r`,
 `log r<=r/e<3r/8`, and
 `log(2/log2)<log3<6/5<=3r/5`. Thus
 
-\[
- \log K_r<\left(\frac{57}{5}+\frac{15}{16}
+$$
+\log K_r<\left(\frac{57}{5}+\frac{15}{16}
                          +\frac35\right)r
              =\frac{207}{16}r<13r. \tag{7}
-\]
+$$
 
 The logarithmic bounds can be verified by elementary series:
 `2/3<log2<7/10`, `e>8/3`, and `exp(6/5)>3`.
@@ -160,9 +160,9 @@ increasing thereafter. The global maximum of `log r/r` is `1/e`.
 
 For `r>=2`, (2), (7), and `a>=n/2` imply
 
-\[
- n/2\le a<e^{13r}(\log P)^r\log n. \tag{8}
-\]
+$$
+n/2\le a<e^{13r}(\log P)^r\log n. \tag{8}
+$$
 
 For `r=1`, write `A=q^f`. The elementary lifting formula in Theorem C
 below gives `2^a<=f(q+1)`. Since `f<n<q` and `q+1<q^2`,
@@ -181,18 +181,18 @@ limits now introduces no hidden rank-dependent constant.
 Plain statement: if `n>=4` and `n!+1=q^f` for a prime `q` and
 integer `f>=1`, then `q>n`, `f<n`, and
 
-\[
- \begin{cases}
+$$
+\begin{cases}
  q\ge 2^a+1,&f\text{ odd},\\
  q\ge2^{a-v_2(f)}-1\ge2^a/f-1>2^a/n-1,&f\text{ even}.
  \end{cases} \tag{9}
-\]
+$$
 
 For every such prime power with `n>=128`,
 
-\[
- \boxed{\quad f<\log_2 n.\quad} \tag{10}
-\]
+$$
+\boxed{\quad f<\log_2 n.\quad} \tag{10}
+$$
 
 Proof idea: `q` is odd. For odd `f`, LTE gives
 `a=v_2(q-1)`. For even `f`, it gives
@@ -202,9 +202,9 @@ valuations equals one, giving (9) and, in both cases,
 
 For (10), put `L=log_2 n`. The stronger factorial estimate
 
-\[
- n!+1<(n/2)^n\qquad(n\ge6) \tag{11}
-\]
+$$
+n!+1<(n/2)^n\qquad(n\ge6) \tag{11}
+$$
 
 has base `6!+1=721<729`. If it holds at `n`, then
 `(n+1)!+1<(n+1)(n/2)^n<((n+1)/2)^{n+1}`, because
@@ -215,15 +215,15 @@ Binary digit counting gives `a>=n-L-1`. For `n>=128`,
 `n>2L^2+2L`, so `2^a/n>2`. Equation (9), also valid in its weaker
 even-case form for odd `f`, therefore implies
 
-\[
- \log_2 q> a-L-1\ge n-2L-2>0.
-\]
+$$
+\log_2 q> a-L-1\ge n-2L-2>0.
+$$
 
 Combining this with `f log_2 q=log_2(n!+1)<n(L-1)` yields
 
-\[
- f<\frac{n(L-1)}{n-2L-2}<L.
-\]
+$$
+f<\frac{n(L-1)}{n-2L-2}<L.
+$$
 
 For completeness, `2^L>2L^2+2L` for all real `L>=7`: the
 difference is 16 at 7, its first derivative is positive there using

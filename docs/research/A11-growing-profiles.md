@@ -10,18 +10,18 @@ input is stated separately from its consequences for factorial valuations.
 
 Let `n >= 1` and `s >= 1` be integers, and put
 
-\[
+$$
 q=2^s,\qquad T=2^{s-1}n=qn/2,\qquad
 F_i=(T/2^i)!\quad(0\le i<s).
-\]
+$$
 
 Thus `F_0,...,F_(s-1)` lists the factorials in **decreasing** order of index,
 from `(2^(s-1)n)!` to `n!`. For a prime `p`, its profile is
 
-\[
+$$
 \varepsilon(p)=(v_p(F_0),\ldots,v_p(F_{s-1}))\pmod2
-\in\{0,1\}^s.
-\]
+\in\lbrace0,1\rbrace^s.
+$$
 
 The integer encoding is `r = sum_i epsilon_i 2^i`. Reversing the profile gives
 the increasing-index convention used in some of the A11 prose; no mathematical
@@ -29,18 +29,18 @@ claim depends on that display convention.
 
 For `0 <= r < q`, let `k=q+r` and define the half-open cell
 
-\[
+$$
 I_r=\left(\frac{T}{k+1},\frac{T}{k}\right].                  \tag{1}
-\]
+$$
 
 These `q` cells are disjoint and their union is `(n/4,n/2]`. If `p` is a prime
 in `I_r` and `p^2 > T`, then its profile is exactly the binary expansion of `r`.
 Indeed, `floor(T/p)=k`, and Legendre's formula gives
 
-\[
+$$
 v_p(F_i)=\left\lfloor\frac{T}{2^ip}\right\rfloor
         =\left\lfloor\frac{k}{2^i}\right\rfloor.
-\]
+$$
 
 The higher prime-power terms vanish because every factorial index is at most
 `T < p^2`. Since `q=2^s` is divisible by `2^(i+1)`, replacing `k=q+r` by `r`
@@ -60,32 +60,33 @@ For `0 < alpha < 1` and `X_0 >= 1`, let `H(alpha,X_0)` mean:
 
 **Transfer theorem.** Suppose `H(alpha,X_0)` holds. If
 
-\[
+$$
 n\ge\max(4,4X_0),\qquad
-q=2^s\le 2^{\,2\alpha-3}n^{1-\alpha},                       \tag{2}
-\]
+q=2^s\le 2^{\thinspace2\alpha-3}n^{1-\alpha},                       \tag{2}
+$$
 
 then every one of the `q` profiles occurs at a prime in `(n/4,n/2]`. The primes
 can be chosen distinct, and every chosen prime satisfies `p^2>T`.
 
 **Proof.** Fix `r`, set `k=q+r`, and write
 
-\[
+$$
 x=T/k,\qquad \Delta=T/(k(k+1)).
-\]
+$$
 
 Then `I_r=(x-Delta,x]`. Since `q <= k < 2q`, we have
 `x > n/4 >= X_0`. Moreover,
 
-\[
+$$
 \begin{aligned}
 \frac{\Delta}{x^\alpha}
  &=\frac{T^{1-\alpha}}{k^{1-\alpha}(k+1)}\\
  &>\frac{T^{1-\alpha}}{(2q)^{2-\alpha}}\\
  &=\frac{2^{2\alpha-3}n^{1-\alpha}}q
- \ge1.                                                       \tag{3}
+ \ge1.
 \end{aligned}
-\]
+\tag{3}
+$$
 
 The strict inequality follows from `k<2q`, `k+1<=2q`, and `1-alpha>0`.
 Consequently `[x-x^alpha,x]` lies inside `(x-Delta,x]`, including the required
@@ -94,11 +95,11 @@ prime in `I_r` even when equality holds in the final bound of (2).
 
 It remains to justify the valuation reduction. Condition (2) and `n>=4` imply
 
-\[
+$$
 q\le 2^{2\alpha-3}n^{1-\alpha}
   =\frac n8\left(\frac4n\right)^\alpha
   \le\frac n8.
-\]
+$$
 
 Hence `T=qn/2<=n^2/16`. Every prime in the cells is strictly greater than
 `n/4`, so `p^2>T`. Section 1 identifies its profile. Disjointness of the cells
@@ -120,38 +121,38 @@ but it was not used as a substitute for reading the source.
 
 **BHP corollary.** For all integers `n>=max(4,4X_0)` and `s>=1` satisfying
 
-\[
+$$
 2^s\le 2^{-39/20}n^{19/40},                                 \tag{4}
-\]
+$$
 
 every parity profile of
 
-\[
+$$
 n!,(2n)!,\ldots,(2^{s-1}n)!
-\]
+$$
 
 occurs at a prime in `(n/4,n/2]`, with square exceeding the largest factorial
 index. The constant `2^(-39/20)` is approximately `0.25881623096`.
 
 A simpler sufficient condition, slightly more restrictive than (4), is
 
-\[
+$$
 2^s\le\frac14 n^{19/40}.                                    \tag{5}
-\]
+$$
 
 Thus a fixed positive multiplicative constant allows the exponent `19/40`
 itself; no subtraction of `delta` is necessary. The earlier formulation is
 recovered rigorously: for every fixed `0<delta<19/40`, the condition
 
-\[
+$$
 2^s\le n^{19/40-\delta}
-\]
+$$
 
 implies (4) whenever
 
-\[
+$$
 n\ge\max\left(4,4X_0,2^{39/(20\delta)}\right).              \tag{6}
-\]
+$$
 
 The quantifiers are uniform: after this single threshold for `n`, **every**
 integer `s` satisfying the displayed bound and **every** length-`s` profile
@@ -162,25 +163,25 @@ threshold to depend on it.
 
 Writing `q=2^s`, (4) is equivalent to
 
-\[
+$$
 2^{78}q^{40}\le n^{19}.                                     \tag{7}
-\]
+$$
 
 There is a direct polynomial check of the cell-width step. For
 `x=T/k` and `Delta=T/(k(k+1))`, the desired inequality
 `Delta^40>x^21` is equivalent to
 
-\[
+$$
 T^{19}>k^{19}(k+1)^{40}.
-\]
+$$
 
 Condition (7) gives
 
-\[
+$$
 T^{19}=\frac{q^{19}n^{19}}{2^{19}}
        \ge2^{59}q^{59}
-       >k^{19}(k+1)^{40},
-\]
+       \gt k^{19}(k+1)^{40},
+$$
 
 because `k<2q` and `k+1<=2q`. This avoids floating-point constants when
 checking the geometric implication. It does not turn the unspecified
@@ -195,23 +196,23 @@ transfer theorem, choose one prime `p_r` for each of the `q` profiles.
 **Restricted-support consequence.** For every nonempty subset
 `J` of `{0,...,s-1}`, the integer
 
-\[
+$$
 \operatorname{sf}\left(\prod_{i\in J}F_i\right)
-\]
+$$
 
 has at least `q/2` distinct prime factors in `(n/4,n/2]`. In particular,
 
-\[
+$$
 \operatorname{sf}\left(\prod_{i\in J}F_i\right)
->\left(\frac n4\right)^{q/2}.                               \tag{8}
-\]
+\gt\left(\frac n4\right)^{q/2}.                               \tag{8}
+$$
 
 **Proof.** For the prime with profile `r`, the valuation of the product is
 odd precisely when
 
-\[
+$$
 \sum_{i\in J}\varepsilon_i(r)=1\pmod2.
-\]
+$$
 
 This nonzero linear functional on `F_2^s` takes the value one on exactly
 `2^(s-1)=q/2` profiles. For example, toggling one coordinate in `J` pairs
@@ -253,10 +254,10 @@ For fixed `s`, the prime-support calculation uses cells with quotient
 `k congruent to r mod 2^s`. Its limiting coefficient, when all primes through
 `T` are included, is
 
-\[
-\kappa_{q,r}=\sum_{\substack{k\ge1\\k\equiv r\pmod q}}
+$$
+\kappa_{q,r}=\sum_{\substack{k\ge1\cr k\equiv r\pmod q}}
        \left(\frac1k-\frac1{k+1}\right).
-\]
+$$
 
 This coefficient is normalized per `T`: for fixed `s` the full-universe
 weight is `T kappa_(q,r)+o(T)`. Its coefficient per `n` is `A kappa_(q,r)`, where

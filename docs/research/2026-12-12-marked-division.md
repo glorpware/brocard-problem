@@ -210,10 +210,12 @@ divide out the classes of primes in $U$. Via quadratic extensions view
 $X_U$ as a space of squareclasses in $K$.
 
 **Untwisted identity.** We have
+
 $$
 \mathcal S_1=X_S.
 \tag{4}
 $$
+
 In particular a Brown index in this range requires a nonzero character
 of the ordinary $S$-class group **realized by a rational point**.
 
@@ -238,28 +240,32 @@ This proves (4).
 
 **Twisted comparison.** Let $T$ consist of the primes of $K$ above $d$.
 Write $f_{\mathfrak q}$ for the residue degree and put
+
 $$
- W_q=\left\{(w_{\mathfrak q})_{\mathfrak q\mid q}\in
+W_q=\left\lbrace(w_{\mathfrak q}) _ {\mathfrak q\mid q}\in
  \bigoplus_{\mathfrak q\mid q}\mathbb F_2:
- \sum_{\mathfrak q\mid q} f_{\mathfrak q} w_{\mathfrak q}=0\right\},
+ \sum_{\mathfrak q\mid q} f_{\mathfrak q} w_{\mathfrak q}=0\right\rbrace,
  \qquad W=\bigoplus_{q\mid d}W_q .
 $$
+
 Valuation parity $\nu$ gives
+
 $$
 0\longrightarrow X_{S\cup T}\longrightarrow\mathcal S_d
    \xrightarrow{\ \nu\ }W,\qquad
 \mathcal S_1\cap\mathcal S_d=X_{S\cup T}.
 \tag{5}
 $$
+
 The sequence is exact at the first two spaces. There is no assertion
 of surjectivity onto $W$.
 
 Indeed, at $q\mid d$ the factorization of $X^3-F$ is that of $X^3+1$
 modulo $q$, with degrees $(1,1,1)$ for $q\equiv1\pmod3$ or $(1,2)$
 for $q\equiv2\pmod3$. Denote the number of factors by $j$. The local
-Kummer image for $D_d$ has order $\#D_d(\mathbb Q_q)[2]=2^{j-1}$ by
+Kummer image for $D_d$ has order $\operatorname{card}D_d(\mathbb Q_q)[2]=2^{j-1}$ by
 [Barrera Salazar–Pacetti–Tornaría, Lemma 1.3](https://arxiv.org/pdf/2001.02263#page=4).
-This equals $\# W_q$. For each linear factor let $a_i=-d\theta_i$
+This equals $\operatorname{card} W_q$. For each linear factor let $a_i=-d\theta_i$
 be its root on the twisted cubic. Over unramified extensions the three
 roots have pairwise differences of valuation one. At $x=a_i+q^2 w$
 the cubic divided by $q^4$ reduces to $w$ times a fixed nonzero
@@ -272,10 +278,12 @@ same class field argument as (4).
 
 There is a useful bound on the remaining global image. Put
 $h=\dim X_S$, $h'=\dim X_{S\cup T}$ and $w=\dim W$. For $d>1$,
+
 $$
- h'+1\ \le\ \dim\mathcal S_d\ \le\ 2h'+w-h.
+h'+1\ \le\ \dim\mathcal S_d\ \le\ 2h'+w-h.
 \tag{6}
 $$
+
 The lower bound uses the nonzero vector $\nu([\eta])$ from (3).
 For the upper bound send a vector of $W$ to the sum of its prime
 classes in $\operatorname{Cl}(\mathcal O_{K,S})/2$. Every global
@@ -293,8 +301,9 @@ Let $H=\mathbb Q(t)$ for a root of $g$ and let $L$ be the splitting
 field. Then $[H:\mathbb Q]=4$, $\operatorname{Gal}(L/\mathbb Q)=S_4$
 and $K$ is its cubic resolvent. For the signed field discriminants
 and the order indices we have
+
 $$
- D_H=d^2 D_K,\qquad
+D_H=d^2 D_K,\qquad
  [\mathcal O_H:\mathbb Z[t]]=64d^2[\mathcal O_K:\mathbb Z[\theta]] .
 \tag{7}
 $$
@@ -305,16 +314,20 @@ $\lambda_1\lambda_2\lambda_3=d^2r$. The four sums
 $\sum_i\epsilon_i\lambda_i$ with $\epsilon_i=\pm1$ and
 $\prod_i\epsilon_i=1$ are distinct. Equality of two would equate two
 of the $\eta_i$. Their monic polynomial is
+
 $$
- t^4-2\Big(\sum_i\eta_i\Big)t^2-8d^2rt+
+t^4-2\Big(\sum_i\eta_i\Big)t^2-8d^2rt+
       \Big(\sum_i\eta_i\Big)^2-4\sum_{i<j}\eta_i\eta_j=g(t).
 $$
+
 A sum of two different roots is $\pm2\lambda_i$. Thus
 $L=M(\lambda_1,\lambda_2,\lambda_3)$, and the three squared pair
 sums are the roots of
+
 $$
- (W-4d)^3-64d^3 F .
+(W-4d)^3-64d^3 F .
 $$
+
 The group on the four roots therefore maps onto $S_3$ on the three
 partitions into pairs. Its kernel is inside the four-group $V_4$
 of double transpositions and the identity. The three nonidentity
@@ -327,11 +340,13 @@ and the polynomial is irreducible.
 At every place $v$ where $P$ has a half, the other three halves
 are obtained by adding the nonzero 2-torsion points. Their Galois
 action is the action on the $\theta_i$. In particular
+
 $$
- H\otimes\mathbb Q_v\simeq \mathbb Q_v\times K_v
+H\otimes\mathbb Q_v\simeq \mathbb Q_v\times K_v
        \qquad(v=p\le n\ \text{or}\ v=\infty).
 \tag{8}
 $$
+
 This identifies the whole local algebra, including its ramified
 factors. The number of local halves at such a place is one plus the
 number of cube roots of $F$ there. At a finite prime $p$, first
@@ -344,9 +359,11 @@ There are two real halves, so the signature of $H$ is $(2,1)$.
 
 For $q\mid d$, over the maximal unramified field adjoin $u=\sqrt d$.
 The substitution $t=uZ$ gives
+
 $$
- g(uZ)/d^2=Z^4-6Z^2-8urZ-3.
+g(uZ)/d^2=Z^4-6Z^2-8urZ-3.
 $$
+
 The reduction $Z^4-6Z^2-3$ is separable with nonzero roots since
 $q\ge11$. All roots lift after this tame quadratic extension, and
 none existed over the unramified field. Inertia exchanges the roots
@@ -359,14 +376,18 @@ degree two. Either way the tame discriminant exponent is two.
 
 For the other primes, take the three differences of squared pair
 sums. For example, for four roots $t_i$ of total sum zero,
+
 $$
- (t_1+t_2)^2-(t_1+t_3)^2=(t_2-t_3)(t_1-t_4).
+(t_1+t_2)^2-(t_1+t_3)^2=(t_2-t_3)(t_1-t_4).
 $$
+
 Multiplying the three such identities and squaring gives
+
 $$
- \operatorname{disc}g=4^6 d^6\operatorname{disc}(X^3-F)
+\operatorname{disc}g=4^6 d^6\operatorname{disc}(X^3-F)
    =-2^{12}3^3d^6F^2 .
 $$
+
 Hence $q>n$ outside $d$ is unramified in both fields. The local
 comparisons, the signatures and the effect of a basis change on the
 trace determinant now prove both parts of (7). No maximal-order
@@ -406,38 +427,46 @@ $H$ belongs to this family exactly when $d=1$.
 ## 5. An explicit map to the projective 3-division points
 
 For a half represented by $t$ in (2), put
+
 $$
- \xi=-\frac{(t^2-d)^2}{16dt}
+\xi=-\frac{(t^2-d)^2}{16dt}
      =\frac{-t^3+3dt+2d^2r}{12d}.
 \tag{9}
 $$
+
 Then $\xi$ is the first coordinate of the nonzero points on one
 line of $B[3]$. Equation (9) is a Galois-equivariant bijection.
 
 In fact the two displayed expressions agree by $g(t)=0$, which also
 ensures $t\ne0$. For $B$ the 3-division polynomial is
+
 $$
- \psi_3(X)=3X^4+4drX^3+6NdX^2-(Nd)^2 .
+\psi_3(X)=3X^4+4drX^3+6NdX^2-(Nd)^2 .
 $$
+
 This follows by equating $x(2R)$ to $x(R)$ in the tangent formula.
 A root of the cubic defining $B$ cannot solve the cleared equation
 since the derivative there is nonzero. Put $s=t^2$. Squaring
 $8d^2rt=s^2-6ds-3d^2$ and using $dr^2=1+F$ gives
+
 $$
- 64d^3sF=(s-d)^3(s-9d).
+64d^3sF=(s-d)^3(s-9d).
 $$
+
 Thus $\xi\ne0$ and $Nd/\xi^2=(s-9d)/(s-d)$. Now
 $(s-d)^2\psi_3(\xi)/\xi^4$ is
+
 $$
- 3(s-d)^2-8(s^2-6ds-3d^2)+6(s-d)(s-9d)-(s-9d)^2=0.
+3(s-d)^2-8(s^2-6ds-3d^2)+6(s-d)(s-9d)-(s-9d)^2=0.
 $$
+
 If two distinct roots had the same image, double transitivity of
 $S_4$ would make the map constant. A cubic with nonzero leading
 coefficient in (9) cannot have the same value at four distinct
 arguments. This proves the bijection.
 
 In particular the projective 3-division field is $L$. The full
-image in $\mathrm{GL}_2(\mathbb F_3)$ is the entire group. If it
+image in $\mathrm{GL} _ 2(\mathbb F_3)$ is the entire group. If it
 omitted $-I$, the lift of any projective double transposition would
 be a nonscalar involution. Such an involution has two eigenlines,
 an impossibility. Thus the group has $2\cdot24=48$ elements.
@@ -454,7 +483,7 @@ on $y^2=x(x-(r-1)/2)(x+1)$ gives $B$ itself.
 
 ### What the trace detects
 
-At a prime $q>n$, $q\nmid d$, put $b_q=q+1-\#B(\mathbb F_q)$.
+At a prime $q>n$, $q\nmid d$, put $b_q=q+1-\operatorname{card}B(\mathbb F_q)$.
 Good reduction gives an unramified action with characteristic
 polynomial $X^2-b_qX+q$ modulo three
 ([Darmon–Diamond–Taylor, Propositions 2.8(a) and 2.11(a)](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf#page=56)).
@@ -494,11 +523,13 @@ prime. Section 2 already did this at two.
 ### A pole calculation
 
 On $y^2=x^3+A$, successive use of the tangent and chord gives
+
 $$
- x(2R)=\frac{x(x^3-8A)}{4(x^3+A)},\qquad
+x(2R)=\frac{x(x^3-8A)}{4(x^3+A)},\qquad
  x(3R)=\frac{(x^3+4A)^3-108Ax^6}{9x^2(x^3+4A)^2}.
 \tag{10}
 $$
+
 For instance, substitute $y(2R)=3x^2(x-x(2R))/(2y)-y$ into
 $x(3R)=((y(2R)-y)/(x(2R)-x))^2-x-x(2R)$.
 The formulas are used only when the denominators are nonzero.
@@ -527,21 +558,25 @@ linear term $kz$.
 Adding a point in this subgroup to an integral point preserves the
 residue of the latter's first coordinate. Indeed for integral $(u,v)$
 and a pole $(X,Y)$ the new coordinate is
+
 $$
- \frac{Xu(X+u)+2A-2Yv}{(X-u)^2}\equiv u
+\frac{Xu(X+u)+2A-2Yv}{(X-u)^2}\equiv u
 $$
+
 in the residue field, by dividing through by $X^2$.
 
 ### A uniform height and the prime two
 
 For $c=1,d$ and an affine point $R$ on $D_c$, put
+
 $$
- Z(R)=\frac{x(R)^3}{c^3 F}.
+Z(R)=\frac{x(R)^3}{c^3 F}.
 $$
+
 Over a field containing the required radicals, scaling by
 $(c^3F)^{1/6}$ identifies the curve with $E:y^2=x^3+1$.
-Write $R_*$ for its image and $x_*$ for its first coordinate.
-Then $Z=x_*^3$ is rational for rational $R$, and $Z(P)=1/F$.
+Write $R_\ast$ for its image and $x_\ast$ for its first coordinate.
+Then $Z=x_\ast^3$ is rational for rational $R$, and $Z(P)=1/F$.
 Use positive real radicals at the real place.
 
 There is no rational 2-torsion or 3-torsion on either $D_c$. A
@@ -550,10 +585,10 @@ for nonzero 3-torsion is $x(x^3+4c^3F)=0$. The prime of valuation one
 in §1 rules out both $c^3F$ being a square and $4c^3F$ being a cube.
 
 At two, for every rational affine $R$ with $e=v_2(Z(R))\ge0$,
-**some one of $2R_*,3R_*,6R_*$ lies in the subgroup at infinity on
+**some one of $2R_\ast,3R_\ast,6R_\ast$ lies in the subgroup at infinity on
 $E$**. In fact (10) with $A=1$ gives the following cases.
 
-* For $e=0,1$, the valuation of $x(2R_*)$ is
+* For $e=0,1$, the valuation of $x(2R_\ast)$ is
   $e/3+e-2-v_2(Z+1)<0$.
 * For $e=2$, the numerator $(Z+4)^3-108Z^2$ has valuation six since
   $v_2(Z+4)\ge3$. The denominator has valuation at least $4/3+6$.
@@ -563,21 +598,24 @@ $E$**. In fact (10) with $A=1$ gives the following cases.
 
 The listed multiples exist by the 2- and 3-torsion exclusions. In
 particular no rational point has prime order $\ell\ge5$. Either
-$R_*$ already has a pole or an indicated multiple does, and a
+$R_\ast$ already has a pole or an indicated multiple does, and a
 nonidentity pole cannot be killed by an odd integer. This proves
 torsion-freeness. Moreover, if $\ell\ge5$ is prime and $\ell R$ has
 $v_2(Z(\ell R))<0$, Bézout's identity with $2,3$ or $6$ shows that
-$R_*$ must already have a pole. Therefore
+$R_\ast$ must already have a pole. Therefore
+
 $$
- v_2(Z(R))=v_2(Z(\ell R)).
+v_2(Z(R))=v_2(Z(\ell R)).
 \tag{11}
 $$
 
 For a nonzero rational number $a/b$ in lowest terms with $b>0$
 write $h_2(a/b)=\log_2\max(|a|,b)$. Define
+
 $$
- \mathcal H(R)=\lim_{j\to\infty}4^{-j}h_2(Z(2^j R)).
+\mathcal H(R)=\lim_{j\to\infty}4^{-j}h_2(Z(2^j R)).
 $$
+
 This is three times the canonical height in the normalization of
 [Cremona, §3.4, p. 71](https://johncremona.github.io/book/fulltext/chapter3.pdf#page=10),
 converted to base two. Indeed $h_2(Z(R))$ differs from
@@ -585,21 +623,25 @@ $3h_2(x(R))$ by at most $\log_2(c^3F)$, fixed on the curve.
 In particular $\mathcal H(kR)=k^2\mathcal H(R)$.
 
 Whenever $v_2(Z(R))<0$ we have the absolute bound
+
 $$
- \left|\mathcal H(R)-h_2(Z(R))\right|<4 .
+\left|\mathcal H(R)-h_2(Z(R))\right|<4 .
 \tag{12}
 $$
+
 To prove it, doubling sends $Z=a/b$ to
+
 $$
- \frac{a(a-8b)^3}{64 b(a+b)^3}.
+\frac{a(a-8b)^3}{64 b(a+b)^3}.
 $$
+
 Here $a$ is odd, $b$ even, and these parities persist after reduction.
 The common divisor divides $9^3$, since the numerator is odd,
 $\gcd(a,b)=1$ and $\gcd(a-8b,a+b)\mid9$. With $J=\max(|a|,b)$
 the larger absolute value before cancellation is at most $729 J^4$
 and at least $J^4/2$. For the lower bound, if $a\ge0$ use the
 denominator for $b\ge a/64$ and otherwise use the numerator.
-If $a<0$, then $a\ge-b$ since $Z+1=y_*^2$. Use the denominator for
+If $a<0$, then $a\ge-b$ since $Z+1=y_\ast^2$. Use the denominator for
 $a\ge-b/2$ and the numerator otherwise. Thus the log height differs
 from four times the preceding one by less than $11$. Telescoping
 gives an error at most $11/3<4$.
@@ -608,36 +650,40 @@ gives an error at most $11/3<4$.
 
 Suppose $\ell Q=P$, $\ell\ge5$ prime, and set $Z=Z(Q)$. By (11)
 $v_2(Z)=-v_2(F)$. At any odd $p$ with $v_p(Z)>0$, (10) shows
-$3Q_*$ is a pole since its numerator is a unit. As
-$\ell\equiv\pm1\pmod3$, $\ell Q_*$ is $\pm Q_*$ plus a point in the subgroup at
+$3Q_\ast$ is a pole since its numerator is a unit. As
+$\ell\equiv\pm1\pmod3$, $\ell Q_\ast$ is $\pm Q_\ast$ plus a point in the subgroup at
 infinity and still has first coordinate reducing to zero. This
 contradicts $Z(P)=1/F$. At every prime where $Z$ has negative
 valuation, the pole calculation shows $v_p(1/F)\le v_p(Z)$. Hence
+
 $$
- Z=\pm1/b,\qquad b\mid F,\qquad 2^{v_2(F)}\mid b.
+Z=\pm1/b,\qquad b\mid F,\qquad 2^{v_2(F)}\mid b.
 \tag{13}
 $$
 
 Write $e_2=v_2(F)$. By (12),
+
 $$
- \ell^2(e_2-4)<\log_2 F+4.
+\ell^2(e_2-4)<\log_2 F+4.
 \tag{14}
 $$
+
 For $8\le n\le15$ the left hand side is at least $75$ and the right
 hand side is below $64$. For $n\ge16$, summing the floors in $v_2(n!)$
 gives $e_2=n-s_2(n)$ with $s_2$ the binary digit sum. The inequalities
 $s_2(n)\le1+\log_2 n\le n/3$ and $\log_2 n\le n/4$ hold from 16
 onwards by monotonicity of the differences. Thus $e_2-4\ge5n/12$,
 and (14) gives $\ell^2<n$. By (13),
+
 $$
- F^{-1/3}\le |x_*(Q)|,\qquad
- \ell |x_*(Q)|<\sqrt n\,2^{-2n/9}
+F^{-1/3}\le |x_\ast(Q)|,\qquad
+ \ell |x_\ast(Q)|<\sqrt n\thinspace2^{-2n/9}
       \le 2^{-7n/72}\le 2^{-14/9}<3/8.
 \tag{15}
 $$
 
 It remains to compare coordinates near the real point of order three
-$T_0=(0,\operatorname{sign}(y_*(Q)))$. On either arc of $E(\mathbb R)$
+$T_0=(0,\operatorname{sign}(y_\ast(Q)))$. On either arc of $E(\mathbb R)$
 with $|x|\le1/2$ and fixed sign of $y$, lengths measured by
 $|dx/y|$ lie between $\sqrt{8/9}$ and $\sqrt{8/7}$ times the
 corresponding horizontal lengths. Multiplication by $\ell$ multiplies
@@ -645,19 +691,21 @@ these differential lengths by $\ell$. To check the identity, for
 translation by a fixed point $(u,v)$ use slope $s=(y-v)/(x-u)$ and
 output $(X,Y)$. The line intersection gives
 $3x^2-2ys=(x-u)(x-X)$, whence differentiating $X=s^2-x-u$ gives
-$y\,dX=Y\,dx$. By symmetry addition pulls the differential back to
+$y\thinspace dX=Y\thinspace dx$. By symmetry addition pulls the differential back to
 the sum on the two factors, so multiplication acts as stated.
 The identity extends across exceptional chord positions by continuity
 of the group law and the regular differential.
 
-The arc from $T_0$ to $Q_*$ maps to a path from
+The arc from $T_0$ to $Q_\ast$ maps to a path from
 $\ell T_0=\pm T_0$ of length below $(3/8)\sqrt{8/7}$ by (15).
 It cannot reach either boundary of the corresponding arc, each at
 distance at least $\frac12\sqrt{8/9}$. The nonvanishing differential
 also prevents reversal inside the arc. Therefore
+
 $$
- |x_*(P)|\ \ge\ \sqrt{7/9}\,\ell |x_*(Q)|\ >\ |x_*(Q)|,
+|x_\ast(P)|\ \ge\ \sqrt{7/9}\thinspace\ell |x_\ast(Q)|\ >\ |x_\ast(Q)|,
 $$
+
 contradicting (15). The argument uses the high valuation at two on
 the actual factorial model, with no sixth-power-free hypothesis.
 
@@ -667,17 +715,21 @@ A separate argument works for every positive integer $F$ and every
 twist having the marked point. If $3Q=P$, put $X=x(Q)/d$ and
 $z=(X^3+4F)/(3X^2)$. The denominators cannot vanish since $P\ne O$.
 Formula (10) gives
+
 $$
- 1=\frac{z^3-4F}{3z^2},\qquad
+1=\frac{z^3-4F}{3z^2},\qquad
  z^2(z-3)=4F,\qquad X^3-3zX^2+4F=0.
 \tag{16}
 $$
+
 Here $Q$ cannot be 2-torsion since $y(P)\ne0$.
 Thus $z$ is an integer greater than three,
 and writing $X/z=a/b$ in lowest terms with $b>0$ gives
+
 $$
- z(a^3-3a^2b+b^3)=3b^3.
+z(a^3-3a^2b+b^3)=3b^3.
 $$
+
 The parenthesis is coprime to $b$ and is therefore $1$ or $3$.
 It is the form $f(b,-a)$ for $f(u,v)=u^3-3uv^2-v^3$.
 [Tzanakis–de Weger, §12, Theorem A and Table 1](https://deweger.net/papers/%5B10%5DTzdW-SpThueMahl-MathComp%5B1991%5D.pdf)
@@ -707,10 +759,11 @@ Torsion-freeness rules out an actual sum equal to $O$.
 
 Thus if an integral point $R=kP$ differs from $\pm P$, all prime
 factors of $|k|$ exceed $n$. In particular $|k|\ge n+1$. Its normalized
-coordinate has negative 2-adic valuation, since $k$ is odd and $P_*$
+coordinate has negative 2-adic valuation, since $k$ is odd and $P_\ast$
 is a pole at two. By (12),
+
 $$
- h_2(Z(R))>(n+1)^2(\log_2 F-4)-4 .
+h_2(Z(R))>(n+1)^2(\log_2 F-4)-4 .
 \tag{17}
 $$
 
@@ -726,8 +779,9 @@ uniform supply of such points or rank certificates.
 Write $D=D_d$ and let $\mathcal T=\mathbb Q(D[\mathrm{tors}])$ be
 the field generated by **all** torsion on $D$. For $m\ge1$ define
 $U_m=[m]^{-1}P$ and $\mathcal T_m=\mathcal T(U_m)$. Then
+
 $$
- [\mathcal T_m:\mathcal T]=
+[\mathcal T_m:\mathcal T]=
  \begin{cases}
   m^2/3,&3\mid m\ \text{and}\ z^2(z-3)=4F
                   \ \text{has an integer root},\\
@@ -735,6 +789,7 @@ $$
  \end{cases}
 \tag{18}
 $$
+
 This distinguishes a root in the **first** cubic of (16) from a
 rational third, which would require the second cubic as well.
 
@@ -805,7 +860,7 @@ $\mathbb Q(D[3])$ contains the cube roots of $-4d^3F$ by (10).
 The prime of valuation one in $F$ shows that this cubic is irreducible
 even over $k$ because the degree-three root cannot lie in a quadratic
 field. Thus the image over $k$ has order divisible by three.
-An element of order three in $\mathrm{GL}_2(\mathbb F_3)$ is a
+An element of order three in $\mathrm{GL} _ 2(\mathbb F_3)$ is a
 nonidentity unipotent matrix with a unique invariant line.
 
 The quotient set $U_3/L_0$ consists of three cosets. It identifies
@@ -834,9 +889,11 @@ modulo three acts as $uI+bJ$ with $b$ a unit. Stability then puts
 $Jv$ in $V_{3^a}$. In the basis $e,Je$, write $v=xe+yJe$.
 The fixed-line condition gives $x+y\equiv0\pmod3$ with both
 coordinates units. The determinant of $v,Jv$ is
+
 $$
- x^2-xy+y^2=(x+y)^2-3xy,
+x^2-xy+y^2=(x+y)^2-3xy,
 $$
+
 which has valuation exactly one for integer lifts. With a unit
 entry this gives a subgroup of index three, already the largest
 possible given the reduction. Finally $V_m$ projects onto each
@@ -848,9 +905,11 @@ At a Brown index the exception has a Pell interpretation. Choose
 $m_0=|r|$ so $m_0^2=1+F$. An integer root $z$ gives
 $4m_0^2=(z+1)(z-2)^2$, hence $z+1=s^2$ for a positive integer $s$.
 Then $2m_0=s^3-3s$ and
+
 $$
- m_0+\sqrt F=\left(\frac{s+\sqrt{s^2-4}}2\right)^3 .
+m_0+\sqrt F=\left(\frac{s+\sqrt{s^2-4}}2\right)^3 .
 $$
+
 The field on the right is $\mathbb Q(\sqrt F)$ by (16).
 Conversely, a cube root in that field of $m_0+\sqrt F$ is an
 algebraic integer of norm one. Its integral trace $s$ satisfies
@@ -860,9 +919,11 @@ ring of integers. It need not use the generator of a smaller order.
 ### A growing unramified quotient at finite level
 
 Put $e_p=v_p(F)$ and define
+
 $$
- m_n=\prod_{p\le n}p^{\max(0,\lfloor e_p/6\rfloor-1)}.
+m_n=\prod_{p\le n}p^{\max(0,\lfloor e_p/6\rfloor-1)}.
 $$
+
 Let $m\ge3$ divide $m_n$, set $F_m=\mathbb Q(D[m])$ and let $S_m$
 contain exactly the primes of $F_m$ over rational primes through $n$.
 Then $F_m(U_m)/F_m$ is abelian, unramified, and split at $S_m$.
@@ -914,7 +975,7 @@ $m$-torsion and in the subgroup at infinity, so it vanishes.
 
 At $q\mid d$, over $\mathbb Q_q(\sqrt d)$ the map
 $(x,y)\mapsto(x/d,y/d^{3/2})$ takes $D$ to the good curve $C_F$
-and $P$ to $(1,\sqrt d\,r)$. The preceding inertia argument
+and $P$ to $(1,\sqrt d\thinspace r)$. The preceding inertia argument
 applies over this quadratic field. On $D[m]$ the original inertia
 acts through the sign of $\sqrt d$, because $C_F[m]$ is unramified
 by the same argument with target $O$. Since $m\ge3$, the sign
@@ -927,7 +988,7 @@ For odd $m$, $2P$ at $q\mid d$ is either a pole or has unit first
 coordinate by §2. In the latter case the cusp calculation of §6
 applied at $q$ to $2P$ puts $2qP$ in the subgroup at infinity.
 As $\gcd(2q,m)=1$ this gives local $m$-divisibility and splitting.
-There are no real places of $F_m$ since it contains the $m$th
+There are no real places of $F_m$ since it contains the $m$-th
 roots of unity by the cyclotomic determinant. The ordinary class
 field theorem used in §3 now gives the claimed quotient.
 
@@ -967,11 +1028,13 @@ has a quotient $(\mathbb Z/2\mathbb Z)^2$.
 
 Put $B_3=\mathbb Q(B[3])$ and let $\mathcal A$ be generated by
 $\mathcal T$ and **all** $U_m$. We have
+
 $$
- B_3\cap\mathcal T=M,\qquad
+B_3\cap\mathcal T=M,\qquad
  B_3\cap\mathcal A=L .
 \tag{19}
 $$
+
 The first equality separates the factorial 2-torsion from the
 halves. The second says precisely what the marked division fields
 can see of $B[3]$.
@@ -985,7 +1048,7 @@ subgroup of $S_4$ is $A_4$, we have $\operatorname{Gal}(L/k)=A_4$.
 Its commutator is $K_4$, so $M$ is the maximal abelian subextension
 and $L\cap\mathcal T=M$.
 
-In the full group $\mathrm{GL}_2(\mathbb F_3)$ the inverse image
+In the full group $\mathrm{GL} _ 2(\mathbb F_3)$ the inverse image
 of $K_4$ has order eight. Every lift of a nonidentity member has
 square $-I$ by the involution argument of §5. A subgroup projecting
 onto $K_4$ must therefore contain $-I$ and equal that whole inverse
@@ -1021,12 +1084,14 @@ at a fixed prime and no theorem about the entire Hecke algebra.
 
 Here $F=362880$, $K=\mathbb Q(t_0)$ with $t_0^3=210$ and
 $\theta=12t_0$. Write $E=C_F$ for this section. We claim
+
 $$
- E(\mathbb Q)=\mathbb Z R,\quad R=(9,603),\qquad
- \operatorname{Sel}_2(E)=\mathcal S_1=\langle[9+12t_0]\rangle
+E(\mathbb Q)=\mathbb Z R,\quad R=(9,603),\qquad
+ \operatorname{Sel} _ 2(E)=\mathcal S_1=\langle[9+12t_0]\rangle
        \simeq\mathbb F_2 .
 \tag{20}
 $$
+
 Despite (20), **there is no rational point of $E$ with first
 coordinate a 3-adic unit**. The first coordinate obstruction already
 appears over $\mathbb Q$ before one requires integrality elsewhere.
@@ -1036,9 +1101,11 @@ Of course $602^2<F+1<603^2$ excludes nine independently.
 
 We have $603^2-9^3=362880$. The element
 $\beta=169-24t_0$ used in E7.10 satisfies
+
 $$
- (9+12t_0)\beta=(81+6t_0-2t_0^2)^2.
+(9+12t_0)\beta=(81+6t_0-2t_0^2)^2.
 $$
+
 Thus the strict character found there is exactly $\delta_1(R)$.
 It is nonzero since at $(11,t_0-1)$ the residue of $\beta$ is
 $2$, a nonsquare. It is locally trivial over $2,3,5,7$ since
@@ -1049,9 +1116,11 @@ elsewhere hold automatically for a rational point. This proves
 nontriviality without any class group computation.
 
 The quartic obtained from $\beta$ by the signed sums of §4 is
+
 $$
- X^4-1014X^2-11096X-85683 .
+X^4-1014X^2-11096X-85683 .
 $$
+
 Indeed its trace input is $507$, the second elementary sum is
 $3\cdot169^2$ and $\operatorname{Nm}\beta=1387^2$.
 The same field is generated by a half of $R$ on $E$. Repeating
@@ -1074,9 +1143,11 @@ power basis already has unit discriminant. Thus $\mathcal O_K$
 has this basis and $D_K=-27\cdot210^2=-1190700$. The
 [Minkowski bound, Sutherland, Lecture 14, Theorems 14.18 and 14.20](https://math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf#page=6)
 gives an integral representative of each class of norm at most
+
 $$
- (4/\pi)(6/27)\sqrt{27}\cdot210<310.
+(4/\pi)(6/27)\sqrt{27}\cdot210<310.
 $$
+
 It suffices to account for every rational prime below $310$. Above
 $p>7$ use the factorization of $X^3-210\bmod p$. An inert prime
 ideal is principal. In type $(1,2)$ the linear prime generates both
@@ -1150,7 +1221,7 @@ The ideals of $t_0$ and $6-t_0$ give the relations
 $\mathfrak p_2\mathfrak p_3\mathfrak p_5\mathfrak p_7$ and
 $\mathfrak p_2\mathfrak p_3$, so the ramified subgroup is generated
 by the classes of $\mathfrak p_2,\mathfrak p_5$, of orders dividing
-three. For a relation with exponents $a,b\in\{0,1,2\}$,
+three. For a relation with exponents $a,b\in\lbrace0,1,2\rbrace$,
 $2^a5^b$ must be a cube modulo seven by reducing a generator's
 norm. Thus $a+b\equiv0\bmod3$. Any nontrivial relation would make
 $\mathfrak p_2^2\mathfrak p_5$ principal and give an integer of norm
@@ -1167,16 +1238,20 @@ value by $100,100/t_0,100/t_0^2$ respectively. Valuations two and
 one at $\mathfrak p_2$ and $\mathfrak p_5$ force the form
 $10a+2bt_0+ct_0^2$ with $|a|<10,\ |b|\le8,\ c=\pm1$.
 Indeed the $t_0^2$ coefficient must be odd at two. Divide the norm by 20 to get
+
 $$
-               50a^3+84b^3+2205c^3-630abc=1.
+50a^3+84b^3+2205c^3-630abc=1.
 $$
-Modulo 3 and 7 one gets $a\in\{2,8\}$, and modulo 5
-$b\in\{-6,-1,4\}$. In this order of rows and columns the left sides
+
+Modulo 3 and 7 one gets $a\in\lbrace2,8\rbrace$, and modulo 5
+$b\in\lbrace-6,-1,4\rbrace$. In this order of rows and columns the left sides
 modulo 11, paired for signs $-,+$, are
+
 $$
-          \begin{pmatrix}(2,7)&(8,8)&(9,4)\\
+\begin{pmatrix}(2,7)&(8,8)&(9,4)\\
                           (3,4)&(0,3)&(3,8)\end{pmatrix}.
 $$
+
 None works. Thus the ramified subgroup is $C_3^2$. Together with
 the $S$-quotient this gives the full group by coprimality.
 
@@ -1197,10 +1272,12 @@ one condition, and there are only finitely many algebraic integers
 of bounded degree with bounded conjugates.
 
 One positive unit is
+
 $$
- \varepsilon=(6-t_0)^3/6=1-18t_0+3t_0^2,\qquad
+\varepsilon=(6-t_0)^3/6=1-18t_0+3t_0^2,\qquad
  \operatorname{Nm}(\varepsilon)=1 .
 $$
+
 It is outside the Kummer image at two. Use the integral valuation
 $w(t_0)=1,\ w(2)=3$ there. Then
 $w(\varepsilon-(1+t_0)^2)=w(-20t_0+2t_0^2)=5$.
@@ -1231,13 +1308,15 @@ $\mathcal H(R)>25(7-4)$ and $\mathcal H(R)<17$, impossible.
 For any affine rational point $Q$ write $v=v_3(x(Q))$.
 The case $v=1$ is impossible since $v_3(F)=4$ and the square
 $y(Q)^2$ would have valuation three. By (10),
+
 $$
- v_3(x(3Q))=
+v_3(x(3Q))=
  \begin{cases}
   v-2,&v\le0,\\
   2-2v,&v\ge2.
  \end{cases}
 $$
+
 Indeed the numerator has valuation $9v$ or $12$ respectively
 and the denominator has valuation $2+8v$ or $10+2v$. Every triple
 has a pole at three. Hence $R$ is indivisible by three and (20)
@@ -1247,18 +1326,22 @@ is zero modulo three by the pole calculation, also when the
 triple is $O$. This proves the obstruction for all rational points.
 
 In fact for every nonzero integer $k$ one has
+
 $$
- v_3(x(kR))=\begin{cases}
+v_3(x(kR))=\begin{cases}
   2 & 3\nmid k,\\
   -2v_3(k) & 3\mid k .
  \end{cases}
 $$
+
 In the nontriple case $\pm R$ itself has coordinate 9. To add a
 nonzero triple $(X,Y)$ with $v_3(X)=-2j<0$, the chord law gives
+
 $$
- x((X,Y)\pm R)-9=
+x((X,Y)\pm R)-9=
  \frac{243X+2F-729\mp1206Y}{(X-9)^2}.
 $$
+
 Here $v_3(Y)=-3j$. After division the last term has valuation $2+j$,
 strictly below $5+2j$ and $4+4j$ for the others. This proves even
 $x(kR)\equiv9\bmod27$ for $3\nmid k$. Iterate the tripling formula

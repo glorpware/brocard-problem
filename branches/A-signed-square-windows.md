@@ -44,33 +44,33 @@ root when $n\ge2$.
 
 ### A10.51 Explicit abelian Chebotarev under Dirichlet GRH
 
-**Plain statement:** Assume B3.15. Let \(L/\mathbb Q\) be a nontrivial finite
-abelian extension, let \(D_L\) be its absolute discriminant, and put
-\(d_L=[L:\mathbb Q]\). For every \(\sigma\in\operatorname{Gal}(L/\mathbb Q)\)
-there is an unramified rational prime \(q\) with Frobenius \(\sigma\) and
+**Plain statement:** Assume B3.15. Let $L/\mathbb Q$ be a nontrivial finite
+abelian extension, let $D_L$ be its absolute discriminant, and put
+$d_L=[L:\mathbb Q]$. For every $\sigma\in\operatorname{Gal}(L/\mathbb Q)$
+there is an unramified rational prime $q$ with Frobenius $\sigma$ and
 
-\[
- q\le(4\log D_L+\tfrac52d_L+5)^2. \tag{51.1}
-\]
+$$
+q\le(4\log D_L+\tfrac52d_L+5)^2. \tag{51.1}
+$$
 
-**Proof idea:** This is the abelian specialization over \(\mathbb Q\) of
+**Proof idea:** This is the abelian specialization over $\mathbb Q$ of
 Bach and Sorenson, *Explicit bounds for primes in residue classes*,
 *Mathematics of Computation* **65** (1996), 1717–1735, Theorem 5.1,
 p. 1729 (PDF page 13),
 [DOI](https://doi.org/10.1090/S0025-5718-96-00763-6).
 The published theorem permits general Galois extensions and states a
-degree-one prime-ideal conclusion. Over \(\mathbb Q\) this is a rational
+degree-one prime-ideal conclusion. Over $\mathbb Q$ this is a rational
 prime. Its ERH input is specified in section 2, p. 1720: the required
-nontrivial zero locations for \(\zeta_L\) and \(\zeta_{\mathbb Q}\).
+nontrivial zero locations for $\zeta_L$ and $\zeta_{\mathbb Q}$.
 For the abelian fields used here their zeta functions factor into Dirichlet
-\(L\)-functions, so B3.15 suffices. No nonabelian Artin hypothesis is added.
+$L$-functions, so B3.15 suffices. No nonabelian Artin hypothesis is added.
 
 The primary paper was read directly, including the rendered theorem page,
 the zeta hypotheses and the conductor–discriminant formula (2.3). The
 [author-uploaded published PDF](https://www.researchgate.net/profile/Jonathan-Sorenson-2/publication/220576951_Explicit_bounds_for_primes_in_residue_classes/links/55100ea70cf2ac2905afbceb/Explicit-bounds-for-primes-in-residue-classes.pdf)
 and the existing [L040 digest](../docs/reference/papers/L040-bach-1996/digest.md)
-give the source. We use the uniform constants \(4,5/2,5\), not an asymptotic
-\(o(1)\) statement or an optimized table entry.
+give the source. We use the uniform constants $4,5/2,5$, not an asymptotic
+$o(1)$ statement or an optimized table entry.
 
 ### A10.52 A signed prime bound independent of the factorial
 
@@ -85,11 +85,13 @@ Consequently if $n!+1=m^2$ and $W^2=m+c$ for such a shift, then
 $\sqrt n<32\log(|c|+1)+84$. This includes both signs; the restriction on
 positive shifts is essential.
 
-**Proof idea:** Set $a=c-1$, $b=c+1$, $R=\operatorname{rad}_{\rm odd}(ab)$,
+**Proof idea:** Set $a=c-1$, $b=c+1$, $R=\operatorname{rad} _ {\rm odd}(ab)$,
 and take
+
 $$
 K=\mathbb Q(\sqrt a,\sqrt b),\qquad L=K(\sqrt{2R}).
 $$
+
 Here $ab=c^2-1>0$. Both $a,b$ are nonsquares in $\mathbb Q$, because
 an integer square in $\mathbb Q$ is an integer square in $\mathbb Z$.
 Their product lies strictly between $(|c|-1)^2$ and $|c|^2$, so the
@@ -112,35 +114,39 @@ exactly $h/2$ factors: valuation parity at $\ell$ is a nonzero linear
 functional on the squareclass span, since it is odd on $2R$. Odd
 primes outside $R$ do not occur. Each quadratic discriminant contributes
 at most three powers of 2. Consequently
+
 $$
 D_L\le 2^{3(h-1)} R^{h/2}\le 2^{21}R^4<2^{21}(|c|+1)^8.
 $$
+
 A10.51 gives an unramified prime $q$ in the prescribed class. It is
 coprime to $2ab$, so the two negative characters are the symbols of the
 **original** $a,b$. Using $\log 2<0.7$ we obtain
+
 $$
 \sqrt q\le4\log D_L+5h/2+5
  <32\log(|c|+1)+84\log 2+25<32\log(|c|+1)+84.
 $$
+
 Any integer root forces $q>n$ by the prime test. This proves the
 assertion for both signs, with no restriction on $n$ in the bound.
 
 ### A10.53 A scalar cutoff for the degree-eight bound
 
-**Plain statement:** For every real \(x\ge262144=2^{18}\),
+**Plain statement:** For every real $x\ge262144=2^{18}$,
 
-\[
- (32\log x+84)^2<x. \tag{53.1}
-\]
+$$
+(32\log x+84)^2<x. \tag{53.1}
+$$
 
-**Proof idea:** Let \(y=\sqrt x\ge512\). Applying
-\(\log u\le u-1\) to \(u=y/512\) yields
+**Proof idea:** Let $y=\sqrt x\ge512$. Applying
+$\log u\le u-1$ to $u=y/512$ yields
 
-\[
- 32\log x+84\le y/8+20+576\log2<y/8+420<y,
-\]
+$$
+32\log x+84\le y/8+20+576\log2<y/8+420<y,
+$$
 
-using \(\log2<25/36\). The left side is positive, so squaring proves
+using $\log2<25/36$. The left side is positive, so squaring proves
 (53.1).
 
 **Lean:** `Brocard.Chebotarev.quadratic_gap_cutoff` in
@@ -244,9 +250,11 @@ holds for every $n\ge73$. Neither starting threshold can be lowered.
 **Proof idea:** A10.55 gives sufficiency without GRH. For nonspecial $c$
 and $n\ge262144$, the bound of A10.52, $|c|+1\le n$, and
 A10.53 give
+
 $$
 q<(32\log(|c|+1)+84)^2\le(32\log n+84)^2<n.
 $$
+
 Thus a prime alone excludes the shift. For $32\le n<262144$, A10.54
 gives a prime at most $N(c)\le n$ except at the eight displayed rows.
 Those rows fail at a prime power, and for $n\ge73$ every one also has
@@ -255,7 +263,7 @@ $8\le n\le31$.
 
 **Sharpness.** At $n=7$ the shift $c=3=2^2-1$ is special, but
 $7!+1=5041\equiv17\bmod32$. The image of $(W^2-3)^2\bmod32$ is
-$\{1,4,9\}$. This refutes the equivalence at 7 for the full family of
+$\lbrace1,4,9\rbrace$. This refutes the equivalence at 7 for the full family of
 moduli. At $n=72$ the shift $c=-41$ is nonspecial, but its least prime
 witness is 73. It passes all prime tests through 72, including 2, while
 the modulus 9 excludes it. These are local statements; no Brown solution
@@ -265,7 +273,7 @@ at 72 is required.
 at $N(c)$, with least witnesses 41, 47 and 61. Thus the prime threshold
 for positive shifts is 61 by the same tail argument. It is sharp:
 at $n=60,c=36$, every prime through 60 passes, but the quartic image
-modulo 16 is $\{0,9\}$ and $60!+1\equiv1\pmod{16}$. The example
+modulo 16 is $\lbrace0,9\rbrace$ and $60!+1\equiv1\pmod{16}$. The example
 at $n=7$ above already uses a positive shift, so 8 is still sharp for
 all supported moduli.
 
@@ -290,9 +298,11 @@ additional solution of Brocard's equation exists.
 nonspecial pairs pass every prime test through $n$: 97 positive and
 208 negative. Each fails at least one of $25,32,49$. On the positive
 side alone, **each** of the three lists
+
 $$
-\{9,32\},\qquad\{25,32\},\qquad\{9,16,25,49\}
+\lbrace9,32\rbrace,\qquad\lbrace25,32\rbrace,\qquad\lbrace9,16,25,49\rbrace
 $$
+
 excludes all 97. These are finite, unconditional facts.
 
 **Proof idea:** Filter the entire triangle by the square-neighbour
@@ -324,8 +334,8 @@ The support restriction is exactly what makes a fixed $M$ admissible
 even at $n=8$. Alternatively, add individual prime powers, testing each
 when its prime is at most $n$. The minimum number is **three** for both
 signs and **two** for positive shifts. All minimum lists are obtained
-by independently raising the exponents of $\{32,25,49\}$ in the signed
-case and of $\{32,9\}$ or $\{32,25\}$ in the positive case, including
+by independently raising the exponents of $\lbrace32,25,49\rbrace$ in the signed
+case and of $\lbrace32,9\rbrace$ or $\lbrace32,25\rbrace$ in the positive case, including
 the original lists. This cardinality assertion allows arbitrary prime
 bases. The least possible largest extra power is 49 or 32, respectively.
 
